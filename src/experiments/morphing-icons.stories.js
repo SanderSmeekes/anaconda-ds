@@ -1,38 +1,10 @@
 import { html, svg } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
 import { createMorph } from 'morphicons/dom';
-import { AnaTextField } from '../index.js';
 import { icons } from '../components/icon/icons.js';
 
 // Morphicons ignores the setting for reduced motion unless you ask for it.
 const options = (spring) => ({ spring, reducedMotion: 'user' });
-
-/** The normal text field, but the icon of the show button changes shape. */
-class MorphTextField extends AnaTextField {
-  updated(changed) {
-    super.updated(changed);
-    const icon = this.renderRoot.querySelector('ana-icon');
-    if (!icon) return;
-    const next = icons[this.shown ? 'hide' : 'show'];
-    if (this.morph) {
-      this.morph.morphTo(next);
-      return;
-    }
-    icon.style.display = 'none';
-    icon.insertAdjacentHTML(
-      'afterend',
-      '<svg viewBox="0 0 24 24" aria-hidden="true" style="width: var(--ana-size-icon-sm); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path /></svg>',
-    );
-    this.morph = createMorph(icon.nextElementSibling.firstElementChild, next, options(this.getAttribute('spring')));
-  }
-
-  disconnectedCallback() {
-    super.disconnectedCallback();
-    this.morph?.destroy();
-    this.morph = null;
-  }
-}
-if (!customElements.get('morph-text-field')) customElements.define('morph-text-field', MorphTextField);
 
 export default {
   title: 'Experiments/Morphing icons',
@@ -41,19 +13,7 @@ export default {
   argTypes: { spring: { control: 'inline-radio', options: ['snappy', 'smooth', 'bouncy'] } },
 };
 
-/** Press both eyes. The first one is how it works now, the second one uses Morphicons. */
-export const PasswordField = {
-  render: ({ spring }) => html`
-    <div style="display: grid; gap: var(--ana-space-6); max-width: 360px">
-      <ana-text-field label="Password, as it is now" type="password" value="correct horse"></ana-text-field>
-      ${keyed(
-        spring,
-        html`<morph-text-field label="Password, with Morphicons" type="password" value="correct horse" spring=${spring}></morph-text-field>`,
-      )}
-    </div>
-  `,
-};
-
+// To use a pair in the system, add it to `pairs` in src/components/icon/icons.js.
 const pairs = [
   ['add', 'close', 'Open and close'],
   ['show', 'hide', 'Show and hide'],

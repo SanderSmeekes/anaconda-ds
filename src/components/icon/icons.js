@@ -35,3 +35,11 @@ export const icons = {
   user: User,
   warning: TriangleAlert,
 };
+
+// These icons change shape into each other. All other icons switch at once.
+// Only add a pair that looks alike, because the shape in the middle is a mess if they do not.
+// Try a pair first in the story Experiments/Morphing icons.
+export const pairs = [
+  ['show', 'hide'],
+  ['add', 'close'],
+];

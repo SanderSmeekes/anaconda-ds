@@ -966,9 +966,24 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A small drawing that helps people find something faster. It takes the colour of the text around it.\nNext to text it is decoration, so screen readers skip it. Give it a label if there is no text.",
+          "description": "A small drawing that helps people find something faster. It takes the colour of the text around it.\nA few icons change shape into each other when you change the name, like `show` and `hide`. You do not have to do anything for that.\nNext to text it is decoration, so screen readers skip it. Give it a label if there is no text.",
           "name": "AnaIcon",
           "members": [
+            {
+              "kind": "method",
+              "name": "show",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "changeShape",
+              "parameters": [
+                {
+                  "name": "before"
+                }
+              ],
+              "privacy": "private"
+            },
             {
               "kind": "field",
               "name": "name",
@@ -1063,202 +1078,6 @@
           "declaration": {
             "name": "AnaIcon",
             "module": "src/components/icon/ana-icon.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/switch/ana-switch.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Turns one setting on or off. The change works right away, so never put it in a form with a save button.",
-          "name": "AnaSwitch",
-          "members": [
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "handleClick",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the setting. Say what is on, like \"Email updates\".",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "help",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Extra help under the label, like when it happens.",
-              "default": "''",
-              "attribute": "help"
-            },
-            {
-              "kind": "field",
-              "name": "checked",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the setting is on.",
-              "default": "false",
-              "attribute": "checked",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Blocks the switch.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "placement",
-              "privacy": "public",
-              "type": {
-                "text": "'start' | 'end'"
-              },
-              "description": "Side of the switch: before the label, or at the end of the row. Use `end` for a list of settings in a card.",
-              "default": "'start'",
-              "attribute": "placement",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Key used when the form is sent.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            }
-          ],
-          "events": [
-            {
-              "name": "change",
-              "type": {
-                "text": "Event"
-              },
-              "description": "When the switch is turned on or off. Read `checked`."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the setting. Say what is on, like \"Email updates\".",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "help",
-              "type": {
-                "text": "string"
-              },
-              "description": "Extra help under the label, like when it happens.",
-              "default": "''",
-              "fieldName": "help"
-            },
-            {
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the setting is on.",
-              "default": "false",
-              "fieldName": "checked"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Blocks the switch.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "placement",
-              "type": {
-                "text": "'start' | 'end'"
-              },
-              "description": "Side of the switch: before the label, or at the end of the row. Use `end` for a list of settings in a card.",
-              "default": "'start'",
-              "fieldName": "placement"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Key used when the form is sent.",
-              "default": "''",
-              "fieldName": "name"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "ana-switch",
-          "customElement": true,
-          "keyboard": [
-            {
-              "key": "Tab",
-              "description": "Moves to the switch. A disabled switch is skipped."
-            },
-            {
-              "key": "Space",
-              "description": "Turns the switch on or off."
-            },
-            {
-              "key": "Enter",
-              "description": "Turns the switch on or off."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "AnaSwitch",
-          "declaration": {
-            "name": "AnaSwitch",
-            "module": "src/components/switch/ana-switch.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "ana-switch",
-          "declaration": {
-            "name": "AnaSwitch",
-            "module": "src/components/switch/ana-switch.js"
           }
         }
       ]
@@ -1622,6 +1441,202 @@
           "declaration": {
             "name": "AnaRadio",
             "module": "src/components/radio-group/ana-radio.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/switch/ana-switch.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Turns one setting on or off. The change works right away, so never put it in a form with a save button.",
+          "name": "AnaSwitch",
+          "members": [
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the setting. Say what is on, like \"Email updates\".",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the label, like when it happens.",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the setting is on.",
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the switch.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Side of the switch: before the label, or at the end of the row. Use `end` for a list of settings in a card.",
+              "default": "'start'",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the switch is turned on or off. Read `checked`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the setting. Say what is on, like \"Email updates\".",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the label, like when it happens.",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the setting is on.",
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the switch.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Side of the switch: before the label, or at the end of the row. Use `end` for a list of settings in a card.",
+              "default": "'start'",
+              "fieldName": "placement"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "fieldName": "name"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-switch",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the switch. A disabled switch is skipped."
+            },
+            {
+              "key": "Space",
+              "description": "Turns the switch on or off."
+            },
+            {
+              "key": "Enter",
+              "description": "Turns the switch on or off."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaSwitch",
+          "declaration": {
+            "name": "AnaSwitch",
+            "module": "src/components/switch/ana-switch.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-switch",
+          "declaration": {
+            "name": "AnaSwitch",
+            "module": "src/components/switch/ana-switch.js"
           }
         }
       ]

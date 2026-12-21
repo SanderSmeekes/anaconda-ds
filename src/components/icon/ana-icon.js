@@ -1,10 +1,23 @@
 import { LitElement, css, html, nothing } from 'lit';
-import { icons } from './icons.js';
+import { icons, pairs } from './icons.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
+const isPair = (a, b) => pairs.some((pair) => pair.includes(a) && pair.includes(b));
+const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// A build can write the time of a token in seconds, to make it shorter.
+const milliseconds = (time) => parseFloat(time) * (time.trim().endsWith('ms') ? 1 : 1000);
+
+const draw = (tag, attributes) => {
+  const part = document.createElementNS(SVG, tag);
+  for (const [key, value] of Object.entries(attributes)) part.setAttribute(key, value);
+  return part;
+};
+
 /**
  * A small drawing that helps people find something faster. It takes the colour of the text around it.
+ * A few icons change shape into each other when you change the name, like `show` and `hide`. You do not have to do anything for that.
  * Next to text it is decoration, so screen readers skip it. Give it a label if there is no text.
  *
  * @element ana-icon
@@ -43,6 +56,8 @@ export class AnaIcon extends LitElement {
 
   constructor() {
     super();
+    /** @ignore */
+    this.svg = draw('svg', { viewBox: '0 0 24 24' });
     /**
      * Which icon. Choose it by what it means, not by how it looks.
      * @type {'add' | 'check' | 'close' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'}
@@ -57,19 +72,64 @@ export class AnaIcon extends LitElement {
     this.label = '';
   }
 
-  render() {
-    const svg = document.createElementNS(SVG, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    for (const [tag, attributes] of icons[this.name] ?? []) {
-      const part = document.createElementNS(SVG, tag);
-      for (const [key, value] of Object.entries(attributes)) part.setAttribute(key, value);
-      svg.append(part);
+  willUpdate(changed) {
+    if (!changed.has('name')) return;
+    const before = changed.get('name');
+    if (this.createMorph && isPair(before, this.name) && !lessMotion.matches) this.changeShape(before);
+    else this.show();
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    if (this.motion) this.show();
+  }
+
+  /** @private */
+  async show() {
+    this.motion?.cancel();
+    this.motion = null;
+    this.morph?.destroy();
+    this.morph = null;
+    this.svg.replaceChildren(...(icons[this.name] ?? []).map(([tag, attributes]) => draw(tag, attributes)));
+    // Only an icon that can change loads the code for it.
+    if (!this.createMorph && pairs.flat().includes(this.name)) ({ createMorph: this.createMorph } = await import('morphicons/dom'));
+  }
+
+  /** @private */
+  changeShape(before) {
+    if (!this.morph) {
+      const path = draw('path', {});
+      this.svg.replaceChildren(path);
+      this.morph = this.createMorph(path, icons[before]);
     }
+    // Halfway, it goes on from the shape it has at that moment.
+    this.motion?.cancel();
+    const tokens = getComputedStyle(this);
+    const motion = this.svg.animate(null, {
+      duration: milliseconds(tokens.getPropertyValue('--ana-motion-duration-move')),
+      easing: tokens.getPropertyValue('--ana-motion-easing-out'),
+    });
+    this.motion = motion;
+    const target = icons[this.name];
+    const frame = () => {
+      if (this.motion !== motion) return;
+      const { progress } = motion.effect.getComputedTiming();
+      if (progress === null || motion.playState === 'finished') {
+        this.show();
+        return;
+      }
+      this.morph.seek(target, progress);
+      requestAnimationFrame(frame);
+    };
+    frame();
+  }
+
+  render() {
     return html`<span
       role=${this.label ? 'img' : nothing}
       aria-label=${this.label || nothing}
       aria-hidden=${this.label ? nothing : 'true'}
-      >${svg}</span
+      >${this.svg}</span
     >`;
   }
 }

@@ -55,6 +55,9 @@ for (const file of globSync('src/components/**/{ana-*,*-styles}.js')) {
 const iconNames = Object.fromEntries([...read('src/components/icon/icons.js').matchAll(/^ {2}(\w+): \w+,$/gm)].map(([, name]) => [name, true]));
 const documented = read('src/components/icon/ana-icon.js').match(/Which icon[\s\S]*?@type \{(.*)\}/)[1].match(/\w+/g);
 if (documented.join() !== Object.keys(iconNames).join()) errors.push('ana-icon.js: the list of names is not the same as in icons.js');
+for (const [, a, b] of read('src/components/icon/icons.js').matchAll(/^ {2}\['(\w+)', '(\w+)'\],$/gm)) {
+  for (const name of [a, b]) if (!iconNames[name]) errors.push(`icons.js: there is no icon called ${name} for a pair`);
+}
 for (const file of globSync('src/**/*.js')) {
   for (const [, name] of read(file).matchAll(/<ana-icon[^>]*?\sname="([\w-]+)"|\sicon="([\w-]+)"/g).map((m) => [m[0], m[1] ?? m[2]])) {
     if (!iconNames[name]) errors.push(`${file}: there is no icon called ${name}`);

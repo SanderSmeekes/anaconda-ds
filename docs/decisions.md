@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 18. Icons that belong together change shape
+
+*21 December 2026*
+
+An eye that changes into a crossed-out eye shows that it is the same button in another state. This is in `ana-icon` and not in the password field, so every component gets it without extra code. [Morphicons](https://www.morphicons.com) makes the shapes in between, but we do not use its springs. They take longer than 300ms, and our own duration and easing keep everything the same. Only pairs that look alike change shape.
+
 ## 17. Icons come from Lucide, and only a few
 
 *21 December 2026*

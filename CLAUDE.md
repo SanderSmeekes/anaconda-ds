@@ -56,6 +56,8 @@ Based on [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practica
 - Use `--ana-motion-easing-out`, not the easings that CSS has. Never use an ease-in. Only a spinner is `linear`.
 - Leaving is faster than appearing: `--ana-motion-duration-exit` and `--ana-motion-duration-enter`. Nothing takes longer than 300ms.
 - Only the first tooltip waits. If one is open, the next one opens at once and without movement.
+- An icon that shows a state changes with the state, like `show` and `hide`. Only change the `name` or the `icon`. `ana-icon` does the movement for the pairs in `icons.js`, with `--ana-motion-duration-move` and `--ana-motion-easing-out`. Never add your own animation to an icon.
+- Only add a pair if the two icons look alike. Try it first in the story Experiments/Morphing icons.
 - When one part replaces another in the same place, add `--ana-motion-blur-swap`. Try the easing and the duration first.
 - Every action gives an answer. If it takes time, use `loading` on the button.
 - Use a CSS `transition` for anything a person can turn on and off, so they can change their mind halfway. Use `@keyframes` only for something that cannot be interrupted, like a spinner.

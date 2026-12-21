@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0
+
+*21 December 2026*
+
+- `ana-icon` changes shape between `show` and `hide`, and between `add` and `close`. The password field and every button with an icon use it by themselves.
+
 ## 0.22.0
 
 *21 December 2026*

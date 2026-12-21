@@ -67,6 +67,6 @@ The themes are `anaconda`, `fern` and `bubble`.
 
 ## Thanks
 
-The icons come from [Lucide](https://lucide.dev), which is free to use under the ISC license.
+The icons come from [Lucide](https://lucide.dev), which is free to use under the ISC license. [Morphicons](https://www.morphicons.com) changes one icon into another.
 
 The ideas about motion and detail come from [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practical animation tips](https://emilkowal.ski/ui/7-practical-animation-tips) by Emil Kowalski.

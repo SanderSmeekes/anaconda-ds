@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import '../../index.js';
-import { icons } from './icons.js';
+import { icons, pairs } from './icons.js';
 
 export default {
   title: 'Components/Icon',
@@ -19,6 +19,24 @@ export const Small = { args: { size: 'sm' } };
 
 /** There is no text here, so the icon has a label for screen readers. */
 export const WithLabel = { args: { name: 'warning', label: 'Warning' } };
+
+/** Press a button. These icons change shape, and all others switch at once. Press again halfway, and it turns around. */
+export const Changing = {
+  render: () => html`
+    <div style="display: flex; gap: var(--ana-space-2)">
+      ${pairs.map(
+        ([from, to]) => html`
+          <ana-button
+            variant="secondary"
+            icon=${from}
+            @click=${({ currentTarget: button }) => (button.icon = button.icon === from ? to : from)}
+            >${from} / ${to}</ana-button
+          >
+        `,
+      )}
+    </div>
+  `,
+};
 
 /** Every icon you can use. */
 export const All = {

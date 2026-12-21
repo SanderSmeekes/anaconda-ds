@@ -49,6 +49,7 @@ The tables in `docs/how-it-works.md` say when to use a link or a button, a switc
 - Loose text MUST use a text class, like `class="ana-text-3xl-semibold"` for the title of a page.
 - A page with cards MUST have `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
 - A page MUST have one story. You MUST NOT make extra stories for a screen size, a theme or a mode, because the toolbar in Storybook switches those.
+- A field that someone must fill in MUST have `required`. Do not check it with your own script, because the component already stops the form and shows the error.
 - An error MUST be below the field that is wrong. A banner at the top MAY come with it, but it MUST NOT be the only message.
 - If a control disappears while someone uses it, the focus MUST go to a logical place, like the title of what comes instead. A screen reader MUST hear what changed.
 - A page MUST NOT say two things that cannot both be true. If someone makes a choice, take away what does not count anymore.

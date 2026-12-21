@@ -1,3 +1,4 @@
+import { RequiredController } from '../required.js';
 import { LitElement, css, html, nothing } from 'lit';
 import { fieldStyles } from '../field-styles.js';
 import '../icon/ana-icon.js';
@@ -30,6 +31,7 @@ export class AnaTextField extends LitElement {
     type: {},
     autocomplete: {},
     disabled: { type: Boolean, reflect: true },
+    required: { type: Boolean, reflect: true },
     /** @ignore */
     shown: { state: true },
   };
@@ -79,6 +81,12 @@ export class AnaTextField extends LitElement {
     super();
     /** @ignore */
     this.internals = this.attachInternals();
+    /** @ignore */
+    this.check = new RequiredController(this, {
+      missing: () => !this.value.trim(),
+      message: 'Fill in this field.',
+      anchor: () => this.renderRoot.querySelector('input'),
+    });
     /** Name of the field. Always needed. */
     this.label = '';
     /** Extra help under the field. */
@@ -100,6 +108,8 @@ export class AnaTextField extends LitElement {
     this.disabled = false;
     /** @ignore */
     this.shown = false;
+    /** Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it. */
+    this.required = false;
   }
 
   updated(changed) {
@@ -139,6 +149,7 @@ export class AnaTextField extends LitElement {
           autocomplete=${this.autocomplete || nothing}
           .value=${this.value}
           ?disabled=${this.disabled}
+          ?required=${this.required}
           aria-invalid=${this.error ? 'true' : 'false'}
           aria-describedby=${message ? 'message' : nothing}
           @input=${this.handleInput}

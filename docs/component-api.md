@@ -44,6 +44,7 @@ Look here before you add a property. These names are in two or more components.
 | `name` | The key when the form is sent. On an avatar it is the name of a person, and on an icon it says which icon | `ana-avatar`, `ana-checkbox`, `ana-icon`, `ana-radio-group`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes | `ana-button`, `ana-text-field` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
+| `required` | Someone must fill it in before the form is sent | `ana-checkbox`, `ana-radio-group`, `ana-text-area`, `ana-text-field` |
 | `size` | `sm` or `md` | `ana-avatar`, `ana-button`, `ana-icon` |
 | `icon` | Which icon you see | `ana-button`, `ana-toggletip` |
 | `placement` | The side where something is or opens | `ana-drawer`, `ana-switch`, `ana-toggletip`, `ana-tooltip` |
@@ -99,5 +100,4 @@ These do not follow the rules above yet, or we did not choose.
 - **`name` has three meanings.** It is the key in a form, the name of a person on an avatar, and the icon on `ana-icon`.
 - **`label` is sometimes invisible.** You see it on a field, but on an icon, a toggletip and a button group only screen readers use it.
 - **A button and a badge have no `label` in code.** Their text goes straight in the element. In Figma it is the property `label`.
-- **No `required`.** A field cannot say yet that someone must fill it in.
 - **You cannot open a toggletip from the outside.** A modal and a drawer have `open`, a toggletip does not.

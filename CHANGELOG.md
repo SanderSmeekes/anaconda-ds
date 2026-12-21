@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.40.0
+
+*21 December 2026*
+
+- `required` on `ana-text-field`, `ana-text-area`, `ana-checkbox` and `ana-radio-group`. An empty field stops the form, the error shows below it, and the first wrong field gets the focus. Decision 26 has the details.
+- A new round in "Hiss or Kiss": which fields you must fill in, and how you know it worked.
+
 ## 0.39.0
 
 *21 December 2026*

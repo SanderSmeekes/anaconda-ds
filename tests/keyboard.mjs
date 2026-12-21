@@ -202,6 +202,24 @@ const tests = {
     await show('<ana-text-field label="Password" type="password" disabled></ana-text-field>');
     await isSkipped();
   },
+  required: async () => {
+    await show('<form id="form"><ana-text-field id="x" label="Name" required></ana-text-field><ana-checkbox id="y" label="Agree" required></ana-checkbox></form>');
+    await press('Tab');
+    await press('Enter');
+    await page.waitForTimeout(50);
+    expect('an empty required field stops the form', (await count('submit form')) === 0);
+    expect('the error is below the field', (await get('x', 'error')) === 'Fill in this field.');
+    expect('the focus stays on the first field that is wrong', (await focused()) === 'x');
+    await page.keyboard.type('Robin');
+    await page.waitForTimeout(50);
+    expect('the error goes away when it is filled in', (await get('x', 'error')) === '');
+    await press('Enter');
+    await page.waitForTimeout(50);
+    expect('then the next field that is wrong gets the focus', (await focused()) === 'y');
+    await press('Space');
+    await press('Enter');
+    expect('then the form is sent', (await count('submit form')) === 1);
+  },
   'ana-text-area': async () => {
     await show('<form id="form"><ana-text-area id="x" label="Why"></ana-text-area></form>');
     await canTabThrough('x');
@@ -270,7 +288,9 @@ await page.evaluate(() => {
 });
 
 let failed = false;
-for (const { tagName } of components) {
+// Tests for what more components share, after the tests of each component.
+const shared = ['required'];
+for (const { tagName } of [...components, ...shared.map((tagName) => ({ tagName }))]) {
   problems.length = 0;
   if (tests[tagName]) await tests[tagName]();
   else problems.push('has no keyboard test, add one in tests/keyboard.mjs');

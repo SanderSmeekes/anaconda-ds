@@ -1,3 +1,4 @@
+import { RequiredController } from '../required.js';
 import { LitElement, css, html, nothing } from 'lit';
 import { fieldStyles } from '../field-styles.js';
 
@@ -27,6 +28,7 @@ export class AnaTextArea extends LitElement {
     value: {},
     name: { reflect: true },
     disabled: { type: Boolean, reflect: true },
+    required: { type: Boolean, reflect: true },
   };
 
   static styles = [
@@ -50,6 +52,12 @@ export class AnaTextArea extends LitElement {
     super();
     /** @ignore */
     this.internals = this.attachInternals();
+    /** @ignore */
+    this.check = new RequiredController(this, {
+      missing: () => !this.value.trim(),
+      message: 'Fill in this field.',
+      anchor: () => this.renderRoot.querySelector('textarea'),
+    });
     /** Name of the field. Always needed. */
     this.label = '';
     /** Extra help under the field. */
@@ -62,6 +70,8 @@ export class AnaTextArea extends LitElement {
     this.name = '';
     /** Blocks typing. */
     this.disabled = false;
+    /** Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it. */
+    this.required = false;
   }
 
   updated(changed) {
@@ -93,6 +103,7 @@ export class AnaTextArea extends LitElement {
         rows="5"
         .value=${this.value}
         ?disabled=${this.disabled}
+        ?required=${this.required}
         aria-invalid=${this.error ? 'true' : 'false'}
         aria-describedby=${message ? 'message' : nothing}
         @input=${this.handleInput}

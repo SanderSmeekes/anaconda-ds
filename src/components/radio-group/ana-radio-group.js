@@ -1,6 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { choiceStyles } from '../choice-styles.js';
+import { RequiredController } from '../required.js';
 import './ana-radio.js';
 
 /**
@@ -29,6 +30,7 @@ export class AnaRadioGroup extends LitElement {
     error: { reflect: true },
     value: {},
     disabled: { type: Boolean, reflect: true },
+    required: { type: Boolean, reflect: true },
     name: { reflect: true },
   };
 
@@ -59,6 +61,12 @@ export class AnaRadioGroup extends LitElement {
     super();
     /** @ignore */
     this.internals = this.attachInternals();
+    /** @ignore */
+    this.check = new RequiredController(this, {
+      missing: () => !this.value,
+      message: 'Choose one option.',
+      anchor: () => this.renderRoot.querySelector('input'),
+    });
     /** The question. Always needed. */
     this.label = '';
     /** Extra help under the options. */
@@ -71,6 +79,8 @@ export class AnaRadioGroup extends LitElement {
     this.disabled = false;
     /** Key used when the form is sent. */
     this.name = '';
+    /** Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it. */
+    this.required = false;
   }
 
   updated(changed) {
@@ -122,6 +132,7 @@ export class AnaRadioGroup extends LitElement {
     return html`
       <fieldset
         role="radiogroup"
+        aria-required=${this.required ? 'true' : 'false'}
         ?disabled=${this.disabled}
         aria-invalid=${this.error ? 'true' : 'false'}
         aria-describedby=${message ? 'message' : nothing}

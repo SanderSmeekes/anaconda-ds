@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 26. A required field stops the form by itself
+
+*21 December 2026*
+
+`ana-text-field`, `ana-text-area`, `ana-checkbox` and `ana-radio-group` have `required`. The browser stops the form, but its own bubble is hidden, because an error must be below the field. The first field that is wrong gets the focus, and the error goes away as soon as it is filled in. A screen reader says that a field is required.
+
+What people see before they press Save, a star or "optional", is not decided yet. It is in a round of Hiss or Kiss.
+
 ## 25. Asking first, and short forms on top of the page
 
 *21 December 2026*

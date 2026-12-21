@@ -954,6 +954,18 @@
               "description": "What the form sends when it is on.",
               "default": "'on'",
               "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
             }
           ],
           "events": [
@@ -1010,6 +1022,15 @@
               "description": "Blocks the checkbox.",
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "fieldName": "required"
             },
             {
               "name": "name",
@@ -1568,6 +1589,18 @@
               "default": "''",
               "attribute": "name",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
             }
           ],
           "events": [
@@ -1624,6 +1657,15 @@
               "description": "Blocks the whole group.",
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "fieldName": "required"
             },
             {
               "name": "name",
@@ -2109,6 +2151,18 @@
               "default": "false",
               "attribute": "disabled",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
             }
           ],
           "events": [
@@ -2178,6 +2232,15 @@
               "description": "Blocks typing.",
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "fieldName": "required"
             }
           ],
           "superclass": {
@@ -2353,6 +2416,18 @@
             },
             {
               "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "shown",
               "privacy": "public",
               "attribute": "shown",
@@ -2448,6 +2523,15 @@
               "description": "Blocks typing.",
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "fieldName": "required"
             },
             {
               "name": "shown",

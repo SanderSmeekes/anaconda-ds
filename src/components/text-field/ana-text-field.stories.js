@@ -30,4 +30,14 @@ export const Error = {
 
 /** Press the eye to see what you typed. */
 export const Password = { args: { label: 'Password', help: '', type: 'password', value: 'correct horse' } };
+/** Press Save without filling it in. The form stops, and the error shows below the field. */
+export const Required = {
+  render: () => html`
+    <form style="display: grid; gap: var(--ana-space-4); max-width: 320px" @submit=${(event) => event.preventDefault()}>
+      <ana-text-field label="Project name" required></ana-text-field>
+      <div><ana-button type="submit">Save</ana-button></div>
+    </form>
+  `,
+};
+
 export const Disabled = { args: { value: 'robin@example.com', disabled: true } };

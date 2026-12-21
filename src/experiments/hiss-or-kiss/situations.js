@@ -23,10 +23,12 @@ export const topics = {
   primary: 'More than one primary button',
   banner: 'More than one message',
   back: 'Do you have to ask first?',
+  required: 'Which fields you must fill in',
+  saved: 'How you know it worked',
 };
 
 // The open cards. A round has five cards from whole topics, so every round can become rules.
-export const rounds = [];
+export const rounds = [['required-star', 'saved-banner', 'required-optional', 'saved-button', 'required-nothing']];
 
 export const situations = {
   'delete-small-now': {
@@ -221,6 +223,50 @@ export const situations = {
         'Your plan',
         html`<p>Pro, €8 a month. If you cancel, you keep Pro until 20 January 2027.</p>`,
         html`<ana-button slot="actions" variant="critical">Cancel subscription</ana-button>`,
+      ),
+  },
+  'required-star': {
+    topic: 'required',
+    text: 'A star shows which fields you must fill in.',
+    render: () =>
+      card(
+        'Your details',
+        html`${['Name *', 'Email *', 'Phone', 'Company'].map((label) => field(label))}<p class="ana-text-sm-regular">* You must fill this in.</p>`,
+        html`<ana-button slot="actions">Save</ana-button>`,
+      ),
+  },
+  'required-optional': {
+    topic: 'required',
+    text: 'Only the fields you can skip say so.',
+    render: () =>
+      card('Your details', html`${['Name', 'Email', 'Phone (optional)', 'Company (optional)'].map((label) => field(label))}`, html`<ana-button slot="actions">Save</ana-button>`),
+  },
+  'required-nothing': {
+    topic: 'required',
+    text: 'Nothing is marked. Someone pressed Save without a name and an email.',
+    render: () =>
+      card(
+        'Your details',
+        html`${field('Name', { error: 'Fill in this field.' })} ${field('Email', { error: 'Fill in this field.' })} ${field('Phone')} ${field('Company')}`,
+        html`<ana-button slot="actions">Save</ana-button>`,
+      ),
+  },
+  'saved-banner': {
+    topic: 'saved',
+    text: 'After Save, a message shows at the top.',
+    render: () => html`
+      <ana-banner tone="positive"><p>Your details are saved.</p></ana-banner>
+      ${card('Your details', html`${field('Name', { value: 'Robin de Vries' })} ${field('Email', { value: 'robin@example.com' })}`, html`<ana-button slot="actions">Save</ana-button>`)}
+    `,
+  },
+  'saved-button': {
+    topic: 'saved',
+    text: 'After Save, the button says Saved for a few seconds.',
+    render: () =>
+      card(
+        'Your details',
+        html`${field('Name', { value: 'Robin de Vries' })} ${field('Email', { value: 'robin@example.com' })}`,
+        html`<ana-button slot="actions" icon="check">Saved</ana-button>`,
       ),
   },
 };

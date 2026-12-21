@@ -1,3 +1,4 @@
+import { RequiredController } from '../required.js';
 import { LitElement, css, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { choiceStyles } from '../choice-styles.js';
@@ -25,6 +26,7 @@ export class AnaCheckbox extends LitElement {
     error: { reflect: true },
     checked: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
+    required: { type: Boolean, reflect: true },
     name: { reflect: true },
     value: {},
   };
@@ -46,6 +48,12 @@ export class AnaCheckbox extends LitElement {
     super();
     /** @ignore */
     this.internals = this.attachInternals();
+    /** @ignore */
+    this.check = new RequiredController(this, {
+      missing: () => !this.checked,
+      message: 'Check this box to go on.',
+      anchor: () => this.renderRoot.querySelector('input'),
+    });
     /** What someone says yes to. Always needed. */
     this.label = '';
     /** Extra help under the label. */
@@ -60,6 +68,8 @@ export class AnaCheckbox extends LitElement {
     this.name = '';
     /** What the form sends when it is on. */
     this.value = 'on';
+    /** Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it. */
+    this.required = false;
   }
 
   firstUpdated() {
@@ -97,6 +107,7 @@ export class AnaCheckbox extends LitElement {
             type="checkbox"
             .checked=${live(this.checked)}
             ?disabled=${this.disabled}
+            ?required=${this.required}
             aria-labelledby="label"
             aria-invalid=${this.error ? 'true' : 'false'}
             aria-describedby=${message ? 'message' : nothing}

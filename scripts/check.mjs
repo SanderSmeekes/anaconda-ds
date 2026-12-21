@@ -1,7 +1,7 @@
 // Small guard rails, useful for you and for an AI agent working in this repo.
 // 1. Light and dark have the same colour tokens.
 // 2. Components only use tokens that exist, and never the palette or a raw colour.
-// 3. Motion uses the motion tokens.
+// 3. Motion uses the motion tokens, all of them are used, and nothing is slower than 300ms.
 // 4. Text and control colours have enough contrast in both themes.
 import { globSync, readFileSync } from 'node:fs';
 
@@ -36,9 +36,16 @@ for (const file of globSync('src/components/**/pb-*.js')) {
 
 for (const file of globSync('src/components/**/pb-*.js')) {
   const code = read(file);
-  for (const [raw] of code.matchAll(/\b\d*\.?\d+m?s\b|cubic-bezier\([^)]*\)|transition:\s*all\b/g)) {
+  for (const [raw] of code.matchAll(/\b\d*\.?\d+m?s\b|cubic-bezier\([^)]*\)|\bease(?:-in)?(?:-out)?\b|\b(?:scale|blur)\([\d.]+(?:px)?\)|transition(?:-property)?:\s*all\b/g)) {
     errors.push(`${file}: ${raw} in motion, use a --pb-motion token on one property`);
   }
+}
+
+const allCode = globSync('src/components/**/pb-*.js').map(read).join();
+for (const [name, value] of Object.entries(core)) {
+  if (!name.startsWith('--pb-motion')) continue;
+  if (!allCode.includes(name)) errors.push(`${name} is not used by any component`);
+  if (/duration-(?!spin)/.test(name) && parseFloat(value) > 0.3) errors.push(`${name} is ${value}, keep it under 300ms`);
 }
 
 const luminance = (hex) => {
@@ -59,6 +66,7 @@ const pairs = [
     ['border-critical', `surface-${s}`, 3],
     ['action-primary-default', `surface-${s}`, 3],
   ]),
+  ['text-inverse', 'surface-inverse', 4.5],
   ...['primary', 'secondary'].flatMap((v) => [
     [`action-${v}-text`, `action-${v}-default`, 4.5],
     [`action-${v}-text`, `action-${v}-hover`, 4.5],

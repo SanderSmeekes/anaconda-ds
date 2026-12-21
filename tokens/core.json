@@ -92,15 +92,28 @@
     "duration": {
       "$type": "duration",
       "press": { "$value": "120ms", "$description": "Answer to a press. Must feel direct." },
-      "move": { "$value": "200ms", "$description": "A part that moves from one place to another." }
+      "enter": { "$value": "160ms", "$description": "Something appears." },
+      "exit": { "$value": "120ms", "$description": "Something leaves. Shorter than enter." },
+      "move": { "$value": "200ms", "$description": "A part that moves from one place to another, or swaps with another part." },
+      "spin": { "$value": "600ms", "$description": "One turn of a spinner. A fast spinner makes waiting feel shorter." }
+    },
+    "delay": {
+      "$type": "duration",
+      "open": { "$value": "500ms", "$description": "Wait before the first hint opens, so it does not pop up when the pointer passes by." },
+      "close": { "$value": "150ms", "$description": "Time to move the pointer to the hint or to the next control." }
     },
     "easing": {
       "$type": "cubicBezier",
-      "out": { "$value": [0.33, 1, 0.68, 1], "$description": "Starts fast and slows down. For anything a person starts." }
+      "out": { "$value": [0.23, 1, 0.32, 1], "$description": "Starts fast and slows down. Stronger than the ease-out in CSS. For everything except a spinner." }
     },
     "scale": {
       "$type": "number",
-      "press": { "$value": 0.97, "$description": "Size of a small control while it is pressed." }
+      "press": { "$value": 0.97, "$description": "Size of a small control while it is pressed." },
+      "enter": { "$value": 0.95, "$description": "Size at which something starts to appear. Never 0." }
+    },
+    "blur": {
+      "$type": "dimension",
+      "swap": { "$value": "2px", "$description": "Softens the moment when one part replaces another." }
     }
   }
 }

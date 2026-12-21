@@ -4,12 +4,14 @@
     "surface": {
       "default": { "$value": "{palette.neutral.950}" },
       "subtle": { "$value": "{palette.neutral.900}" },
-      "raised": { "$value": "{palette.neutral.900}" }
+      "raised": { "$value": "{palette.neutral.900}" },
+      "inverse": { "$value": "{palette.neutral.100}" }
     },
     "text": {
       "default": { "$value": "{palette.neutral.50}" },
       "muted": { "$value": "{palette.neutral.300}" },
-      "critical": { "$value": "{palette.red.300}" }
+      "critical": { "$value": "{palette.red.300}" },
+      "inverse": { "$value": "{palette.neutral.900}" }
     },
     "border": {
       "default": { "$value": "{palette.neutral.800}" },

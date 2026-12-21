@@ -6,9 +6,11 @@
   --pb-color-surface-default: var(--pb-palette-neutral-0); /** Page background and field background. */
   --pb-color-surface-subtle: var(--pb-palette-neutral-50); /** Background for quiet areas. */
   --pb-color-surface-raised: var(--pb-palette-neutral-0); /** Cards that sit on top of the page. */
+  --pb-color-surface-inverse: var(--pb-palette-neutral-900); /** Small parts that must stand out from the page, like a tooltip. */
   --pb-color-text-default: var(--pb-palette-neutral-900); /** Headings and body text. */
   --pb-color-text-muted: var(--pb-palette-neutral-600); /** Help text and secondary information. */
   --pb-color-text-critical: var(--pb-palette-red-600); /** Error messages. */
+  --pb-color-text-inverse: var(--pb-palette-neutral-0); /** Text on an inverse surface. */
   --pb-color-border-default: var(--pb-palette-neutral-200); /** Decorative borders, like a card edge. */
   --pb-color-border-strong: var(--pb-palette-neutral-500); /** Borders that show where a control is. */
   --pb-color-border-focus: var(--pb-palette-blue-600); /** Focus ring on every interactive element. */

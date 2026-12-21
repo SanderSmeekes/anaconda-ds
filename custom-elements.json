@@ -86,6 +86,11 @@
             {
               "kind": "method",
               "name": "handleClick",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
               "privacy": "private"
             },
             {
@@ -126,6 +131,29 @@
             },
             {
               "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows that the action is running and ignores new clicks. The button keeps focus.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra text for screen readers. pb-tooltip fills this in.",
+              "default": "''",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
               "name": "type",
               "privacy": "public",
               "type": {
@@ -163,6 +191,24 @@
               "description": "Blocks the action.",
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows that the action is running and ignores new clicks. The button keeps focus.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra text for screen readers. pb-tooltip fills this in.",
+              "default": "''",
+              "fieldName": "description"
             },
             {
               "name": "type",
@@ -624,6 +670,159 @@
           "declaration": {
             "name": "PbTextField",
             "module": "src/components/text-field/pb-text-field.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tooltip/pb-tooltip.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows a short hint about a control on hover and on keyboard focus.\nNever put something in it that people need, because it does not open on touch.",
+          "name": "PbTooltip",
+          "slots": [
+            {
+              "description": "The control that the hint is about, like a pb-button.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tip",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "wait",
+              "parameters": [
+                {
+                  "name": "token"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleEnter",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleLeave",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handlePress",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleFocus",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "open",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "parameters": [
+                {
+                  "name": "instant",
+                  "default": "false"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "position",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "describe",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The hint, in a few words.",
+              "default": "''",
+              "attribute": "text"
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'top' | 'bottom'"
+              },
+              "description": "Side where the hint opens. It moves to the other side if there is no room.",
+              "default": "'top'",
+              "attribute": "placement",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "The hint, in a few words.",
+              "default": "''",
+              "fieldName": "text"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'top' | 'bottom'"
+              },
+              "description": "Side where the hint opens. It moves to the other side if there is no room.",
+              "default": "'top'",
+              "fieldName": "placement"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pb-tooltip",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PbTooltip",
+          "declaration": {
+            "name": "PbTooltip",
+            "module": "src/components/tooltip/pb-tooltip.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pb-tooltip",
+          "declaration": {
+            "name": "PbTooltip",
+            "module": "src/components/tooltip/pb-tooltip.js"
           }
         }
       ]

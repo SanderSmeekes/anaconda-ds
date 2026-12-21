@@ -25,6 +25,7 @@ export const AllComponents = {
           <pb-button size="sm">Small</pb-button>
           <pb-button size="sm" variant="secondary">Small</pb-button>
           <pb-button size="sm" disabled>Disabled</pb-button>
+          <pb-button size="sm" loading>Loading</pb-button>
         </div>
         <div style=${row}>
           <pb-badge>Draft</pb-badge>
@@ -50,7 +51,9 @@ export const AllComponents = {
             <pb-switch label="Text messages" disabled></pb-switch>
           </div>
           <pb-button slot="actions">Done</pb-button>
-          <pb-button slot="actions" variant="secondary">Turn all off</pb-button>
+          <pb-tooltip slot="actions" text="You can turn them on again later">
+            <pb-button variant="secondary">Turn all off</pb-button>
+          </pb-tooltip>
         </pb-card>
       </div>
     </div>

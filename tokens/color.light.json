@@ -4,12 +4,14 @@
     "surface": {
       "default": { "$value": "{palette.neutral.0}", "$description": "Page background and field background." },
       "subtle": { "$value": "{palette.neutral.50}", "$description": "Background for quiet areas." },
-      "raised": { "$value": "{palette.neutral.0}", "$description": "Cards that sit on top of the page." }
+      "raised": { "$value": "{palette.neutral.0}", "$description": "Cards that sit on top of the page." },
+      "inverse": { "$value": "{palette.neutral.900}", "$description": "Small parts that must stand out from the page, like a tooltip." }
     },
     "text": {
       "default": { "$value": "{palette.neutral.900}", "$description": "Headings and body text." },
       "muted": { "$value": "{palette.neutral.600}", "$description": "Help text and secondary information." },
-      "critical": { "$value": "{palette.red.600}", "$description": "Error messages." }
+      "critical": { "$value": "{palette.red.600}", "$description": "Error messages." },
+      "inverse": { "$value": "{palette.neutral.0}", "$description": "Text on an inverse surface." }
     },
     "border": {
       "default": { "$value": "{palette.neutral.200}", "$description": "Decorative borders, like a card edge." },

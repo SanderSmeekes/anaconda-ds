@@ -1,6 +1,6 @@
 # Anaconda
 
-A small web components library to practise with design systems, AI and Figma. It has 5 components, a light and a dark theme, and one set of tokens.
+A small web components library to practise with design systems, AI and Figma. It has 6 components, a light and a dark theme, and one set of tokens.
 
 This is a practice project, so things will change and break.
 
@@ -52,4 +52,4 @@ Add `data-theme="dark"` to any element to make that part dark.
 
 ## Thanks
 
-The ideas about motion and detail come from [Craft](https://craft.gustavofior.com/) by Gustavo Fior.
+The ideas about motion and detail come from [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practical animation tips](https://emilkowal.ski/ui/7-practical-animation-tips) by Emil Kowalski.

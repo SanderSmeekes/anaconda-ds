@@ -6,9 +6,11 @@
   --pb-color-surface-default: var(--pb-palette-neutral-950);
   --pb-color-surface-subtle: var(--pb-palette-neutral-900);
   --pb-color-surface-raised: var(--pb-palette-neutral-900);
+  --pb-color-surface-inverse: var(--pb-palette-neutral-100);
   --pb-color-text-default: var(--pb-palette-neutral-50);
   --pb-color-text-muted: var(--pb-palette-neutral-300);
   --pb-color-text-critical: var(--pb-palette-red-300);
+  --pb-color-text-inverse: var(--pb-palette-neutral-900);
   --pb-color-border-default: var(--pb-palette-neutral-800);
   --pb-color-border-strong: var(--pb-palette-neutral-500);
   --pb-color-border-focus: var(--pb-palette-blue-400);

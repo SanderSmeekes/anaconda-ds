@@ -4,14 +4,14 @@ import './pb-button.js';
 export default {
   title: 'Components/Button',
   component: 'pb-button',
-  args: { label: 'Save changes', variant: 'primary', size: 'md', disabled: false },
+  args: { label: 'Save changes', variant: 'primary', size: 'md', disabled: false, loading: false },
   argTypes: {
     label: { control: 'text', description: 'Text in the default slot.' },
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
   },
-  render: ({ label, variant, size, disabled }) =>
-    html`<pb-button variant=${variant} size=${size} ?disabled=${disabled}>${label}</pb-button>`,
+  render: ({ label, variant, size, disabled, loading }) =>
+    html`<pb-button variant=${variant} size=${size} ?disabled=${disabled} ?loading=${loading}>${label}</pb-button>`,
 };
 
 export const Primary = {};
@@ -19,3 +19,17 @@ export const Secondary = { args: { variant: 'secondary' } };
 export const Ghost = { args: { variant: 'ghost' } };
 export const Small = { args: { size: 'sm' } };
 export const Disabled = { args: { disabled: true } };
+export const Loading = { args: { loading: true } };
+
+/** Click to see the label change into a spinner and back. */
+export const SaveAndWait = {
+  render: () => html`
+    <pb-button
+      @click=${({ currentTarget: button }) => {
+        button.loading = true;
+        setTimeout(() => (button.loading = false), 1500);
+      }}
+      >Save changes</pb-button
+    >
+  `,
+};

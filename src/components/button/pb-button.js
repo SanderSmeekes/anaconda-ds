@@ -1,4 +1,4 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, nothing } from 'lit';
 
 // Safari on iPhone only shows the pressed state when something listens for touches.
 const allowPress = { handleEvent() {}, passive: true };
@@ -20,6 +20,8 @@ export class PbButton extends LitElement {
     variant: { reflect: true },
     size: { reflect: true },
     disabled: { type: Boolean, reflect: true },
+    loading: { type: Boolean, reflect: true },
+    description: {},
     type: {},
   };
 
@@ -28,9 +30,8 @@ export class PbButton extends LitElement {
       display: inline-block;
     }
     button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: inline-grid;
+      place-items: center;
       box-sizing: border-box;
       width: 100%;
       min-height: var(--pb-size-control-md);
@@ -50,6 +51,41 @@ export class PbButton extends LitElement {
     button:focus-visible {
       outline: var(--pb-border-width-focus) solid var(--pb-color-border-focus);
       outline-offset: 2px;
+    }
+
+    /* The label keeps its place while loading, so the width does not jump. */
+    .label,
+    .spinner {
+      grid-area: 1 / 1;
+    }
+    .label {
+      display: inline-flex;
+      align-items: center;
+    }
+    .spinner::before {
+      content: '';
+      display: block;
+      box-sizing: border-box;
+      width: 1.25em;
+      height: 1.25em;
+      border: 2px solid;
+      border-block-start-color: transparent;
+      border-radius: var(--pb-radius-full);
+    }
+    :host(:not([loading])) .spinner,
+    :host([loading]) .label {
+      opacity: 0;
+    }
+    :host([loading]) button {
+      cursor: progress;
+    }
+    :host([loading]) .spinner::before {
+      animation: spin var(--pb-motion-duration-spin) linear infinite;
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(1turn);
+      }
     }
 
     :host([variant='secondary']) button {
@@ -84,13 +120,24 @@ export class PbButton extends LitElement {
       background: transparent;
     }
 
-    /* Only the press moves. Hover stays instant. */
+    /* Press and loading move. Hover stays instant. */
     @media (prefers-reduced-motion: no-preference) {
       button {
         transition: transform var(--pb-motion-duration-press) var(--pb-motion-easing-out);
       }
-      button:active:not(:disabled) {
+      button:active:not(:disabled, [aria-disabled='true']) {
         transform: scale(var(--pb-motion-scale-press));
+      }
+      .label,
+      .spinner {
+        transition-property: opacity, transform, filter;
+        transition-duration: var(--pb-motion-duration-move);
+        transition-timing-function: var(--pb-motion-easing-out);
+      }
+      :host(:not([loading])) .spinner,
+      :host([loading]) .label {
+        transform: scale(var(--pb-motion-scale-enter));
+        filter: blur(var(--pb-motion-blur-swap));
       }
     }
   `;
@@ -111,6 +158,10 @@ export class PbButton extends LitElement {
     this.size = 'md';
     /** Blocks the action. */
     this.disabled = false;
+    /** Shows that the action is running and ignores new clicks. The button keeps focus. */
+    this.loading = false;
+    /** Extra text for screen readers. pb-tooltip fills this in. */
+    this.description = '';
     /**
      * What the button does inside a form.
      * @type {'button' | 'submit' | 'reset'}
@@ -119,7 +170,11 @@ export class PbButton extends LitElement {
   }
 
   /** @private */
-  handleClick() {
+  handleClick(event) {
+    if (this.loading) {
+      event.stopPropagation();
+      return;
+    }
     // A button in a shadow root cannot reach the form by itself.
     if (this.type === 'submit') this.internals.form?.requestSubmit();
     if (this.type === 'reset') this.internals.form?.reset();
@@ -127,8 +182,17 @@ export class PbButton extends LitElement {
 
   render() {
     return html`
-      <button type="button" ?disabled=${this.disabled} @click=${this.handleClick} @touchstart=${allowPress}>
-        <slot></slot>
+      <button
+        type="button"
+        ?disabled=${this.disabled}
+        aria-disabled=${this.loading ? 'true' : nothing}
+        aria-busy=${this.loading ? 'true' : nothing}
+        aria-description=${this.description || nothing}
+        @click=${this.handleClick}
+        @touchstart=${allowPress}
+      >
+        <span class="label"><slot></slot></span>
+        <span class="spinner"></span>
       </button>
     `;
   }

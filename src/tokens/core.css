@@ -53,7 +53,14 @@
   --pb-font-line-height-md: 24px;
   --pb-font-line-height-lg: 28px;
   --pb-motion-duration-press: 0.12s; /** Answer to a press. Must feel direct. */
-  --pb-motion-duration-move: 0.2s; /** A part that moves from one place to another. */
-  --pb-motion-easing-out: cubic-bezier(0.33, 1, 0.68, 1); /** Starts fast and slows down. For anything a person starts. */
+  --pb-motion-duration-enter: 0.16s; /** Something appears. */
+  --pb-motion-duration-exit: 0.12s; /** Something leaves. Shorter than enter. */
+  --pb-motion-duration-move: 0.2s; /** A part that moves from one place to another, or swaps with another part. */
+  --pb-motion-duration-spin: 0.6s; /** One turn of a spinner. A fast spinner makes waiting feel shorter. */
+  --pb-motion-delay-open: 0.5s; /** Wait before the first hint opens, so it does not pop up when the pointer passes by. */
+  --pb-motion-delay-close: 0.15s; /** Time to move the pointer to the hint or to the next control. */
+  --pb-motion-easing-out: cubic-bezier(0.23, 1, 0.32, 1); /** Starts fast and slows down. Stronger than the ease-out in CSS. For everything except a spinner. */
   --pb-motion-scale-press: 0.97; /** Size of a small control while it is pressed. */
+  --pb-motion-scale-enter: 0.95; /** Size at which something starts to appear. Never 0. */
+  --pb-motion-blur-swap: 2px; /** Softens the moment when one part replaces another. */
 }

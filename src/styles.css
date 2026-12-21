@@ -1,0 +1,4 @@
+@import '@fontsource-variable/figtree';
+@import './tokens/core.css';
+@import './tokens/color.light.css';
+@import './tokens/color.dark.css';

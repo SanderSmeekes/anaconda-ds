@@ -1,0 +1,6 @@
+body,
+.docs-story {
+  background: var(--pb-color-surface-default) !important;
+  color: var(--pb-color-text-default);
+  font-family: var(--pb-font-family-body);
+}

@@ -1,0 +1,34 @@
+{
+  "name": "pebble-ds",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small web components library to practise design systems, AI and Figma.",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "exports": {
+    ".": "./src/index.js",
+    "./styles.css": "./src/styles.css"
+  },
+  "customElements": "custom-elements.json",
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "manifest": "cem analyze --litelement --globs \"src/components/**/pb-*.js\" --exclude \"**/*.stories.js\"",
+    "prepare-library": "npm run tokens && npm run manifest",
+    "storybook": "npm run prepare-library && storybook dev -p 6006",
+    "build-storybook": "npm run prepare-library && storybook build",
+    "check": "npm run tokens && node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/web-components-vite": "^11.0.7",
+    "storybook": "^11.0.7",
+    "style-dictionary": "^5.8.1",
+    "vite": "^8.4.5"
+  }
+}

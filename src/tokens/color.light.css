@@ -1,0 +1,32 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root, [data-theme="light"] {
+  --pb-color-surface-default: var(--pb-palette-neutral-0); /** Page background and field background. */
+  --pb-color-surface-subtle: var(--pb-palette-neutral-50); /** Background for quiet areas. */
+  --pb-color-surface-raised: var(--pb-palette-neutral-0); /** Cards that sit on top of the page. */
+  --pb-color-text-default: var(--pb-palette-neutral-900); /** Headings and body text. */
+  --pb-color-text-muted: var(--pb-palette-neutral-600); /** Help text and secondary information. */
+  --pb-color-text-critical: var(--pb-palette-red-600); /** Error messages. */
+  --pb-color-border-default: var(--pb-palette-neutral-200); /** Decorative borders, like a card edge. */
+  --pb-color-border-strong: var(--pb-palette-neutral-500); /** Borders that show where a control is. */
+  --pb-color-border-focus: var(--pb-palette-blue-600); /** Focus ring on every interactive element. */
+  --pb-color-border-critical: var(--pb-palette-red-600); /** Border of a field with an error. */
+  --pb-color-action-primary-default: var(--pb-palette-blue-600); /** Fill of the main action and of a switch that is on. */
+  --pb-color-action-primary-hover: var(--pb-palette-blue-700);
+  --pb-color-action-primary-text: var(--pb-palette-neutral-0); /** Text and marks on a primary fill. */
+  --pb-color-action-secondary-default: var(--pb-palette-neutral-100); /** Fill of a supporting action. */
+  --pb-color-action-secondary-hover: var(--pb-palette-neutral-200);
+  --pb-color-action-secondary-text: var(--pb-palette-neutral-900);
+  --pb-color-action-disabled-default: var(--pb-palette-neutral-100); /** Fill of any disabled control. */
+  --pb-color-action-disabled-text: var(--pb-palette-neutral-500);
+  --pb-color-feedback-neutral-background: var(--pb-palette-neutral-100);
+  --pb-color-feedback-neutral-text: var(--pb-palette-neutral-700);
+  --pb-color-feedback-info-background: var(--pb-palette-blue-50);
+  --pb-color-feedback-info-text: var(--pb-palette-blue-700);
+  --pb-color-feedback-positive-background: var(--pb-palette-green-50);
+  --pb-color-feedback-positive-text: var(--pb-palette-green-700);
+  --pb-color-feedback-critical-background: var(--pb-palette-red-50);
+  --pb-color-feedback-critical-text: var(--pb-palette-red-700);
+}

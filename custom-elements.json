@@ -1,0 +1,632 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/components/badge/pb-badge.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows a short status. It is not interactive.",
+          "name": "PbBadge",
+          "slots": [
+            {
+              "description": "The status, in one or two words.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'neutral' | 'info' | 'positive' | 'critical'"
+              },
+              "description": "The meaning of the status. The text must say it too, not only the colour.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'info' | 'positive' | 'critical'"
+              },
+              "description": "The meaning of the status. The text must say it too, not only the colour.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pb-badge",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PbBadge",
+          "declaration": {
+            "name": "PbBadge",
+            "module": "src/components/badge/pb-badge.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pb-badge",
+          "declaration": {
+            "name": "PbBadge",
+            "module": "src/components/badge/pb-badge.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/button/pb-button.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Starts an action. Use one primary button per section.",
+          "name": "PbButton",
+          "slots": [
+            {
+              "description": "The label. Start with a verb, like \"Save changes\".",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "handleClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'primary' | 'secondary' | 'ghost'"
+              },
+              "description": "How much attention the button asks for.",
+              "default": "'primary'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Height of the button.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the action.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "description": "What the button does inside a form.",
+              "default": "'button'",
+              "attribute": "type"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'primary' | 'secondary' | 'ghost'"
+              },
+              "description": "How much attention the button asks for.",
+              "default": "'primary'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Height of the button.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the action.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "description": "What the button does inside a form.",
+              "default": "'button'",
+              "fieldName": "type"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pb-button",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PbButton",
+          "declaration": {
+            "name": "PbButton",
+            "module": "src/components/button/pb-button.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pb-button",
+          "declaration": {
+            "name": "PbButton",
+            "module": "src/components/button/pb-button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/card/pb-card.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Groups content about one subject.",
+          "name": "PbCard",
+          "slots": [
+            {
+              "description": "The content of the card.",
+              "name": ""
+            },
+            {
+              "description": "The title. Use a real heading element, like h2.",
+              "name": "heading"
+            },
+            {
+              "description": "Buttons at the bottom of the card.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "handleActions",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pb-card",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PbCard",
+          "declaration": {
+            "name": "PbCard",
+            "module": "src/components/card/pb-card.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pb-card",
+          "declaration": {
+            "name": "PbCard",
+            "module": "src/components/card/pb-card.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/switch/pb-switch.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Turns one setting on or off. The change works right away, without a save button.",
+          "name": "PbSwitch",
+          "members": [
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the setting. Say what is on, like \"Email updates\".",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the setting is on.",
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the switch.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the switch is turned on or off. Read `checked`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the setting. Say what is on, like \"Email updates\".",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the setting is on.",
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the switch.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "fieldName": "name"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pb-switch",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PbSwitch",
+          "declaration": {
+            "name": "PbSwitch",
+            "module": "src/components/switch/pb-switch.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pb-switch",
+          "declaration": {
+            "name": "PbSwitch",
+            "module": "src/components/switch/pb-switch.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/text-field/pb-text-field.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lets someone type one line of text.",
+          "name": "PbTextField",
+          "members": [
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleInput",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleKeydown",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the field. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the field.",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text.",
+              "default": "''",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text in the field.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "'text' | 'email' | 'tel' | 'url' | 'password'"
+              },
+              "description": "Kind of text. Changes the keyboard on a phone.",
+              "default": "'text'",
+              "attribute": "type"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the person leaves the field after changing it."
+            },
+            {
+              "description": "On every key press. Read the new text from `value`.",
+              "name": "input"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the field. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the field.",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text.",
+              "default": "''",
+              "fieldName": "error"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text in the field.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "'text' | 'email' | 'tel' | 'url' | 'password'"
+              },
+              "description": "Kind of text. Changes the keyboard on a phone.",
+              "default": "'text'",
+              "fieldName": "type"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing.",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pb-text-field",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PbTextField",
+          "declaration": {
+            "name": "PbTextField",
+            "module": "src/components/text-field/pb-text-field.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pb-text-field",
+          "declaration": {
+            "name": "PbTextField",
+            "module": "src/components/text-field/pb-text-field.js"
+          }
+        }
+      ]
+    }
+  ]
+}

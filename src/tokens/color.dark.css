@@ -1,0 +1,32 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+[data-theme="dark"] {
+  --pb-color-surface-default: var(--pb-palette-neutral-950);
+  --pb-color-surface-subtle: var(--pb-palette-neutral-900);
+  --pb-color-surface-raised: var(--pb-palette-neutral-900);
+  --pb-color-text-default: var(--pb-palette-neutral-50);
+  --pb-color-text-muted: var(--pb-palette-neutral-300);
+  --pb-color-text-critical: var(--pb-palette-red-300);
+  --pb-color-border-default: var(--pb-palette-neutral-800);
+  --pb-color-border-strong: var(--pb-palette-neutral-500);
+  --pb-color-border-focus: var(--pb-palette-blue-400);
+  --pb-color-border-critical: var(--pb-palette-red-300);
+  --pb-color-action-primary-default: var(--pb-palette-blue-400);
+  --pb-color-action-primary-hover: var(--pb-palette-blue-300);
+  --pb-color-action-primary-text: var(--pb-palette-neutral-950);
+  --pb-color-action-secondary-default: var(--pb-palette-neutral-800);
+  --pb-color-action-secondary-hover: var(--pb-palette-neutral-700);
+  --pb-color-action-secondary-text: var(--pb-palette-neutral-50);
+  --pb-color-action-disabled-default: var(--pb-palette-neutral-800);
+  --pb-color-action-disabled-text: var(--pb-palette-neutral-500);
+  --pb-color-feedback-neutral-background: var(--pb-palette-neutral-800);
+  --pb-color-feedback-neutral-text: var(--pb-palette-neutral-200);
+  --pb-color-feedback-info-background: var(--pb-palette-blue-900);
+  --pb-color-feedback-info-text: var(--pb-palette-blue-300);
+  --pb-color-feedback-positive-background: var(--pb-palette-green-900);
+  --pb-color-feedback-positive-text: var(--pb-palette-green-300);
+  --pb-color-feedback-critical-background: var(--pb-palette-red-900);
+  --pb-color-feedback-critical-text: var(--pb-palette-red-300);
+}

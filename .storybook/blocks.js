@@ -1,13 +1,15 @@
 import BlocksPage from './blocks-page.mdx';
 
 // What every page of blocks shares. "Show code" shows only the HTML, so you can paste it anywhere.
-const onlyHtml = (code) =>
-  code
-    .trim()
-    .replace(/^html`\s*?\n([\s\S]*)`$/, '$1')
-    .replace(/^ {2}/gm, '')
+const onlyHtml = (code) => {
+  const lines = code
+    .slice(code.indexOf('html`') + 5, code.lastIndexOf('`'))
     .replace(/\$\{(\w+)\}/g, '"$1.svg"')
-    .trim();
+    .split('\n')
+    .filter((line) => line.trim());
+  const indent = Math.min(...lines.map((line) => line.search(/\S/)));
+  return lines.map((line) => line.slice(indent)).join('\n');
+};
 
 export const blocks = (description) => ({
   docs: {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.37.1
+
+*21 December 2026*
+
+- "Copy code" on a block gives only the HTML, so you can paste it right away. There was some JavaScript around it.
+
 ## 0.37.0
 
 *21 December 2026*

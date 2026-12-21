@@ -1,9 +1,8 @@
 import { html } from 'lit';
 
-// Every topic is a gap: something the system has no rule for yet.
-// It has two or three versions of the same question. Where the answers differ, that is the rule.
-// A round has five cards from two whole topics, so every round can become rules.
+// Every card is a gap: something the system has no rule for yet, or a rule we are not sure about.
 // `text` says what a picture cannot show. It never says what is right.
+// Read docs/hiss-or-kiss.md before you add, change or settle a card.
 
 const card = (heading, content, actions) => html`
   <ana-card>
@@ -22,13 +21,11 @@ export const topics = {
   disabled: 'A button you cannot press yet',
   primary: 'More than one primary button',
   banner: 'More than one message',
+  back: 'Do you have to ask first?',
 };
 
-export const rounds = [
-  ['delete-small-now', 'disabled-until-filled', 'delete-small-modal', 'disabled-never', 'delete-large-now'],
-  ['error-banner-only', 'primary-each-card', 'error-field-only', 'primary-one', 'error-both'],
-  ['form-modal-two', 'banner-two', 'form-modal-five', 'banner-in-card', 'form-drawer-five'],
-];
+// The open cards. A round has five cards from whole topics, so every round can become rules.
+export const rounds = [['form-modal-three', 'back-undo', 'form-modal-four', 'back-cancel-now', 'form-page-five']];
 
 export const situations = {
   'delete-small-now': {
@@ -168,5 +165,59 @@ export const situations = {
         html`<ana-button slot="actions">Save</ana-button>`,
       )}
     `,
+  },
+  'form-modal-three': {
+    topic: 'form',
+    text: 'A modal with three fields.',
+    render: () => html`
+      ${card('Team', html`<p>4 people work on this project.</p>`)}
+      <ana-modal heading="Invite someone" open>
+        ${['Name', 'Email', 'Job'].map((label) => field(label))}
+        <ana-button slot="actions">Send invite</ana-button>
+        <ana-button slot="actions" variant="ghost">Cancel</ana-button>
+      </ana-modal>
+    `,
+  },
+  'form-modal-four': {
+    topic: 'form',
+    text: 'A modal with four fields.',
+    render: () => html`
+      ${card('Bills', html`<p>We send your bills to this address.</p>`)}
+      <ana-modal heading="Change your address" open>
+        ${['Name', 'Street and number', 'Postcode', 'City'].map((label) => field(label))}
+        <ana-button slot="actions">Save address</ana-button>
+        <ana-button slot="actions" variant="ghost">Cancel</ana-button>
+      </ana-modal>
+    `,
+  },
+  'form-page-five': {
+    topic: 'form',
+    text: 'Someone pressed "Change your address" in their settings. This page opens.',
+    render: () => html`
+      <a class="ana-link ana-text-sm-semibold" href="#settings">Back to settings</a>
+      ${card(
+        'Change your address',
+        fiveFields,
+        html`<ana-button slot="actions">Save address</ana-button><ana-button slot="actions" variant="ghost">Cancel</ana-button>`,
+      )}
+    `,
+  },
+  'back-undo': {
+    topic: 'back',
+    text: 'Someone pressed Delete. The photo is gone right away, but they can take it back.',
+    render: () => html`
+      <ana-banner><p>Beach.jpg is deleted.</p><ana-button slot="actions" variant="text" size="sm">Undo</ana-button></ana-banner>
+      ${card('Forest.jpg', html`<p>Added yesterday by Sam.</p>`, html`<ana-button slot="actions" variant="secondary" icon="delete">Delete</ana-button>`)}
+    `,
+  },
+  'back-cancel-now': {
+    topic: 'back',
+    text: 'Press Cancel subscription, and it stops next month. Nothing asks if you are sure.',
+    render: () =>
+      card(
+        'Your plan',
+        html`<p>Pro, €8 a month. If you cancel, you keep Pro until 20 January 2027.</p>`,
+        html`<ana-button slot="actions" variant="critical">Cancel subscription</ana-button>`,
+      ),
   },
 };

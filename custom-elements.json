@@ -401,7 +401,7 @@
             "The text MUST say what it means, not only the colour.",
             "It MUST NOT ask for an answer before someone can go on. Use ana-modal for that.",
             "A button in it MUST be `variant=\"text\"`, because another one does not fit with the colour of the message. To go to another page, use a link.",
-            "A page SHOULD have at most one banner, at the top of what it is about."
+            "A message about one card SHOULD be in that card. A message about the whole page goes at the top."
           ]
         }
       ],
@@ -734,8 +734,10 @@
             }
           ],
           "rules": [
-            "A section SHOULD have only one primary button.",
+            "A page SHOULD have only one primary button. Other cards use `secondary`. An open modal or drawer has its own.",
             "`critical` MUST only be for deleting something, or for an action you cannot undo.",
+            "Deleting something MUST ask first in an ana-modal, also if it is something small.",
+            "It MUST NOT be `disabled` because a form is not complete. Let people press it, and show what is missing.",
             "The text of a `critical` button MUST say exactly what happens, like \"Delete account\".",
             "A `critical` button MUST NOT be next to a primary button.",
             "It MUST start an action. To go to another page, use a link: `<a class=\"ana-link\" href=\"…\">`.",

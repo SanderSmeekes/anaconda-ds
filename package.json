@@ -1,6 +1,6 @@
 {
   "name": "anaconda-ds",
-  "version": "0.34.1",
+  "version": "0.35.0",
   "private": true,
   "description": "A small web components library to practise design systems, AI and Figma.",
   "type": "module",
@@ -19,6 +19,7 @@
     "storybook": "npm run prepare-library && storybook dev -p 6006",
     "build-storybook": "npm run prepare-library && storybook build",
     "check": "npm run prepare-library && node scripts/check.mjs",
+    "exam": "node scripts/exam.mjs",
     "test:keyboard": "node tests/keyboard.mjs"
   },
   "dependencies": {

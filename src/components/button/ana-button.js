@@ -9,8 +9,10 @@ const allowPress = { handleEvent() {}, passive: true };
  *
  * @element ana-button
  * @slot - The label. Start with a verb, like "Save changes".
- * @rule A section SHOULD have only one primary button.
+ * @rule A page SHOULD have only one primary button. Other cards use `secondary`. An open modal or drawer has its own.
  * @rule `critical` MUST only be for deleting something, or for an action you cannot undo.
+ * @rule Deleting something MUST ask first in an ana-modal, also if it is something small.
+ * @rule It MUST NOT be `disabled` because a form is not complete. Let people press it, and show what is missing.
  * @rule The text of a `critical` button MUST say exactly what happens, like "Delete account".
  * @rule A `critical` button MUST NOT be next to a primary button.
  * @rule It MUST start an action. To go to another page, use a link: `<a class="ana-link" href="…">`.

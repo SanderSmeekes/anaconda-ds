@@ -1,22 +1,26 @@
 import { LitElement, html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { version } from '../../../package.json';
+import { settled } from './settled.js';
 import { rounds, situations, topics } from './situations.js';
 
 const names = { hiss: 'Hiss', kiss: 'Kiss', depends: 'It depends' };
 const tones = { hiss: 'critical', kiss: 'positive', depends: 'warning' };
-const questions = { hiss: 'Why is it wrong?', kiss: 'Why is it right?', depends: 'It is right if…' };
+const questions = { hiss: 'Why is it wrong?', kiss: 'Why is it right? You can skip this', depends: 'It is right if…' };
 const rest = { hiss: [-1, 0], kiss: [1, 0], depends: [0, -1] }; // The side where the card waits while you write.
 const ISSUE = 'https://github.com/SanderSmeekes/anaconda-ds/issues/new';
 const LONGEST = 7500; // GitHub does not open a longer address.
-const KEY = 'hiss-or-kiss';
+const old = Object.keys(settled);
+const decks = {
+  open: rounds,
+  settled: Array.from({ length: Math.ceil(old.length / 5) }, (_, index) => old.slice(index * 5, index * 5 + 5)),
+};
 const FAR = 110; // How far you drag before it counts.
 
-const load = () => {
+const load = (key) => {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY)) ?? [];
-    // An answer without a reason is no use, so that card comes back.
-    return saved.filter(({ id, why }) => situations[id] && why);
+    const saved = JSON.parse(localStorage.getItem(key)) ?? [];
+    return saved.filter(({ id }) => situations[id]);
   } catch {
     return [];
   }
@@ -25,6 +29,7 @@ const load = () => {
 // An experiment: swipe through situations, and turn the answers into rules.
 class HissOrKiss extends LitElement {
   static properties = {
+    deck: {},
     theme: {},
     mode: {},
     answers: { state: true },
@@ -36,17 +41,27 @@ class HissOrKiss extends LitElement {
 
   constructor() {
     super();
-    this.answers = load();
+    /** `open` has the new cards, `settled` the ones that already have a rule. */
+    this.deck = 'open';
+    this.answers = [];
     this.round = 0;
     this.asking = '';
     this.error = '';
     this.status = '';
-    try {
-      this.round = Math.min(Number(localStorage.getItem(`${KEY}-round`)) || 0, rounds.length - 1);
-      this.missing = localStorage.getItem(`${KEY}-missing`) ?? '';
-    } catch {
-      this.missing = '';
-    }
+    this.missing = '';
+  }
+
+  get rounds() {
+    return decks[this.deck];
+  }
+
+  get cards() {
+    return this.rounds[this.round] ?? [];
+  }
+
+  // Every deck has its own place, and a new round starts empty.
+  get key() {
+    return `hiss-or-kiss-${this.deck}-${this.rounds[0]?.[0]}`;
   }
 
   // The page styles have to reach it, so there is no shadow root.
@@ -56,6 +71,13 @@ class HissOrKiss extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
+    this.answers = load(this.key);
+    try {
+      this.round = Math.max(0, Math.min(Number(localStorage.getItem(`${this.key}-round`)) || 0, this.rounds.length - 1));
+      this.missing = localStorage.getItem(`${this.key}-missing`) ?? '';
+    } catch {
+      // Without storage it starts at the first card.
+    }
     window.addEventListener('keydown', this.handleKey);
     window.addEventListener('blur', this.keepFocus);
   }
@@ -68,15 +90,15 @@ class HissOrKiss extends LitElement {
 
   get left() {
     const done = new Set(this.answers.map(({ id }) => id));
-    return rounds[this.round].filter((id) => !done.has(id));
+    return this.cards.filter((id) => !done.has(id));
   }
 
   // The answers of this round, for each question.
   get results() {
-    const answers = this.answers.filter(({ id }) => rounds[this.round].includes(id));
+    const answers = this.answers.filter(({ id }) => this.cards.includes(id));
     return Object.entries(Object.groupBy(answers, ({ id }) => situations[id].topic)).map(([topic, rows]) => ({
       title: topics[topic],
-      rows: rows.sort((a, b) => rounds[this.round].indexOf(a.id) - rounds[this.round].indexOf(b.id)),
+      rows: rows.sort((a, b) => this.cards.indexOf(a.id) - this.cards.indexOf(b.id)),
     }));
   }
 
@@ -88,7 +110,7 @@ class HissOrKiss extends LitElement {
     this.answers = answers;
     this.status = '';
     try {
-      localStorage.setItem(KEY, JSON.stringify(answers));
+      localStorage.setItem(this.key, JSON.stringify(answers));
     } catch {
       // Without storage it still works, until you close the page.
     }
@@ -229,7 +251,8 @@ class HissOrKiss extends LitElement {
   handleWhy = (event) => {
     event.preventDefault();
     const why = this.querySelector('[name="why"]').value.trim();
-    if (!why) {
+    // A yes is often just a yes. A no needs a reason to become a rule.
+    if (!why && this.asking !== 'kiss') {
       this.error = 'Write one reason. Without it, this cannot become a rule.';
       this.querySelector('[name="why"]').focus();
       return;
@@ -257,7 +280,7 @@ class HissOrKiss extends LitElement {
     this.missing = event.currentTarget.value.trim();
     this.status = '';
     try {
-      localStorage.setItem(`${KEY}-missing`, this.missing);
+      localStorage.setItem(`${this.key}-missing`, this.missing);
     } catch {
       // It still goes with the answers if you copy them now.
     }
@@ -266,7 +289,7 @@ class HissOrKiss extends LitElement {
   // Takes back the last answer. On the first card, it goes back to the round before.
   undo = () => {
     if (this.leaving) return;
-    const last = this.answers.findLast(({ id }) => rounds[this.round].includes(id));
+    const last = this.answers.findLast(({ id }) => this.cards.includes(id));
     if (last) this.save(this.answers.filter((answer) => answer !== last));
     else if (this.round) this.goTo(this.round - 1);
   };
@@ -276,8 +299,8 @@ class HissOrKiss extends LitElement {
     this.missing = '';
     this.status = '';
     try {
-      localStorage.setItem(`${KEY}-round`, round);
-      localStorage.removeItem(`${KEY}-missing`);
+      localStorage.setItem(`${this.key}-round`, round);
+      localStorage.removeItem(`${this.key}-missing`);
     } catch {
       // Without storage it starts at the first round next time.
     }
@@ -288,18 +311,24 @@ class HissOrKiss extends LitElement {
     this.goTo(0);
   };
 
+  // Playing a settled card again: say it if the answer is not the same.
+  changed(id, answer) {
+    const before = this.deck === 'settled' && settled[id].answer;
+    return before && before !== answer ? ` Last time: ${names[before]}.` : '';
+  }
+
   get report() {
     const lines = this.results.map(
       ({ title, rows }) =>
-        `## ${title}\n\n${rows.map(({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${answer === 'depends' ? ' It is right if' : ' Why'}: "${why}" (\`${id}\`)`).join('\n')}`,
+        `## ${title}\n\n${rows.map(({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${why ? `${answer === 'depends' ? ' It is right if' : ' Why'}: "${why}"` : ''}${this.changed(id, answer)} (\`${id}\`)`).join('\n')}`,
     );
-    return `# Hiss or Kiss, round ${this.round + 1}
+    return `# Hiss or Kiss${this.deck === 'settled' ? ', settled cards' : ''}
 
 Anaconda ${version}, ${innerWidth < 600 ? 'on a phone' : 'on a large screen'}. Hiss is wrong, Kiss is right.
 
 ${lines.join('\n\n')}${this.missing ? `\n\n## What is missing\n\n${this.missing}` : ''}
 
-Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it goes. If my answers do not agree, ask me. Do not write anything in the repo before I say yes.`;
+Read docs/hiss-or-kiss.md, and do step 2.`;
   }
 
   copy = async () => {
@@ -318,7 +347,7 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
 
   // Opens a new issue that is already filled in. You still press Create yourself.
   saveToGitHub = () => {
-    const title = `Hiss or Kiss, round ${this.round + 1}: ${this.results.map(({ title: topic }) => topic.toLowerCase()).join(', ')}`;
+    const title = `Hiss or Kiss${this.deck === 'settled' ? ' again' : ''}: ${this.results.map(({ title: topic }) => topic.toLowerCase()).join(', ')}`;
     const address = (body) => `${ISSUE}?${new URLSearchParams({ title, labels: 'rules', body })}`;
     const full = address(this.report);
     if (full.length < LONGEST) {
@@ -397,7 +426,9 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
                       <ana-badge tone=${tones[answer]}>${names[answer]}</ana-badge>
                       <div>
                         <p class="ana-text-md-regular">${situations[id].text}</p>
-                        <p class="ana-text-sm-regular hk-muted">${answer === 'depends' ? 'It is right if… ' : ''}${why}</p>
+                        <p class="ana-text-sm-regular hk-muted">
+                          ${why && answer === 'depends' ? 'It is right if… ' : ''}${why}${this.changed(id, answer)}
+                        </p>
                       </div>
                     </li>
                   `,
@@ -424,25 +455,38 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
   }
 
   render() {
-    const total = rounds[this.round].length;
+    const total = this.cards.length;
+    if (!total) {
+      return html`
+        <main class="hk">
+          <header>
+            <img src="./snake-small.png" alt="" width="56" height="56" />
+            <div>
+              <h1 class="ana-text-xl-semibold">No cards left</h1>
+              <p class="ana-text-sm-regular hk-muted">Every question has a rule. New cards come when there is a new gap.</p>
+            </div>
+          </header>
+        </main>
+      `;
+    }
     const count = total - this.left.length;
     const done = count === total;
-    const last = this.round === rounds.length - 1;
+    const last = this.round === this.rounds.length - 1;
     return html`
       <main class="hk" ?data-asking=${this.asking}>
         <header>
           <img src="./snake-small.png" alt="" width="56" height="56" />
           <div>
-            <h1 class="ana-text-xl-semibold">${done ? `Round ${this.round + 1} is done` : 'Hiss or Kiss'}</h1>
+            <h1 class="ana-text-xl-semibold">${done ? 'This round is done' : this.deck === 'settled' ? 'Hiss or Kiss, again' : 'Hiss or Kiss'}</h1>
             <p class="ana-text-sm-regular hk-muted">
-              ${done ? `Save your answers first${last ? '. This was the last round' : ', and then go to the next round'}.` : 'Is this right for Anaconda? Swipe left for no, right for yes, up if it depends.'}
+              ${done ? `Save your answers first${last ? '. There are no more cards for now' : ', and then go to the next round'}.` : 'Is this right for Anaconda? Swipe left for no, right for yes, up if it depends.'}
             </p>
           </div>
         </header>
         ${done ? this.renderResult() : this.renderCards()}
         <footer>
           <p class="ana-text-sm-regular hk-muted" role="status">
-            ${done ? this.status || `${count} answers` : html`Round ${this.round + 1} of ${rounds.length}, card ${count + 1} of ${total}<span class="hk-hidden">. ${situations[this.left[0]].text}</span>`}
+            ${done ? this.status || `${count} answers` : html`${this.rounds.length > 1 ? `Round ${this.round + 1} of ${this.rounds.length}, card` : 'Card'} ${count + 1} of ${total}<span class="hk-hidden">. ${situations[this.left[0]].text}</span>`}
           </p>
           <div>
             <ana-button variant="ghost" size="sm" ?disabled=${!count && !this.round} @click=${this.undo}>Undo</ana-button>

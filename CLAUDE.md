@@ -2,7 +2,7 @@
 
 A small web components library for practice. Code comes first, Figma follows. Built with Lit in plain JavaScript, so there is no TypeScript step.
 
-MUST and MUST NOT have no exceptions, unless the rule itself names one. If you think you need another one, stop and ask. SHOULD means: do it, unless you have a good reason, and then say what the reason is.
+MUST and MUST NOT have no exceptions, unless the rule itself names one. If you think you need another one, stop and ask. SHOULD means: do it, unless you have a good reason, and then say what the reason is. MAY means that it is fine, but you do not need it.
 
 ## The most important rules
 
@@ -27,6 +27,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 | `docs/component-api.md` | The choices about properties, slots and events. `npm run check` compares its table of shared names with the code | You add a component or a property |
 | `docs/tokens.md` | All tokens with their value and use | You need a token |
 | `docs/decisions.md` | Why things are the way they are | You want to change the setup |
+| `docs/hiss-or-kiss.md` | How the answers of the owner become rules | There is a new issue with the label `rules`, or you make a component |
 | `docs/figma.md` | How to build in Figma, and which differences are on purpose | You work in Figma |
 
 - `tokens/`: the source of all design decisions, in the [Design Tokens format 2025.10](https://www.designtokens.org/tr/2025.10/format/). Primitives hold the palette, theme holds the choices that make a look, structure holds space, size, radius, type and motion, and color holds colours by purpose.
@@ -48,6 +49,7 @@ The tables in `docs/how-it-works.md` say when to use a link or a button, a switc
 - Loose text MUST use a text class, like `class="ana-text-3xl-semibold"` for the title of a page.
 - A page with cards MUST have `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
 - A page MUST have one story. You MUST NOT make extra stories for a screen size, a theme or a mode, because the toolbar in Storybook switches those.
+- An error MUST be below the field that is wrong. A banner at the top MAY come with it, but it MUST NOT be the only message.
 - If a control disappears while someone uses it, the focus MUST go to a logical place, like the title of what comes instead. A screen reader MUST hear what changed.
 - A page MUST NOT say two things that cannot both be true. If someone makes a choice, take away what does not count anymore.
 - Look at a new page in every theme, on a phone and on a large screen.
@@ -67,6 +69,7 @@ The tables in `docs/how-it-works.md` say when to use a link or a button, a switc
 - A new icon MUST come from [Lucide](https://lucide.dev). It goes in `src/components/icon/icons.js`.
 - A new component MUST be in the number in `README.md`, and in the table or in the list "Only in code for now" in `docs/figma.md`. `npm run check` looks at both.
 - A part that can be more than one line high MUST NOT use `--ana-radius-md` as it is, because that can be a full round end. Use `min(var(--ana-radius-md), calc(var(--ana-size-control-md) / 2))`.
+- If you had to choose and no rule helped you, you SHOULD add a card about it to Hiss or Kiss. A new component SHOULD bring two. Read `docs/hiss-or-kiss.md` first.
 - A new component gets the tag `draft`. Only the owner changes it to `stable`.
 
 ## Changing a token

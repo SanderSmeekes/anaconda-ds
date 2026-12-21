@@ -2,6 +2,20 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 23. The first rules from Hiss or Kiss
+
+*21 December 2026*
+
+The owner answered 15 cards ([issue #20](https://github.com/SanderSmeekes/anaconda-ds/issues/20)), and five topics were clear:
+
+- **Deleting asks first,** also for something small, so people can correct a mistake.
+- **An error is below the field that is wrong.** A message at the top can help, but only together with it.
+- **A button is not disabled because a form is not complete.** "A disabled button is not a button."
+- **A page has one primary button.** This was one for each section, but the owner wants a tier lower for the other cards.
+- **A page can have more than one message.** This was at most one. A message about one card is in that card, because then you see what it is about.
+
+A form on top of the page is not clear yet. Two fields are fine and five are too many, so three and four are in the next round.
+
 ## 22. A link is a class, and a button is never called a link
 
 *21 December 2026*

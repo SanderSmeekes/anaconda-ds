@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.35.0
+
+*21 December 2026*
+
+- Five rules from the first answers in "Hiss or Kiss": about deleting, errors, disabled buttons, primary buttons and messages. Decision 23 has the reasons.
+- "Hiss or Kiss" has a new round of five cards. You can play the settled cards again, and it shows what you answer differently.
+- You can skip the reason for a Kiss.
+- `npm run exam` tests if an agent makes the same choices.
+- New page "Hiss or Kiss" under About, that explains how answers become rules.
+
 ## 0.34.1
 
 *21 December 2026*

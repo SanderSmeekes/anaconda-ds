@@ -10,7 +10,7 @@ import { LitElement, css, html } from 'lit';
  * @rule The text MUST say what it means, not only the colour.
  * @rule It MUST NOT ask for an answer before someone can go on. Use ana-modal for that.
  * @rule A button in it MUST be `variant="text"`, because another one does not fit with the colour of the message. To go to another page, use a link.
- * @rule A page SHOULD have at most one banner, at the top of what it is about.
+ * @rule A message about one card SHOULD be in that card. A message about the whole page goes at the top.
  */
 export class AnaBanner extends LitElement {
   static properties = {

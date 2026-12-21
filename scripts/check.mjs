@@ -12,8 +12,11 @@
 // 10. A rule of a component says MUST, MUST NOT, SHOULD or SHOULD NOT.
 // 11. README.md has the right number of components and themes, and docs/figma.md knows every component.
 // 12. A link in a story has the class ana-link and an href.
-// 13. The page Component API lists the right components for every property that is shared.
+// 13. Every card of Hiss or Kiss is in one round, or it is settled.
+// 14. The page Component API lists the right components for every property that is shared.
 import { globSync, readFileSync } from 'node:fs';
+import { settled } from '../src/experiments/hiss-or-kiss/settled.js';
+import { rounds, situations, topics } from '../src/experiments/hiss-or-kiss/situations.js';
 import { checkTokenFormat } from './token-format.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
@@ -124,6 +127,13 @@ const inFigmaDoc = [...figma.matchAll(/^\| `(ana-[\w-]+)/gm), ...figma.match(/^O
 for (const { tagName } of manifest.modules.flatMap(({ declarations }) => declarations)) {
   if (tagName && !inFigmaDoc.includes(tagName) && tagName !== 'ana-icon') errors.push(`docs/figma.md: add ${tagName} to the table, or to "Only in code for now"`);
 }
+
+for (const [id, { topic }] of Object.entries(situations)) {
+  const places = rounds.flat().filter((card) => card === id).length + (id in settled ? 1 : 0);
+  if (places !== 1) errors.push(`Hiss or Kiss: ${id} should be in one round or in settled.js, and it is in ${places} places`);
+  if (!topics[topic]) errors.push(`Hiss or Kiss: ${id} has a topic that does not exist: ${topic}`);
+}
+for (const id of [...rounds.flat(), ...Object.keys(settled)]) if (!situations[id]) errors.push(`Hiss or Kiss: there is no card called ${id}`);
 
 const used = {};
 for (const { tagName, attributes = [] } of manifest.modules.flatMap(({ declarations }) => declarations)) {

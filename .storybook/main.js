@@ -7,7 +7,7 @@ export default {
     {
       order: [
         'About',
-        ['Start here', 'Overview', 'How it works', 'Component API', 'Decisions', 'Changelog'],
+        ['Start here', 'Overview', 'How it works', 'Component API', 'Decisions', 'Hiss or Kiss', 'Changelog'],
         'Foundations',
         'Components',
         'Recipes',

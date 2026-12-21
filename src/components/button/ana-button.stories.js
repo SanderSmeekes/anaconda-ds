@@ -9,7 +9,7 @@ export default {
   args: { label: 'Button', variant: 'primary', size: 'md', icon: '', iconOnly: false, disabled: false, loading: false },
   argTypes: {
     label: { control: 'text', description: 'Text in the default slot.' },
-    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'critical'] },
+    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'link', 'critical'] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
     icon: { control: 'select', options: ['', ...Object.keys(icons)] },
   },
@@ -23,6 +23,9 @@ export default {
 export const Primary = {};
 export const Secondary = { args: { variant: 'secondary' } };
 export const Ghost = { args: { variant: 'ghost' } };
+
+/** For an action that belongs to a message, like in a banner. It takes the colour of the text around it. */
+export const Link = { args: { variant: 'link', label: 'Get 50% off' } };
 export const Critical = { args: { variant: 'critical', label: 'Delete account' } };
 export const WithIcon = { args: { icon: 'add', label: 'Create project' } };
 

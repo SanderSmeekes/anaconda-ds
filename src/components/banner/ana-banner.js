@@ -9,6 +9,7 @@ import { LitElement, css, html } from 'lit';
  * @keyboard none - A banner is not a control, so the keyboard skips it. It only stops at the buttons in `actions`.
  * @rule The text MUST say what it means, not only the colour.
  * @rule It MUST NOT ask for an answer before someone can go on. Use ana-modal for that.
+ * @rule A button in it MUST be `variant="link"`, because another one does not fit with the colour of the message.
  * @rule A page SHOULD have at most one banner, at the top of what it is about.
  */
 export class AnaBanner extends LitElement {
@@ -22,7 +23,7 @@ export class AnaBanner extends LitElement {
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--ana-space-3) var(--ana-space-4);
+      gap: var(--ana-space-1) var(--ana-space-4);
       box-sizing: border-box;
       padding: var(--ana-space-4);
       /* Never rounder than a button, because on a phone the text takes a few lines. */
@@ -52,7 +53,8 @@ export class AnaBanner extends LitElement {
       color: var(--ana-color-feedback-critical-text);
     }
     .message {
-      flex: 1 1 20ch;
+      /* On a phone, the action goes below the text. */
+      flex: 1 1 260px;
       text-wrap: pretty;
     }
     ::slotted(p) {

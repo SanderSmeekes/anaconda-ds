@@ -400,6 +400,7 @@
           "rules": [
             "The text MUST say what it means, not only the colour.",
             "It MUST NOT ask for an answer before someone can go on. Use ana-modal for that.",
+            "A button in it MUST be `variant=\"link\"`, because another one does not fit with the colour of the message.",
             "A page SHOULD have at most one banner, at the top of what it is about."
           ]
         }
@@ -549,9 +550,9 @@
               "name": "variant",
               "privacy": "public",
               "type": {
-                "text": "'primary' | 'secondary' | 'ghost' | 'critical'"
+                "text": "'primary' | 'secondary' | 'ghost' | 'link' | 'critical'"
               },
-              "description": "How much attention the button asks for. Use `critical` only to delete something or for an action you cannot undo.",
+              "description": "How much attention the button asks for. Use `critical` only to delete something or for an action you cannot undo.\nUse `link` for an action that belongs to a message. It takes the colour of the text around it.",
               "default": "'primary'",
               "attribute": "variant",
               "reflects": true
@@ -642,9 +643,9 @@
             {
               "name": "variant",
               "type": {
-                "text": "'primary' | 'secondary' | 'ghost' | 'critical'"
+                "text": "'primary' | 'secondary' | 'ghost' | 'link' | 'critical'"
               },
-              "description": "How much attention the button asks for. Use `critical` only to delete something or for an action you cannot undo.",
+              "description": "How much attention the button asks for. Use `critical` only to delete something or for an action you cannot undo.\nUse `link` for an action that belongs to a message. It takes the colour of the text around it.",
               "default": "'primary'",
               "fieldName": "variant"
             },
@@ -737,6 +738,8 @@
             "`critical` MUST only be for deleting something, or for an action you cannot undo.",
             "The text of a `critical` button MUST say exactly what happens, like \"Delete account\".",
             "A `critical` button MUST NOT be next to a primary button.",
+            "`link` MUST start an action, like every button. To go to another page, use a real link with `href`.",
+            "A `link` button MUST NOT be the only button of a form or a card, because people do not see it well enough.",
             "A button with `icon-only` MUST still have a text. It SHOULD be in an ana-tooltip.",
             "If the action takes time, the button SHOULD use `loading`."
           ]

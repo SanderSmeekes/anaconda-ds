@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.31.0
+
+*21 December 2026*
+
+- `ana-button` has the variant `link`, for an action that belongs to a message. It takes the colour of the text around it.
+- A button in `ana-banner` is now a `link`. On a phone, it goes below the text.
+
 ## 0.30.0
 
 *21 December 2026*

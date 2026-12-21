@@ -2,43 +2,43 @@
   "color": {
     "$type": "color",
     "surface": {
-      "default": { "$value": "{palette.neutral.950}" },
-      "subtle": { "$value": "{palette.neutral.900}" },
-      "raised": { "$value": "{palette.neutral.900}" },
-      "inverse": { "$value": "{palette.neutral.100}" }
+      "default": { "$value": "{theme.neutral.950}" },
+      "subtle": { "$value": "{theme.neutral.900}" },
+      "raised": { "$value": "{theme.neutral.900}" },
+      "inverse": { "$value": "{theme.neutral.100}" }
     },
     "text": {
-      "default": { "$value": "{palette.neutral.50}" },
-      "muted": { "$value": "{palette.neutral.300}" },
+      "default": { "$value": "{theme.neutral.50}" },
+      "muted": { "$value": "{theme.neutral.300}" },
       "critical": { "$value": "{palette.red.300}" },
-      "inverse": { "$value": "{palette.neutral.900}" }
+      "inverse": { "$value": "{theme.neutral.900}" }
     },
     "border": {
-      "default": { "$value": "{palette.neutral.800}" },
-      "strong": { "$value": "{palette.neutral.500}" },
-      "focus": { "$value": "{palette.blue.400}" },
+      "default": { "$value": "{theme.neutral.800}" },
+      "strong": { "$value": "{theme.neutral.500}" },
+      "focus": { "$value": "{theme.accent.400}" },
       "critical": { "$value": "{palette.red.300}" }
     },
     "action": {
       "primary": {
-        "default": { "$value": "{palette.blue.400}" },
-        "hover": { "$value": "{palette.blue.300}" },
-        "text": { "$value": "{palette.neutral.950}" }
+        "default": { "$value": "{theme.accent.400}" },
+        "hover": { "$value": "{theme.accent.300}" },
+        "text": { "$value": "{theme.neutral.950}" }
       },
       "secondary": {
-        "default": { "$value": "{palette.neutral.800}" },
-        "hover": { "$value": "{palette.neutral.700}" },
-        "text": { "$value": "{palette.neutral.50}" }
+        "default": { "$value": "{theme.neutral.800}" },
+        "hover": { "$value": "{theme.neutral.700}" },
+        "text": { "$value": "{theme.neutral.50}" }
       },
       "disabled": {
-        "default": { "$value": "{palette.neutral.800}" },
-        "text": { "$value": "{palette.neutral.500}" }
+        "default": { "$value": "{theme.neutral.800}" },
+        "text": { "$value": "{theme.neutral.500}" }
       }
     },
     "feedback": {
       "neutral": {
-        "background": { "$value": "{palette.neutral.800}" },
-        "text": { "$value": "{palette.neutral.200}" }
+        "background": { "$value": "{theme.neutral.800}" },
+        "text": { "$value": "{theme.neutral.200}" }
       },
       "info": {
         "background": { "$value": "{palette.blue.900}" },

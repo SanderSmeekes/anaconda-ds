@@ -2,46 +2,46 @@
   "color": {
     "$type": "color",
     "surface": {
-      "default": { "$value": "{palette.neutral.0}", "$description": "Page background and field background." },
-      "subtle": { "$value": "{palette.neutral.50}", "$description": "Background for quiet areas." },
-      "raised": { "$value": "{palette.neutral.0}", "$description": "Cards that sit on top of the page." },
+      "default": { "$value": "{theme.neutral.0}", "$description": "Page background and field background." },
+      "subtle": { "$value": "{theme.neutral.50}", "$description": "Background for quiet areas." },
+      "raised": { "$value": "{theme.neutral.0}", "$description": "Cards that sit on top of the page." },
       "inverse": {
-        "$value": "{palette.neutral.900}",
+        "$value": "{theme.neutral.900}",
         "$description": "Small parts that must stand out from the page, like a tooltip."
       }
     },
     "text": {
-      "default": { "$value": "{palette.neutral.900}", "$description": "Headings and body text." },
-      "muted": { "$value": "{palette.neutral.600}", "$description": "Help text and secondary information." },
+      "default": { "$value": "{theme.neutral.900}", "$description": "Headings and body text." },
+      "muted": { "$value": "{theme.neutral.600}", "$description": "Help text and secondary information." },
       "critical": { "$value": "{palette.red.600}", "$description": "Error messages." },
-      "inverse": { "$value": "{palette.neutral.0}", "$description": "Text on an inverse surface." }
+      "inverse": { "$value": "{theme.neutral.0}", "$description": "Text on an inverse surface." }
     },
     "border": {
-      "default": { "$value": "{palette.neutral.200}", "$description": "Decorative borders, like a card edge." },
-      "strong": { "$value": "{palette.neutral.500}", "$description": "Borders that show where a control is." },
-      "focus": { "$value": "{palette.blue.600}", "$description": "Focus ring on every interactive element." },
+      "default": { "$value": "{theme.neutral.200}", "$description": "Decorative borders, like a card edge." },
+      "strong": { "$value": "{theme.neutral.500}", "$description": "Borders that show where a control is." },
+      "focus": { "$value": "{theme.accent.600}", "$description": "Focus ring on every interactive element." },
       "critical": { "$value": "{palette.red.600}", "$description": "Border of a field with an error." }
     },
     "action": {
       "primary": {
-        "default": { "$value": "{palette.blue.600}", "$description": "Fill of the main action and of a switch that is on." },
-        "hover": { "$value": "{palette.blue.700}" },
-        "text": { "$value": "{palette.neutral.0}", "$description": "Text and marks on a primary fill." }
+        "default": { "$value": "{theme.accent.600}", "$description": "Fill of the main action and of a switch that is on." },
+        "hover": { "$value": "{theme.accent.700}" },
+        "text": { "$value": "{theme.neutral.0}", "$description": "Text and marks on a primary fill." }
       },
       "secondary": {
-        "default": { "$value": "{palette.neutral.100}", "$description": "Fill of a supporting action." },
-        "hover": { "$value": "{palette.neutral.200}" },
-        "text": { "$value": "{palette.neutral.900}" }
+        "default": { "$value": "{theme.neutral.100}", "$description": "Fill of a supporting action." },
+        "hover": { "$value": "{theme.neutral.200}" },
+        "text": { "$value": "{theme.neutral.900}" }
       },
       "disabled": {
-        "default": { "$value": "{palette.neutral.100}", "$description": "Fill of any disabled control." },
-        "text": { "$value": "{palette.neutral.500}" }
+        "default": { "$value": "{theme.neutral.100}", "$description": "Fill of any disabled control." },
+        "text": { "$value": "{theme.neutral.500}" }
       }
     },
     "feedback": {
       "neutral": {
-        "background": { "$value": "{palette.neutral.100}" },
-        "text": { "$value": "{palette.neutral.700}" }
+        "background": { "$value": "{theme.neutral.100}" },
+        "text": { "$value": "{theme.neutral.700}" }
       },
       "info": {
         "background": { "$value": "{palette.blue.50}" },

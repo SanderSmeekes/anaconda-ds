@@ -1,0 +1,26 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+[data-theme="fern"] {
+  --ana-theme-radius-sm: 2px;
+  --ana-theme-radius-md: 2px;
+  --ana-theme-radius-lg: 4px;
+  --ana-theme-font-body: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif; /** In Figma, use the font named Source Serif 4. */
+  --ana-theme-press-scale: 0.98;
+  --ana-theme-neutral-0: var(--ana-palette-sand-0);
+  --ana-theme-neutral-50: var(--ana-palette-sand-50);
+  --ana-theme-neutral-100: var(--ana-palette-sand-100);
+  --ana-theme-neutral-200: var(--ana-palette-sand-200);
+  --ana-theme-neutral-300: var(--ana-palette-sand-300);
+  --ana-theme-neutral-500: var(--ana-palette-sand-500);
+  --ana-theme-neutral-600: var(--ana-palette-sand-600);
+  --ana-theme-neutral-700: var(--ana-palette-sand-700);
+  --ana-theme-neutral-800: var(--ana-palette-sand-800);
+  --ana-theme-neutral-900: var(--ana-palette-sand-900);
+  --ana-theme-neutral-950: var(--ana-palette-sand-950);
+  --ana-theme-accent-300: var(--ana-palette-forest-300);
+  --ana-theme-accent-400: var(--ana-palette-forest-400);
+  --ana-theme-accent-600: var(--ana-palette-forest-600);
+  --ana-theme-accent-700: var(--ana-palette-forest-700);
+}

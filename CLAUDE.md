@@ -4,7 +4,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 
 ## Where things live
 
-- `tokens/`: the source of all design decisions, in the [Design Tokens format 2025.10](https://www.designtokens.org/tr/2025.10/format/). Primitives hold the palette, structure holds space, size, radius, type and motion, and color holds colours by purpose.
+- `tokens/`: the source of all design decisions, in the [Design Tokens format 2025.10](https://www.designtokens.org/tr/2025.10/format/). Primitives hold the palette, theme holds the choices that make a look, structure holds space, size, radius, type and motion, and color holds colours by purpose.
 - `docs/how-it-works.md`: where something belongs, and what the statuses mean.
 - `docs/tokens.md`: all tokens with their value and use. Edit the text by hand, but never the tables. They come from the token files.
 - `docs/decisions.md`: why things are the way they are. Read it before you suggest a change to the setup.
@@ -16,10 +16,11 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 
 ## Rules
 
-- Use `--ana-color-*` for colour in a component. Never use `--ana-palette-*` or a raw colour.
+- Use `--ana-color-*` for colour in a component. Never use `--ana-palette-*`, `--ana-theme-*` or a raw colour.
 - If no token fits, stop and ask. Do not add a token to solve one case.
 - A token file ends in `.tokens.json`. A colour is an object with `colorSpace`, `components` and `hex`. A size or a time is an object with `value` and `unit`.
-- A colour by purpose points to a primitive in one step, never to another colour by purpose.
+- The layers are primitives, theme, color and structure, component. A token points to a layer below, never to its own layer. Greys and the main colour go through the theme. Red, green and the blue of a message point to the palette, because their meaning is the same in every theme.
+- All themes have the same tokens. If you add one, add it to each theme.
 - A new colour token goes in both the light and the dark file.
 - Reuse the property names that exist: `variant` for emphasis, `tone` for meaning, `size`, `disabled`, `label`.
 - Every public property, slot and event needs a short comment. Storybook and AI tools read it.
@@ -59,16 +60,17 @@ Work in this order: variables, then components, then the Overview page, then the
 | File | Collection | Modes |
 | --- | --- | --- |
 | `tokens/primitives.tokens.json` | Primitives | Value |
+| `tokens/theme.*.tokens.json` | Theme | Anaconda, Fern, Bubble |
 | `tokens/structure.tokens.json` | Structure | Value |
 | `tokens/color.light.tokens.json`, `tokens/color.dark.tokens.json` | Color | Light, Dark |
 
 - Keep the names, with a slash for each level: `color.action.primary.default` becomes `color/action/primary/default`.
-- Color variables point to Primitives variables. Do not copy the hex value.
+- Keep the links between the layers. A Color variable points to a Theme or Primitives variable, a Theme colour points to a Primitives variable, and some Structure variables point to a Theme variable. Never copy a value that is a link in the token file.
 - Copy `$description` to the variable description.
 - Set the code syntax for Web to the CSS name, like `var(--ana-color-action-primary-default)`.
-- Hide the Primitives collection from publishing.
-- Skip the `motion` tokens. They only exist in code.
-- The font is Geist. Figma does not know the name "Geist Variable".
+- Hide the Primitives and Theme collections from publishing. People still switch the theme with the modes of the Theme collection, so check that this works before you go on.
+- Skip the `motion` tokens and `theme.press`. They only exist in code.
+- The fonts are Geist, Source Serif 4 and Nunito. Figma does not know the names that end in "Variable".
 
 ### Components
 

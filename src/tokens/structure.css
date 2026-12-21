@@ -2,7 +2,7 @@
  * Do not edit directly, this file was auto-generated.
  */
 
-:root {
+:root, [data-theme] {
   --ana-space-1: 4px;
   --ana-space-2: 8px;
   --ana-space-3: 12px;
@@ -11,13 +11,9 @@
   --ana-space-8: 32px;
   --ana-size-control-sm: 32px; /** Height of small controls. */
   --ana-size-control-md: 44px; /** Height of default controls. */
-  --ana-radius-sm: 4px; /** Badges and other small parts. */
-  --ana-radius-md: 8px; /** Buttons and fields. */
-  --ana-radius-lg: 16px; /** Cards. */
   --ana-radius-full: 999px; /** Round ends, like the switch track. */
   --ana-border-width-default: 1px;
   --ana-border-width-focus: 2px;
-  --ana-font-family-body: 'Geist Variable', Geist, system-ui, sans-serif; /** In Figma, use the font named Geist. */
   --ana-font-weight-regular: 400;
   --ana-font-weight-semibold: 600;
   --ana-font-size-sm: 14px;
@@ -34,7 +30,11 @@
   --ana-motion-delay-open: 500ms; /** Wait before the first hint opens, so it does not pop up when the pointer passes by. */
   --ana-motion-delay-close: 150ms; /** Time to move the pointer to the hint or to the next control. */
   --ana-motion-easing-out: cubic-bezier(0.23, 1, 0.32, 1); /** Starts fast and slows down. Stronger than the ease-out in CSS. For everything except a spinner. */
-  --ana-motion-scale-press: 0.97; /** Size of a small control while it is pressed. */
   --ana-motion-scale-enter: 0.95; /** Size at which something starts to appear. Never 0. */
   --ana-motion-blur-swap: 2px; /** Softens the moment when one part replaces another. */
+  --ana-radius-sm: var(--ana-theme-radius-sm); /** Badges and other small parts. */
+  --ana-radius-md: var(--ana-theme-radius-md); /** Buttons and fields. */
+  --ana-radius-lg: var(--ana-theme-radius-lg); /** Cards. */
+  --ana-font-family-body: var(--ana-theme-font-body); /** The font of everything. */
+  --ana-motion-scale-press: var(--ana-theme-press-scale); /** Size of a small control while it is pressed. */
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+*21 December 2026*
+
+- Added three themes: Anaconda, Fern and Bubble. Each one works in light and dark.
+- Added a switch for the theme in the toolbar, and a page with all themes.
+- `npm run check` tests the contrast in every theme and mode.
+- `ana-avatar` no longer uses the colour of an info message, so it follows the theme.
+
 ## 0.4.0
 
 *21 December 2026*

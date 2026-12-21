@@ -28,8 +28,8 @@ export class AnaAvatar extends LitElement {
       width: var(--ana-size-control-md);
       height: var(--ana-size-control-md);
       border-radius: var(--ana-radius-full);
-      background: var(--ana-color-feedback-info-background);
-      color: var(--ana-color-feedback-info-text);
+      background: var(--ana-color-action-secondary-default);
+      color: var(--ana-color-action-secondary-text);
       font: var(--ana-font-weight-semibold) var(--ana-font-size-md) / 1 var(--ana-font-family-body);
       user-select: none;
     }

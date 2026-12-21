@@ -4,38 +4,74 @@ A token is a design choice with a name. Components use the name, so you change a
 
 ## How they fit together
 
-A value passes through a few steps before you see it. This is the fill of the main button:
+A component asks for a job. The job points to the theme, and the theme points to the palette. This is the fill of the main button in the Anaconda theme:
 
 | Step | In light | In dark |
 | --- | --- | --- |
 | The component asks for a job | `color.action.primary.default` | `color.action.primary.default` |
-| The job points to a primitive | `palette.blue.600` | `palette.blue.400` |
-| The primitive holds the value | `#2f55e0` | `#7d9bff` |
+| The job points to the theme | `theme.accent.600` | `theme.accent.400` |
+| The theme points to the palette | `palette.blue.600` | `palette.blue.400` |
+| The palette holds the value | `#2f55e0` | `#7d9bff` |
 
-There are three groups:
+There are four groups:
 
 - **Primitives:** the palette. All colours that exist, without a meaning.
-- **Color:** the jobs, like text, borders and actions. Each job points to a primitive, once for light and once for dark.
-- **Structure:** space, size, radius, font and motion. These hold their value directly, because an extra step would add nothing.
+- **Theme:** the choices that make a look: greys, main colour, corners, font and press.
+- **Color:** the jobs, like text, borders and actions. Once for light and once for dark.
+- **Structure:** space, size, radius, font and motion. A few of these follow the theme. The rest is the same everywhere.
+
+Components only use Color and Structure.
 
 ## Modes and themes
 
-**A mode is light or dark.** The look stays the same, but it works in a bright or a dark place. Add `data-mode="dark"` to an element to switch it.
+**A mode is light or dark.** The look stays the same, but it works in a bright or a dark place.
 
-**A theme is a different look.** It can have its own colours, corners, font and movement. Themes are still an experiment. You can see them under Experiments, in "Three themes".
+**A theme is a different look.** There are three: Anaconda, Fern and Bubble. See them next to each other on the Themes page.
 
-Both work in the same way: **the name stays, the value changes.** A button always asks for `color.action.primary.default` and `radius.md`. It does not know which mode or theme is on, so you never change a component to add one.
+Both work in the same way: **the name stays, the value changes.** A button does not know which mode or theme is on, so you never change a component to add one.
 
-| | Changes | Stays the same |
-| --- | --- | --- |
-| Mode | Which primitive a colour points to | Radius, font, space, motion |
-| Theme | Colours, radius, font, motion | Names, component code, what a job means |
+Set them on the page, or on a part of it. On a part, always set both:
 
-If a theme becomes real, it gets its own file with the few choices that make it different, like the main colour, the corners and the font. That file sits between Primitives and Color:
+```html
+<div data-theme="fern" data-mode="dark">...</div>
+```
 
-`primitives` → `theme` → `color` → component
+This is what each theme chooses:
 
-Every theme needs a light and a dark mode, so two themes give four combinations to check.
+<!-- table: theme -->
+
+| Token | Anaconda | Fern | Bubble |
+| --- | --- | --- | --- |
+| `theme.neutral.0` | neutral 0 `#ffffff` | sand 0 `#fffdf7` | mauve 0 `#fffbfd` |
+| `theme.neutral.50` | neutral 50 `#f6f7f9` | sand 50 `#f8f5ec` | mauve 50 `#fcf1f6` |
+| `theme.neutral.100` | neutral 100 `#eceef2` | sand 100 `#efebde` | mauve 100 `#f6e5ed` |
+| `theme.neutral.200` | neutral 200 `#dadee6` | sand 200 `#dfd9c7` | mauve 200 `#ebd0dd` |
+| `theme.neutral.300` | neutral 300 `#c0c6d2` | sand 300 `#c8c0aa` | mauve 300 `#d3b3c3` |
+| `theme.neutral.500` | neutral 500 `#7a8396` | sand 500 `#857d68` | mauve 500 `#8e7080` |
+| `theme.neutral.600` | neutral 600 `#5a6376` | sand 600 `#635c4a` | mauve 600 `#6b5060` |
+| `theme.neutral.700` | neutral 700 `#3c4456` | sand 700 `#464032` | mauve 700 `#4b3542` |
+| `theme.neutral.800` | neutral 800 `#2b3140` | sand 800 `#332e23` | mauve 800 `#37262f` |
+| `theme.neutral.900` | neutral 900 `#181c26` | sand 900 `#201d15` | mauve 900 `#24181f` |
+| `theme.neutral.950` | neutral 950 `#0f121a` | sand 950 `#14120c` | mauve 950 `#170e13` |
+| `theme.accent.300` | blue 300 `#9db5ff` | forest 300 `#a3d9b8` | pink 300 `#ffb0d3` |
+| `theme.accent.400` | blue 400 `#7d9bff` | forest 400 `#7cc39a` | pink 400 `#ff8dc0` |
+| `theme.accent.600` | blue 600 `#2f55e0` | forest 600 `#1f6b45` | pink 600 `#b8246f` |
+| `theme.accent.700` | blue 700 `#2443bc` | forest 700 `#175235` | pink 700 `#951a58` |
+| `theme.radius.sm` | 4px | 2px | 8px |
+| `theme.radius.md` | 8px | 2px | 999px |
+| `theme.radius.lg` | 16px | 4px | 32px |
+| `theme.font.body` | Geist Variable, Geist, system-ui, sans-serif | Source Serif 4 Variable, Source Serif 4, Georgia, serif | Nunito Variable, Nunito, system-ui, sans-serif |
+| `theme.press.scale` | 0.97 | 0.98 | 0.95 |
+
+<!-- end -->
+
+Red, green and the blue of a message are not part of a theme. An error has to look like an error everywhere.
+
+### Add a theme
+
+1. Copy `tokens/theme.fern.tokens.json` and change the values. Add colours to the primitives if you need new ones.
+2. Add the theme to `scripts/build-tokens.mjs`, `scripts/build-token-docs.mjs`, `src/styles.css`, `.storybook/preview.js` and the Themes page.
+3. Run `npm run check`. It tests the contrast of the new theme in light and dark.
 
 ## How to pick one
 
@@ -58,7 +94,7 @@ color: var(--ana-color-text-muted);
 
 ## Color
 
-Each colour has a value for light and for dark. The name stays the same, so a component does not need to know which mode is on.
+Each colour has a value for light and for dark. The name stays the same, so a component does not need to know which mode is on. The values here are from the Anaconda theme.
 
 <!-- table: color -->
 
@@ -74,10 +110,10 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 | `--ana-color-text-inverse` | neutral 0 `#ffffff` | neutral 900 `#181c26` | Text on an inverse surface. |
 | `--ana-color-border-default` | neutral 200 `#dadee6` | neutral 800 `#2b3140` | Decorative borders, like a card edge. |
 | `--ana-color-border-strong` | neutral 500 `#7a8396` | neutral 500 `#7a8396` | Borders that show where a control is. |
-| `--ana-color-border-focus` | blue 600 `#2f55e0` | blue 400 `#7d9bff` | Focus ring on every interactive element. |
+| `--ana-color-border-focus` | accent 600 `#2f55e0` | accent 400 `#7d9bff` | Focus ring on every interactive element. |
 | `--ana-color-border-critical` | red 600 `#c7332b` | red 300 `#ffa79f` | Border of a field with an error. |
-| `--ana-color-action-primary-default` | blue 600 `#2f55e0` | blue 400 `#7d9bff` | Fill of the main action and of a switch that is on. |
-| `--ana-color-action-primary-hover` | blue 700 `#2443bc` | blue 300 `#9db5ff` |  |
+| `--ana-color-action-primary-default` | accent 600 `#2f55e0` | accent 400 `#7d9bff` | Fill of the main action and of a switch that is on. |
+| `--ana-color-action-primary-hover` | accent 700 `#2443bc` | accent 300 `#9db5ff` |  |
 | `--ana-color-action-primary-text` | neutral 0 `#ffffff` | neutral 950 `#0f121a` | Text and marks on a primary fill. |
 | `--ana-color-action-secondary-default` | neutral 100 `#eceef2` | neutral 800 `#2b3140` | Fill of a supporting action. |
 | `--ana-color-action-secondary-hover` | neutral 200 `#dadee6` | neutral 700 `#3c4456` |  |
@@ -127,6 +163,8 @@ Buttons, fields and avatars share these, so they line up next to each other.
 
 ## Radius
 
+These follow the theme, except `full`. The values here are from Anaconda.
+
 <!-- table: radius -->
 
 | Token | Value | Use it for |
@@ -151,13 +189,13 @@ Buttons, fields and avatars share these, so they line up next to each other.
 
 ## Font
 
-The font is [Geist](https://vercel.com/font). Always use a size together with the line height of the same name.
+The font comes from the theme. Anaconda uses [Geist](https://vercel.com/font), Fern uses [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) and Bubble uses [Nunito](https://fonts.google.com/specimen/Nunito). Always use a size together with the line height of the same name.
 
 <!-- table: font -->
 
 | Token | Value | Use it for |
 | --- | --- | --- |
-| `--ana-font-family-body` | Geist Variable, Geist, system-ui, sans-serif | In Figma, use the font named Geist. |
+| `--ana-font-family-body` | Geist Variable, Geist, system-ui, sans-serif | The font of everything. |
 | `--ana-font-weight-regular` | 400 |  |
 | `--ana-font-weight-semibold` | 600 |  |
 | `--ana-font-size-sm` | 14px |  |
@@ -225,5 +263,35 @@ Only for other tokens. Do not use these in a component.
 | `--ana-palette-green-300` | `#7fd6ab` |
 | `--ana-palette-green-700` | `#17694a` |
 | `--ana-palette-green-900` | `#113d2c` |
+| `--ana-palette-sand-0` | `#fffdf7` |
+| `--ana-palette-sand-50` | `#f8f5ec` |
+| `--ana-palette-sand-100` | `#efebde` |
+| `--ana-palette-sand-200` | `#dfd9c7` |
+| `--ana-palette-sand-300` | `#c8c0aa` |
+| `--ana-palette-sand-500` | `#857d68` |
+| `--ana-palette-sand-600` | `#635c4a` |
+| `--ana-palette-sand-700` | `#464032` |
+| `--ana-palette-sand-800` | `#332e23` |
+| `--ana-palette-sand-900` | `#201d15` |
+| `--ana-palette-sand-950` | `#14120c` |
+| `--ana-palette-mauve-0` | `#fffbfd` |
+| `--ana-palette-mauve-50` | `#fcf1f6` |
+| `--ana-palette-mauve-100` | `#f6e5ed` |
+| `--ana-palette-mauve-200` | `#ebd0dd` |
+| `--ana-palette-mauve-300` | `#d3b3c3` |
+| `--ana-palette-mauve-500` | `#8e7080` |
+| `--ana-palette-mauve-600` | `#6b5060` |
+| `--ana-palette-mauve-700` | `#4b3542` |
+| `--ana-palette-mauve-800` | `#37262f` |
+| `--ana-palette-mauve-900` | `#24181f` |
+| `--ana-palette-mauve-950` | `#170e13` |
+| `--ana-palette-forest-300` | `#a3d9b8` |
+| `--ana-palette-forest-400` | `#7cc39a` |
+| `--ana-palette-forest-600` | `#1f6b45` |
+| `--ana-palette-forest-700` | `#175235` |
+| `--ana-palette-pink-300` | `#ffb0d3` |
+| `--ana-palette-pink-400` | `#ff8dc0` |
+| `--ana-palette-pink-600` | `#b8246f` |
+| `--ana-palette-pink-700` | `#951a58` |
 
 <!-- end -->

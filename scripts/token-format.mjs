@@ -52,22 +52,30 @@ function read(file, errors) {
 export function checkTokenFormat() {
   const errors = [];
   const primitives = read('tokens/primitives.tokens.json', errors);
+  const theme = read('tokens/theme.anaconda.tokens.json', []);
 
   for (const file of globSync('tokens/*.json')) {
     if (!file.endsWith('.tokens.json')) errors.push(`${file}: the name must end in .tokens.json`);
-    const all = new Map([...primitives, ...read(file, file.includes('primitives') ? [] : errors)]);
-    for (const { type, value, at } of all.values()) {
-      if (!at.startsWith(file)) continue;
+    const own = read(file, file.includes('primitives') ? [] : errors);
+    const all = new Map([...primitives, ...theme, ...own]);
+
+    if (file.includes('theme.')) {
+      for (const name of theme.keys()) if (!own.has(name)) errors.push(`${file}: ${name} is missing`);
+      for (const name of own.keys()) if (!theme.has(name)) errors.push(`${file}: ${name} is not in the other themes`);
+    }
+
+    for (const { type, value, at } of own.values()) {
       const alias = typeof value === 'string' && value.match(/^\{(.+)\}$/)?.[1];
       if (alias) {
         const target = all.get(alias);
         if (!target) errors.push(`${at}: points to ${alias}, which does not exist`);
         else if (type && target.type !== type) errors.push(`${at}: is a ${type} but points to a ${target.type}`);
-        // One step only, so it is always clear where a value comes from.
-        else if (!primitives.has(alias)) errors.push(`${at}: must point to a primitive, not to ${alias}`);
+        // Always one layer down, so it is clear where a value comes from.
+        else if (!primitives.has(alias) && (file.includes('theme.') || !theme.has(alias)))
+          errors.push(`${at}: must point to a layer below, not to ${alias}`);
       } else if (!types[type]) errors.push(`${at}: has no known $type`);
       else if (!types[type](value)) errors.push(`${at}: the value is not a valid ${type}`);
-      else if (file.includes('color.')) errors.push(`${at}: must point to a primitive, not hold a value`);
+      else if (file.includes('color.')) errors.push(`${at}: must point to the theme or a primitive, not hold a value`);
     }
   }
   return errors;

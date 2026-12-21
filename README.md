@@ -1,6 +1,6 @@
 # Anaconda
 
-A small web components library to practise with design systems, AI and Figma. It has 8 components, a log-in page as an example, a light and a dark mode, and one set of tokens.
+A small web components library to practise with design systems, AI and Figma. It has 8 components, a log-in page as an example, and three themes that each work in light and dark.
 
 This is a practice project, so things will change and break.
 
@@ -15,7 +15,7 @@ npm install
 npm run storybook
 ```
 
-Storybook opens at http://localhost:6006. Switch between light and dark in the toolbar.
+Storybook opens at http://localhost:6006. Change the theme and the mode in the toolbar.
 
 ## Commands
 
@@ -36,7 +36,13 @@ import 'anaconda-ds/styles.css';
 <ana-button variant="secondary">Save changes</ana-button>
 ```
 
-Add `data-mode="dark"` to any element to make that part dark.
+Set the theme and the mode on the page, or on a part of it. On a part, always set both:
+
+```html
+<html data-theme="fern" data-mode="dark">
+```
+
+The themes are `anaconda`, `fern` and `bubble`.
 
 ## What is where
 

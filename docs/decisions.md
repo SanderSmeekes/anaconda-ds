@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 10. Themes are a real layer
+
+*21 December 2026*
+
+This replaces the part about themes in decision 6. Themes add a layer to the Figma variables, and that is easier to build in from the start. A theme holds a scale of greys and a scale of the main colour, not one colour for each job. This way light and dark are only written once, and not again for every theme.
+
 ## 9. No contribution model
 
 *21 December 2026*

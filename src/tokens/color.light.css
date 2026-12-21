@@ -2,33 +2,33 @@
  * Do not edit directly, this file was auto-generated.
  */
 
-:root, [data-mode="light"] {
-  --ana-color-surface-default: var(--ana-palette-neutral-0); /** Page background and field background. */
-  --ana-color-surface-subtle: var(--ana-palette-neutral-50); /** Background for quiet areas. */
-  --ana-color-surface-raised: var(--ana-palette-neutral-0); /** Cards that sit on top of the page. */
-  --ana-color-surface-inverse: var(--ana-palette-neutral-900); /** Small parts that must stand out from the page, like a tooltip. */
-  --ana-color-text-default: var(--ana-palette-neutral-900); /** Headings and body text. */
-  --ana-color-text-muted: var(--ana-palette-neutral-600); /** Help text and secondary information. */
+:root, [data-theme], [data-mode="light"] {
   --ana-color-text-critical: var(--ana-palette-red-600); /** Error messages. */
-  --ana-color-text-inverse: var(--ana-palette-neutral-0); /** Text on an inverse surface. */
-  --ana-color-border-default: var(--ana-palette-neutral-200); /** Decorative borders, like a card edge. */
-  --ana-color-border-strong: var(--ana-palette-neutral-500); /** Borders that show where a control is. */
-  --ana-color-border-focus: var(--ana-palette-blue-600); /** Focus ring on every interactive element. */
   --ana-color-border-critical: var(--ana-palette-red-600); /** Border of a field with an error. */
-  --ana-color-action-primary-default: var(--ana-palette-blue-600); /** Fill of the main action and of a switch that is on. */
-  --ana-color-action-primary-hover: var(--ana-palette-blue-700);
-  --ana-color-action-primary-text: var(--ana-palette-neutral-0); /** Text and marks on a primary fill. */
-  --ana-color-action-secondary-default: var(--ana-palette-neutral-100); /** Fill of a supporting action. */
-  --ana-color-action-secondary-hover: var(--ana-palette-neutral-200);
-  --ana-color-action-secondary-text: var(--ana-palette-neutral-900);
-  --ana-color-action-disabled-default: var(--ana-palette-neutral-100); /** Fill of any disabled control. */
-  --ana-color-action-disabled-text: var(--ana-palette-neutral-500);
-  --ana-color-feedback-neutral-background: var(--ana-palette-neutral-100);
-  --ana-color-feedback-neutral-text: var(--ana-palette-neutral-700);
   --ana-color-feedback-info-background: var(--ana-palette-blue-50);
   --ana-color-feedback-info-text: var(--ana-palette-blue-700);
   --ana-color-feedback-positive-background: var(--ana-palette-green-50);
   --ana-color-feedback-positive-text: var(--ana-palette-green-700);
   --ana-color-feedback-critical-background: var(--ana-palette-red-50);
   --ana-color-feedback-critical-text: var(--ana-palette-red-700);
+  --ana-color-surface-default: var(--ana-theme-neutral-0); /** Page background and field background. */
+  --ana-color-surface-subtle: var(--ana-theme-neutral-50); /** Background for quiet areas. */
+  --ana-color-surface-raised: var(--ana-theme-neutral-0); /** Cards that sit on top of the page. */
+  --ana-color-surface-inverse: var(--ana-theme-neutral-900); /** Small parts that must stand out from the page, like a tooltip. */
+  --ana-color-text-default: var(--ana-theme-neutral-900); /** Headings and body text. */
+  --ana-color-text-muted: var(--ana-theme-neutral-600); /** Help text and secondary information. */
+  --ana-color-text-inverse: var(--ana-theme-neutral-0); /** Text on an inverse surface. */
+  --ana-color-border-default: var(--ana-theme-neutral-200); /** Decorative borders, like a card edge. */
+  --ana-color-border-strong: var(--ana-theme-neutral-500); /** Borders that show where a control is. */
+  --ana-color-border-focus: var(--ana-theme-accent-600); /** Focus ring on every interactive element. */
+  --ana-color-action-primary-default: var(--ana-theme-accent-600); /** Fill of the main action and of a switch that is on. */
+  --ana-color-action-primary-hover: var(--ana-theme-accent-700);
+  --ana-color-action-primary-text: var(--ana-theme-neutral-0); /** Text and marks on a primary fill. */
+  --ana-color-action-secondary-default: var(--ana-theme-neutral-100); /** Fill of a supporting action. */
+  --ana-color-action-secondary-hover: var(--ana-theme-neutral-200);
+  --ana-color-action-secondary-text: var(--ana-theme-neutral-900);
+  --ana-color-action-disabled-default: var(--ana-theme-neutral-100); /** Fill of any disabled control. */
+  --ana-color-action-disabled-text: var(--ana-theme-neutral-500);
+  --ana-color-feedback-neutral-background: var(--ana-theme-neutral-100);
+  --ana-color-feedback-neutral-text: var(--ana-theme-neutral-700);
 }

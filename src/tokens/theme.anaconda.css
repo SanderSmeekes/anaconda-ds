@@ -1,0 +1,26 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root, [data-theme="anaconda"] {
+  --ana-theme-radius-sm: 4px;
+  --ana-theme-radius-md: 8px;
+  --ana-theme-radius-lg: 16px;
+  --ana-theme-font-body: 'Geist Variable', Geist, system-ui, sans-serif; /** In Figma, use the font named Geist. */
+  --ana-theme-press-scale: 0.97;
+  --ana-theme-neutral-0: var(--ana-palette-neutral-0);
+  --ana-theme-neutral-50: var(--ana-palette-neutral-50);
+  --ana-theme-neutral-100: var(--ana-palette-neutral-100);
+  --ana-theme-neutral-200: var(--ana-palette-neutral-200);
+  --ana-theme-neutral-300: var(--ana-palette-neutral-300);
+  --ana-theme-neutral-500: var(--ana-palette-neutral-500);
+  --ana-theme-neutral-600: var(--ana-palette-neutral-600);
+  --ana-theme-neutral-700: var(--ana-palette-neutral-700);
+  --ana-theme-neutral-800: var(--ana-palette-neutral-800);
+  --ana-theme-neutral-900: var(--ana-palette-neutral-900);
+  --ana-theme-neutral-950: var(--ana-palette-neutral-950);
+  --ana-theme-accent-300: var(--ana-palette-blue-300);
+  --ana-theme-accent-400: var(--ana-palette-blue-400);
+  --ana-theme-accent-600: var(--ana-palette-blue-600);
+  --ana-theme-accent-700: var(--ana-palette-blue-700);
+}

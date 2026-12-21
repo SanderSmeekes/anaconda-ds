@@ -14,13 +14,17 @@ const primitives = read('primitives');
 const structure = read('structure');
 const light = read('color.light');
 const dark = read('color.dark');
+const themes = ['anaconda', 'fern', 'bubble'].map((name) => [name, read(`theme.${name}`)]);
+const [, anaconda] = themes[0];
 
 const text = ({ $value: v }) => v.hex ?? (v.unit ? `${v.value}${v.unit}` : [v].flat().join(', '));
 const css = ({ name }) => `\`--ana-${name.replaceAll('.', '-')}\``;
-const color = ({ $value }) => {
-  const target = primitives.find(({ name }) => `{${name}}` === $value);
-  return `${target.name.replace('palette.', '').replace('.', ' ')} \`${text(target)}\``;
-};
+const label = (name) => name.replace(/^(palette|theme)\./, '').replace('.', ' ');
+
+// Follows a token to its value. The tables show the Anaconda theme, unless they say something else.
+const target = ({ $value }) => [...primitives, ...anaconda].find(({ name }) => `{${name}}` === $value);
+const follow = (token) => (target(token) ? follow(target(token)) : token);
+const color = (token) => `${label(target(token).name)} \`${text(follow(token))}\``;
 const table = (head, rows) =>
   [head, head.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`).join('\n');
 
@@ -35,6 +39,17 @@ const tables = {
         token.$description ?? '',
       ]),
     ),
+  theme: () =>
+    table(
+      ['Token', 'Anaconda', 'Fern', 'Bubble'],
+      anaconda.map((token) => [
+        `\`${token.name}\``,
+        ...themes.map(([, tokens]) => {
+          const own = tokens.find(({ name }) => name === token.name);
+          return target(own) ? color(own) : text(own);
+        }),
+      ]),
+    ),
   palette: () => table(['Token', 'Value'], primitives.map((token) => [css(token), `\`${text(token)}\``])),
 };
 const group = (name) => {
@@ -43,7 +58,7 @@ const group = (name) => {
   const described = tokens.some(({ $description }) => $description);
   return table(
     ['Token', 'Value', ...(described ? ['Use it for'] : [])],
-    tokens.map((token) => [css(token), text(token), ...(described ? [token.$description ?? ''] : [])]),
+    tokens.map((token) => [css(token), text(follow(token)), ...(described ? [token.$description ?? ''] : [])]),
   );
 };
 

@@ -1,0 +1,48 @@
+{
+  "theme": {
+    "neutral": {
+      "$type": "color",
+      "0": { "$value": "{palette.sand.0}" },
+      "50": { "$value": "{palette.sand.50}" },
+      "100": { "$value": "{palette.sand.100}" },
+      "200": { "$value": "{palette.sand.200}" },
+      "300": { "$value": "{palette.sand.300}" },
+      "500": { "$value": "{palette.sand.500}" },
+      "600": { "$value": "{palette.sand.600}" },
+      "700": { "$value": "{palette.sand.700}" },
+      "800": { "$value": "{palette.sand.800}" },
+      "900": { "$value": "{palette.sand.900}" },
+      "950": { "$value": "{palette.sand.950}" }
+    },
+    "accent": {
+      "$type": "color",
+      "300": { "$value": "{palette.forest.300}" },
+      "400": { "$value": "{palette.forest.400}" },
+      "600": { "$value": "{palette.forest.600}" },
+      "700": { "$value": "{palette.forest.700}" }
+    },
+    "radius": {
+      "$type": "dimension",
+      "sm": {
+        "$value": { "value": 2, "unit": "px" }
+      },
+      "md": {
+        "$value": { "value": 2, "unit": "px" }
+      },
+      "lg": {
+        "$value": { "value": 4, "unit": "px" }
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "body": {
+        "$value": ["Source Serif 4 Variable", "Source Serif 4", "Georgia", "serif"],
+        "$description": "In Figma, use the font named Source Serif 4."
+      }
+    },
+    "press": {
+      "$type": "number",
+      "scale": { "$value": 0.98 }
+    }
+  }
+}

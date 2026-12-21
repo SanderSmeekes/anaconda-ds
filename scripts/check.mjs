@@ -1,9 +1,9 @@
 // Small guard rails, useful for you and for an AI agent working in this repo.
 // 0. The token files follow the Design Tokens format.
 // 1. Light and dark have the same colour tokens.
-// 2. Components, patterns and templates only use tokens that exist, and never the palette or a raw colour.
+// 2. Components, patterns and templates only use tokens that exist, and never the palette, the theme or a raw colour.
 // 3. Motion uses the motion tokens, all of them are used, and nothing is slower than 300ms.
-// 4. Text and control colours have enough contrast in both modes.
+// 4. Text and control colours have enough contrast in every theme and mode.
 // 5. Every component has a status.
 import { globSync, readFileSync } from 'node:fs';
 import { checkTokenFormat } from './token-format.mjs';
@@ -13,6 +13,9 @@ const parse = (css) =>
   Object.fromEntries([...css.matchAll(/(--ana-[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 
 const core = { ...parse(read('src/tokens/primitives.css')), ...parse(read('src/tokens/structure.css')) };
+const themes = Object.fromEntries(
+  globSync('src/tokens/theme.*.css').map((file) => [file.split('.')[1], parse(read(file))]),
+);
 const modes = {
   light: parse(read('src/tokens/color.light.css')),
   dark: parse(read('src/tokens/color.dark.css')),
@@ -31,7 +34,7 @@ for (const file of strict.filter((name) => !/components.*stories/.test(name))) {
   const code = read(file);
   for (const [, name] of code.matchAll(/var\((--ana-[\w-]+)/g)) {
     if (!(name in known)) errors.push(`${file}: ${name} does not exist`);
-    if (name.startsWith('--ana-palette')) errors.push(`${file}: use a --ana-color token, not ${name}`);
+    if (/^--ana-(palette|theme)/.test(name)) errors.push(`${file}: use a token by purpose, not ${name}`);
   }
   for (const [raw] of code.matchAll(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\(/gi)) {
     errors.push(`${file}: raw colour ${raw}, use a token`);
@@ -81,16 +84,19 @@ const pairs = [
   ]),
   ...['neutral', 'info', 'positive', 'critical'].map((t) => [`feedback-${t}-text`, `feedback-${t}-background`, 4.5]),
 ];
-for (const [mode, colors] of Object.entries(modes)) {
-  const resolve = (name) => {
-    const value = colors[`--ana-color-${name}`];
-    const ref = value?.match(/var\((--[\w-]+)\)/);
-    return ref ? core[ref[1]] : value;
+const combinations = Object.entries(themes).flatMap(([theme, choices]) =>
+  Object.entries(modes).map(([mode, colors]) => [`${theme} ${mode}`, { ...core, ...choices, ...colors }]),
+);
+for (const [combination, tokens] of combinations) {
+  const follow = (value) => {
+    const next = value.match(/var\((--[\w-]+)\)/)?.[1];
+    return next ? follow(tokens[next]) : value;
   };
+  const resolve = (name) => follow(tokens[`--ana-color-${name}`]);
   for (const [fg, bg, min] of pairs) {
     const [hi, lo] = [luminance(resolve(fg)), luminance(resolve(bg))].sort((a, b) => b - a);
     const ratio = (hi + 0.05) / (lo + 0.05);
-    if (ratio < min) errors.push(`${mode}: ${fg} on ${bg} is ${ratio.toFixed(2)}, needs ${min}`);
+    if (ratio < min) errors.push(`${combination}: ${fg} on ${bg} is ${ratio.toFixed(2)}, needs ${min}`);
   }
 }
 
@@ -98,4 +104,4 @@ if (errors.length) {
   console.error(errors.map((e) => `✗ ${e}`).join('\n'));
   process.exit(1);
 }
-console.log(`✓ ${Object.keys(known).length} tokens, ${pairs.length * 2} contrast pairs, no problems`);
+console.log(`✓ ${Object.keys(known).length} tokens, ${combinations.length} looks, ${pairs.length * combinations.length} contrast pairs, no problems`);

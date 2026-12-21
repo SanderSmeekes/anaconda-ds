@@ -1,11 +1,5 @@
 # Changelog
 
-## 0.12.1
-
-*21 December 2026*
-
-- Fixed: on the settings page, the avatar only follows the name, and "Saved" goes away when you change a field.
-
 ## 0.12.0
 
 *21 December 2026*
@@ -15,12 +9,6 @@
 - `ana-avatar` shows a drawing of a person when there is no name.
 - The log-in page hides its message when you change a field.
 - `npm run check` finds text that is styled by hand, cards that do not stand out from the page, and versions that are not the same.
-
-## 0.11.0
-
-*21 December 2026*
-
-- Added a settings page to Templates, where someone changes their profile and notifications.
 
 ## 0.10.0
 

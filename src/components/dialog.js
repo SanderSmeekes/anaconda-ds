@@ -130,15 +130,30 @@ export class DialogController {
   hostUpdated() {
     const { dialog, host } = this;
     if (host.open === dialog.open || !host.isConnected) return;
-    if (host.open) {
-      dialog.showModal();
-      lockPage();
-      this.locked = true;
+    if (!host.open) {
+      dialog.close();
+      return;
+    }
+    const cross = host.renderRoot.querySelector('ana-button');
+    if (cross.hasUpdated) this.show();
+    // Open from the start: the cross has to exist first, because it gets the focus.
+    else cross.updateComplete.then(() => this.show());
+  }
+
+  show() {
+    const { dialog, host } = this;
+    if (!host.open || dialog.open || !host.isConnected) return;
+    dialog.showModal();
+    lockPage();
+    this.locked = true;
+    // The content can get longer while it is open, like when a field shows an error.
+    const content = host.renderRoot.querySelector('.content');
+    this.sizes = new ResizeObserver(() => {
       // Without a link or a button in it, the keyboard could not scroll a long text.
-      const content = host.renderRoot.querySelector('.content');
       if (content.scrollHeight > content.clientHeight) content.tabIndex = 0;
       else content.removeAttribute('tabindex');
-    } else dialog.close();
+    });
+    for (const part of [content, ...content.querySelector('slot').assignedElements()]) this.sizes.observe(part);
   }
 
   hostDisconnected() {
@@ -148,6 +163,7 @@ export class DialogController {
 
   unlock() {
     if (this.locked) unlockPage();
+    this.sizes?.disconnect();
     this.locked = false;
   }
 

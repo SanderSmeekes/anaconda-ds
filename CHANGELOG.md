@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.33.0
+
+*21 December 2026*
+
+- New experiment "Hiss or Kiss". You swipe through 15 situations with real components, and copy your answers to make rules of them.
+- Fixed in `ana-modal` and `ana-drawer`: a long form no longer disappears behind the buttons, and there is no black ring if it is open from the start.
+
 ## 0.32.0
 
 *21 December 2026*

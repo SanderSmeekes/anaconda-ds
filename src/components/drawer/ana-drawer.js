@@ -11,6 +11,7 @@ import { DialogController, dialogStyles } from '../dialog.js';
  * @slot - The content. It scrolls if it is long, and the actions stay in view.
  * @slot actions - Buttons at the bottom. The most important one comes first.
  * @fires close - When it closes, in any way. `open` is false then.
+ * @rule A form in it SHOULD have at most three fields. A longer form goes on its own page.
  * @keyboard Tab - Moves to the next control inside. It does not leave the drawer.
  * @keyboard Shift + Tab - Moves to the previous control inside.
  * @keyboard Escape - Closes the drawer. Focus goes back to the button that opened it.

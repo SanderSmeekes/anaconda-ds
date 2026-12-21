@@ -736,7 +736,7 @@
           "rules": [
             "A page SHOULD have only one primary button. Other cards use `secondary`. An open modal or drawer has its own.",
             "`critical` MUST only be for deleting something, or for an action you cannot undo.",
-            "Deleting something MUST ask first in an ana-modal, also if it is something small.",
+            "Deleting or ending something, like a subscription, MUST ask first in an ana-modal, also if it is something small. After that, you MAY also offer Undo.",
             "It MUST NOT be `disabled` because a form is not complete. Let people press it, and show what is missing.",
             "The text of a `critical` button MUST say exactly what happens, like \"Delete account\".",
             "A `critical` button MUST NOT be next to a primary button.",
@@ -1180,6 +1180,9 @@
               "key": "Escape",
               "description": "Closes the drawer. Focus goes back to the button that opened it."
             }
+          ],
+          "rules": [
+            "A form in it SHOULD have at most three fields. A longer form goes on its own page."
           ]
         }
       ],
@@ -1419,6 +1422,7 @@
             }
           ],
           "rules": [
+            "A form in it SHOULD have at most three fields. A longer form goes on its own page.",
             "It MUST NOT open from another modal.",
             "It MUST NOT open by itself when a page loads."
           ]

@@ -26,7 +26,7 @@ export const topics = {
 };
 
 // The open cards. A round has five cards from whole topics, so every round can become rules.
-export const rounds = [['form-modal-three', 'back-undo', 'form-modal-four', 'back-cancel-now', 'form-page-five']];
+export const rounds = [];
 
 export const situations = {
   'delete-small-now': {
@@ -206,7 +206,7 @@ export const situations = {
   'back-undo': {
     topic: 'back',
     rule: 'delete',
-    against: ['kiss', 'depends'],
+    against: ['depends'],
     text: 'Someone pressed Delete. The photo is gone right away, but they can take it back.',
     render: () => html`
       <ana-banner><p>Beach.jpg is deleted.</p><ana-button slot="actions" variant="text" size="sm">Undo</ana-button></ana-banner>

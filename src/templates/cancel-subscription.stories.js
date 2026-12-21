@@ -29,12 +29,21 @@ async function finish(button, name) {
 const stay = ({ currentTarget }) => finish(currentTarget, 'stayed');
 
 // One button sends the email choice, the reason and the cancellation together.
+// Ending a subscription asks first. The modal sends the form, and Escape keeps everything as it was.
 function cancel(event) {
   event.preventDefault();
-  const form = event.currentTarget;
-  form.closest('main').querySelector('[data-part="no-emails"]').hidden = form.querySelector('[name="emails"]').checked;
+  event.currentTarget.closest('main').querySelector('ana-modal').open = true;
+}
+
+function confirm({ currentTarget }) {
+  const main = currentTarget.closest('main');
+  const form = main.querySelector('form');
+  currentTarget.closest('ana-modal').open = false;
+  main.querySelector('[data-part="no-emails"]').hidden = form.querySelector('[name="emails"]').checked;
   finish(form.querySelector('[type="submit"]'), 'cancelled');
 }
+
+const keep = ({ currentTarget }) => (currentTarget.closest('ana-modal').open = false);
 
 /** Try it: take the offer, or change the choices and cancel. Reload the story to start again. */
 export const Default = {
@@ -77,6 +86,12 @@ export const Default = {
             </div>
           </form>
         </div>
+
+        <ana-modal heading="Cancel your subscription?">
+          <p>You keep Pro until 20 January 2027. After that, your account moves to Free.</p>
+          <ana-button slot="actions" variant="critical" @click=${confirm}>Cancel subscription</ana-button>
+          <ana-button slot="actions" variant="ghost" @click=${keep}>Keep Pro</ana-button>
+        </ana-modal>
 
         <div data-part="stayed" hidden>
           <h1 class="ana-text-3xl-semibold" tabindex="-1">You keep Pro, for half the price</h1>

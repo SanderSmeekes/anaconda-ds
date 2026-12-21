@@ -11,7 +11,7 @@ const allowPress = { handleEvent() {}, passive: true };
  * @slot - The label. Start with a verb, like "Save changes".
  * @rule A page SHOULD have only one primary button. Other cards use `secondary`. An open modal or drawer has its own.
  * @rule `critical` MUST only be for deleting something, or for an action you cannot undo.
- * @rule Deleting something MUST ask first in an ana-modal, also if it is something small.
+ * @rule Deleting or ending something, like a subscription, MUST ask first in an ana-modal, also if it is something small. After that, you MAY also offer Undo.
  * @rule It MUST NOT be `disabled` because a form is not complete. Let people press it, and show what is missing.
  * @rule The text of a `critical` button MUST say exactly what happens, like "Delete account".
  * @rule A `critical` button MUST NOT be next to a primary button.

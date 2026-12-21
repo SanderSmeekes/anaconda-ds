@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 25. Asking first, and short forms on top of the page
+
+*21 December 2026*
+
+From the second round of Hiss or Kiss ([issue #21](https://github.com/SanderSmeekes/anaconda-ds/issues/21)):
+
+- **Ending something asks first too,** not only deleting. Cancelling a subscription is just as hard to take back.
+- **Undo comes on top of asking first,** not in its place. The owner wants both.
+- **A modal or a drawer has at most three fields.** Four was "difficult", so this is SHOULD and not MUST. A longer form gets its own page.
+
+This rule found a mistake: the template Cancel subscription stopped the plan right away. It now asks first.
+
 ## 24. Blocks, and no recipes or patterns
 
 *21 December 2026*

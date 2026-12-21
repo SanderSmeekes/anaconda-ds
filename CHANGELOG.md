@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.39.0
+
+*21 December 2026*
+
+- Rules from the second round of Hiss or Kiss: ending something asks first too, Undo MAY come after that, and a form in a modal or a drawer SHOULD have at most three fields. Decision 25 has the reasons.
+- The template "Cancel subscription" asks first now.
+- All cards of Hiss or Kiss have a rule now, so there is no new round yet.
+
 ## 0.38.0
 
 *21 December 2026*

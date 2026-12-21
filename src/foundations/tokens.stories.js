@@ -4,7 +4,7 @@ import structure from '../../tokens/structure.tokens.json';
 import './tokens.css';
 
 export default {
-  title: 'Foundations/Tokens',
+  title: 'Foundations/Token examples',
   tags: ['!autodocs'],
 };
 

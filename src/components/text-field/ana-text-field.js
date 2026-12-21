@@ -21,6 +21,7 @@ export class AnaTextField extends LitElement {
     value: {},
     name: { reflect: true },
     type: {},
+    autocomplete: {},
     disabled: { type: Boolean, reflect: true },
   };
 
@@ -89,6 +90,8 @@ export class AnaTextField extends LitElement {
      * @type {'text' | 'email' | 'tel' | 'url' | 'password'}
      */
     this.type = 'text';
+    /** What the browser may fill in, like "email" or "current-password". */
+    this.autocomplete = '';
     /** Blocks typing. */
     this.disabled = false;
   }
@@ -125,6 +128,7 @@ export class AnaTextField extends LitElement {
       <input
         id="input"
         type=${this.type}
+        autocomplete=${this.autocomplete || nothing}
         .value=${this.value}
         ?disabled=${this.disabled}
         aria-invalid=${this.error ? 'true' : 'false'}

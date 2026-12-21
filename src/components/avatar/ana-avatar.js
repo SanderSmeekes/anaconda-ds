@@ -1,0 +1,93 @@
+import { LitElement, css, html } from 'lit';
+
+/**
+ * Shows who someone is, with a photo or with their initials.
+ * If the name is written next to it, add aria-hidden="true" so it is not read twice.
+ *
+ * @element ana-avatar
+ */
+export class AnaAvatar extends LitElement {
+  static properties = {
+    name: {},
+    src: {},
+    size: { reflect: true },
+    /** @ignore */
+    failed: { state: true },
+  };
+
+  static styles = css`
+    :host {
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      width: var(--ana-size-control-md);
+      height: var(--ana-size-control-md);
+      border-radius: var(--ana-radius-full);
+      background: var(--ana-color-feedback-info-background);
+      color: var(--ana-color-feedback-info-text);
+      font: var(--ana-font-weight-semibold) var(--ana-font-size-md) / 1 var(--ana-font-family-body);
+      user-select: none;
+    }
+    :host([size='sm']) .avatar {
+      width: var(--ana-size-control-sm);
+      height: var(--ana-size-control-sm);
+      font-size: var(--ana-font-size-sm);
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* A thin edge, so a light photo does not melt into the page. */
+    img + .edge {
+      position: absolute;
+      inset: 0;
+      border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+      border-radius: inherit;
+    }
+  `;
+
+  constructor() {
+    super();
+    /** Full name. The initials come from the first and the last word. */
+    this.name = '';
+    /** Address of the photo. Without a photo, or if it does not load, you see the initials. */
+    this.src = '';
+    /**
+     * Size, the same as a button of that size.
+     * @type {'sm' | 'md'}
+     */
+    this.size = 'md';
+    /** @ignore */
+    this.failed = false;
+  }
+
+  willUpdate(changed) {
+    if (changed.has('src')) this.failed = false;
+  }
+
+  /** @private */
+  get initials() {
+    const words = this.name.trim().split(/\s+/);
+    const picked = words.length > 1 ? [words[0], words.at(-1)] : words;
+    return picked.map((word) => [...word][0] ?? '').join('').toUpperCase();
+  }
+
+  render() {
+    const photo = this.src && !this.failed;
+    return html`
+      <div class="avatar" role="img" aria-label=${this.name}>
+        ${photo
+          ? html`<img src=${this.src} alt="" @error=${() => (this.failed = true)} /><span class="edge"></span>`
+          : this.initials}
+      </div>
+    `;
+  }
+}
+
+customElements.define('ana-avatar', AnaAvatar);

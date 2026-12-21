@@ -17,7 +17,7 @@
   --ana-radius-full: 999px; /** Round ends, like the switch track. */
   --ana-border-width-default: 1px;
   --ana-border-width-focus: 2px;
-  --ana-font-family-body: 'Figtree Variable', Figtree, system-ui, sans-serif; /** In Figma, use the font named Figtree. */
+  --ana-font-family-body: 'Geist Variable', Geist, system-ui, sans-serif; /** In Figma, use the font named Geist. */
   --ana-font-weight-regular: 400;
   --ana-font-weight-semibold: 600;
   --ana-font-size-sm: 14px;

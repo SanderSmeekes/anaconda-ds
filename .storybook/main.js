@@ -11,6 +11,7 @@ export default {
         'Foundations',
         'Components',
         'Patterns',
+        'Templates',
         'Experiments',
         'Decisions',
         'Changelog',

@@ -1,17 +1,19 @@
 {
   "name": "anaconda-ds",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "A small web components library to practise design systems, AI and Figma.",
   "type": "module",
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "exports": {
     ".": "./src/index.js",
     "./styles.css": "./src/styles.css"
   },
   "customElements": "custom-elements.json",
   "scripts": {
-    "tokens": "node scripts/build-tokens.mjs",
+    "tokens": "node scripts/build-tokens.mjs && node scripts/build-token-docs.mjs",
     "manifest": "cem analyze --litelement --globs \"src/components/**/ana-*.js\" --exclude \"**/*.stories.js\"",
     "prepare-library": "npm run tokens && npm run manifest",
     "storybook": "npm run prepare-library && storybook dev -p 6006",
@@ -19,7 +21,7 @@
     "check": "npm run tokens && node scripts/check.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/geist": "^5.3.1",
     "lit": "^3.3.3"
   },
   "devDependencies": {

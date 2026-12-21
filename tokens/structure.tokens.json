@@ -63,8 +63,8 @@
     "family": {
       "$type": "fontFamily",
       "body": {
-        "$value": ["Figtree Variable", "Figtree", "system-ui", "sans-serif"],
-        "$description": "In Figma, use the font named Figtree."
+        "$value": ["Geist Variable", "Geist", "system-ui", "sans-serif"],
+        "$description": "In Figma, use the font named Geist."
       }
     },
     "weight": {

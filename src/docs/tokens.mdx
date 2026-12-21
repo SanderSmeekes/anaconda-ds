@@ -1,0 +1,6 @@
+import { Markdown, Meta } from '@storybook/addon-docs/blocks';
+import text from '../../docs/tokens.md?raw';
+
+<Meta title="Foundations/Tokens" />
+
+<Markdown>{text.replace(/<!--.*?-->\n/g, '')}</Markdown>

@@ -6,7 +6,9 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 
 - `tokens/`: the source of all design decisions, in the [Design Tokens format 2025.10](https://www.designtokens.org/tr/2025.10/format/). Primitives hold the palette, structure holds space, size, radius, type and motion, and color holds colours by purpose.
 - `docs/how-it-works.md`: where something belongs and the steps to add it. Follow these steps for every new component.
+- `docs/tokens.md`: all tokens with their value and use. Edit the text by hand, but never the tables. They come from the token files.
 - `docs/decisions.md`: why things are the way they are. Read it before you suggest a change to the setup.
+- `src/templates/`: whole pages built from the components. They only set the layout. If you need more than that, a component is missing something, so say so.
 - `src/experiments/`: tests without rules. Never import from here in a component, and never copy a value from here.
 - `src/tokens/`: CSS made from `tokens/`. Never edit it by hand.
 - `src/components/<name>/`: one component and its stories.
@@ -48,7 +50,7 @@ Based on [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practica
 
 ## Building this in Figma
 
-Work in this order: variables, then components, then the Overview page. Finish and check one component before you start the next.
+Work in this order: variables, then components, then the Overview page, then the templates. Finish and check one component before you start the next.
 
 ### Variables
 
@@ -64,7 +66,7 @@ Work in this order: variables, then components, then the Overview page. Finish a
 - Set the code syntax for Web to the CSS name, like `var(--ana-color-action-primary-default)`.
 - Hide the Primitives collection from publishing.
 - Skip the `motion` tokens. They only exist in code.
-- The font is Figtree. Figma does not know the name "Figtree Variable".
+- The font is Geist. Figma does not know the name "Geist Variable".
 
 ### Components
 
@@ -73,6 +75,8 @@ Use the code names for components and properties, so both sides can be compared.
 | Component | Variant properties | Boolean | Text |
 | --- | --- | --- | --- |
 | `ana-button` | `variant`, `size`, `state` | | `label` |
+| `ana-button-group` | `orientation` | | |
+| `ana-avatar` | `size`, `type` | | `initials` |
 | `ana-badge` | `tone` | | `label` |
 | `ana-text-field` | `state` | `show help` | `label`, `help`, `error`, `value` |
 | `ana-switch` | `checked`, `state` | | `label` |
@@ -85,6 +89,8 @@ These differences between Figma and code are on purpose. Do not report them as m
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.
 - `label` on the button and badge is the default slot in code.
 - The content and actions of `ana-card` are slots in code. Use slots in Figma too if the file supports them.
+- `type` on `ana-avatar` exists only in Figma, with the options `initials` and `photo`. In code this depends on `src`, and the initials come from `name`.
+- `label` on `ana-button-group` exists only in code, for screen readers.
 - The pressed state exists only in code. It is movement, not a new look.
 - `ana-tooltip` in Figma is only the hint. In code it also holds the control.
-- `type`, `name` and `description` exist only in code. They do not change how anything looks.
+- `type`, `name`, `autocomplete` and `description` on the button and the text field exist only in code. They do not change how anything looks.

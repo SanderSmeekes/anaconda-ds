@@ -1,6 +1,6 @@
 # Anaconda
 
-A small web components library to practise with design systems, AI and Figma. It has 6 components, a light and a dark theme, and one set of tokens.
+A small web components library to practise with design systems, AI and Figma. It has 8 components, a log-in page as an example, a light and a dark theme, and one set of tokens.
 
 This is a practice project, so things will change and break.
 
@@ -41,6 +41,7 @@ Add `data-theme="dark"` to any element to make that part dark.
 ## What is where
 
 - [How it works](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/how-it-works.md): where something belongs and how to add it.
+- [Tokens](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/tokens.md): every token, its value and when to use it.
 - [Decisions](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/decisions.md): what was chosen and why.
 - [Changelog](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CHANGELOG.md): what changed in each version.
 - [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md): the rules for AI tools.

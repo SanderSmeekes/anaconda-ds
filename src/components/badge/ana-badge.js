@@ -21,6 +21,9 @@ export class AnaBadge extends LitElement {
       font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
         var(--ana-font-family-body);
     }
+    :host([hidden]) {
+      display: none;
+    }
     :host([tone='info']) {
       background: var(--ana-color-feedback-info-background);
       color: var(--ana-color-feedback-info-text);

@@ -4,6 +4,127 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/components/avatar/ana-avatar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows who someone is, with a photo or with their initials.\nIf the name is written next to it, add aria-hidden=\"true\" so it is not read twice.",
+          "name": "AnaAvatar",
+          "members": [
+            {
+              "kind": "field",
+              "name": "initials",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Full name. The initials come from the first and the last word.",
+              "default": "''",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the photo. Without a photo, or if it does not load, you see the initials.",
+              "default": "''",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Size, the same as a button of that size.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "failed",
+              "privacy": "public",
+              "attribute": "failed",
+              "ignore": true,
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Full name. The initials come from the first and the last word.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the photo. Without a photo, or if it does not load, you see the initials.",
+              "default": "''",
+              "fieldName": "src"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Size, the same as a button of that size.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "failed",
+              "fieldName": "failed"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-avatar",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaAvatar",
+          "declaration": {
+            "name": "AnaAvatar",
+            "module": "src/components/avatar/ana-avatar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-avatar",
+          "declaration": {
+            "name": "AnaAvatar",
+            "module": "src/components/avatar/ana-avatar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/badge/ana-badge.js",
       "declarations": [
         {
@@ -243,6 +364,92 @@
           "declaration": {
             "name": "AnaButton",
             "module": "src/components/button/ana-button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/button-group/ana-button-group.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Keeps buttons that belong together in one place, with the same space between them.\nPut the most important button first.",
+          "name": "AnaButtonGroup",
+          "slots": [
+            {
+              "description": "Two or more ana-button elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the buttons are for. Only screen readers use it.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Direction of the buttons. Next to each other, they wrap if there is no room.",
+              "default": "'horizontal'",
+              "attribute": "orientation",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the buttons are for. Only screen readers use it.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Direction of the buttons. Next to each other, they wrap if there is no room.",
+              "default": "'horizontal'",
+              "fieldName": "orientation"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-button-group",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaButtonGroup",
+          "declaration": {
+            "name": "AnaButtonGroup",
+            "module": "src/components/button-group/ana-button-group.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-button-group",
+          "declaration": {
+            "name": "AnaButtonGroup",
+            "module": "src/components/button-group/ana-button-group.js"
           }
         }
       ]
@@ -558,6 +765,17 @@
             },
             {
               "kind": "field",
+              "name": "autocomplete",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the browser may fill in, like \"email\" or \"current-password\".",
+              "default": "''",
+              "attribute": "autocomplete"
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "privacy": "public",
               "type": {
@@ -636,6 +854,15 @@
               "description": "Kind of text. Changes the keyboard on a phone.",
               "default": "'text'",
               "fieldName": "type"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the browser may fill in, like \"email\" or \"current-password\".",
+              "default": "''",
+              "fieldName": "autocomplete"
             },
             {
               "name": "disabled",

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+*21 December 2026*
+
+- Added `ana-button-group` and `ana-avatar`.
+- Added a Templates section with a log-in page.
+- The font is now [Geist](https://vercel.com/font). It was Figtree.
+- Added a page about the tokens.
+- Added `autocomplete` to `ana-text-field`, so a browser can fill in an email address and a password.
+
 ## 0.2.0
 
 *21 December 2026*

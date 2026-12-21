@@ -5,7 +5,7 @@
   background: var(--ana-color-surface-subtle);
   color: var(--ana-color-text-default);
 }
-.cancel-subscription main,
+.cancel-subscription main > div:not([hidden]),
 .cancel-subscription form {
   display: grid;
   gap: var(--ana-space-6);
@@ -33,4 +33,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ana-space-3);
+}
+/* The title gets the focus from the script, so it is read out. It is not a control, so it has no ring. */
+.cancel-subscription h1:focus {
+  outline: none;
 }

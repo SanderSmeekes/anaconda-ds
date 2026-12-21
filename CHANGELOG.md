@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.30.0
+
+*21 December 2026*
+
+- New component `ana-text-area`, for a few lines of text. It grows with the text. It replaces `multiline` on `ana-text-field`, which is gone.
+- The template "Cancel subscription" shows only what is true. If you take the offer, you cannot cancel anymore on the same page. The focus goes to the new title.
+- `ana-banner` is less round in the theme Bubble, so the text fits when it takes a few lines.
+- `CLAUDE.md` has new rules: say what you leave out, keep the focus in a logical place, and never let a page contradict itself.
+- `npm run check` finds a wrong number of components or themes in `README.md`, and a component that is missing in `docs/figma.md`.
+- `custom-elements.json` always has the same order, so a change is easier to read.
+
 ## 0.29.0
 
 *21 December 2026*

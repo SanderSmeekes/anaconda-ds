@@ -23,6 +23,13 @@ Start with an experiment if you are not sure. Recipes, patterns and templates ar
 | Chooses as many things as they want from a list | A few times `ana-checkbox` |
 | Chooses one thing from 2 to 6 options | `ana-radio-group` |
 
+## Text field or text area?
+
+| Someone types | Use |
+| --- | --- |
+| One line, like a name, an email or a password | `ana-text-field` |
+| A few lines, like a reason or a description | `ana-text-area` |
+
 ## Help text, tooltip or toggletip?
 
 | The text is | Use |

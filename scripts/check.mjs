@@ -10,7 +10,8 @@
 // 8. Every icon that is used exists, and the list of names is complete.
 // 9. Every component has a status, and says how it works with a keyboard.
 // 10. A rule of a component says MUST, MUST NOT, SHOULD or SHOULD NOT.
-// 11. The page Component API lists the right components for every property that is shared.
+// 11. README.md has the right number of components and themes, and docs/figma.md knows every component.
+// 12. The page Component API lists the right components for every property that is shared.
 import { globSync, readFileSync } from 'node:fs';
 import { checkTokenFormat } from './token-format.mjs';
 
@@ -69,7 +70,7 @@ for (const file of globSync('src/**/*.js')) {
 const textClasses = [...read('src/tokens/text.css').matchAll(/\.(ana-text-[\w-]+)/g)].map(([, name]) => name);
 for (const file of globSync('src/{recipes,patterns,templates}/**/*.js')) {
   const code = read(file);
-  for (const [, name] of code.matchAll(/\b(ana-text-(?!field)[\w-]+)/g)) {
+  for (const [, name] of code.matchAll(/\b(ana-text-(?!field|area)[\w-]+)/g)) {
     if (!textClasses.includes(name)) errors.push(`${file}: the class ${name} does not exist`);
   }
   for (const [raw] of code.matchAll(/\b(?:font-size|font-weight|line-height)\s*:/g)) {
@@ -103,6 +104,17 @@ for (const { tagName, keyboard } of manifest.modules.flatMap(({ declarations }) 
 
 for (const { tagName, rules = [] } of manifest.modules.flatMap(({ declarations }) => declarations)) {
   for (const rule of rules) if (!/\b(MUST|SHOULD)\b/.test(rule)) errors.push(`${tagName}: use MUST or SHOULD in the rule "${rule}"`);
+}
+
+const readme = read('README.md');
+for (const [what, number] of [['components', globSync('src/components/*/').length], ['themes', Object.keys(themes).length]]) {
+  const found = readme.match(new RegExp(`(\\d+) ${what}`))?.[1];
+  if (Number(found) !== number) errors.push(`README.md: there are ${number} ${what}, but it says ${found ?? 'nothing'}`);
+}
+const figma = read('docs/figma.md');
+const inFigmaDoc = [...figma.matchAll(/^\| `(ana-[\w-]+)/gm), ...figma.match(/^Only in code for now: .*$/m)[0].matchAll(/`(ana-[\w-]+)`/g)].map(([, name]) => name);
+for (const { tagName } of manifest.modules.flatMap(({ declarations }) => declarations)) {
+  if (tagName && !inFigmaDoc.includes(tagName) && tagName !== 'ana-icon') errors.push(`docs/figma.md: add ${tagName} to the table, or to "Only in code for now"`);
 }
 
 const used = {};

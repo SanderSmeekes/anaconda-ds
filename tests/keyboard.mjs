@@ -201,14 +201,18 @@ const tests = {
 
     await show('<ana-text-field label="Password" type="password" disabled></ana-text-field>');
     await isSkipped();
-
-    await show('<form id="form"><ana-text-field id="x" label="Why" multiline></ana-text-field></form>');
+  },
+  'ana-text-area': async () => {
+    await show('<form id="form"><ana-text-area id="x" label="Why"></ana-text-area></form>');
     await canTabThrough('x');
     await page.keyboard.type('One');
     await press('Enter');
     await page.keyboard.type('Two');
-    expect('Enter starts a new line in a multiline field', (await get('x', 'value')) === 'One\nTwo');
-    expect('Enter does not send the form from a multiline field', (await count('submit form')) === 0);
+    expect('Enter starts a new line', (await get('x', 'value')) === 'One\nTwo');
+    expect('Enter does not send the form', (await count('submit form')) === 0);
+
+    await show('<ana-text-area label="Why" disabled></ana-text-area>');
+    await isSkipped();
   },
   'ana-toggletip': async () => {
     await show('<ana-toggletip id="x" label="About storage">Photos count. <a href="#" id="link">Read more</a></ana-toggletip>');

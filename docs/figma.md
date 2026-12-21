@@ -61,7 +61,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Recipes` has the same cards as `src/recipes/` in Storybook, as filled instances. If you add, rename or change a recipe, change it in both places, and keep the Figma link in the description of the story correct.
 
-`ana-toggletip`, `ana-modal` and `ana-drawer` are only in code for now.
+Only in code for now: `ana-banner`, `ana-button-group`, `ana-drawer`, `ana-modal`, `ana-text-area`, `ana-toggletip`, `ana-tooltip`. If you build one of these in Figma, take it out of this list. If you add a component in code, put it in.
 
 These differences between Figma and code are on purpose:
 

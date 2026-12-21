@@ -16,6 +16,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 8. You MUST NOT import or copy anything from `src/experiments/`.
 9. You MUST run `npm run check` after each change, and it MUST pass. You MUST NOT change the check to make it pass.
 10. You MUST read `docs/figma.md` before you do anything in Figma.
+11. If you leave out or change a part of the request, you MUST say which part and why, in your last message and in the pull request.
 
 ## Where things live
 
@@ -38,7 +39,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 
 ## Choosing
 
-The tables in `docs/how-it-works.md` say when to use a switch, a checkbox or a radio, help text, a tooltip or a toggletip, and a modal, a drawer or a page.
+The tables in `docs/how-it-works.md` say when to use a switch, a checkbox or a radio, a text field or a text area, help text, a tooltip or a toggletip, and a modal, a drawer or a page.
 
 ## Making a page
 
@@ -46,6 +47,9 @@ The tables in `docs/how-it-works.md` say when to use a switch, a checkbox or a r
 - Loose text MUST use a text class, like `class="ana-text-3xl-semibold"` for the title of a page.
 - A page with cards MUST have `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
 - A page MUST have one story. You MUST NOT make extra stories for a screen size, a theme or a mode, because the toolbar in Storybook switches those.
+- If a control disappears while someone uses it, the focus MUST go to a logical place, like the title of what comes instead. A screen reader MUST hear what changed.
+- A page MUST NOT say two things that cannot both be true. If someone makes a choice, take away what does not count anymore.
+- Look at a new page in every theme, on a phone and on a large screen.
 - A message about something that worked, like "You are logged in", SHOULD go away when someone changes the form again.
 
 ## Making or changing a component
@@ -60,6 +64,8 @@ The tables in `docs/how-it-works.md` say when to use a switch, a checkbox or a r
 - Use `variant` for emphasis and `tone` for meaning. The other names are in `docs/component-api.md`.
 - Centre short text on its capitals with `text-box: trim-both cap alphabetic`.
 - A new icon MUST come from [Lucide](https://lucide.dev). It goes in `src/components/icon/icons.js`.
+- A new component MUST be in the number in `README.md`, and in the table or in the list "Only in code for now" in `docs/figma.md`. `npm run check` looks at both.
+- A part that can be more than one line high MUST NOT use `--ana-radius-md` as it is, because that can be a full round end. Use `min(var(--ana-radius-md), calc(var(--ana-size-control-md) / 2))`.
 - A new component gets the tag `draft`. Only the owner changes it to `stable`.
 
 ## Changing a token

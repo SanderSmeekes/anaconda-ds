@@ -1,0 +1,106 @@
+import { LitElement, css, html, nothing } from 'lit';
+import { fieldStyles } from '../field-styles.js';
+
+/**
+ * Lets someone type a few lines of text, like a reason or a description. It grows with the text.
+ * For one line, use ana-text-field.
+ *
+ * @element ana-text-area
+ * @fires input - On every key press. Read the new text from `value`.
+ * @fires change - When the person leaves the field after changing it.
+ * @rule It MUST NOT be for something short, like a name, an email or a number.
+ * @rule It MUST NOT get a placeholder. Use `help`.
+ * @keyboard Tab - Moves to the field, and out of it again. A disabled field is skipped.
+ * @keyboard Enter - Starts a new line. It does not send the form.
+ */
+export class AnaTextArea extends LitElement {
+  /** @ignore */
+  static formAssociated = true;
+
+  /** @ignore */
+  static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+
+  static properties = {
+    label: {},
+    help: {},
+    error: { reflect: true },
+    value: {},
+    name: { reflect: true },
+    disabled: { type: Boolean, reflect: true },
+  };
+
+  static styles = [
+    fieldStyles,
+    css`
+      textarea {
+        /* Never rounder than a text field, because a large field with round ends cuts off the text. */
+        border-radius: min(var(--ana-radius-md), calc(var(--ana-size-control-md) / 2));
+        display: block;
+        height: auto;
+        min-height: calc(5 * var(--ana-font-line-height-md) + 2 * var(--ana-space-2) + 2 * var(--ana-border-width-default));
+        padding: var(--ana-space-2) var(--ana-space-3);
+        resize: vertical;
+        /* Grows with the text. In a browser that does not know this, people make it larger with the corner. */
+        field-sizing: content;
+      }
+    `,
+  ];
+
+  constructor() {
+    super();
+    /** @ignore */
+    this.internals = this.attachInternals();
+    /** Name of the field. Always needed. */
+    this.label = '';
+    /** Extra help under the field. */
+    this.help = '';
+    /** What went wrong and how to fix it. Replaces the help text. */
+    this.error = '';
+    /** The text in the field. */
+    this.value = '';
+    /** Key used when the form is sent. */
+    this.name = '';
+    /** Blocks typing. */
+    this.disabled = false;
+  }
+
+  updated(changed) {
+    if (changed.has('value')) this.internals.setFormValue(this.value);
+  }
+
+  /** @private */
+  formResetCallback() {
+    this.value = this.getAttribute('value') ?? '';
+  }
+
+  /** @private */
+  handleInput(event) {
+    this.value = event.target.value;
+  }
+
+  /** @private */
+  handleChange() {
+    // Unlike input, change does not leave the shadow root by itself.
+    this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  render() {
+    const message = this.error || this.help;
+    return html`
+      <label for="input">${this.label}</label>
+      <textarea
+        id="input"
+        rows="5"
+        .value=${this.value}
+        ?disabled=${this.disabled}
+        aria-invalid=${this.error ? 'true' : 'false'}
+        aria-describedby=${message ? 'message' : nothing}
+        @input=${this.handleInput}
+        @change=${this.handleChange}
+      ></textarea>
+      ${message ? html`<p id="message" class=${this.error ? 'error' : 'help'}>${message}</p>` : nothing}
+    `;
+  }
+}
+
+customElements.define('ana-text-area', AnaTextArea);

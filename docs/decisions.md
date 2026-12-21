@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 21. A text area is its own component
+
+*21 December 2026*
+
+The first version was a property on the text field, called `multiline`. That looked smaller, but a long field is different in many ways: Enter starts a new line and does not send the form, it grows, it has no `type`, and it cannot have the round ends of a small field. In the theme Bubble it became a large pill. HTML also has two elements for this.
+
 ## 20. A rule lives close to what it is about
 
 *21 December 2026*

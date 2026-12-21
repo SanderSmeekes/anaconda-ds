@@ -4,6 +4,137 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/components/app-header/ana-app-header.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The bar at the top of every page. It shows the name of the app, where you are, and who is logged in.\nIt changes with the space it gets, so give it the full width of the page.",
+          "name": "AnaAppHeader",
+          "slots": [
+            {
+              "description": "One button, like \"Log in\". Keep the label short, because it stays visible on a phone.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "brand",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the app.",
+              "default": "''",
+              "attribute": "brand"
+            },
+            {
+              "kind": "field",
+              "name": "context",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where you are, like \"Settings\". Leave it empty to hide it.",
+              "default": "''",
+              "attribute": "context"
+            },
+            {
+              "kind": "field",
+              "name": "account",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
+              "default": "''",
+              "attribute": "account"
+            },
+            {
+              "kind": "field",
+              "name": "photo",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the photo of that person. Without a photo, you see the initials.",
+              "default": "''",
+              "attribute": "photo"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "brand",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the app.",
+              "default": "''",
+              "fieldName": "brand"
+            },
+            {
+              "name": "context",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where you are, like \"Settings\". Leave it empty to hide it.",
+              "default": "''",
+              "fieldName": "context"
+            },
+            {
+              "name": "account",
+              "type": {
+                "text": "string"
+              },
+              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
+              "default": "''",
+              "fieldName": "account"
+            },
+            {
+              "name": "photo",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the photo of that person. Without a photo, you see the initials.",
+              "default": "''",
+              "fieldName": "photo"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-app-header",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "The header is not a control, so the keyboard skips it. It only stops at the button in the actions."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaAppHeader",
+          "declaration": {
+            "name": "AnaAppHeader",
+            "module": "src/components/app-header/ana-app-header.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-app-header",
+          "declaration": {
+            "name": "AnaAppHeader",
+            "module": "src/components/app-header/ana-app-header.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/avatar/ana-avatar.js",
       "declarations": [
         {
@@ -203,137 +334,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/app-header/ana-app-header.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "The bar at the top of every page. It shows the name of the app, where you are, and who is logged in.\nIt changes with the space it gets, so give it the full width of the page.",
-          "name": "AnaAppHeader",
-          "slots": [
-            {
-              "description": "One button, like \"Log in\". Keep the label short, because it stays visible on a phone.",
-              "name": "actions"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "brand",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the app.",
-              "default": "''",
-              "attribute": "brand"
-            },
-            {
-              "kind": "field",
-              "name": "context",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Where you are, like \"Settings\". Leave it empty to hide it.",
-              "default": "''",
-              "attribute": "context"
-            },
-            {
-              "kind": "field",
-              "name": "account",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
-              "default": "''",
-              "attribute": "account"
-            },
-            {
-              "kind": "field",
-              "name": "photo",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Address of the photo of that person. Without a photo, you see the initials.",
-              "default": "''",
-              "attribute": "photo"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "brand",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the app.",
-              "default": "''",
-              "fieldName": "brand"
-            },
-            {
-              "name": "context",
-              "type": {
-                "text": "string"
-              },
-              "description": "Where you are, like \"Settings\". Leave it empty to hide it.",
-              "default": "''",
-              "fieldName": "context"
-            },
-            {
-              "name": "account",
-              "type": {
-                "text": "string"
-              },
-              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
-              "default": "''",
-              "fieldName": "account"
-            },
-            {
-              "name": "photo",
-              "type": {
-                "text": "string"
-              },
-              "description": "Address of the photo of that person. Without a photo, you see the initials.",
-              "default": "''",
-              "fieldName": "photo"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "ana-app-header",
-          "customElement": true,
-          "keyboard": [
-            {
-              "key": "none",
-              "description": "The header is not a control, so the keyboard skips it. It only stops at the button in the actions."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "AnaAppHeader",
-          "declaration": {
-            "name": "AnaAppHeader",
-            "module": "src/components/app-header/ana-app-header.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "ana-app-header",
-          "declaration": {
-            "name": "AnaAppHeader",
-            "module": "src/components/app-header/ana-app-header.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/banner/ana-banner.js",
       "declarations": [
         {
@@ -419,6 +419,102 @@
           "declaration": {
             "name": "AnaBanner",
             "module": "src/components/banner/ana-banner.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/button-group/ana-button-group.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Keeps buttons that belong together in one place, with the same space between them.\nPut the most important button first.",
+          "name": "AnaButtonGroup",
+          "slots": [
+            {
+              "description": "Two or more ana-button elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the buttons are for. Only screen readers use it.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Direction of the buttons. Next to each other, they wrap if there is no room.",
+              "default": "'horizontal'",
+              "attribute": "orientation",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the buttons are for. Only screen readers use it.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Direction of the buttons. Next to each other, they wrap if there is no room.",
+              "default": "'horizontal'",
+              "fieldName": "orientation"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-button-group",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the next button in the group."
+            },
+            {
+              "key": "Shift + Tab",
+              "description": "Moves to the previous button in the group."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaButtonGroup",
+          "declaration": {
+            "name": "AnaButtonGroup",
+            "module": "src/components/button-group/ana-button-group.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-button-group",
+          "declaration": {
+            "name": "AnaButtonGroup",
+            "module": "src/components/button-group/ana-button-group.js"
           }
         }
       ]
@@ -661,102 +757,6 @@
           "declaration": {
             "name": "AnaButton",
             "module": "src/components/button/ana-button.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/button-group/ana-button-group.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Keeps buttons that belong together in one place, with the same space between them.\nPut the most important button first.",
-          "name": "AnaButtonGroup",
-          "slots": [
-            {
-              "description": "Two or more ana-button elements.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "What the buttons are for. Only screen readers use it.",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "orientation",
-              "privacy": "public",
-              "type": {
-                "text": "'horizontal' | 'vertical'"
-              },
-              "description": "Direction of the buttons. Next to each other, they wrap if there is no room.",
-              "default": "'horizontal'",
-              "attribute": "orientation",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "What the buttons are for. Only screen readers use it.",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "orientation",
-              "type": {
-                "text": "'horizontal' | 'vertical'"
-              },
-              "description": "Direction of the buttons. Next to each other, they wrap if there is no room.",
-              "default": "'horizontal'",
-              "fieldName": "orientation"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "ana-button-group",
-          "customElement": true,
-          "keyboard": [
-            {
-              "key": "Tab",
-              "description": "Moves to the next button in the group."
-            },
-            {
-              "key": "Shift + Tab",
-              "description": "Moves to the previous button in the group."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "AnaButtonGroup",
-          "declaration": {
-            "name": "AnaButtonGroup",
-            "module": "src/components/button-group/ana-button-group.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "ana-button-group",
-          "declaration": {
-            "name": "AnaButtonGroup",
-            "module": "src/components/button-group/ana-button-group.js"
           }
         }
       ]
@@ -1998,11 +1998,220 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/text-area/ana-text-area.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lets someone type a few lines of text, like a reason or a description. It grows with the text.\nFor one line, use ana-text-field.",
+          "name": "AnaTextArea",
+          "members": [
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleInput",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the field. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the field.",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text.",
+              "default": "''",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text in the field.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the person leaves the field after changing it."
+            },
+            {
+              "description": "On every key press. Read the new text from `value`.",
+              "name": "input"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the field. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the field.",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text.",
+              "default": "''",
+              "fieldName": "error"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text in the field.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing.",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-text-area",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the field, and out of it again. A disabled field is skipped."
+            },
+            {
+              "key": "Enter",
+              "description": "Starts a new line. It does not send the form."
+            }
+          ],
+          "rules": [
+            "It MUST NOT be for something short, like a name, an email or a number.",
+            "It MUST NOT get a placeholder. Use `help`."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaTextArea",
+          "declaration": {
+            "name": "AnaTextArea",
+            "module": "src/components/text-area/ana-text-area.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-text-area",
+          "declaration": {
+            "name": "AnaTextArea",
+            "module": "src/components/text-area/ana-text-area.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/text-field/ana-text-field.js",
       "declarations": [
         {
           "kind": "class",
-          "description": "Lets someone type one line of text, or a few lines with `multiline`.",
+          "description": "Lets someone type one line of text. For more lines, use ana-text-area.",
           "name": "AnaTextField",
           "members": [
             {
@@ -2128,18 +2337,6 @@
             },
             {
               "kind": "field",
-              "name": "multiline",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Gives room for a few lines of text, like a question or a reason. Enter starts a new line. `type` does not count then.",
-              "default": "false",
-              "attribute": "multiline",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "shown",
               "privacy": "public",
               "attribute": "shown",
@@ -2237,15 +2434,6 @@
               "fieldName": "disabled"
             },
             {
-              "name": "multiline",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Gives room for a few lines of text, like a question or a reason. Enter starts a new line. `type` does not count then.",
-              "default": "false",
-              "fieldName": "multiline"
-            },
-            {
               "name": "shown",
               "fieldName": "shown"
             }
@@ -2266,10 +2454,6 @@
               "description": "Sends the form that the field is in."
             },
             {
-              "key": "Enter, in a multiline field",
-              "description": "Starts a new line. It does not send the form."
-            },
-            {
               "key": "Tab, in a password field",
               "description": "Moves from the field to the button that shows the password."
             },
@@ -2279,8 +2463,7 @@
             }
           ],
           "rules": [
-            "It MUST NOT get a placeholder. That disappears when you type, and it looks like the field is already filled in. Use `help`.",
-            "A field for a long answer, like a question or a reason, SHOULD be `multiline`. A name, an email or a number MUST NOT be."
+            "It MUST NOT get a placeholder. That disappears when you type, and it looks like the field is already filled in. Use `help`."
           ]
         }
       ],

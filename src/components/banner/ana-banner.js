@@ -25,7 +25,8 @@ export class AnaBanner extends LitElement {
       gap: var(--ana-space-3) var(--ana-space-4);
       box-sizing: border-box;
       padding: var(--ana-space-4);
-      border-radius: var(--ana-radius-md);
+      /* Never rounder than a button, because on a phone the text takes a few lines. */
+      border-radius: min(var(--ana-radius-md), calc(var(--ana-size-control-md) / 2));
       background: var(--ana-color-feedback-neutral-background);
       color: var(--ana-color-feedback-neutral-text);
       font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)

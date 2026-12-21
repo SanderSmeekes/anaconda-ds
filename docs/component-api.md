@@ -35,13 +35,13 @@ Look here before you add a property. These names are in two or more components.
 
 | Property | What it means | Components |
 | --- | --- | --- |
-| `label` | The name of the control, or the question | `ana-button-group`, `ana-checkbox`, `ana-icon`, `ana-radio`, `ana-radio-group`, `ana-switch`, `ana-text-field`, `ana-toggletip` |
-| `help` | Extra help under the control. It disappears when it is empty | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-switch`, `ana-text-field` |
-| `error` | What went wrong and how to fix it. Replaces the help | `ana-checkbox`, `ana-radio-group`, `ana-text-field` |
-| `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-text-field` |
+| `label` | The name of the control, or the question | `ana-button-group`, `ana-checkbox`, `ana-icon`, `ana-radio`, `ana-radio-group`, `ana-switch`, `ana-text-area`, `ana-text-field`, `ana-toggletip` |
+| `help` | Extra help under the control. It disappears when it is empty | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `error` | What went wrong and how to fix it. Replaces the help | `ana-checkbox`, `ana-radio-group`, `ana-text-area`, `ana-text-field` |
+| `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-text-area`, `ana-text-field` |
 | `checked` | Whether it is on | `ana-checkbox`, `ana-switch` |
-| `disabled` | Blocks it | `ana-button`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-switch`, `ana-text-field` |
-| `name` | The key when the form is sent. On an avatar it is the name of a person, and on an icon it says which icon | `ana-avatar`, `ana-checkbox`, `ana-icon`, `ana-radio-group`, `ana-switch`, `ana-text-field` |
+| `disabled` | Blocks it | `ana-button`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `name` | The key when the form is sent. On an avatar it is the name of a person, and on an icon it says which icon | `ana-avatar`, `ana-checkbox`, `ana-icon`, `ana-radio-group`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes | `ana-button`, `ana-text-field` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `size` | `sm` or `md` | `ana-avatar`, `ana-button`, `ana-icon` |
@@ -83,6 +83,7 @@ Look here before you add a property. These names are in two or more components.
 | --- | --- |
 | Modal and drawer are two components | They share their code, but you choose them for another reason |
 | Tooltip and toggletip are two components | One opens on hover, the other when you press it. Only the second works on a phone |
+| Text field and text area are two components | Enter does something else, one grows and the other does not, and a `type` like `password` only fits one line (decision 21) |
 | Switch and checkbox are two components | A switch works right away, a checkbox waits until you save |
 | A button with only an icon is the same component as a button | It does the same thing, so it only needs `icon-only`. In Figma it is separate, so you see fewer variants in one place |
 | A recipe is never a component | It is one component, filled in. In Figma you copy it |

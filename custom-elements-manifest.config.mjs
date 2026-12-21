@@ -30,9 +30,17 @@ const rules = {
   },
 };
 
+// Every computer reads the files in another order. Sort them, so the file only changes if a component does.
+const order = {
+  name: 'order',
+  packageLinkPhase({ customElementsManifest }) {
+    customElementsManifest.modules.sort((a, b) => (a.path < b.path ? -1 : 1));
+  },
+};
+
 export default {
   globs: ['src/components/**/ana-*.js'],
   exclude: ['**/*.stories.js'],
   litelement: true,
-  plugins: [keyboard, rules],
+  plugins: [keyboard, rules, order],
 };

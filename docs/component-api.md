@@ -43,6 +43,7 @@ Look here before you add a property. These names are in two or more components.
 | `disabled` | Blocks it | `ana-button`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-switch`, `ana-text-field` |
 | `name` | The key when the form is sent. On an avatar it is the name of a person, and on an icon it says which icon | `ana-avatar`, `ana-checkbox`, `ana-icon`, `ana-radio-group`, `ana-switch`, `ana-text-field` |
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes | `ana-button`, `ana-text-field` |
+| `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `size` | `sm` or `md` | `ana-avatar`, `ana-button`, `ana-icon` |
 | `icon` | Which icon you see | `ana-button`, `ana-toggletip` |
 | `placement` | The side where something is or opens | `ana-drawer`, `ana-switch`, `ana-toggletip`, `ana-tooltip` |

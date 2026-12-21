@@ -1,0 +1,93 @@
+import { LitElement, css, html } from 'lit';
+
+/**
+ * Tells something about the whole page or section, like an offer or a problem. It stays until the page changes.
+ *
+ * @element ana-banner
+ * @slot - The message, in one or two short sentences.
+ * @slot actions - At most one or two buttons that belong to the message.
+ * @keyboard none - A banner is not a control, so the keyboard skips it. It only stops at the buttons in `actions`.
+ * @rule The text MUST say what it means, not only the colour.
+ * @rule It MUST NOT ask for an answer before someone can go on. Use ana-modal for that.
+ * @rule A page SHOULD have at most one banner, at the top of what it is about.
+ */
+export class AnaBanner extends LitElement {
+  static properties = {
+    tone: { reflect: true },
+  };
+
+  static styles = css`
+    :host {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ana-space-3) var(--ana-space-4);
+      box-sizing: border-box;
+      padding: var(--ana-space-4);
+      border-radius: var(--ana-radius-md);
+      background: var(--ana-color-feedback-neutral-background);
+      color: var(--ana-color-feedback-neutral-text);
+      font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)
+        var(--ana-font-family-body);
+    }
+    :host([hidden]) {
+      display: none;
+    }
+    :host([tone='info']) {
+      background: var(--ana-color-feedback-info-background);
+      color: var(--ana-color-feedback-info-text);
+    }
+    :host([tone='positive']) {
+      background: var(--ana-color-feedback-positive-background);
+      color: var(--ana-color-feedback-positive-text);
+    }
+    :host([tone='warning']) {
+      background: var(--ana-color-feedback-warning-background);
+      color: var(--ana-color-feedback-warning-text);
+    }
+    :host([tone='critical']) {
+      background: var(--ana-color-feedback-critical-background);
+      color: var(--ana-color-feedback-critical-text);
+    }
+    .message {
+      flex: 1 1 20ch;
+      text-wrap: pretty;
+    }
+    ::slotted(p) {
+      margin: 0;
+    }
+    slot[name='actions'] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ana-space-2);
+    }
+    [hidden] {
+      display: none !important;
+    }
+  `;
+
+  constructor() {
+    super();
+    /**
+     * The meaning of the message. The text must say it too, not only the colour.
+     * @type {'neutral' | 'info' | 'positive' | 'warning' | 'critical'}
+     */
+    this.tone = 'neutral';
+  }
+
+  /** @private */
+  handleActions(event) {
+    // Without actions, the row would still leave a gap.
+    event.target.hidden = event.target.assignedElements().length === 0;
+  }
+
+  render() {
+    return html`
+      <div class="message"><slot></slot></div>
+      <slot name="actions" hidden @slotchange=${this.handleActions}></slot>
+    `;
+  }
+}
+
+customElements.define('ana-banner', AnaBanner);

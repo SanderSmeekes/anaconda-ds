@@ -1,6 +1,7 @@
 export * from './components/app-header/ana-app-header.js';
 export * from './components/avatar/ana-avatar.js';
 export * from './components/badge/ana-badge.js';
+export * from './components/banner/ana-banner.js';
 export * from './components/button/ana-button.js';
 export * from './components/button-group/ana-button-group.js';
 export * from './components/card/ana-card.js';

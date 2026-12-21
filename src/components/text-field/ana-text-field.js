@@ -2,14 +2,16 @@ import { LitElement, css, html, nothing } from 'lit';
 import '../icon/ana-icon.js';
 
 /**
- * Lets someone type one line of text.
+ * Lets someone type one line of text, or a few lines with `multiline`.
  *
  * @element ana-text-field
  * @fires input - On every key press. Read the new text from `value`.
  * @fires change - When the person leaves the field after changing it.
  * @rule It MUST NOT get a placeholder. That disappears when you type, and it looks like the field is already filled in. Use `help`.
+ * @rule A field for a long answer, like a question or a reason, SHOULD be `multiline`. A name, an email or a number MUST NOT be.
  * @keyboard Tab - Moves to the field. A disabled field is skipped.
  * @keyboard Enter - Sends the form that the field is in.
+ * @keyboard Enter, in a multiline field - Starts a new line. It does not send the form.
  * @keyboard Tab, in a password field - Moves from the field to the button that shows the password.
  * @keyboard Enter or Space, on that button - Shows or hides the password.
  */
@@ -29,6 +31,7 @@ export class AnaTextField extends LitElement {
     type: {},
     autocomplete: {},
     disabled: { type: Boolean, reflect: true },
+    multiline: { type: Boolean, reflect: true },
     /** @ignore */
     shown: { state: true },
   };
@@ -44,7 +47,8 @@ export class AnaTextField extends LitElement {
     label {
       font-weight: var(--ana-font-weight-semibold);
     }
-    input {
+    input,
+    textarea {
       box-sizing: border-box;
       width: 100%;
       height: var(--ana-size-control-md);
@@ -56,14 +60,23 @@ export class AnaTextField extends LitElement {
       font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)
         var(--ana-font-family-body);
     }
-    input:focus-visible {
+    textarea {
+      display: block;
+      height: auto;
+      padding: var(--ana-space-2) var(--ana-space-3);
+      resize: vertical;
+    }
+    input:focus-visible,
+    textarea:focus-visible {
       outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
       outline-offset: 2px;
     }
-    input[aria-invalid='true'] {
+    input[aria-invalid='true'],
+    textarea[aria-invalid='true'] {
       border-color: var(--ana-color-border-critical);
     }
-    input:disabled {
+    input:disabled,
+    textarea:disabled {
       border-color: var(--ana-color-border-default);
       background: var(--ana-color-action-disabled-default);
       color: var(--ana-color-action-disabled-text);
@@ -137,6 +150,8 @@ export class AnaTextField extends LitElement {
     this.autocomplete = '';
     /** Blocks typing. */
     this.disabled = false;
+    /** Gives room for a few lines of text, like a question or a reason. Enter starts a new line. `type` does not count then. */
+    this.multiline = false;
     /** @ignore */
     this.shown = false;
   }
@@ -168,7 +183,26 @@ export class AnaTextField extends LitElement {
 
   render() {
     const message = this.error || this.help;
-    const password = this.type === 'password';
+    const password = this.type === 'password' && !this.multiline;
+    const describedBy = message ? 'message' : nothing;
+    const invalid = this.error ? 'true' : 'false';
+    if (this.multiline) {
+      return html`
+        <label for="input">${this.label}</label>
+        <textarea
+          id="input"
+          rows="5"
+          autocomplete=${this.autocomplete || nothing}
+          .value=${this.value}
+          ?disabled=${this.disabled}
+          aria-invalid=${invalid}
+          aria-describedby=${describedBy}
+          @input=${this.handleInput}
+          @change=${this.handleChange}
+        ></textarea>
+        ${message ? html`<p id="message" class=${this.error ? 'error' : 'help'}>${message}</p>` : nothing}
+      `;
+    }
     return html`
       <label for="input">${this.label}</label>
       <div class="box">

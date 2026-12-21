@@ -4,137 +4,6 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "src/components/app-header/ana-app-header.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "The bar at the top of every page. It shows the name of the app, where you are, and who is logged in.\nIt changes with the space it gets, so give it the full width of the page.",
-          "name": "AnaAppHeader",
-          "slots": [
-            {
-              "description": "One button, like \"Log in\". Keep the label short, because it stays visible on a phone.",
-              "name": "actions"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "brand",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the app.",
-              "default": "''",
-              "attribute": "brand"
-            },
-            {
-              "kind": "field",
-              "name": "context",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Where you are, like \"Settings\". Leave it empty to hide it.",
-              "default": "''",
-              "attribute": "context"
-            },
-            {
-              "kind": "field",
-              "name": "account",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
-              "default": "''",
-              "attribute": "account"
-            },
-            {
-              "kind": "field",
-              "name": "photo",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Address of the photo of that person. Without a photo, you see the initials.",
-              "default": "''",
-              "attribute": "photo"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "brand",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the app.",
-              "default": "''",
-              "fieldName": "brand"
-            },
-            {
-              "name": "context",
-              "type": {
-                "text": "string"
-              },
-              "description": "Where you are, like \"Settings\". Leave it empty to hide it.",
-              "default": "''",
-              "fieldName": "context"
-            },
-            {
-              "name": "account",
-              "type": {
-                "text": "string"
-              },
-              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
-              "default": "''",
-              "fieldName": "account"
-            },
-            {
-              "name": "photo",
-              "type": {
-                "text": "string"
-              },
-              "description": "Address of the photo of that person. Without a photo, you see the initials.",
-              "default": "''",
-              "fieldName": "photo"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "ana-app-header",
-          "customElement": true,
-          "keyboard": [
-            {
-              "key": "none",
-              "description": "The header is not a control, so the keyboard skips it. It only stops at the button in the actions."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "AnaAppHeader",
-          "declaration": {
-            "name": "AnaAppHeader",
-            "module": "src/components/app-header/ana-app-header.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "ana-app-header",
-          "declaration": {
-            "name": "AnaAppHeader",
-            "module": "src/components/app-header/ana-app-header.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/avatar/ana-avatar.js",
       "declarations": [
         {
@@ -328,6 +197,228 @@
           "declaration": {
             "name": "AnaBadge",
             "module": "src/components/badge/ana-badge.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/app-header/ana-app-header.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The bar at the top of every page. It shows the name of the app, where you are, and who is logged in.\nIt changes with the space it gets, so give it the full width of the page.",
+          "name": "AnaAppHeader",
+          "slots": [
+            {
+              "description": "One button, like \"Log in\". Keep the label short, because it stays visible on a phone.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "brand",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the app.",
+              "default": "''",
+              "attribute": "brand"
+            },
+            {
+              "kind": "field",
+              "name": "context",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where you are, like \"Settings\". Leave it empty to hide it.",
+              "default": "''",
+              "attribute": "context"
+            },
+            {
+              "kind": "field",
+              "name": "account",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
+              "default": "''",
+              "attribute": "account"
+            },
+            {
+              "kind": "field",
+              "name": "photo",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the photo of that person. Without a photo, you see the initials.",
+              "default": "''",
+              "attribute": "photo"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "brand",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the app.",
+              "default": "''",
+              "fieldName": "brand"
+            },
+            {
+              "name": "context",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where you are, like \"Settings\". Leave it empty to hide it.",
+              "default": "''",
+              "fieldName": "context"
+            },
+            {
+              "name": "account",
+              "type": {
+                "text": "string"
+              },
+              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
+              "default": "''",
+              "fieldName": "account"
+            },
+            {
+              "name": "photo",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the photo of that person. Without a photo, you see the initials.",
+              "default": "''",
+              "fieldName": "photo"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-app-header",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "The header is not a control, so the keyboard skips it. It only stops at the button in the actions."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaAppHeader",
+          "declaration": {
+            "name": "AnaAppHeader",
+            "module": "src/components/app-header/ana-app-header.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-app-header",
+          "declaration": {
+            "name": "AnaAppHeader",
+            "module": "src/components/app-header/ana-app-header.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/banner/ana-banner.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Tells something about the whole page or section, like an offer or a problem. It stays until the page changes.",
+          "name": "AnaBanner",
+          "slots": [
+            {
+              "description": "The message, in one or two short sentences.",
+              "name": ""
+            },
+            {
+              "description": "At most one or two buttons that belong to the message.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "handleActions",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'neutral' | 'info' | 'positive' | 'warning' | 'critical'"
+              },
+              "description": "The meaning of the message. The text must say it too, not only the colour.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'info' | 'positive' | 'warning' | 'critical'"
+              },
+              "description": "The meaning of the message. The text must say it too, not only the colour.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-banner",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "A banner is not a control, so the keyboard skips it. It only stops at the buttons in `actions`."
+            }
+          ],
+          "rules": [
+            "The text MUST say what it means, not only the colour.",
+            "It MUST NOT ask for an answer before someone can go on. Use ana-modal for that.",
+            "A page SHOULD have at most one banner, at the top of what it is about."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaBanner",
+          "declaration": {
+            "name": "AnaBanner",
+            "module": "src/components/banner/ana-banner.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-banner",
+          "declaration": {
+            "name": "AnaBanner",
+            "module": "src/components/banner/ana-banner.js"
           }
         }
       ]
@@ -1911,7 +2002,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Lets someone type one line of text.",
+          "description": "Lets someone type one line of text, or a few lines with `multiline`.",
           "name": "AnaTextField",
           "members": [
             {
@@ -2037,6 +2128,18 @@
             },
             {
               "kind": "field",
+              "name": "multiline",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Gives room for a few lines of text, like a question or a reason. Enter starts a new line. `type` does not count then.",
+              "default": "false",
+              "attribute": "multiline",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "shown",
               "privacy": "public",
               "attribute": "shown",
@@ -2134,6 +2237,15 @@
               "fieldName": "disabled"
             },
             {
+              "name": "multiline",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Gives room for a few lines of text, like a question or a reason. Enter starts a new line. `type` does not count then.",
+              "default": "false",
+              "fieldName": "multiline"
+            },
+            {
               "name": "shown",
               "fieldName": "shown"
             }
@@ -2154,6 +2266,10 @@
               "description": "Sends the form that the field is in."
             },
             {
+              "key": "Enter, in a multiline field",
+              "description": "Starts a new line. It does not send the form."
+            },
+            {
               "key": "Tab, in a password field",
               "description": "Moves from the field to the button that shows the password."
             },
@@ -2163,7 +2279,8 @@
             }
           ],
           "rules": [
-            "It MUST NOT get a placeholder. That disappears when you type, and it looks like the field is already filled in. Use `help`."
+            "It MUST NOT get a placeholder. That disappears when you type, and it looks like the field is already filled in. Use `help`.",
+            "A field for a long answer, like a question or a reason, SHOULD be `multiline`. A name, an email or a number MUST NOT be."
           ]
         }
       ],

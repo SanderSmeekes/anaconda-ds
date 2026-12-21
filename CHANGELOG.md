@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.29.0
+
+*21 December 2026*
+
+- New component `ana-banner`, with `tone` and a slot for buttons. It is a `draft`.
+- `ana-text-field` has `multiline`, for a long answer. Enter then starts a new line.
+- New template "Cancel subscription", with the plan, a choice about emails, a question why someone leaves, and an offer.
+
 ## 0.28.0
 
 *21 December 2026*

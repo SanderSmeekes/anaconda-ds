@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0
+
+*21 December 2026*
+
+- `ana-badge`, `ana-avatar`, `ana-switch` and `ana-text-field` are in Figma.
+- The 6 card recipes are in Figma too, on the page Recipes, as filled cards to copy. Each recipe in Storybook links to the same one in Figma.
+
 ## 0.8.0
 
 *21 December 2026*

@@ -12,7 +12,7 @@ This is a sandbox for one person. It has just enough structure to learn from, an
 | A template | A whole page, built from components and patterns | A story in `src/templates` | Only uses components, and only sets the layout |
 | An experiment | You want to find something out | A story in `src/experiments` | None. It may be ugly and it may break rules |
 
-Start with an experiment if you are not sure. Recipes, patterns and templates are examples to look at and copy, so they are never components that you import, and they are not in the Figma library. If a template needs something that does not exist, add it to a component first.
+Start with an experiment if you are not sure. Recipes, patterns and templates are examples to look at and copy, so they are never components that you import. The recipes are also on the page Recipes in the Figma file, as filled cards to copy. They are not components there either. If a template needs something that does not exist, add it to a component first.
 
 ## Status
 

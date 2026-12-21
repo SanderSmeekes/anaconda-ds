@@ -8,7 +8,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - `docs/how-it-works.md`: where something belongs, and what the statuses mean.
 - `docs/tokens.md`: all tokens with their value and use. Edit the text by hand, but never the tables. They come from the token files.
 - `docs/decisions.md`: why things are the way they are. Read it before you suggest a change to the setup.
-- `src/recipes/`: one component, filled in for a need that comes back often. Recipes only live in Storybook. Never make them a component or a variant in Figma.
+- `src/recipes/`: one component, filled in for a need that comes back often. Storybook is the source. The Figma page `Recipes` has the same cards as filled instances to copy. Never make a recipe a component or a variant in Figma. If you add, rename or change a recipe, change it in both places and keep the Figma link in the description of the story correct.
 - `src/templates/`: whole pages built from the components. They only set the layout. If you need more than that, a component is missing something, so say so.
 - `src/experiments/`: tests without rules. Never import from here in a component, and never copy a value from here.
 - `src/tokens/`: CSS made from `tokens/`. Never edit it by hand.
@@ -100,6 +100,7 @@ These differences between Figma and code are on purpose. Do not report them as m
 - `label` on the button and badge is the default slot in code. The default text of the button in Figma is "Button".
 - The label of a loading button has no fill in Figma. It only keeps the width of the button.
 - The heading of `ana-card` is a text property in Figma, so it is easy to change. In code it is a slot.
+- In the Person recipe, the avatar is next to the heading in code. In Figma it is in the content, because the heading is a text property.
 - `show actions` on `ana-card` exists only in Figma. In code, the row disappears when it is empty.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials` and `photo`. In code this depends on `src`, and the initials come from `name`.
 - `label` on `ana-button-group` exists only in code, for screen readers.

@@ -13,13 +13,17 @@ export default {
       source: { language: 'html', transform: (code) => code.trim().replace(/^html`\s*?\n([\s\S]*)`$/, '$1').replace(/^ {2}/gm, '').trim() },
       description: {
         component:
-          'Ways to fill a card that you need often. Pick one, open "Show code" and copy it. A recipe is an example, not a component, so you can change anything in it.',
+          'Ways to fill a card that you need often. Pick one, open "Show code" and copy it. A recipe is an example, not a component, so you can change anything in it. In Figma, open the recipe and copy the card.',
       },
     },
   },
 };
 
-/** For settings that work right away. That is why there is no save button. */
+/**
+ * For settings that work right away. That is why there is no save button.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=10-14" target="_blank" rel="noreferrer">Open Settings in Figma</a>
+ */
 export const Settings = {
   render: () => html`
     <ana-card style="max-width: 400px">
@@ -33,7 +37,11 @@ export const Settings = {
   `,
 };
 
-/** For something that changes over time. The badge says how it is going. */
+/**
+ * For something that changes over time. The badge says how it is going.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=10-42" target="_blank" rel="noreferrer">Open Status in Figma</a>
+ */
 export const Status = {
   render: () => html`
     <ana-card style="max-width: 400px">
@@ -47,7 +55,11 @@ export const Status = {
   `,
 };
 
-/** For one person. The name is next to the avatar, so a screen reader skips the avatar. */
+/**
+ * For one person. The name is next to the avatar, so a screen reader skips the avatar.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=10-68" target="_blank" rel="noreferrer">Open Person in Figma</a>
+ */
 export const Person = {
   render: () => html`
     <ana-card style="max-width: 400px">
@@ -61,7 +73,11 @@ export const Person = {
   `,
 };
 
-/** For one short form. The button is inside the form, so Enter works too. */
+/**
+ * For one short form. The button is inside the form, so Enter works too.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=10-95" target="_blank" rel="noreferrer">Open Form in Figma</a>
+ */
 export const Form = {
   render: () => html`
     <ana-card style="max-width: 400px">
@@ -76,7 +92,11 @@ export const Form = {
   `,
 };
 
-/** For a choice. The heading is the question and the button repeats the verb, so nobody has to guess what "Yes" does. */
+/**
+ * For a choice. The heading is the question and the button repeats the verb, so nobody has to guess what "Yes" does.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=10-118" target="_blank" rel="noreferrer">Open Question in Figma</a>
+ */
 export const Question = {
   render: () => html`
     <ana-card style="max-width: 400px">
@@ -88,7 +108,11 @@ export const Question = {
   `,
 };
 
-/** For a place that has no content yet. Say what will be here and how to start. */
+/**
+ * For a place that has no content yet. Say what will be here and how to start.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=10-142" target="_blank" rel="noreferrer">Open Empty in Figma</a>
+ */
 export const Empty = {
   render: () => html`
     <ana-card style="max-width: 400px">

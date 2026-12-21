@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.34.1
+
+*21 December 2026*
+
+- "Hiss or Kiss" has 3 rounds of 5 cards. A round has two whole questions, so you can save it and make rules of it right away.
+
 ## 0.34.0
 
 *21 December 2026*

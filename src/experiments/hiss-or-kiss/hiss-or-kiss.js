@@ -1,9 +1,8 @@
 import { LitElement, html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { version } from '../../../package.json';
-import { situations, topics } from './situations.js';
+import { rounds, situations, topics } from './situations.js';
 
-const ids = Object.keys(situations);
 const names = { hiss: 'Hiss', kiss: 'Kiss', depends: 'It depends' };
 const tones = { hiss: 'critical', kiss: 'positive', depends: 'warning' };
 const questions = { hiss: 'Why is it wrong?', kiss: 'Why is it right?', depends: 'It is right if…' };
@@ -29,6 +28,7 @@ class HissOrKiss extends LitElement {
     theme: {},
     mode: {},
     answers: { state: true },
+    round: { state: true },
     asking: { state: true },
     error: { state: true },
     status: { state: true },
@@ -37,10 +37,12 @@ class HissOrKiss extends LitElement {
   constructor() {
     super();
     this.answers = load();
+    this.round = 0;
     this.asking = '';
     this.error = '';
     this.status = '';
     try {
+      this.round = Math.min(Number(localStorage.getItem(`${KEY}-round`)) || 0, rounds.length - 1);
       this.missing = localStorage.getItem(`${KEY}-missing`) ?? '';
     } catch {
       this.missing = '';
@@ -66,7 +68,16 @@ class HissOrKiss extends LitElement {
 
   get left() {
     const done = new Set(this.answers.map(({ id }) => id));
-    return ids.filter((id) => !done.has(id));
+    return rounds[this.round].filter((id) => !done.has(id));
+  }
+
+  // The answers of this round, for each question.
+  get results() {
+    const answers = this.answers.filter(({ id }) => rounds[this.round].includes(id));
+    return Object.entries(Object.groupBy(answers, ({ id }) => situations[id].topic)).map(([topic, rows]) => ({
+      title: topics[topic],
+      rows: rows.sort((a, b) => rounds[this.round].indexOf(a.id) - rounds[this.round].indexOf(b.id)),
+    }));
   }
 
   get top() {
@@ -252,16 +263,37 @@ class HissOrKiss extends LitElement {
     }
   };
 
+  // Takes back the last answer. On the first card, it goes back to the round before.
   undo = () => {
-    if (!this.leaving) this.save(this.answers.slice(0, -1));
+    if (this.leaving) return;
+    const last = this.answers.findLast(({ id }) => rounds[this.round].includes(id));
+    if (last) this.save(this.answers.filter((answer) => answer !== last));
+    else if (this.round) this.goTo(this.round - 1);
+  };
+
+  goTo(round) {
+    this.round = round;
+    this.missing = '';
+    this.status = '';
+    try {
+      localStorage.setItem(`${KEY}-round`, round);
+      localStorage.removeItem(`${KEY}-missing`);
+    } catch {
+      // Without storage it starts at the first round next time.
+    }
+  }
+
+  startAgain = () => {
+    this.save([]);
+    this.goTo(0);
   };
 
   get report() {
-    const lines = Object.entries(topics).map(([topic, title]) => {
-      const rows = this.answers.filter(({ id }) => situations[id].topic === topic);
-      return `## ${title}\n\n${rows.map(({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${answer === 'depends' ? ' It is right if' : ' Why'}: "${why}" (\`${id}\`)`).join('\n')}`;
-    });
-    return `# My answers from Hiss or Kiss
+    const lines = this.results.map(
+      ({ title, rows }) =>
+        `## ${title}\n\n${rows.map(({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${answer === 'depends' ? ' It is right if' : ' Why'}: "${why}" (\`${id}\`)`).join('\n')}`,
+    );
+    return `# Hiss or Kiss, round ${this.round + 1}
 
 Anaconda ${version}, ${innerWidth < 600 ? 'on a phone' : 'on a large screen'}. Hiss is wrong, Kiss is right.
 
@@ -286,7 +318,7 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
 
   // Opens a new issue that is already filled in. You still press Create yourself.
   saveToGitHub = () => {
-    const title = `Hiss or Kiss: ${this.answers.length} answers`;
+    const title = `Hiss or Kiss, round ${this.round + 1}: ${this.results.map(({ title: topic }) => topic.toLowerCase()).join(', ')}`;
     const address = (body) => `${ISSUE}?${new URLSearchParams({ title, labels: 'rules', body })}`;
     const full = address(this.report);
     if (full.length < LONGEST) {
@@ -354,9 +386,8 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
   renderResult() {
     return html`
       <div class="hk-result">
-        ${Object.entries(topics).map(([topic, title]) => {
-          const rows = this.answers.filter(({ id }) => situations[id].topic === topic);
-          return html`
+        ${this.results.map(
+          ({ title, rows }) => html`
             <ana-card data-theme=${this.theme} data-mode=${this.mode}>
               <h2 slot="heading">${title}</h2>
               <ul>
@@ -373,8 +404,8 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
                 )}
               </ul>
             </ana-card>
-          `;
-        })}
+          `,
+        )}
         <ana-text-area
           name="missing"
           label="What is missing?"
@@ -393,31 +424,35 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
   }
 
   render() {
-    const count = this.answers.length;
-    const done = count === ids.length;
+    const total = rounds[this.round].length;
+    const count = total - this.left.length;
+    const done = count === total;
+    const last = this.round === rounds.length - 1;
     return html`
       <main class="hk" ?data-asking=${this.asking}>
         <header>
           <img src="./snake-small.png" alt="" width="56" height="56" />
           <div>
-            <h1 class="ana-text-xl-semibold">${done ? 'Done. Now make rules of it' : 'Hiss or Kiss'}</h1>
+            <h1 class="ana-text-xl-semibold">${done ? `Round ${this.round + 1} is done` : 'Hiss or Kiss'}</h1>
             <p class="ana-text-sm-regular hk-muted">
-              ${done ? 'Save your answers, or copy them and paste them in Claude.' : 'Is this right for Anaconda? Swipe left for no, right for yes, up if it depends.'}
+              ${done ? `Save your answers first${last ? '. This was the last round' : ', and then go to the next round'}.` : 'Is this right for Anaconda? Swipe left for no, right for yes, up if it depends.'}
             </p>
           </div>
         </header>
         ${done ? this.renderResult() : this.renderCards()}
         <footer>
           <p class="ana-text-sm-regular hk-muted" role="status">
-            ${done ? this.status || `${count} answers` : html`${count + 1} of ${ids.length}<span class="hk-hidden">. ${situations[this.left[0]].text}</span>`}
+            ${done ? this.status || `${count} answers` : html`Round ${this.round + 1} of ${rounds.length}, card ${count + 1} of ${total}<span class="hk-hidden">. ${situations[this.left[0]].text}</span>`}
           </p>
           <div>
-            ${done ? html`<ana-button variant="ghost" size="sm" @click=${() => this.save([])}>Start again</ana-button>` : nothing}
-            <ana-button variant="ghost" size="sm" ?disabled=${!count} @click=${this.undo}>Undo</ana-button>
+            <ana-button variant="ghost" size="sm" ?disabled=${!count && !this.round} @click=${this.undo}>Undo</ana-button>
             ${done
               ? html`
                   <ana-button variant="secondary" size="sm" @click=${this.copy}>Copy</ana-button>
                   <ana-button size="sm" icon="external" @click=${this.saveToGitHub}>Save to GitHub</ana-button>
+                  ${last
+                    ? html`<ana-button variant="secondary" size="sm" @click=${this.startAgain}>Start again</ana-button>`
+                    : html`<ana-button variant="secondary" size="sm" @click=${() => this.goTo(this.round + 1)}>Next round</ana-button>`}
                 `
               : nothing}
           </div>

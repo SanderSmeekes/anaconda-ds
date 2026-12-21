@@ -2,6 +2,7 @@ import { html } from 'lit';
 
 // Every topic is a gap: something the system has no rule for yet.
 // It has two or three versions of the same question. Where the answers differ, that is the rule.
+// A round has five cards from two whole topics, so every round can become rules.
 // `text` says what a picture cannot show. It never says what is right.
 
 const card = (heading, content, actions) => html`
@@ -22,6 +23,12 @@ export const topics = {
   primary: 'More than one primary button',
   banner: 'More than one message',
 };
+
+export const rounds = [
+  ['delete-small-now', 'disabled-until-filled', 'delete-small-modal', 'disabled-never', 'delete-large-now'],
+  ['error-banner-only', 'primary-each-card', 'error-field-only', 'primary-one', 'error-both'],
+  ['form-modal-two', 'banner-two', 'form-modal-five', 'banner-in-card', 'form-drawer-five'],
+];
 
 export const situations = {
   'delete-small-now': {

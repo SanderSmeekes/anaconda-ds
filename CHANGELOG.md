@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0
+
+*21 December 2026*
+
+- The type scale now has six sizes: 12, 14, 16, 18, 20 and 22. There is a page for it in Foundations.
+- Changed: the size of 20 is now called `xl`. `lg` is 18. If you used `lg`, change it to `xl` to keep the same look.
+- Figma has a text style for every size, in regular and semibold.
+
 ## 0.9.1
 
 *21 December 2026*

@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 13. The type scale has six sizes
+
+*21 December 2026*
+
+The sizes are 12, 14, 16, 18, 20 and 22. They come from a scale of 1.125, with 14 as the start. 11 is left out, because it is hard to read and almost the same as 12. Text that people read is 16, because that is what browsers use too. The line heights are 16, 20, 24, 26, 28 and 30, because 120% is too tight for more than one line.
+
+The sizes are named in order, from `xs` to `2xl`. So 20, the size of a card heading, was `lg` and is now `xl`.
+
 ## 12. Text has a contrast of 7:1
 
 *21 December 2026*

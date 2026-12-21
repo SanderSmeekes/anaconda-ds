@@ -49,15 +49,6 @@ export const Radius = {
     table(list(structure.radius, ['radius']), ({ css }) => html`<span class="corner" style="border-radius: var(${css})"></span>`),
 };
 
-export const Type = {
-  render: () =>
-    table(
-      list(structure.font.size, ['font', 'size']),
-      ({ css }) =>
-        html`<span style="font-size: var(${css}); line-height: var(${css.replace('size', 'line-height')})">Anaconda</span>`,
-    ),
-};
-
 /** Click a row to see how long it takes. */
 export const Motion = {
   render: () =>

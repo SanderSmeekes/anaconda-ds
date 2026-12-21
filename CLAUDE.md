@@ -76,6 +76,7 @@ Work in this order: variables, then components, then the Overview page, then the
 - Set the code syntax for Web to the CSS name, like `var(--ana-color-action-primary-default)`.
 - Hide the Primitives and Theme collections from publishing. People still switch the theme with the modes of the Theme collection, so check that this works before you go on.
 - Motion tokens go in Figma too. A duration or a delay is a variable of the type timing, in seconds, so `120ms` becomes `0.12`. An easing is a variable of the type easing. A scale or a blur is a number.
+- Every size has two text styles, like `text/md/regular` and `text/md/semibold`. The font, weight, size and line height of a style are all variables. If you add a size, add both styles.
 - The fonts are Geist, Source Serif 4 and Nunito. Figma does not know the names that end in "Variable".
 
 ### Components

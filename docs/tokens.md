@@ -191,7 +191,7 @@ These follow the theme, except `full`. The values here are from Anaconda.
 
 ## Font
 
-The font comes from the theme. Anaconda uses [Geist](https://vercel.com/font), Fern uses [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) and Bubble uses [Nunito](https://fonts.google.com/specimen/Nunito). Always use a size together with the line height of the same name.
+The font comes from the theme. Anaconda uses [Geist](https://vercel.com/font), Fern uses [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) and Bubble uses [Nunito](https://fonts.google.com/specimen/Nunito). Always use a size together with the line height of the same name. You see all sizes on the page Type scale.
 
 <!-- table: font -->
 
@@ -200,12 +200,18 @@ The font comes from the theme. Anaconda uses [Geist](https://vercel.com/font), F
 | `--ana-font-family-body` | Geist Variable, Geist, system-ui, sans-serif | The font of everything. |
 | `--ana-font-weight-regular` | 400 |  |
 | `--ana-font-weight-semibold` | 600 |  |
-| `--ana-font-size-sm` | 14px |  |
-| `--ana-font-size-md` | 16px |  |
-| `--ana-font-size-lg` | 20px |  |
+| `--ana-font-size-xs` | 12px | A small note, like a date. Never for something people must read. |
+| `--ana-font-size-sm` | 14px | Labels, help text and badges. |
+| `--ana-font-size-md` | 16px | Text that people read, and the text in buttons and fields. |
+| `--ana-font-size-lg` | 18px | An introduction, or a small heading. |
+| `--ana-font-size-xl` | 20px | The heading of a card. |
+| `--ana-font-size-2xl` | 22px | The title of a page. |
+| `--ana-font-line-height-xs` | 16px |  |
 | `--ana-font-line-height-sm` | 20px |  |
 | `--ana-font-line-height-md` | 24px |  |
-| `--ana-font-line-height-lg` | 28px |  |
+| `--ana-font-line-height-lg` | 26px |  |
+| `--ana-font-line-height-xl` | 28px |  |
+| `--ana-font-line-height-2xl` | 30px |  |
 
 <!-- end -->
 

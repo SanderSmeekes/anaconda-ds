@@ -1,0 +1,31 @@
+.type-scale {
+  display: grid;
+  gap: var(--ana-space-8);
+  margin: 0;
+  color: var(--ana-color-text-default);
+  font: var(--ana-font-weight-regular) var(--ana-font-size-sm) / var(--ana-font-line-height-sm) var(--ana-font-family-body);
+}
+.type-scale > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ana-space-2) var(--ana-space-6);
+}
+.type-scale dt {
+  display: grid;
+  flex: 0 0 96px;
+  align-content: start;
+}
+.type-scale strong {
+  font-weight: var(--ana-font-weight-semibold);
+}
+.type-scale dd {
+  flex: 1 1 240px;
+  margin: 0;
+}
+.type-scale p {
+  margin: 0 0 var(--ana-space-1);
+  text-wrap: pretty;
+}
+.type-scale span {
+  color: var(--ana-color-text-muted);
+}

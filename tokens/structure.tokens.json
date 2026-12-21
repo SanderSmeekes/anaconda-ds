@@ -62,18 +62,36 @@
     },
     "size": {
       "$type": "dimension",
+      "xs": {
+        "$value": { "value": 12, "unit": "px" },
+        "$description": "A small note, like a date. Never for something people must read."
+      },
       "sm": {
-        "$value": { "value": 14, "unit": "px" }
+        "$value": { "value": 14, "unit": "px" },
+        "$description": "Labels, help text and badges."
       },
       "md": {
-        "$value": { "value": 16, "unit": "px" }
+        "$value": { "value": 16, "unit": "px" },
+        "$description": "Text that people read, and the text in buttons and fields."
       },
       "lg": {
-        "$value": { "value": 20, "unit": "px" }
+        "$value": { "value": 18, "unit": "px" },
+        "$description": "An introduction, or a small heading."
+      },
+      "xl": {
+        "$value": { "value": 20, "unit": "px" },
+        "$description": "The heading of a card."
+      },
+      "2xl": {
+        "$value": { "value": 22, "unit": "px" },
+        "$description": "The title of a page."
       }
     },
     "line-height": {
       "$type": "dimension",
+      "xs": {
+        "$value": { "value": 16, "unit": "px" }
+      },
       "sm": {
         "$value": { "value": 20, "unit": "px" }
       },
@@ -81,7 +99,13 @@
         "$value": { "value": 24, "unit": "px" }
       },
       "lg": {
+        "$value": { "value": 26, "unit": "px" }
+      },
+      "xl": {
         "$value": { "value": 28, "unit": "px" }
+      },
+      "2xl": {
+        "$value": { "value": 30, "unit": "px" }
       }
     }
   },

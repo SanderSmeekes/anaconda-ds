@@ -27,7 +27,7 @@ export class AnaCard extends LitElement {
     ::slotted([slot='heading']) {
       margin: 0;
       text-wrap: balance;
-      font: var(--ana-font-weight-semibold) var(--ana-font-size-lg) / var(--ana-font-line-height-lg)
+      font: var(--ana-font-weight-semibold) var(--ana-font-size-xl) / var(--ana-font-line-height-xl)
         var(--ana-font-family-body);
     }
     ::slotted(p) {

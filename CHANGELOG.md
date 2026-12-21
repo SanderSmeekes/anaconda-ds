@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0
+
+*21 December 2026*
+
+- Added a second version of the Commonroom experiment, without cards. Each page has one loud part, and the rest is quiet.
+
 ## 0.14.0
 
 *21 December 2026*

@@ -2,6 +2,10 @@
 
 A small web components library to practise with design systems, AI and Figma. It has 5 components, a light and a dark theme, and one set of tokens.
 
+This is a practice project, so things will change and break.
+
+**[Open the Storybook](https://sandersmeekes.github.io/pebble-ds/)**. It updates after every push to `main`.
+
 ## Start
 
 You need [Node](https://nodejs.org) 22.12 or newer.

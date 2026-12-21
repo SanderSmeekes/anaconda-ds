@@ -9,7 +9,6 @@ export default {
   tags: ['autodocs'],
   parameters: {
     backgrounds: { disable: true },
-    options: { storySort: { order: ['Overview', 'Components'] } },
   },
   globalTypes: {
     theme: {

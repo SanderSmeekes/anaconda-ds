@@ -1,12 +1,13 @@
 import { html } from 'lit';
-import './pb-switch.js';
+import './ana-switch.js';
 
 export default {
   title: 'Components/Switch',
-  component: 'pb-switch',
+  component: 'ana-switch',
+  tags: ['draft'],
   args: { label: 'Email updates', checked: false, disabled: false },
   render: ({ label, checked, disabled }) =>
-    html`<pb-switch label=${label} ?checked=${checked} ?disabled=${disabled}></pb-switch>`,
+    html`<ana-switch label=${label} ?checked=${checked} ?disabled=${disabled}></ana-switch>`,
 };
 
 export const Off = {};

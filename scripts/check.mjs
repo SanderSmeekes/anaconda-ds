@@ -1,20 +1,23 @@
 // Small guard rails, useful for you and for an AI agent working in this repo.
+// 0. The token files follow the Design Tokens format.
 // 1. Light and dark have the same colour tokens.
 // 2. Components only use tokens that exist, and never the palette or a raw colour.
 // 3. Motion uses the motion tokens, all of them are used, and nothing is slower than 300ms.
 // 4. Text and control colours have enough contrast in both themes.
+// 5. Every component has a status.
 import { globSync, readFileSync } from 'node:fs';
+import { checkTokenFormat } from './token-format.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
 const parse = (css) =>
-  Object.fromEntries([...css.matchAll(/(--pb-[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+  Object.fromEntries([...css.matchAll(/(--ana-[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 
-const core = parse(read('src/tokens/core.css'));
+const core = { ...parse(read('src/tokens/primitives.css')), ...parse(read('src/tokens/structure.css')) };
 const themes = {
   light: parse(read('src/tokens/color.light.css')),
   dark: parse(read('src/tokens/color.dark.css')),
 };
-const errors = [];
+const errors = checkTokenFormat();
 
 for (const [a, b] of [['light', 'dark'], ['dark', 'light']]) {
   for (const name of Object.keys(themes[a])) {
@@ -23,29 +26,33 @@ for (const [a, b] of [['light', 'dark'], ['dark', 'light']]) {
 }
 
 const known = { ...core, ...themes.light };
-for (const file of globSync('src/components/**/pb-*.js')) {
+for (const file of globSync('src/components/**/ana-*.js')) {
   const code = read(file);
-  for (const [, name] of code.matchAll(/var\((--pb-[\w-]+)/g)) {
+  for (const [, name] of code.matchAll(/var\((--ana-[\w-]+)/g)) {
     if (!(name in known)) errors.push(`${file}: ${name} does not exist`);
-    if (name.startsWith('--pb-palette')) errors.push(`${file}: use a --pb-color token, not ${name}`);
+    if (name.startsWith('--ana-palette')) errors.push(`${file}: use a --ana-color token, not ${name}`);
   }
   for (const [raw] of code.matchAll(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\(/gi)) {
     errors.push(`${file}: raw colour ${raw}, use a token`);
   }
 }
 
-for (const file of globSync('src/components/**/pb-*.js')) {
+for (const file of globSync('src/components/**/ana-*.js')) {
   const code = read(file);
   for (const [raw] of code.matchAll(/\b\d*\.?\d+m?s\b|cubic-bezier\([^)]*\)|\bease(?:-in)?(?:-out)?\b|\b(?:scale|blur)\([\d.]+(?:px)?\)|transition(?:-property)?:\s*all\b/g)) {
-    errors.push(`${file}: ${raw} in motion, use a --pb-motion token on one property`);
+    errors.push(`${file}: ${raw} in motion, use a --ana-motion token on one property`);
   }
 }
 
-const allCode = globSync('src/components/**/pb-*.js').map(read).join();
+const allCode = globSync('src/components/**/ana-*.js').map(read).join();
 for (const [name, value] of Object.entries(core)) {
-  if (!name.startsWith('--pb-motion')) continue;
+  if (!name.startsWith('--ana-motion')) continue;
   if (!allCode.includes(name)) errors.push(`${name} is not used by any component`);
-  if (/duration-(?!spin)/.test(name) && parseFloat(value) > 0.3) errors.push(`${name} is ${value}, keep it under 300ms`);
+  if (/duration-(?!spin)/.test(name) && parseFloat(value) > 300) errors.push(`${name} is ${value}, keep it under 300ms`);
+}
+
+for (const file of globSync('src/components/**/*.stories.js')) {
+  if (!/tags: \['(draft|stable)'\]/.test(read(file))) errors.push(`${file}: add tags: ['draft'] or tags: ['stable']`);
 }
 
 const luminance = (hex) => {
@@ -75,7 +82,7 @@ const pairs = [
 ];
 for (const [theme, colors] of Object.entries(themes)) {
   const resolve = (name) => {
-    const value = colors[`--pb-color-${name}`];
+    const value = colors[`--ana-color-${name}`];
     const ref = value?.match(/var\((--[\w-]+)\)/);
     return ref ? core[ref[1]] : value;
   };

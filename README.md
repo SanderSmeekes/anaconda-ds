@@ -22,7 +22,7 @@ Storybook opens at http://localhost:6006. Switch between light and dark in the t
 | Command | What it does |
 | --- | --- |
 | `npm run storybook` | Builds the tokens and opens Storybook. Run it again after changing a token. |
-| `npm run check` | Looks for missing tokens, raw colours, loose motion values and low contrast. |
+| `npm run check` | Tests the token files, and looks for missing tokens, raw colours, loose motion values and low contrast. |
 | `npm run build-storybook` | Makes a version of Storybook you can put online. |
 
 ## Use it on a page
@@ -33,20 +33,27 @@ import 'anaconda-ds/styles.css';
 ```
 
 ```html
-<pb-button variant="secondary">Save changes</pb-button>
+<ana-button variant="secondary">Save changes</ana-button>
 ```
 
 Add `data-theme="dark"` to any element to make that part dark.
 
+## What is where
+
+- [How it works](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/how-it-works.md): where something belongs and how to add it.
+- [Decisions](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/decisions.md): what was chosen and why.
+- [Changelog](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CHANGELOG.md): what changed in each version.
+- [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md): the rules for AI tools.
+
 ## Things to try
 
-1. **Change a token.** Change `palette.blue.600` in `tokens/core.json`, then run `npm run check`.
-2. **Add a component with AI.** Ask for a `pb-checkbox`. See if it follows the rules in `CLAUDE.md`.
+1. **Change a token.** Change `radius.md` in `tokens/structure.tokens.json`, then run `npm run storybook`.
+2. **Add a component with AI.** Ask for a `ana-checkbox`. See if it follows the rules in `CLAUDE.md`.
 3. **Take it to Figma.** Start with only the variables:
    > Read CLAUDE.md. Create the Figma variables from the tokens folder in my open file. Stop when the variables are done so I can check them.
 4. **Then one component:**
-   > Build pb-button in Figma from the code, using the variables. Follow the component table in CLAUDE.md.
-5. **Find the differences.** Change a radius in Figma by hand, then ask the AI to compare `pb-button` in Figma and code.
+   > Build ana-button in Figma from the code, using the variables. Follow the component table in CLAUDE.md.
+5. **Find the differences.** Change a radius in Figma by hand, then ask the AI to compare `ana-button` in Figma and code.
 
 `CLAUDE.md` holds the instructions for AI tools. If the AI makes the same mistake twice, add a rule there.
 

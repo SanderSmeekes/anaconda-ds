@@ -1,22 +1,31 @@
-// Turns the JSON in /tokens into CSS variables in /src/tokens.
+// Turns the token files in /tokens into CSS variables in /src/tokens.
 import StyleDictionary from 'style-dictionary';
 
 const builds = [
-  { file: 'core.css', selector: ':root', from: 'tokens/core.json' },
-  { file: 'color.light.css', selector: ':root, [data-theme="light"]', from: 'tokens/color.light.json' },
-  { file: 'color.dark.css', selector: '[data-theme="dark"]', from: 'tokens/color.dark.json' },
+  { file: 'primitives.css', selector: ':root', from: 'tokens/primitives.tokens.json' },
+  { file: 'structure.css', selector: ':root', from: 'tokens/structure.tokens.json' },
+  { file: 'color.light.css', selector: ':root, [data-theme="light"]', from: 'tokens/color.light.tokens.json' },
+  { file: 'color.dark.css', selector: '[data-theme="dark"]', from: 'tokens/color.dark.tokens.json' },
 ];
+
+// The token format stores these as objects. CSS needs text.
+StyleDictionary.registerTransform({
+  name: 'ana/value',
+  type: 'value',
+  filter: (token) => typeof token.$value === 'object' && ['color', 'duration', 'dimension'].includes(token.$type),
+  transform: ({ $value }) => $value.hex ?? `${$value.value}${$value.unit}`,
+});
 
 for (const { file, selector, from } of builds) {
   const sd = new StyleDictionary({
-    // Colour files point to the palette, so core is always loaded with them.
-    include: from === 'tokens/core.json' ? [] : ['tokens/core.json'],
+    // Colours point to the palette, so primitives are always loaded too.
+    include: from.includes('primitives') ? [] : ['tokens/primitives.tokens.json'],
     source: [from],
     log: { verbosity: 'silent', warnings: 'disabled' },
     platforms: {
       css: {
-        transformGroup: 'css',
-        prefix: 'pb',
+        transforms: ['name/kebab', 'ana/value', 'fontFamily/css', 'cubicBezier/css'],
+        prefix: 'ana',
         buildPath: 'src/tokens/',
         files: [
           {

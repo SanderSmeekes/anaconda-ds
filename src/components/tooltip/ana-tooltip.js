@@ -9,10 +9,10 @@ const GAP = 8;
  * Shows a short hint about a control on hover and on keyboard focus.
  * Never put something in it that people need, because it does not open on touch.
  *
- * @element pb-tooltip
- * @slot - The control that the hint is about, like a pb-button.
+ * @element ana-tooltip
+ * @slot - The control that the hint is about, like a ana-button.
  */
-export class PbTooltip extends LitElement {
+export class AnaTooltip extends LitElement {
   static properties = {
     text: {},
     placement: { reflect: true },
@@ -27,15 +27,15 @@ export class PbTooltip extends LitElement {
       inset: auto;
       box-sizing: border-box;
       width: max-content;
-      max-width: min(240px, calc(100vw - var(--pb-space-4)));
+      max-width: min(240px, calc(100vw - var(--ana-space-4)));
       margin: 0;
-      padding: var(--pb-space-1) var(--pb-space-2);
+      padding: var(--ana-space-1) var(--ana-space-2);
       border: 0;
-      border-radius: var(--pb-radius-sm);
-      background: var(--pb-color-surface-inverse);
-      color: var(--pb-color-text-inverse);
-      font: var(--pb-font-weight-regular) var(--pb-font-size-sm) / var(--pb-font-line-height-sm)
-        var(--pb-font-family-body);
+      border-radius: var(--ana-radius-sm);
+      background: var(--ana-color-surface-inverse);
+      color: var(--ana-color-text-inverse);
+      font: var(--ana-font-weight-regular) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
+        var(--ana-font-family-body);
       text-wrap: balance;
     }
 
@@ -43,21 +43,21 @@ export class PbTooltip extends LitElement {
     @media (prefers-reduced-motion: no-preference) {
       .tip {
         opacity: 0;
-        transform: scale(var(--pb-motion-scale-enter));
+        transform: scale(var(--ana-motion-scale-enter));
         transition-property: opacity, transform, display, overlay;
-        transition-duration: var(--pb-motion-duration-exit);
-        transition-timing-function: var(--pb-motion-easing-out);
+        transition-duration: var(--ana-motion-duration-exit);
+        transition-timing-function: var(--ana-motion-easing-out);
         transition-behavior: allow-discrete;
       }
       .tip:popover-open {
         opacity: 1;
         transform: none;
-        transition-duration: var(--pb-motion-duration-enter);
+        transition-duration: var(--ana-motion-duration-enter);
       }
       @starting-style {
         .tip:popover-open {
           opacity: 0;
-          transform: scale(var(--pb-motion-scale-enter));
+          transform: scale(var(--ana-motion-scale-enter));
         }
       }
       .tip[data-instant] {
@@ -104,14 +104,14 @@ export class PbTooltip extends LitElement {
     if (event.pointerType === 'touch') return;
     clearTimeout(this.timer);
     if (current) this.open();
-    else this.timer = setTimeout(() => this.open(), this.wait('--pb-motion-delay-open'));
+    else this.timer = setTimeout(() => this.open(), this.wait('--ana-motion-delay-open'));
   }
 
   /** @private */
   handleLeave() {
     // Leaves time to move the pointer onto the hint itself, or to the next control.
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.close(), this.wait('--pb-motion-delay-close'));
+    this.timer = setTimeout(() => this.close(), this.wait('--ana-motion-delay-close'));
   }
 
   /** @private */
@@ -172,7 +172,7 @@ export class PbTooltip extends LitElement {
     // Screen readers cannot follow an id into a shadow root, so pass the text itself.
     const [control] = this.renderRoot.querySelector('slot').assignedElements();
     if (!control) return;
-    if (control.localName === 'pb-button') control.description = this.text;
+    if (control.localName === 'ana-button') control.description = this.text;
     else control.ariaDescription = this.text;
   }
 
@@ -188,4 +188,4 @@ export class PbTooltip extends LitElement {
   }
 }
 
-customElements.define('pb-tooltip', PbTooltip);
+customElements.define('ana-tooltip', AnaTooltip);

@@ -3,10 +3,10 @@ import { LitElement, css, html } from 'lit';
 /**
  * Turns one setting on or off. The change works right away, without a save button.
  *
- * @element pb-switch
+ * @element ana-switch
  * @fires change - When the switch is turned on or off. Read `checked`.
  */
-export class PbSwitch extends LitElement {
+export class AnaSwitch extends LitElement {
   /** @ignore */
   static formAssociated = true;
 
@@ -27,21 +27,21 @@ export class PbSwitch extends LitElement {
     button {
       display: inline-flex;
       align-items: center;
-      gap: var(--pb-space-3);
-      min-height: var(--pb-size-control-md);
+      gap: var(--ana-space-3);
+      min-height: var(--ana-size-control-md);
       padding: 0;
       border: 0;
-      border-radius: var(--pb-radius-sm);
+      border-radius: var(--ana-radius-sm);
       background: transparent;
-      color: var(--pb-color-text-default);
-      font: var(--pb-font-weight-regular) var(--pb-font-size-md) / var(--pb-font-line-height-md)
-        var(--pb-font-family-body);
+      color: var(--ana-color-text-default);
+      font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)
+        var(--ana-font-family-body);
       text-align: start;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
     button:focus-visible {
-      outline: var(--pb-border-width-focus) solid var(--pb-color-border-focus);
+      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
       outline-offset: 2px;
     }
     .track {
@@ -50,39 +50,39 @@ export class PbSwitch extends LitElement {
       width: 44px;
       height: 24px;
       padding: 3px;
-      border: var(--pb-border-width-default) solid var(--pb-color-border-strong);
-      border-radius: var(--pb-radius-full);
-      background: var(--pb-color-surface-default);
+      border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
+      border-radius: var(--ana-radius-full);
+      background: var(--ana-color-surface-default);
     }
     .thumb {
       display: block;
       width: 16px;
       height: 16px;
-      border-radius: var(--pb-radius-full);
-      background: var(--pb-color-border-strong);
+      border-radius: var(--ana-radius-full);
+      background: var(--ana-color-border-strong);
     }
     :host([checked]) .track {
-      border-color: var(--pb-color-action-primary-default);
-      background: var(--pb-color-action-primary-default);
+      border-color: var(--ana-color-action-primary-default);
+      background: var(--ana-color-action-primary-default);
     }
     :host([checked]) .thumb {
-      background: var(--pb-color-action-primary-text);
+      background: var(--ana-color-action-primary-text);
       transform: translateX(20px);
     }
     :host([disabled]) button {
-      color: var(--pb-color-action-disabled-text);
+      color: var(--ana-color-action-disabled-text);
       cursor: not-allowed;
     }
     :host([disabled]) .track {
-      border-color: var(--pb-color-border-default);
-      background: var(--pb-color-action-disabled-default);
+      border-color: var(--ana-color-border-default);
+      background: var(--ana-color-action-disabled-default);
     }
     :host([disabled]) .thumb {
-      background: var(--pb-color-action-disabled-text);
+      background: var(--ana-color-action-disabled-text);
     }
     @media (prefers-reduced-motion: no-preference) {
       .thumb {
-        transition: transform var(--pb-motion-duration-move) var(--pb-motion-easing-out);
+        transition: transform var(--ana-motion-duration-move) var(--ana-motion-easing-out);
       }
     }
   `;
@@ -137,4 +137,4 @@ export class PbSwitch extends LitElement {
   }
 }
 
-customElements.define('pb-switch', PbSwitch);
+customElements.define('ana-switch', AnaSwitch);

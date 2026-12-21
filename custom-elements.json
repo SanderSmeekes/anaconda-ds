@@ -4,12 +4,12 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "src/components/badge/pb-badge.js",
+      "path": "src/components/badge/ana-badge.js",
       "declarations": [
         {
           "kind": "class",
           "description": "Shows a short status. It is not interactive.",
-          "name": "PbBadge",
+          "name": "AnaBadge",
           "slots": [
             {
               "description": "The status, in one or two words.",
@@ -45,37 +45,37 @@
             "name": "LitElement",
             "package": "lit"
           },
-          "tagName": "pb-badge",
+          "tagName": "ana-badge",
           "customElement": true
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "PbBadge",
+          "name": "AnaBadge",
           "declaration": {
-            "name": "PbBadge",
-            "module": "src/components/badge/pb-badge.js"
+            "name": "AnaBadge",
+            "module": "src/components/badge/ana-badge.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "pb-badge",
+          "name": "ana-badge",
           "declaration": {
-            "name": "PbBadge",
-            "module": "src/components/badge/pb-badge.js"
+            "name": "AnaBadge",
+            "module": "src/components/badge/ana-badge.js"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/button/pb-button.js",
+      "path": "src/components/button/ana-button.js",
       "declarations": [
         {
           "kind": "class",
           "description": "Starts an action. Use one primary button per section.",
-          "name": "PbButton",
+          "name": "AnaButton",
           "slots": [
             {
               "description": "The label. Start with a verb, like \"Save changes\".",
@@ -148,7 +148,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Extra text for screen readers. pb-tooltip fills this in.",
+              "description": "Extra text for screen readers. ana-tooltip fills this in.",
               "default": "''",
               "attribute": "description"
             },
@@ -206,7 +206,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Extra text for screen readers. pb-tooltip fills this in.",
+              "description": "Extra text for screen readers. ana-tooltip fills this in.",
               "default": "''",
               "fieldName": "description"
             },
@@ -224,37 +224,37 @@
             "name": "LitElement",
             "package": "lit"
           },
-          "tagName": "pb-button",
+          "tagName": "ana-button",
           "customElement": true
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "PbButton",
+          "name": "AnaButton",
           "declaration": {
-            "name": "PbButton",
-            "module": "src/components/button/pb-button.js"
+            "name": "AnaButton",
+            "module": "src/components/button/ana-button.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "pb-button",
+          "name": "ana-button",
           "declaration": {
-            "name": "PbButton",
-            "module": "src/components/button/pb-button.js"
+            "name": "AnaButton",
+            "module": "src/components/button/ana-button.js"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/card/pb-card.js",
+      "path": "src/components/card/ana-card.js",
       "declarations": [
         {
           "kind": "class",
           "description": "Groups content about one subject.",
-          "name": "PbCard",
+          "name": "AnaCard",
           "slots": [
             {
               "description": "The content of the card.",
@@ -285,37 +285,37 @@
             "name": "LitElement",
             "package": "lit"
           },
-          "tagName": "pb-card",
+          "tagName": "ana-card",
           "customElement": true
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "PbCard",
+          "name": "AnaCard",
           "declaration": {
-            "name": "PbCard",
-            "module": "src/components/card/pb-card.js"
+            "name": "AnaCard",
+            "module": "src/components/card/ana-card.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "pb-card",
+          "name": "ana-card",
           "declaration": {
-            "name": "PbCard",
-            "module": "src/components/card/pb-card.js"
+            "name": "AnaCard",
+            "module": "src/components/card/ana-card.js"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/switch/pb-switch.js",
+      "path": "src/components/switch/ana-switch.js",
       "declarations": [
         {
           "kind": "class",
           "description": "Turns one setting on or off. The change works right away, without a save button.",
-          "name": "PbSwitch",
+          "name": "AnaSwitch",
           "members": [
             {
               "kind": "method",
@@ -426,37 +426,37 @@
             "name": "LitElement",
             "package": "lit"
           },
-          "tagName": "pb-switch",
+          "tagName": "ana-switch",
           "customElement": true
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "PbSwitch",
+          "name": "AnaSwitch",
           "declaration": {
-            "name": "PbSwitch",
-            "module": "src/components/switch/pb-switch.js"
+            "name": "AnaSwitch",
+            "module": "src/components/switch/ana-switch.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "pb-switch",
+          "name": "ana-switch",
           "declaration": {
-            "name": "PbSwitch",
-            "module": "src/components/switch/pb-switch.js"
+            "name": "AnaSwitch",
+            "module": "src/components/switch/ana-switch.js"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/text-field/pb-text-field.js",
+      "path": "src/components/text-field/ana-text-field.js",
       "declarations": [
         {
           "kind": "class",
           "description": "Lets someone type one line of text.",
-          "name": "PbTextField",
+          "name": "AnaTextField",
           "members": [
             {
               "kind": "method",
@@ -651,40 +651,40 @@
             "name": "LitElement",
             "package": "lit"
           },
-          "tagName": "pb-text-field",
+          "tagName": "ana-text-field",
           "customElement": true
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "PbTextField",
+          "name": "AnaTextField",
           "declaration": {
-            "name": "PbTextField",
-            "module": "src/components/text-field/pb-text-field.js"
+            "name": "AnaTextField",
+            "module": "src/components/text-field/ana-text-field.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "pb-text-field",
+          "name": "ana-text-field",
           "declaration": {
-            "name": "PbTextField",
-            "module": "src/components/text-field/pb-text-field.js"
+            "name": "AnaTextField",
+            "module": "src/components/text-field/ana-text-field.js"
           }
         }
       ]
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/tooltip/pb-tooltip.js",
+      "path": "src/components/tooltip/ana-tooltip.js",
       "declarations": [
         {
           "kind": "class",
           "description": "Shows a short hint about a control on hover and on keyboard focus.\nNever put something in it that people need, because it does not open on touch.",
-          "name": "PbTooltip",
+          "name": "AnaTooltip",
           "slots": [
             {
-              "description": "The control that the hint is about, like a pb-button.",
+              "description": "The control that the hint is about, like a ana-button.",
               "name": ""
             }
           ],
@@ -804,25 +804,25 @@
             "name": "LitElement",
             "package": "lit"
           },
-          "tagName": "pb-tooltip",
+          "tagName": "ana-tooltip",
           "customElement": true
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "PbTooltip",
+          "name": "AnaTooltip",
           "declaration": {
-            "name": "PbTooltip",
-            "module": "src/components/tooltip/pb-tooltip.js"
+            "name": "AnaTooltip",
+            "module": "src/components/tooltip/ana-tooltip.js"
           }
         },
         {
           "kind": "custom-element-definition",
-          "name": "pb-tooltip",
+          "name": "ana-tooltip",
           "declaration": {
-            "name": "PbTooltip",
-            "module": "src/components/tooltip/pb-tooltip.js"
+            "name": "AnaTooltip",
+            "module": "src/components/tooltip/ana-tooltip.js"
           }
         }
       ]

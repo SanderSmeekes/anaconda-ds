@@ -1,0 +1,76 @@
+import { html, nothing } from 'lit';
+import color from '../../tokens/color.light.tokens.json';
+import structure from '../../tokens/structure.tokens.json';
+import './tokens.css';
+
+export default {
+  title: 'Foundations/Tokens',
+  tags: ['!autodocs'],
+};
+
+// Reads the token files, so this page is never out of date.
+const list = (node, path = []) =>
+  '$value' in node
+    ? [{ name: path.join('.'), css: `--ana-${path.join('-')}`, ...node }]
+    : Object.entries(node).flatMap(([key, child]) => (key.startsWith('$') ? [] : list(child, [...path, key])));
+
+const text = ({ $value: v }) => (v.unit ? `${v.value}${v.unit}` : [v].flat().join(', '));
+
+const table = (tokens, sample) => html`
+  <ul class="tokens">
+    ${tokens.map(
+      (token) => html`
+        <li>
+          <div class="sample">${sample(token)}</div>
+          <div>
+            <code>${token.name}</code>
+            <p>${text(token)}${token.$description ? html`<br />${token.$description}` : nothing}</p>
+          </div>
+        </li>
+      `,
+    )}
+  </ul>
+`;
+
+const swatch = (theme, css) =>
+  html`<span class="swatch" data-theme=${theme}><span style="background: var(${css})"></span></span>`;
+
+/** Each colour in light and in dark. */
+export const Color = {
+  render: () => table(list(color), ({ css }) => [swatch('light', css), swatch('dark', css)]),
+};
+
+export const Space = {
+  render: () => table(list(structure.space, ['space']), ({ css }) => html`<span class="bar" style="width: var(${css})"></span>`),
+};
+
+export const Radius = {
+  render: () =>
+    table(list(structure.radius, ['radius']), ({ css }) => html`<span class="corner" style="border-radius: var(${css})"></span>`),
+};
+
+export const Type = {
+  render: () =>
+    table(
+      list(structure.font.size, ['font', 'size']),
+      ({ css }) =>
+        html`<span style="font-size: var(${css}); line-height: var(${css.replace('size', 'line-height')})">Anaconda</span>`,
+    ),
+};
+
+/** Click a row to see how long it takes. */
+export const Motion = {
+  render: () =>
+    table(list(structure.motion, ['motion']), ({ name, css }) =>
+      name.includes('duration')
+        ? html`<button
+            class="track"
+            aria-label="Play ${name}"
+            style="--duration: var(${css})"
+            @click=${({ currentTarget }) => currentTarget.toggleAttribute('data-moved')}
+          >
+            <span></span>
+          </button>`
+        : nothing,
+    ),
+};

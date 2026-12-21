@@ -1,15 +1,16 @@
 import { html } from 'lit';
-import './pb-badge.js';
+import './ana-badge.js';
 
 export default {
   title: 'Components/Badge',
-  component: 'pb-badge',
+  component: 'ana-badge',
+  tags: ['draft'],
   args: { label: 'Draft', tone: 'neutral' },
   argTypes: {
     label: { control: 'text', description: 'Text in the default slot.' },
     tone: { control: 'inline-radio', options: ['neutral', 'info', 'positive', 'critical'] },
   },
-  render: ({ label, tone }) => html`<pb-badge tone=${tone}>${label}</pb-badge>`,
+  render: ({ label, tone }) => html`<ana-badge tone=${tone}>${label}</ana-badge>`,
 };
 
 export const Neutral = {};

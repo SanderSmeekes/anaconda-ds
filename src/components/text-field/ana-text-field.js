@@ -3,11 +3,11 @@ import { LitElement, css, html, nothing } from 'lit';
 /**
  * Lets someone type one line of text.
  *
- * @element pb-text-field
+ * @element ana-text-field
  * @fires input - On every key press. Read the new text from `value`.
  * @fires change - When the person leaves the field after changing it.
  */
-export class PbTextField extends LitElement {
+export class AnaTextField extends LitElement {
   /** @ignore */
   static formAssociated = true;
 
@@ -27,46 +27,46 @@ export class PbTextField extends LitElement {
   static styles = css`
     :host {
       display: grid;
-      gap: var(--pb-space-1);
-      color: var(--pb-color-text-default);
-      font: var(--pb-font-weight-regular) var(--pb-font-size-sm) / var(--pb-font-line-height-sm)
-        var(--pb-font-family-body);
+      gap: var(--ana-space-1);
+      color: var(--ana-color-text-default);
+      font: var(--ana-font-weight-regular) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
+        var(--ana-font-family-body);
     }
     label {
-      font-weight: var(--pb-font-weight-semibold);
+      font-weight: var(--ana-font-weight-semibold);
     }
     input {
       box-sizing: border-box;
       width: 100%;
-      height: var(--pb-size-control-md);
-      padding: 0 var(--pb-space-3);
-      border: var(--pb-border-width-default) solid var(--pb-color-border-strong);
-      border-radius: var(--pb-radius-md);
-      background: var(--pb-color-surface-default);
+      height: var(--ana-size-control-md);
+      padding: 0 var(--ana-space-3);
+      border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
+      border-radius: var(--ana-radius-md);
+      background: var(--ana-color-surface-default);
       color: inherit;
-      font: var(--pb-font-weight-regular) var(--pb-font-size-md) / var(--pb-font-line-height-md)
-        var(--pb-font-family-body);
+      font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)
+        var(--ana-font-family-body);
     }
     input:focus-visible {
-      outline: var(--pb-border-width-focus) solid var(--pb-color-border-focus);
+      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
       outline-offset: 2px;
     }
     input[aria-invalid='true'] {
-      border-color: var(--pb-color-border-critical);
+      border-color: var(--ana-color-border-critical);
     }
     input:disabled {
-      border-color: var(--pb-color-border-default);
-      background: var(--pb-color-action-disabled-default);
-      color: var(--pb-color-action-disabled-text);
+      border-color: var(--ana-color-border-default);
+      background: var(--ana-color-action-disabled-default);
+      color: var(--ana-color-action-disabled-text);
       cursor: not-allowed;
     }
     p {
       margin: 0;
-      color: var(--pb-color-text-muted);
+      color: var(--ana-color-text-muted);
       text-wrap: pretty;
     }
     p.error {
-      color: var(--pb-color-text-critical);
+      color: var(--ana-color-text-critical);
     }
   `;
 
@@ -138,4 +138,4 @@ export class PbTextField extends LitElement {
   }
 }
 
-customElements.define('pb-text-field', PbTextField);
+customElements.define('ana-text-field', AnaTextField);

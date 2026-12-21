@@ -1,0 +1,67 @@
+.tokens {
+  display: grid;
+  gap: var(--ana-space-4);
+  max-width: 640px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--ana-font-size-sm);
+  line-height: var(--ana-font-line-height-sm);
+}
+.tokens li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: var(--ana-space-4);
+  align-items: center;
+}
+.tokens p {
+  margin: 0;
+  color: var(--ana-color-text-muted);
+  text-wrap: pretty;
+}
+.tokens .sample {
+  display: flex;
+}
+.tokens .swatch {
+  flex: 1;
+  padding: var(--ana-space-2);
+  background: var(--ana-color-surface-default);
+}
+.tokens .swatch span {
+  display: block;
+  height: 32px;
+  border-radius: var(--ana-radius-sm);
+  outline: var(--ana-border-width-default) solid var(--ana-color-border-default);
+}
+.tokens .bar {
+  height: 16px;
+  background: var(--ana-color-action-primary-default);
+}
+.tokens .corner {
+  width: 64px;
+  height: 40px;
+  border: var(--ana-border-width-focus) solid var(--ana-color-border-strong);
+}
+.tokens .track {
+  width: 100%;
+  padding: var(--ana-space-1);
+  border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
+  border-radius: var(--ana-radius-md);
+  background: none;
+  cursor: pointer;
+}
+.tokens .track:focus-visible {
+  outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+  outline-offset: 2px;
+}
+.tokens .track span {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ana-radius-sm);
+  background: var(--ana-color-action-primary-default);
+  transition: transform var(--duration) var(--ana-motion-easing-out);
+}
+.tokens .track[data-moved] span {
+  transform: translateX(78px);
+}

@@ -6,10 +6,10 @@ const allowPress = { handleEvent() {}, passive: true };
 /**
  * Starts an action. Use one primary button per section.
  *
- * @element pb-button
+ * @element ana-button
  * @slot - The label. Start with a verb, like "Save changes".
  */
-export class PbButton extends LitElement {
+export class AnaButton extends LitElement {
   /** @ignore */
   static formAssociated = true;
 
@@ -34,22 +34,22 @@ export class PbButton extends LitElement {
       place-items: center;
       box-sizing: border-box;
       width: 100%;
-      min-height: var(--pb-size-control-md);
-      padding: 0 var(--pb-space-4);
+      min-height: var(--ana-size-control-md);
+      padding: 0 var(--ana-space-4);
       border: 0;
-      border-radius: var(--pb-radius-md);
-      background: var(--pb-color-action-primary-default);
-      color: var(--pb-color-action-primary-text);
-      font: var(--pb-font-weight-semibold) var(--pb-font-size-md) / var(--pb-font-line-height-md)
-        var(--pb-font-family-body);
+      border-radius: var(--ana-radius-md);
+      background: var(--ana-color-action-primary-default);
+      color: var(--ana-color-action-primary-text);
+      font: var(--ana-font-weight-semibold) var(--ana-font-size-md) / var(--ana-font-line-height-md)
+        var(--ana-font-family-body);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
     button:hover {
-      background: var(--pb-color-action-primary-hover);
+      background: var(--ana-color-action-primary-hover);
     }
     button:focus-visible {
-      outline: var(--pb-border-width-focus) solid var(--pb-color-border-focus);
+      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
       outline-offset: 2px;
     }
 
@@ -70,7 +70,7 @@ export class PbButton extends LitElement {
       height: 1.25em;
       border: 2px solid;
       border-block-start-color: transparent;
-      border-radius: var(--pb-radius-full);
+      border-radius: var(--ana-radius-full);
     }
     :host(:not([loading])) .spinner,
     :host([loading]) .label {
@@ -80,7 +80,7 @@ export class PbButton extends LitElement {
       cursor: progress;
     }
     :host([loading]) .spinner::before {
-      animation: spin var(--pb-motion-duration-spin) linear infinite;
+      animation: spin var(--ana-motion-duration-spin) linear infinite;
     }
     @keyframes spin {
       to {
@@ -89,31 +89,31 @@ export class PbButton extends LitElement {
     }
 
     :host([variant='secondary']) button {
-      background: var(--pb-color-action-secondary-default);
-      color: var(--pb-color-action-secondary-text);
+      background: var(--ana-color-action-secondary-default);
+      color: var(--ana-color-action-secondary-text);
     }
     :host([variant='secondary']) button:hover {
-      background: var(--pb-color-action-secondary-hover);
+      background: var(--ana-color-action-secondary-hover);
     }
 
     :host([variant='ghost']) button {
       background: transparent;
-      color: var(--pb-color-text-default);
+      color: var(--ana-color-text-default);
     }
     :host([variant='ghost']) button:hover {
-      background: var(--pb-color-action-secondary-default);
+      background: var(--ana-color-action-secondary-default);
     }
 
     :host([size='sm']) button {
-      min-height: var(--pb-size-control-sm);
-      padding: 0 var(--pb-space-3);
-      font-size: var(--pb-font-size-sm);
-      line-height: var(--pb-font-line-height-sm);
+      min-height: var(--ana-size-control-sm);
+      padding: 0 var(--ana-space-3);
+      font-size: var(--ana-font-size-sm);
+      line-height: var(--ana-font-line-height-sm);
     }
 
     :host([disabled]) button:disabled {
-      background: var(--pb-color-action-disabled-default);
-      color: var(--pb-color-action-disabled-text);
+      background: var(--ana-color-action-disabled-default);
+      color: var(--ana-color-action-disabled-text);
       cursor: not-allowed;
     }
     :host([variant='ghost']) button:disabled {
@@ -123,21 +123,21 @@ export class PbButton extends LitElement {
     /* Press and loading move. Hover stays instant. */
     @media (prefers-reduced-motion: no-preference) {
       button {
-        transition: transform var(--pb-motion-duration-press) var(--pb-motion-easing-out);
+        transition: transform var(--ana-motion-duration-press) var(--ana-motion-easing-out);
       }
       button:active:not(:disabled, [aria-disabled='true']) {
-        transform: scale(var(--pb-motion-scale-press));
+        transform: scale(var(--ana-motion-scale-press));
       }
       .label,
       .spinner {
         transition-property: opacity, transform, filter;
-        transition-duration: var(--pb-motion-duration-move);
-        transition-timing-function: var(--pb-motion-easing-out);
+        transition-duration: var(--ana-motion-duration-move);
+        transition-timing-function: var(--ana-motion-easing-out);
       }
       :host(:not([loading])) .spinner,
       :host([loading]) .label {
-        transform: scale(var(--pb-motion-scale-enter));
-        filter: blur(var(--pb-motion-blur-swap));
+        transform: scale(var(--ana-motion-scale-enter));
+        filter: blur(var(--ana-motion-blur-swap));
       }
     }
   `;
@@ -160,7 +160,7 @@ export class PbButton extends LitElement {
     this.disabled = false;
     /** Shows that the action is running and ignores new clicks. The button keeps focus. */
     this.loading = false;
-    /** Extra text for screen readers. pb-tooltip fills this in. */
+    /** Extra text for screen readers. ana-tooltip fills this in. */
     this.description = '';
     /**
      * What the button does inside a form.
@@ -198,4 +198,4 @@ export class PbButton extends LitElement {
   }
 }
 
-customElements.define('pb-button', PbButton);
+customElements.define('ana-button', AnaButton);

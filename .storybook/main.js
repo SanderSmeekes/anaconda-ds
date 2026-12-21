@@ -1,6 +1,21 @@
 export default {
   framework: '@storybook/web-components-vite',
-  stories: ['../src/**/*.stories.js'],
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.js'],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
+  storySorts: [
+    {
+      order: [
+        'Start here',
+        'Overview',
+        'How it works',
+        'Foundations',
+        'Components',
+        'Patterns',
+        'Experiments',
+        'Decisions',
+        'Changelog',
+      ],
+    },
+  ],
   core: { disableTelemetry: true },
 };

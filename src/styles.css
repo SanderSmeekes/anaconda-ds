@@ -1,5 +1,6 @@
 @import '@fontsource-variable/figtree';
-@import './tokens/core.css';
+@import './tokens/primitives.css';
+@import './tokens/structure.css';
 @import './tokens/color.light.css';
 @import './tokens/color.dark.css';
 
@@ -14,7 +15,7 @@
 
 /* Colours the area behind the page, which shows when you scroll past the edge. */
 html {
-  background: var(--pb-color-surface-default);
+  background: var(--ana-color-surface-default);
 }
 
 /* On a Mac, light text on dark looks too heavy without this. */

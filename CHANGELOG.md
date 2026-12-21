@@ -1,0 +1,23 @@
+# Changelog
+
+## 0.2.0
+
+*21 December 2026*
+
+**Changed**
+
+- The prefix is now `ana-`, so `pb-button` is `ana-button` and `--pb-space-4` is `--ana-space-4`.
+- The token files follow the Design Tokens format. `core.json` is split into `primitives.tokens.json` and `structure.tokens.json`.
+
+**Added**
+
+- `ana-tooltip`.
+- `loading` on `ana-button`.
+- Motion tokens for time, easing, scale and blur.
+- A page with all tokens, a way of working, a list of decisions and a place for experiments.
+
+## 0.1.0
+
+*21 December 2026*
+
+- First version, with a button, badge, text field, switch and card in light and dark.

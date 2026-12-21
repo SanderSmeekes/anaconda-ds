@@ -1,9 +1,10 @@
 import { html } from 'lit';
-import './pb-button.js';
+import './ana-button.js';
 
 export default {
   title: 'Components/Button',
-  component: 'pb-button',
+  component: 'ana-button',
+  tags: ['draft'],
   args: { label: 'Save changes', variant: 'primary', size: 'md', disabled: false, loading: false },
   argTypes: {
     label: { control: 'text', description: 'Text in the default slot.' },
@@ -11,7 +12,7 @@ export default {
     size: { control: 'inline-radio', options: ['sm', 'md'] },
   },
   render: ({ label, variant, size, disabled, loading }) =>
-    html`<pb-button variant=${variant} size=${size} ?disabled=${disabled} ?loading=${loading}>${label}</pb-button>`,
+    html`<ana-button variant=${variant} size=${size} ?disabled=${disabled} ?loading=${loading}>${label}</ana-button>`,
 };
 
 export const Primary = {};
@@ -24,12 +25,12 @@ export const Loading = { args: { loading: true } };
 /** Click to see the label change into a spinner and back. */
 export const SaveAndWait = {
   render: () => html`
-    <pb-button
+    <ana-button
       @click=${({ currentTarget: button }) => {
         button.loading = true;
         setTimeout(() => (button.loading = false), 1500);
       }}
-      >Save changes</pb-button
+      >Save changes</ana-button
     >
   `,
 };

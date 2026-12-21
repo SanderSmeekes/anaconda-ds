@@ -1,15 +1,16 @@
 import { html } from 'lit';
-import './pb-text-field.js';
+import './ana-text-field.js';
 
 export default {
   title: 'Components/Text field',
-  component: 'pb-text-field',
+  component: 'ana-text-field',
+  tags: ['draft'],
   args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', disabled: false },
   argTypes: {
     type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password'] },
   },
   render: ({ label, help, error, value, type, disabled }) => html`
-    <pb-text-field
+    <ana-text-field
       style="max-width: 360px"
       label=${label}
       help=${help}
@@ -17,7 +18,7 @@ export default {
       .value=${value}
       type=${type}
       ?disabled=${disabled}
-    ></pb-text-field>
+    ></ana-text-field>
   `,
 };
 

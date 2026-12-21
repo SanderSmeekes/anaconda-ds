@@ -6,55 +6,55 @@ export default {
   tags: ['!autodocs'],
 };
 
-const row = 'display: flex; flex-wrap: wrap; gap: var(--pb-space-3); align-items: center';
-const column = 'display: grid; gap: var(--pb-space-6); align-content: start';
+const row = 'display: flex; flex-wrap: wrap; gap: var(--ana-space-3); align-items: center';
+const column = 'display: grid; gap: var(--ana-space-6); align-content: start';
 
 /** Everything on one page. A good first screen to rebuild in Figma. */
 export const AllComponents = {
   render: () => html`
     <div
-      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--pb-space-8); max-width: 880px"
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--ana-space-8); max-width: 880px"
     >
       <div style=${column}>
         <div style=${row}>
-          <pb-button>Primary</pb-button>
-          <pb-button variant="secondary">Secondary</pb-button>
-          <pb-button variant="ghost">Ghost</pb-button>
+          <ana-button>Primary</ana-button>
+          <ana-button variant="secondary">Secondary</ana-button>
+          <ana-button variant="ghost">Ghost</ana-button>
         </div>
         <div style=${row}>
-          <pb-button size="sm">Small</pb-button>
-          <pb-button size="sm" variant="secondary">Small</pb-button>
-          <pb-button size="sm" disabled>Disabled</pb-button>
-          <pb-button size="sm" loading>Loading</pb-button>
+          <ana-button size="sm">Small</ana-button>
+          <ana-button size="sm" variant="secondary">Small</ana-button>
+          <ana-button size="sm" disabled>Disabled</ana-button>
+          <ana-button size="sm" loading>Loading</ana-button>
         </div>
         <div style=${row}>
-          <pb-badge>Draft</pb-badge>
-          <pb-badge tone="info">In review</pb-badge>
-          <pb-badge tone="positive">Published</pb-badge>
-          <pb-badge tone="critical">Failed</pb-badge>
+          <ana-badge>Draft</ana-badge>
+          <ana-badge tone="info">In review</ana-badge>
+          <ana-badge tone="positive">Published</ana-badge>
+          <ana-badge tone="critical">Failed</ana-badge>
         </div>
-        <pb-text-field label="Project name" help="Your team will see this name."></pb-text-field>
-        <pb-text-field
+        <ana-text-field label="Project name" help="Your team will see this name."></ana-text-field>
+        <ana-text-field
           label="Email"
           type="email"
           value="robin@example"
           error="Add the last part of the address, like .com."
-        ></pb-text-field>
+        ></ana-text-field>
       </div>
       <div style=${column}>
-        <pb-card>
+        <ana-card>
           <h2 slot="heading">Notifications</h2>
           <p>Choose what we send you.</p>
           <div style="display: grid">
-            <pb-switch label="Comments on your work" checked></pb-switch>
-            <pb-switch label="Weekly summary"></pb-switch>
-            <pb-switch label="Text messages" disabled></pb-switch>
+            <ana-switch label="Comments on your work" checked></ana-switch>
+            <ana-switch label="Weekly summary"></ana-switch>
+            <ana-switch label="Text messages" disabled></ana-switch>
           </div>
-          <pb-button slot="actions">Done</pb-button>
-          <pb-tooltip slot="actions" text="You can turn them on again later">
-            <pb-button variant="secondary">Turn all off</pb-button>
-          </pb-tooltip>
-        </pb-card>
+          <ana-button slot="actions">Done</ana-button>
+          <ana-tooltip slot="actions" text="You can turn them on again later">
+            <ana-button variant="secondary">Turn all off</ana-button>
+          </ana-tooltip>
+        </ana-card>
       </div>
     </div>
   `,

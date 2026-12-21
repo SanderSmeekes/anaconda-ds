@@ -1,0 +1,45 @@
+# Decisions
+
+Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
+
+## 7. Experiments have no rules
+
+*21 December 2026*
+
+Rules make a system steady, but they also stop you from finding new things. `src/experiments` is not checked, and nothing in it is exported. What works can become a component later.
+
+## 6. No brand layer and no component tokens yet
+
+*21 December 2026*
+
+There is one brand, and no component needs a value of its own. An extra layer would only add steps. Look at the "Three brands" experiment first. Add a layer when a second brand is real.
+
+## 5. The motion tokens stay in code
+
+*21 December 2026*
+
+They describe time and movement, and the Figma components only show how something looks when it is still.
+
+## 4. Hover is instant, press moves
+
+*21 December 2026*
+
+People hover all day, so a fade makes everything feel slow. A press happens once and needs an answer.
+
+## 3. Tokens follow the Design Tokens format
+
+*21 December 2026*
+
+The files use version 2025.10, because that version is stable. The newer draft says not to build on it yet. Other tools can read the same files.
+
+## 2. Plain JavaScript, no TypeScript
+
+*21 December 2026*
+
+It keeps the code short and easy to read. The comments in the code describe the properties, and Storybook and AI tools read those.
+
+## 1. Code first, Figma follows
+
+*21 December 2026*
+
+The goal is to learn how AI takes a system from code to Figma. If the two differ, code is right, unless the difference is listed in `CLAUDE.md`.

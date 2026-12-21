@@ -1,0 +1,9 @@
+<script>
+  // GitHub Pages lets a browser keep the list of stories for 10 minutes.
+  // Always ask for the newest one, so the sidebar is up to date after a push.
+  const originalFetch = window.fetch;
+  window.fetch = (input, options) =>
+    String(input?.url ?? input).includes('index.json')
+      ? originalFetch(input, { ...options, cache: 'no-cache' })
+      : originalFetch(input, options);
+</script>

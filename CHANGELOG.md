@@ -7,6 +7,7 @@
 - Light and dark are now called modes, so `data-theme` is `data-mode`. A theme is a different look.
 - The tokens page explains how the tokens, modes and themes work.
 - Removed the steps for adding a component.
+- The sidebar of the online Storybook is up to date right after a push.
 
 ## 0.3.0
 

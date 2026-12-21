@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.32.0
+
+*21 December 2026*
+
+- New class `ana-link` for links, with its own page in Storybook.
+- Renamed: the variant `link` of `ana-button` is now `text`, because it does something and does not go anywhere.
+- "Forgot your password?" on the log-in page is now a link. It was a button.
+- `npm run check` finds a link without the class or without an `href`.
+
 ## 0.31.0
 
 *21 December 2026*

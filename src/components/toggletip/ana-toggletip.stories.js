@@ -34,7 +34,7 @@ export const WithLink = {
     <div class="ana-text-md-regular" style=${room}>
       Pro plan, €12 per month
       <ana-toggletip label=${label} icon=${icon} placement=${placement}>
-        You pay once a year. You can stop at any time. <a href="#plans" @click=${(event) => event.preventDefault()}>Compare plans</a>
+        You pay once a year. You can stop at any time. <a class="ana-link" href="#plans" @click=${(event) => event.preventDefault()}>Compare plans</a>
       </ana-toggletip>
     </div>
   `,

@@ -1,0 +1,15 @@
+/* A link goes somewhere. It takes the colour of the text around it, so it fits on every background. */
+.ana-link {
+  border-radius: var(--ana-radius-sm);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.ana-link:hover {
+  text-decoration-thickness: 2px;
+}
+.ana-link:focus-visible {
+  outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+  outline-offset: 2px;
+}

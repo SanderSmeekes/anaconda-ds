@@ -1,0 +1,27 @@
+import { Canvas, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import text from './link.md?raw';
+import * as LinkStories from './link.stories.js';
+
+<Meta of={LinkStories} />
+
+# Link
+
+Goes to another page, or to another place on this page. It is a class for the `a` element and not a component, because HTML already does the rest.
+
+<Canvas of={LinkStories.InText} />
+
+<Markdown>{text}</Markdown>
+
+## Stories
+
+### On its own
+
+It gets a text class for the size.
+
+<Canvas of={LinkStories.OnItsOwn} />
+
+### In a banner
+
+It takes the colour of the message.
+
+<Canvas of={LinkStories.InABanner} />

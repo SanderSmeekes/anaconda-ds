@@ -39,11 +39,12 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 
 ## Choosing
 
-The tables in `docs/how-it-works.md` say when to use a switch, a checkbox or a radio, a text field or a text area, help text, a tooltip or a toggletip, and a modal, a drawer or a page.
+The tables in `docs/how-it-works.md` say when to use a link or a button, a switch, a checkbox or a radio, a text field or a text area, help text, a tooltip or a toggletip, and a modal, a drawer or a page.
 
 ## Making a page
 
 - A template MUST only set the layout, the background of the page and the look of loose text. If you need more than that, a component is missing something, so say so.
+- To go to another page, you MUST use `<a class="ana-link" href="…">`. To start an action, you MUST use `ana-button`. The rules are in `src/components/link/link.md`.
 - Loose text MUST use a text class, like `class="ana-text-3xl-semibold"` for the title of a page.
 - A page with cards MUST have `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
 - A page MUST have one story. You MUST NOT make extra stories for a screen size, a theme or a mode, because the toolbar in Storybook switches those.

@@ -5,11 +5,11 @@ import { LitElement, css, html } from 'lit';
  *
  * @element ana-banner
  * @slot - The message, in one or two short sentences.
- * @slot actions - At most one or two buttons that belong to the message.
+ * @slot actions - At most one or two buttons or links that belong to the message.
  * @keyboard none - A banner is not a control, so the keyboard skips it. It only stops at the buttons in `actions`.
  * @rule The text MUST say what it means, not only the colour.
  * @rule It MUST NOT ask for an answer before someone can go on. Use ana-modal for that.
- * @rule A button in it MUST be `variant="link"`, because another one does not fit with the colour of the message.
+ * @rule A button in it MUST be `variant="text"`, because another one does not fit with the colour of the message. To go to another page, use a link.
  * @rule A page SHOULD have at most one banner, at the top of what it is about.
  */
 export class AnaBanner extends LitElement {

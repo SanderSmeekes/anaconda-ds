@@ -63,10 +63,10 @@ const page = ({ email = '', emailError = '', passwordError = '' } = {}) => html`
           autocomplete="current-password"
           error=${passwordError}
         ></ana-text-field>
-        <ana-button-group label="Log in" orientation="vertical">
-          <ana-button data-part="submit" type="submit">Log in</ana-button>
-          <ana-button variant="ghost">Reset password</ana-button>
-        </ana-button-group>
+        <ana-button data-part="submit" type="submit">Log in</ana-button>
+        <a class="ana-link ana-text-sm-semibold" href="#reset" style="justify-self: center" @click=${(event) => event.preventDefault()}
+          >Forgot your password?</a
+        >
         <div role="status" style="display: contents"><ana-badge data-part="done" tone="positive" hidden>You are logged in</ana-badge></div>
       </form>
     </ana-card>

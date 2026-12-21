@@ -46,7 +46,7 @@ export const Default = {
 
           <ana-banner tone="info">
             <p>Stay with us and pay 50% less for the next 3 months.</p>
-            <ana-button slot="actions" variant="link" size="sm" @click=${stay}>Get 50% off</ana-button>
+            <ana-button slot="actions" variant="text" size="sm" @click=${stay}>Get 50% off</ana-button>
           </ana-banner>
 
           <form novalidate @submit=${cancel}>

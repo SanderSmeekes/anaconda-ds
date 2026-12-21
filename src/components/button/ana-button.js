@@ -13,8 +13,8 @@ const allowPress = { handleEvent() {}, passive: true };
  * @rule `critical` MUST only be for deleting something, or for an action you cannot undo.
  * @rule The text of a `critical` button MUST say exactly what happens, like "Delete account".
  * @rule A `critical` button MUST NOT be next to a primary button.
- * @rule `link` MUST start an action, like every button. To go to another page, use a real link with `href`.
- * @rule A `link` button MUST NOT be the only button of a form or a card, because people do not see it well enough.
+ * @rule It MUST start an action. To go to another page, use a link: `<a class="ana-link" href="…">`.
+ * @rule A `text` button MUST NOT be the only button of a form or a card, because people do not see it well enough.
  * @rule A button with `icon-only` MUST still have a text. It SHOULD be in an ana-tooltip.
  * @rule If the action takes time, the button SHOULD use `loading`.
  * @keyboard Tab - Moves to the button. A disabled button is skipped.
@@ -157,17 +157,17 @@ export class AnaButton extends LitElement {
     }
 
     /* Takes the colour of the text around it, so it fits on every background. */
-    :host([variant='link']) button,
-    :host([variant='link']) button:hover {
+    :host([variant='text']) button,
+    :host([variant='text']) button:hover {
       background: transparent;
       color: inherit;
     }
-    :host([variant='link']) .text {
+    :host([variant='text']) .text {
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 0.25em;
     }
-    :host([variant='link']) button:hover .text {
+    :host([variant='text']) button:hover .text {
       text-decoration-thickness: 2px;
     }
 
@@ -177,7 +177,7 @@ export class AnaButton extends LitElement {
     }
 
     /* No fill, so no space for it either. The text lines up with the text above and below it. */
-    :host([variant='link']) button {
+    :host([variant='text']) button {
       padding: 0;
       border-radius: var(--ana-radius-sm);
     }
@@ -187,7 +187,7 @@ export class AnaButton extends LitElement {
       color: var(--ana-color-action-disabled-text);
       cursor: not-allowed;
     }
-    :host(:is([variant='ghost'], [variant='link'])) button:disabled {
+    :host(:is([variant='ghost'], [variant='text'])) button:disabled {
       background: transparent;
     }
 
@@ -219,8 +219,8 @@ export class AnaButton extends LitElement {
     this.internals = this.attachInternals();
     /**
      * How much attention the button asks for. Use `critical` only to delete something or for an action you cannot undo.
-     * Use `link` for an action that belongs to a message. It takes the colour of the text around it.
-     * @type {'primary' | 'secondary' | 'ghost' | 'link' | 'critical'}
+     * Use `text` for an action that belongs to a message. It takes the colour of the text around it.
+     * @type {'primary' | 'secondary' | 'ghost' | 'text' | 'critical'}
      */
     this.variant = 'primary';
     /**

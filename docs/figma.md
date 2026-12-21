@@ -80,7 +80,7 @@ These differences between Figma and code are on purpose:
 - `show actions` on `ana-card` exists only in Figma. In code, the row disappears when it is empty.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `name`, and the initials come from `name`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
-- The variant `link` of `ana-button` is only in code for now.
+- The variant `text` of `ana-button` and the class `ana-link` are only in code for now.
 - The pressed state is not a variant in Figma. It is movement, not a new look.
 - `ana-tooltip` in Figma is only the hint. In code it also holds the control.
 - `type`, `name`, `autocomplete` and `description` on the button and the text field exist only in code. They do not change how anything looks.

@@ -21,7 +21,7 @@ export const AllComponents = {
           <ana-button>Primary</ana-button>
           <ana-button variant="secondary" icon="edit">Secondary</ana-button>
           <ana-button variant="ghost">Ghost</ana-button>
-          <ana-button variant="link">Link</ana-button>
+          <ana-button variant="text">Text</ana-button>
           <ana-button variant="critical">Critical</ana-button>
         </div>
         <div style=${row}>

@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 22. A link is a class, and a button is never called a link
+
+*21 December 2026*
+
+A link is often in the middle of a sentence, and HTML already does everything it needs. So it only gets our look, with the class `ana-link`, like the text styles in decision 14. It takes the colour of the text around it, so it has enough contrast on every background.
+
+The button that looks the same was first called `link`. That is confusing, because it does something and does not go anywhere. It is now `text`.
+
 ## 21. A text area is its own component
 
 *21 December 2026*

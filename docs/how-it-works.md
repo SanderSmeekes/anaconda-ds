@@ -23,6 +23,13 @@ Start with an experiment if you are not sure. Recipes, patterns and templates ar
 | Chooses as many things as they want from a list | A few times `ana-checkbox` |
 | Chooses one thing from 2 to 6 options | `ana-radio-group` |
 
+## Link or button?
+
+| It | Use |
+| --- | --- |
+| Goes to another page or place | `<a class="ana-link" href="…">` |
+| Does something | `ana-button`. In a message, with `variant="text"` |
+
 ## Text field or text area?
 
 | Someone types | Use |

@@ -14,7 +14,7 @@ export default {
   render: ({ label, tone, action }) => html`
     <ana-banner tone=${tone} style="max-width: 640px">
       <p>${label}</p>
-      ${action ? html`<ana-button slot="actions" variant="link" size="sm">${action}</ana-button>` : ''}
+      ${action ? html`<ana-button slot="actions" variant="text" size="sm">${action}</ana-button>` : ''}
     </ana-banner>
   `,
 };

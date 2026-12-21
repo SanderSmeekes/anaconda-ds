@@ -11,7 +11,8 @@
 // 9. Every component has a status, and says how it works with a keyboard.
 // 10. A rule of a component says MUST, MUST NOT, SHOULD or SHOULD NOT.
 // 11. README.md has the right number of components and themes, and docs/figma.md knows every component.
-// 12. The page Component API lists the right components for every property that is shared.
+// 12. A link in a story has the class ana-link and an href.
+// 13. The page Component API lists the right components for every property that is shared.
 import { globSync, readFileSync } from 'node:fs';
 import { checkTokenFormat } from './token-format.mjs';
 
@@ -78,6 +79,13 @@ for (const file of globSync('src/{recipes,patterns,templates}/**/*.js')) {
   }
 }
 
+for (const file of globSync('src/**/*.stories.js')) {
+  const code = read(file).replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [raw] of code.matchAll(/<a\s[^>]*/g)) {
+    if (!/class="[^"]*\bana-link\b/.test(raw) || !/\shref=/.test(raw)) errors.push(`${file}: a link needs class="ana-link" and an href: ${raw.slice(0, 60)}`);
+  }
+}
+
 const { version } = JSON.parse(read('package.json'));
 const lock = JSON.parse(read('package-lock.json'));
 const newest = read('CHANGELOG.md').match(/^## (\S+)/m)?.[1];
@@ -93,7 +101,7 @@ for (const [name, value] of Object.entries(core)) {
 }
 
 for (const file of globSync('src/components/**/*.stories.js')) {
-  if (!/tags: \['(draft|stable)'\]/.test(read(file))) errors.push(`${file}: add tags: ['draft'] or tags: ['stable']`);
+  if (!/tags: \[(?:'!autodocs', )?'(draft|stable)'\]/.test(read(file))) errors.push(`${file}: add tags: ['draft'] or tags: ['stable']`);
 }
 
 const manifest = JSON.parse(read('custom-elements.json'));
@@ -107,7 +115,7 @@ for (const { tagName, rules = [] } of manifest.modules.flatMap(({ declarations }
 }
 
 const readme = read('README.md');
-for (const [what, number] of [['components', globSync('src/components/*/').length], ['themes', Object.keys(themes).length]]) {
+for (const [what, number] of [['components', new Set(globSync('src/components/*/ana-*.js').map((file) => file.split(/[\\/]/)[2])).size], ['themes', Object.keys(themes).length]]) {
   const found = readme.match(new RegExp(`(\\d+) ${what}`))?.[1];
   if (Number(found) !== number) errors.push(`README.md: there are ${number} ${what}, but it says ${found ?? 'nothing'}`);
 }

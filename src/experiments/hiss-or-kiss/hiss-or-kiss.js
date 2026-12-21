@@ -33,6 +33,11 @@ class HissOrKiss extends LitElement {
     this.answers = load();
     this.asking = false;
     this.copied = false;
+    try {
+      this.missing = localStorage.getItem(`${KEY}-missing`) ?? '';
+    } catch {
+      this.missing = '';
+    }
   }
 
   // The page styles have to reach it, so there is no shadow root.
@@ -86,8 +91,15 @@ class HissOrKiss extends LitElement {
     if (changed.has('asking') && this.asking) requestAnimationFrame(() => this.querySelector('[name="why"]').focus());
   }
 
+  // In a field, the arrows move through the text. Enter leaves the field, and then they swipe again.
+  isTyping(event) {
+    const field = event.target.closest?.('ana-text-area, ana-text-field');
+    if (field?.localName === 'ana-text-field' && event.key === 'Enter') field.shadowRoot.activeElement?.blur();
+    return Boolean(field);
+  }
+
   handleKey = (event) => {
-    if (this.asking || event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.('ana-text-area')) return;
+    if (this.asking || event.altKey || event.ctrlKey || event.metaKey || this.isTyping(event)) return;
     const answer = { ArrowLeft: 'hiss', ArrowRight: 'kiss', ArrowUp: 'depends' }[event.key];
     if (answer && this.left.length) {
       event.preventDefault();
@@ -142,12 +154,13 @@ class HissOrKiss extends LitElement {
 
   async choose(answer) {
     if (this.leaving) return;
-    if (answer === 'depends') {
+    const note = this.querySelector('[name="note"]').value.trim();
+    if (answer === 'depends' && !note) {
       this.draw(this.top, 0, -60);
       this.asking = true;
       return;
     }
-    await this.leave(answer);
+    await this.leave(answer, note);
   }
 
   async leave(answer, why = '') {
@@ -159,8 +172,19 @@ class HissOrKiss extends LitElement {
     this.draw(card, { hiss: -width, kiss: width, depends: 0 }[answer], answer === 'depends' ? -height : 0);
     await Promise.all(card.getAnimations().map(({ finished }) => finished.catch(() => {})));
     this.leaving = false;
+    this.querySelector('[name="note"]').value = '';
     this.save([...this.answers, { id, answer, why }]);
   }
+
+  handleMissing = (event) => {
+    this.missing = event.currentTarget.value.trim();
+    this.copied = false;
+    try {
+      localStorage.setItem(`${KEY}-missing`, this.missing);
+    } catch {
+      // It still goes with the answers if you copy them now.
+    }
+  };
 
   undo = () => {
     if (!this.leaving) this.save(this.answers.slice(0, -1));
@@ -186,13 +210,13 @@ class HissOrKiss extends LitElement {
   get report() {
     const lines = Object.entries(topics).map(([topic, title]) => {
       const rows = this.answers.filter(({ id }) => situations[id].topic === topic);
-      return `## ${title}\n\n${rows.map(({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${why ? ` It is right if: "${why}"` : ''} (\`${id}\`)`).join('\n')}`;
+      return `## ${title}\n\n${rows.map(({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${why ? ` ${answer === 'depends' ? 'It is right if' : 'Why'}: "${why}"` : ''} (\`${id}\`)`).join('\n')}`;
     });
     return `# My answers from Hiss or Kiss
 
 Anaconda ${version}, ${innerWidth < 600 ? 'on a phone' : 'on a large screen'}. Hiss is wrong, Kiss is right.
 
-${lines.join('\n\n')}
+${lines.join('\n\n')}${this.missing ? `\n\n## What is missing\n\n${this.missing}` : ''}
 
 Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it goes. If my answers do not agree, ask me. Do not write anything in the repo before I say yes.`;
   }
@@ -242,6 +266,7 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
           `,
         )}
       </div>
+      <ana-text-field name="note" label="Why? You can skip this"></ana-text-field>
       <div class="hk-buttons">
         <ana-button variant="secondary" icon="close" @click=${() => this.choose('hiss')}>Hiss</ana-button>
         <ana-button variant="ghost" @click=${() => this.choose('depends')}>It depends</ana-button>
@@ -269,7 +294,7 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
                       <ana-badge tone=${tones[answer]}>${names[answer]}</ana-badge>
                       <div>
                         <p class="ana-text-md-regular">${situations[id].text}</p>
-                        ${why ? html`<p class="ana-text-sm-regular hk-muted">It is right if… ${why}</p>` : nothing}
+                        ${why ? html`<p class="ana-text-sm-regular hk-muted">${answer === 'depends' ? 'It is right if… ' : ''}${why}</p>` : nothing}
                       </div>
                     </li>
                   `,
@@ -278,6 +303,13 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
             </ana-card>
           `;
         })}
+        <ana-text-area
+          name="missing"
+          label="What is missing?"
+          help="A situation you see often, or a rule you already know. It goes with your answers."
+          .value=${this.missing}
+          @input=${this.handleMissing}
+        ></ana-text-area>
       </div>
     `;
   }

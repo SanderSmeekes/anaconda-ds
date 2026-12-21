@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.33.1
+
+*21 December 2026*
+
+- "Hiss or Kiss" has a field on every card to say why, and one at the end for what is missing.
+
 ## 0.33.0
 
 *21 December 2026*

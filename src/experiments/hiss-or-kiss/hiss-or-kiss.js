@@ -6,13 +6,18 @@ import { situations, topics } from './situations.js';
 const ids = Object.keys(situations);
 const names = { hiss: 'Hiss', kiss: 'Kiss', depends: 'It depends' };
 const tones = { hiss: 'critical', kiss: 'positive', depends: 'warning' };
+const questions = { hiss: 'Why is it wrong?', kiss: 'Why is it right?', depends: 'It is right if…' };
+const rest = { hiss: [-1, 0], kiss: [1, 0], depends: [0, -1] }; // The side where the card waits while you write.
+const ISSUE = 'https://github.com/SanderSmeekes/anaconda-ds/issues/new';
+const LONGEST = 7500; // GitHub does not open a longer address.
 const KEY = 'hiss-or-kiss';
 const FAR = 110; // How far you drag before it counts.
 
 const load = () => {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY)) ?? [];
-    return saved.filter(({ id }) => situations[id]);
+    // An answer without a reason is no use, so that card comes back.
+    return saved.filter(({ id, why }) => situations[id] && why);
   } catch {
     return [];
   }
@@ -25,14 +30,16 @@ class HissOrKiss extends LitElement {
     mode: {},
     answers: { state: true },
     asking: { state: true },
-    copied: { state: true },
+    error: { state: true },
+    status: { state: true },
   };
 
   constructor() {
     super();
     this.answers = load();
-    this.asking = false;
-    this.copied = false;
+    this.asking = '';
+    this.error = '';
+    this.status = '';
     try {
       this.missing = localStorage.getItem(`${KEY}-missing`) ?? '';
     } catch {
@@ -68,7 +75,7 @@ class HissOrKiss extends LitElement {
 
   save(answers) {
     this.answers = answers;
-    this.copied = false;
+    this.status = '';
     try {
       localStorage.setItem(KEY, JSON.stringify(answers));
     } catch {
@@ -83,23 +90,25 @@ class HissOrKiss extends LitElement {
       if (activeElement?.localName !== 'iframe') return;
       activeElement.blur();
       window.focus();
-      if (this.asking) this.querySelector('[name="why"]').focus();
+      this.querySelector('[name="why"]')?.focus();
     });
   };
 
   updated(changed) {
-    if (changed.has('asking') && this.asking) requestAnimationFrame(() => this.querySelector('[name="why"]').focus());
-  }
-
-  // In a field, the arrows move through the text. Enter leaves the field, and then they swipe again.
-  isTyping(event) {
-    const field = event.target.closest?.('ana-text-area, ana-text-field');
-    if (field?.localName === 'ana-text-field' && event.key === 'Enter') field.shadowRoot.activeElement?.blur();
-    return Boolean(field);
+    if (!changed.has('asking') || !this.asking) return;
+    const field = this.querySelector('[name="why"]');
+    // The field has to be drawn before it can get the focus.
+    field.updateComplete.then(() => field.focus());
   }
 
   handleKey = (event) => {
-    if (this.asking || event.altKey || event.ctrlKey || event.metaKey || this.isTyping(event)) return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (this.asking) {
+      if (event.key === 'Escape') this.back();
+      return;
+    }
+    // In a field, the keys are for the text.
+    if (event.target.closest?.('ana-text-area')) return;
     const answer = { ArrowLeft: 'hiss', ArrowRight: 'kiss', ArrowUp: 'depends' }[event.key];
     if (answer && this.left.length) {
       event.preventDefault();
@@ -108,9 +117,33 @@ class HissOrKiss extends LitElement {
     if (event.key === 'Backspace') this.undo();
   };
 
+  // The part of a card that scrolls: an open modal or drawer, or else the page itself.
+  get scroller() {
+    const page = this.top.querySelector('iframe').contentDocument;
+    const open = page?.querySelector('ana-modal[open], ana-drawer[open]');
+    return open?.shadowRoot.querySelector('.content') ?? page?.scrollingElement;
+  }
+
+  canScroll(distance) {
+    const { scroller } = this;
+    if (!scroller) return false;
+    const most = scroller.scrollHeight - scroller.clientHeight;
+    return distance > 0 ? scroller.scrollTop < most - 1 : scroller.scrollTop > 0;
+  }
+
+  // Only the card scrolls, never the page at the same time.
+  handleWheel = {
+    passive: false,
+    handleEvent: (event) => {
+      if (event.ctrlKey) return;
+      event.preventDefault();
+      this.scroller?.scrollBy(0, event.deltaY);
+    },
+  };
+
   // Follows your finger, one to one.
   handleDown = (event) => {
-    if (event.button || this.leaving) return;
+    if (event.button || this.leaving || this.asking) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     this.start = { x: event.clientX, y: event.clientY, time: event.timeStamp };
     event.currentTarget.dataset.dragging = '';
@@ -119,13 +152,28 @@ class HissOrKiss extends LitElement {
   handleMove = (event) => {
     if (!this.start) return;
     const x = event.clientX - this.start.x;
-    const y = Math.min(0, event.clientY - this.start.y);
+    const down = event.clientY - this.start.y;
+    // Up or down scrolls, as long as there is more to see. After that, up means "it depends".
+    if (this.start.scrolls === undefined && Math.hypot(x, down) > 6) {
+      this.start.scrolls = Math.abs(down) > Math.abs(x) && this.canScroll(-down);
+    }
+    if (this.start.scrolls) {
+      this.scroller.scrollBy(0, (this.start.last ?? this.start.y) - event.clientY);
+      this.start.last = event.clientY;
+      return;
+    }
+    const y = Math.min(0, down);
     this.draw(event.currentTarget, x, y);
   };
 
   handleUp = (event) => {
     if (!this.start) return;
     const card = event.currentTarget;
+    if (this.start.scrolls) {
+      this.start = undefined;
+      delete card.dataset.dragging;
+      return;
+    }
     const x = event.clientX - this.start.x;
     const y = event.clientY - this.start.y;
     const quick = Math.hypot(x, y) / (event.timeStamp - this.start.time) > 0.5 && Math.hypot(x, y) > 30;
@@ -148,22 +196,40 @@ class HissOrKiss extends LitElement {
     card.style.setProperty('--x', `${x}px`);
     card.style.setProperty('--y', `${y}px`);
     card.style.setProperty('--turn', `${x / 40}deg`);
-    card.style.setProperty('--sure', Math.min(1, far / FAR));
+    this.style.setProperty('--sure', Math.min(1, far / FAR));
     card.dataset.answer = answer ?? '';
   }
 
-  async choose(answer) {
-    if (this.leaving) return;
-    const note = this.querySelector('[name="note"]').value.trim();
-    if (answer === 'depends' && !note) {
-      this.draw(this.top, 0, -60);
-      this.asking = true;
-      return;
-    }
-    await this.leave(answer, note);
+  // First your gut, then the reason. The card stays, so you can look at it while you write.
+  choose(answer) {
+    if (this.leaving || this.asking) return;
+    const step = Math.min(64, this.offsetWidth * 0.06);
+    this.draw(this.top, ...rest[answer].map((side) => side * step));
+    this.style.setProperty('--sure', 1);
+    this.asking = answer;
   }
 
-  async leave(answer, why = '') {
+  back = () => {
+    this.asking = '';
+    this.error = '';
+    this.draw(this.top, 0, 0);
+  };
+
+  handleWhy = (event) => {
+    event.preventDefault();
+    const why = this.querySelector('[name="why"]').value.trim();
+    if (!why) {
+      this.error = 'Write one reason. Without it, this cannot become a rule.';
+      this.querySelector('[name="why"]').focus();
+      return;
+    }
+    const answer = this.asking;
+    this.asking = '';
+    this.error = '';
+    this.leave(answer, why);
+  };
+
+  async leave(answer, why) {
     const card = this.top;
     const id = this.left[0];
     this.leaving = true;
@@ -172,13 +238,13 @@ class HissOrKiss extends LitElement {
     this.draw(card, { hiss: -width, kiss: width, depends: 0 }[answer], answer === 'depends' ? -height : 0);
     await Promise.all(card.getAnimations().map(({ finished }) => finished.catch(() => {})));
     this.leaving = false;
-    this.querySelector('[name="note"]').value = '';
+    this.style.setProperty('--sure', 0);
     this.save([...this.answers, { id, answer, why }]);
   }
 
   handleMissing = (event) => {
     this.missing = event.currentTarget.value.trim();
-    this.copied = false;
+    this.status = '';
     try {
       localStorage.setItem(`${KEY}-missing`, this.missing);
     } catch {
@@ -190,27 +256,10 @@ class HissOrKiss extends LitElement {
     if (!this.leaving) this.save(this.answers.slice(0, -1));
   };
 
-  handleWhy = (event) => {
-    event.preventDefault();
-    const field = this.querySelector('[name="why"]');
-    const why = field.value.trim();
-    field.value = '';
-    this.why = why;
-    this.asking = false;
-  };
-
-  handleClose = () => {
-    this.asking = false;
-    // Closed without an answer, so the card comes back.
-    if (this.why === undefined) this.draw(this.top, 0, 0);
-    else this.leave('depends', this.why);
-    this.why = undefined;
-  };
-
   get report() {
     const lines = Object.entries(topics).map(([topic, title]) => {
       const rows = this.answers.filter(({ id }) => situations[id].topic === topic);
-      return `## ${title}\n\n${rows.map(({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${why ? ` ${answer === 'depends' ? 'It is right if' : 'Why'}: "${why}"` : ''} (\`${id}\`)`).join('\n')}`;
+      return `## ${title}\n\n${rows.map(({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${answer === 'depends' ? ' It is right if' : ' Why'}: "${why}" (\`${id}\`)`).join('\n')}`;
     });
     return `# My answers from Hiss or Kiss
 
@@ -232,7 +281,20 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
       document.execCommand('copy');
       area.remove();
     }
-    this.copied = true;
+    this.status = 'Copied. Paste it in Claude';
+  };
+
+  // Opens a new issue that is already filled in. You still press Create yourself.
+  saveToGitHub = () => {
+    const title = `Hiss or Kiss: ${this.answers.length} answers`;
+    const address = (body) => `${ISSUE}?${new URLSearchParams({ title, labels: 'rules', body })}`;
+    const full = address(this.report);
+    if (full.length < LONGEST) {
+      window.open(full, '_blank', 'noopener');
+      return;
+    }
+    window.open(address('Paste your answers here. They are already copied.'), '_blank', 'noopener');
+    this.copy().then(() => (this.status = 'Too long for a link, so it is copied. Paste it in the issue'));
   };
 
   frame(id) {
@@ -253,7 +315,10 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
               class="hk-card"
               ?data-top=${index === 0}
               ?inert=${index > 0}
-              style="--depth: ${index}; z-index: ${3 - index}"
+              data-theme=${this.theme}
+              data-mode=${this.mode}
+              style="--depth: ${index}; z-index: ${index ? 2 - index : 3}"
+              @wheel=${this.handleWheel}
               @pointerdown=${this.handleDown}
               @pointermove=${this.handleMove}
               @pointerup=${this.handleUp}
@@ -266,16 +331,23 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
           `,
         )}
       </div>
-      <ana-text-field name="note" label="Why? You can skip this"></ana-text-field>
-      <div class="hk-buttons">
-        <ana-button variant="secondary" icon="close" @click=${() => this.choose('hiss')}>Hiss</ana-button>
-        <ana-button variant="ghost" @click=${() => this.choose('depends')}>It depends</ana-button>
-        <ana-button variant="secondary" icon="check" @click=${() => this.choose('kiss')}>Kiss</ana-button>
-      </div>
-      <ana-modal heading="What does it depend on?" .open=${this.asking} @close=${this.handleClose}>
-        <ana-text-area name="why" label="Finish the sentence: it is right if…" help="One reason is enough. This is often the best part of a rule."></ana-text-area>
-        <ana-button slot="actions" @click=${this.handleWhy}>Next</ana-button>
-      </ana-modal>
+      ${this.asking
+        ? html`
+            <form class="hk-why" @submit=${this.handleWhy}>
+              <ana-text-field name="why" label=${questions[this.asking]} error=${this.error}></ana-text-field>
+              <div>
+                <ana-button type="submit">Next</ana-button>
+                <ana-button variant="ghost" @click=${this.back}>Back</ana-button>
+              </div>
+            </form>
+          `
+        : html`
+            <div class="hk-buttons">
+              <ana-button variant="secondary" icon="close" @click=${() => this.choose('hiss')}>Hiss</ana-button>
+              <ana-button variant="ghost" @click=${() => this.choose('depends')}>It depends</ana-button>
+              <ana-button variant="secondary" icon="check" @click=${() => this.choose('kiss')}>Kiss</ana-button>
+            </div>
+          `}
     `;
   }
 
@@ -285,7 +357,7 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
         ${Object.entries(topics).map(([topic, title]) => {
           const rows = this.answers.filter(({ id }) => situations[id].topic === topic);
           return html`
-            <ana-card>
+            <ana-card data-theme=${this.theme} data-mode=${this.mode}>
               <h2 slot="heading">${title}</h2>
               <ul>
                 ${rows.map(
@@ -294,7 +366,7 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
                       <ana-badge tone=${tones[answer]}>${names[answer]}</ana-badge>
                       <div>
                         <p class="ana-text-md-regular">${situations[id].text}</p>
-                        ${why ? html`<p class="ana-text-sm-regular hk-muted">${answer === 'depends' ? 'It is right if… ' : ''}${why}</p>` : nothing}
+                        <p class="ana-text-sm-regular hk-muted">${answer === 'depends' ? 'It is right if… ' : ''}${why}</p>
                       </div>
                     </li>
                   `,
@@ -314,29 +386,40 @@ Suggest one rule for each topic, with MUST, MUST NOT or SHOULD, and say where it
     `;
   }
 
+  // The table has the opposite mode of the cards, so they always stand out.
+  willUpdate() {
+    this.dataset.theme = this.theme;
+    this.dataset.mode = this.mode === 'dark' ? 'light' : 'dark';
+  }
+
   render() {
     const count = this.answers.length;
     const done = count === ids.length;
     return html`
-      <main class="hk">
+      <main class="hk" ?data-asking=${this.asking}>
         <header>
           <img src="./snake-small.png" alt="" width="56" height="56" />
           <div>
             <h1 class="ana-text-xl-semibold">${done ? 'Done. Now make rules of it' : 'Hiss or Kiss'}</h1>
             <p class="ana-text-sm-regular hk-muted">
-              ${done ? 'Copy your answers and paste them in Claude.' : 'Is this right for Anaconda? Swipe left for no, right for yes, up if it depends.'}
+              ${done ? 'Save your answers, or copy them and paste them in Claude.' : 'Is this right for Anaconda? Swipe left for no, right for yes, up if it depends.'}
             </p>
           </div>
         </header>
         ${done ? this.renderResult() : this.renderCards()}
         <footer>
           <p class="ana-text-sm-regular hk-muted" role="status">
-            ${done ? (this.copied ? 'Copied' : `${count} answers`) : html`${count + 1} of ${ids.length}<span class="hk-hidden">. ${situations[this.left[0]].text}</span>`}
+            ${done ? this.status || `${count} answers` : html`${count + 1} of ${ids.length}<span class="hk-hidden">. ${situations[this.left[0]].text}</span>`}
           </p>
           <div>
             ${done ? html`<ana-button variant="ghost" size="sm" @click=${() => this.save([])}>Start again</ana-button>` : nothing}
             <ana-button variant="ghost" size="sm" ?disabled=${!count} @click=${this.undo}>Undo</ana-button>
-            ${done ? html`<ana-button size="sm" @click=${this.copy}>Copy answers</ana-button>` : nothing}
+            ${done
+              ? html`
+                  <ana-button variant="secondary" size="sm" @click=${this.copy}>Copy</ana-button>
+                  <ana-button size="sm" icon="external" @click=${this.saveToGitHub}>Save to GitHub</ana-button>
+                `
+              : nothing}
           </div>
         </footer>
       </main>

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.34.0
+
+*21 December 2026*
+
+- "Hiss or Kiss" always asks why, after you swipe. An answer without a reason does not count.
+- Its answers can go to GitHub, as an issue that is already filled in.
+- The cards stand out more, because the background has the opposite mode. It gets darker while you drag.
+- Scrolling in a card is smooth.
+
 ## 0.33.1
 
 *21 December 2026*

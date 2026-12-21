@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0
+
+*21 December 2026*
+
+- Added an experiment with [Morphicons](https://www.morphicons.com), where one icon changes into another.
+
 ## 0.21.0
 
 *21 December 2026*

@@ -2,7 +2,7 @@
  * Do not edit directly, this file was auto-generated.
  */
 
-:root, [data-theme="light"] {
+:root, [data-mode="light"] {
   --ana-color-surface-default: var(--ana-palette-neutral-0); /** Page background and field background. */
   --ana-color-surface-subtle: var(--ana-palette-neutral-50); /** Background for quiet areas. */
   --ana-color-surface-raised: var(--ana-palette-neutral-0); /** Cards that sit on top of the page. */

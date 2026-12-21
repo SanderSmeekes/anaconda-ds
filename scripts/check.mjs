@@ -3,7 +3,7 @@
 // 1. Light and dark have the same colour tokens.
 // 2. Components, patterns and templates only use tokens that exist, and never the palette or a raw colour.
 // 3. Motion uses the motion tokens, all of them are used, and nothing is slower than 300ms.
-// 4. Text and control colours have enough contrast in both themes.
+// 4. Text and control colours have enough contrast in both modes.
 // 5. Every component has a status.
 import { globSync, readFileSync } from 'node:fs';
 import { checkTokenFormat } from './token-format.mjs';
@@ -13,19 +13,19 @@ const parse = (css) =>
   Object.fromEntries([...css.matchAll(/(--ana-[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 
 const core = { ...parse(read('src/tokens/primitives.css')), ...parse(read('src/tokens/structure.css')) };
-const themes = {
+const modes = {
   light: parse(read('src/tokens/color.light.css')),
   dark: parse(read('src/tokens/color.dark.css')),
 };
 const errors = checkTokenFormat();
 
 for (const [a, b] of [['light', 'dark'], ['dark', 'light']]) {
-  for (const name of Object.keys(themes[a])) {
-    if (!(name in themes[b])) errors.push(`${name} exists in ${a} but not in ${b}`);
+  for (const name of Object.keys(modes[a])) {
+    if (!(name in modes[b])) errors.push(`${name} exists in ${a} but not in ${b}`);
   }
 }
 
-const known = { ...core, ...themes.light };
+const known = { ...core, ...modes.light };
 const strict = [...globSync('src/components/**/ana-*.js'), ...globSync('src/{patterns,templates}/**/*.js')];
 for (const file of strict.filter((name) => !/components.*stories/.test(name))) {
   const code = read(file);
@@ -81,7 +81,7 @@ const pairs = [
   ]),
   ...['neutral', 'info', 'positive', 'critical'].map((t) => [`feedback-${t}-text`, `feedback-${t}-background`, 4.5]),
 ];
-for (const [theme, colors] of Object.entries(themes)) {
+for (const [mode, colors] of Object.entries(modes)) {
   const resolve = (name) => {
     const value = colors[`--ana-color-${name}`];
     const ref = value?.match(/var\((--[\w-]+)\)/);
@@ -90,7 +90,7 @@ for (const [theme, colors] of Object.entries(themes)) {
   for (const [fg, bg, min] of pairs) {
     const [hi, lo] = [luminance(resolve(fg)), luminance(resolve(bg))].sort((a, b) => b - a);
     const ratio = (hi + 0.05) / (lo + 0.05);
-    if (ratio < min) errors.push(`${theme}: ${fg} on ${bg} is ${ratio.toFixed(2)}, needs ${min}`);
+    if (ratio < min) errors.push(`${mode}: ${fg} on ${bg} is ${ratio.toFixed(2)}, needs ${min}`);
   }
 }
 

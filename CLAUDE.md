@@ -5,7 +5,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 ## Where things live
 
 - `tokens/`: the source of all design decisions, in the [Design Tokens format 2025.10](https://www.designtokens.org/tr/2025.10/format/). Primitives hold the palette, structure holds space, size, radius, type and motion, and color holds colours by purpose.
-- `docs/how-it-works.md`: where something belongs and the steps to add it. Follow these steps for every new component.
+- `docs/how-it-works.md`: where something belongs, and what the statuses mean.
 - `docs/tokens.md`: all tokens with their value and use. Edit the text by hand, but never the tables. They come from the token files.
 - `docs/decisions.md`: why things are the way they are. Read it before you suggest a change to the setup.
 - `src/templates/`: whole pages built from the components. They only set the layout. If you need more than that, a component is missing something, so say so.
@@ -26,7 +26,9 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - Use the native element inside the component (`button`, `input`). Every control needs a visible focus ring and a name.
 - Every option of a property needs a story.
 - A new component gets the tag `draft`. Only the owner changes it to `stable`.
-- Run `npm run check` after each change.
+- Run `npm run check` after each change, and add a line to `CHANGELOG.md`.
+- Do not add a contribution model, a review step or another process. This is a sandbox for one person.
+- A mode is light or dark. A theme is a different look, like other colours and corners. Do not mix up the words.
 
 ## How it should feel
 

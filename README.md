@@ -1,6 +1,6 @@
 # Anaconda
 
-A small web components library to practise with design systems, AI and Figma. It has 8 components, a log-in page as an example, a light and a dark theme, and one set of tokens.
+A small web components library to practise with design systems, AI and Figma. It has 8 components, a log-in page as an example, a light and a dark mode, and one set of tokens.
 
 This is a practice project, so things will change and break.
 
@@ -36,7 +36,7 @@ import 'anaconda-ds/styles.css';
 <ana-button variant="secondary">Save changes</ana-button>
 ```
 
-Add `data-theme="dark"` to any element to make that part dark.
+Add `data-mode="dark"` to any element to make that part dark.
 
 ## What is where
 

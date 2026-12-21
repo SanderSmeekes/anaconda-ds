@@ -4,12 +4,12 @@
 @import './tokens/color.light.css';
 @import './tokens/color.dark.css';
 
-/* Browser parts, like scrollbars, follow the theme too. */
+/* Browser parts, like scrollbars, follow the mode too. */
 :root,
-[data-theme='light'] {
+[data-mode='light'] {
   color-scheme: light;
 }
-[data-theme='dark'] {
+[data-mode='dark'] {
   color-scheme: dark;
 }
 

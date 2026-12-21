@@ -2,17 +2,29 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 9. No contribution model
+
+*21 December 2026*
+
+This is a sandbox for one person, so there is nobody to agree with. Steps and reviews would only slow down playing. This stays the way it is.
+
+## 8. Light and dark are modes, a different look is a theme
+
+*21 December 2026*
+
+"Theme" first meant light and dark, but it fits a different look better than "brand" does. Figma also uses the word mode for light and dark.
+
 ## 7. Experiments have no rules
 
 *21 December 2026*
 
 Rules make a system steady, but they also stop you from finding new things. `src/experiments` is not checked, and nothing in it is exported. What works can become a component later.
 
-## 6. No brand layer and no component tokens yet
+## 6. No theme layer and no component tokens yet
 
 *21 December 2026*
 
-There is one brand, and no component needs a value of its own. An extra layer would only add steps. Look at the "Three brands" experiment first. Add a layer when a second brand is real.
+There is one theme, and no component needs a value of its own. An extra layer would only add steps. Look at the "Three themes" experiment first. Add a layer when a second theme is real.
 
 ## 5. The motion tokens stay in code
 

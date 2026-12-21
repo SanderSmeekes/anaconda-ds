@@ -32,8 +32,8 @@ const table = (tokens, sample) => html`
   </ul>
 `;
 
-const swatch = (theme, css) =>
-  html`<span class="swatch" data-theme=${theme}><span style="background: var(${css})"></span></span>`;
+const swatch = (mode, css) =>
+  html`<span class="swatch" data-mode=${mode}><span style="background: var(${css})"></span></span>`;
 
 /** Each colour in light and in dark. */
 export const Color = {

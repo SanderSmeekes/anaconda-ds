@@ -4,8 +4,8 @@ import StyleDictionary from 'style-dictionary';
 const builds = [
   { file: 'primitives.css', selector: ':root', from: 'tokens/primitives.tokens.json' },
   { file: 'structure.css', selector: ':root', from: 'tokens/structure.tokens.json' },
-  { file: 'color.light.css', selector: ':root, [data-theme="light"]', from: 'tokens/color.light.tokens.json' },
-  { file: 'color.dark.css', selector: '[data-theme="dark"]', from: 'tokens/color.dark.tokens.json' },
+  { file: 'color.light.css', selector: ':root, [data-mode="light"]', from: 'tokens/color.light.tokens.json' },
+  { file: 'color.dark.css', selector: '[data-mode="dark"]', from: 'tokens/color.dark.tokens.json' },
 ];
 
 // The token format stores these as objects. CSS needs text.

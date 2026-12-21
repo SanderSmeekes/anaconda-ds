@@ -2,13 +2,13 @@ import { html } from 'lit';
 import '../index.js';
 
 export default {
-  title: 'Experiments/Three brands',
+  title: 'Experiments/Three themes',
   tags: ['!autodocs', 'experiment'],
 };
 
 // Question: how far can the same components go when only the tokens change?
 // These are light only, and the values are loose on purpose. This is an experiment.
-const brands = {
+const themes = {
   Anaconda: {},
   Fern: {
     'color-action-primary-default': '#1f5c3d',
@@ -44,9 +44,9 @@ export const SideBySide = {
     <div
       style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--ana-space-6)"
     >
-      ${Object.entries(brands).map(
+      ${Object.entries(themes).map(
         ([name, tokens]) => html`
-          <div data-theme="light" style=${style(tokens)}>
+          <div data-mode="light" style=${style(tokens)}>
             <ana-card>
               <h2 slot="heading">${name}</h2>
               <ana-text-field label="Email" type="email" help="One email a week."></ana-text-field>

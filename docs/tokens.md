@@ -2,6 +2,41 @@
 
 A token is a design choice with a name. Components use the name, so you change a value in one place and it changes everywhere.
 
+## How they fit together
+
+A value passes through a few steps before you see it. This is the fill of the main button:
+
+| Step | In light | In dark |
+| --- | --- | --- |
+| The component asks for a job | `color.action.primary.default` | `color.action.primary.default` |
+| The job points to a primitive | `palette.blue.600` | `palette.blue.400` |
+| The primitive holds the value | `#2f55e0` | `#7d9bff` |
+
+There are three groups:
+
+- **Primitives:** the palette. All colours that exist, without a meaning.
+- **Color:** the jobs, like text, borders and actions. Each job points to a primitive, once for light and once for dark.
+- **Structure:** space, size, radius, font and motion. These hold their value directly, because an extra step would add nothing.
+
+## Modes and themes
+
+**A mode is light or dark.** The look stays the same, but it works in a bright or a dark place. Add `data-mode="dark"` to an element to switch it.
+
+**A theme is a different look.** It can have its own colours, corners, font and movement. Themes are still an experiment. You can see them under Experiments, in "Three themes".
+
+Both work in the same way: **the name stays, the value changes.** A button always asks for `color.action.primary.default` and `radius.md`. It does not know which mode or theme is on, so you never change a component to add one.
+
+| | Changes | Stays the same |
+| --- | --- | --- |
+| Mode | Which primitive a colour points to | Radius, font, space, motion |
+| Theme | Colours, radius, font, motion | Names, component code, what a job means |
+
+If a theme becomes real, it gets its own file with the few choices that make it different, like the main colour, the corners and the font. That file sits between Primitives and Color:
+
+`primitives` → `theme` → `color` → component
+
+Every theme needs a light and a dark mode, so two themes give four combinations to check.
+
 ## How to pick one
 
 1. **Look for the job, not the look.** For an error message, pick `color.text.critical`, not "red".
@@ -23,7 +58,7 @@ color: var(--ana-color-text-muted);
 
 ## Color
 
-Each colour has a value for light and for dark. The name stays the same, so a component does not need to know which theme is on.
+Each colour has a value for light and for dark. The name stays the same, so a component does not need to know which mode is on.
 
 <!-- table: color -->
 

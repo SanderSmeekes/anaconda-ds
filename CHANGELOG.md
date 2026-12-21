@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+*21 December 2026*
+
+- Light and dark are now called modes, so `data-theme` is `data-mode`. A theme is a different look.
+- The tokens page explains how the tokens, modes and themes work.
+- Removed the steps for adding a component.
+
 ## 0.3.0
 
 *21 December 2026*

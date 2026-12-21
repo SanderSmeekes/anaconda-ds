@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.0
+
+*21 December 2026*
+
+- Changed the Commonroom experiment: the save button is in the Profile card, the text that said nothing new is gone, and the project cards show who works on it and when it changed.
+- Removed version 2 of the experiment.
+
 ## 0.15.1
 
 *21 December 2026*

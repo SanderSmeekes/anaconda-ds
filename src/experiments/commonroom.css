@@ -2,10 +2,11 @@
 .commonroom {
   --side: var(--ana-space-4);
   min-height: 100vh;
-  background: var(--ana-color-surface-default);
+  background: var(--ana-color-surface-subtle);
   color: var(--ana-color-text-default);
 }
 .commonroom .bar {
+  background: var(--ana-color-surface-raised);
   border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
 }
 .commonroom .bar > div {
@@ -33,13 +34,9 @@
   display: grid;
   gap: var(--ana-space-6);
   box-sizing: border-box;
-  max-width: calc(var(--width, 1120px) + 2 * var(--side));
+  max-width: calc(1120px + 2 * var(--side));
   margin-inline: auto;
   padding: var(--ana-space-6) var(--side) var(--ana-space-8);
-}
-.commonroom .intro {
-  display: grid;
-  gap: var(--ana-space-2);
 }
 .commonroom .muted {
   color: var(--ana-color-text-muted);
@@ -47,7 +44,7 @@
 .commonroom .title-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--ana-space-4);
 }
@@ -85,17 +82,19 @@
   width: 44px;
   white-space: nowrap;
 }
-.commonroom .save {
+.commonroom form {
+  display: grid;
+  gap: var(--ana-space-4);
+}
+.commonroom .save,
+.commonroom .people {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--ana-space-3);
-  padding-block-start: var(--ana-space-4);
-  border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  gap: var(--ana-space-2);
 }
-.commonroom .save ana-button-group {
-  margin-inline-start: auto;
+.commonroom .people span {
+  margin-inline-start: var(--ana-space-1);
 }
 
 @media (min-width: 600px) {

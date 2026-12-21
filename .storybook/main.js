@@ -5,17 +5,14 @@ export default {
   storySorts: [
     {
       order: [
-        'Start here',
-        'Overview',
-        'How it works',
+        'About',
+        ['Start here', 'Overview', 'How it works', 'Decisions', 'Changelog'],
         'Foundations',
         'Components',
         'Recipes',
         'Patterns',
         'Templates',
         'Experiments',
-        'Decisions',
-        'Changelog',
       ],
     },
   ],

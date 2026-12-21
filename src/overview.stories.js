@@ -2,7 +2,7 @@ import { html } from 'lit';
 import './index.js';
 
 export default {
-  title: 'Overview',
+  title: 'About/Overview',
   tags: ['!autodocs'],
 };
 

@@ -128,7 +128,7 @@ for (const [name, html] of Object.entries(notControls)) {
   };
 }
 
-await page.goto('http://localhost:6007/iframe.html?id=overview--all-components&viewMode=story');
+await page.goto('http://localhost:6007/iframe.html?id=about-overview--all-components&viewMode=story');
 await page.waitForSelector('ana-card');
 await page.evaluate(() => {
   for (const type of ['click', 'change', 'submit'])

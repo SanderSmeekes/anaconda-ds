@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.1
+
+*21 December 2026*
+
+- The pages about the system are in one group in Storybook, called About.
+
 ## 0.17.0
 
 *21 December 2026*

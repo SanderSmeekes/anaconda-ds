@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 19. The toggletip has a plus, for now
+
+*21 December 2026*
+
+Many products use an "i" for extra information. We use a plus, because it changes into a cross and that shows well that you can close the text. The risk is that people think the plus adds something. For this sandbox that is fine. Test it with people before you use it in a real product, and choose the "i" if they do not understand it.
+
 ## 18. Icons that belong together change shape
 
 *21 December 2026*

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.1
+
+*21 December 2026*
+
+- Decision 19 explains why the toggletip has a plus, and what to test before you use it in a real product.
+
 ## 0.24.0
 
 *21 December 2026*

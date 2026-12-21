@@ -40,6 +40,7 @@ export const AllComponents = {
           <ana-badge tone="warning">Expired</ana-badge>
           <ana-badge tone="critical">Failed</ana-badge>
         </div>
+        <ana-banner tone="info"><p>Your trial ends in 5 days.</p></ana-banner>
         <ana-text-field label="Project name" help="Your team will see this name."></ana-text-field>
         <ana-text-field
           label="Email"

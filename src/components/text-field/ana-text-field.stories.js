@@ -5,11 +5,11 @@ export default {
   title: 'Components/Text field',
   component: 'ana-text-field',
   tags: ['draft'],
-  args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', disabled: false },
+  args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', disabled: false, multiline: false },
   argTypes: {
     type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password'] },
   },
-  render: ({ label, help, error, value, type, disabled }) => html`
+  render: ({ label, help, error, value, type, disabled, multiline }) => html`
     <ana-text-field
       style="max-width: 360px"
       label=${label}
@@ -18,6 +18,7 @@ export default {
       .value=${value}
       type=${type}
       ?disabled=${disabled}
+      ?multiline=${multiline}
     ></ana-text-field>
   `,
 };
@@ -31,3 +32,8 @@ export const Error = {
 /** Press the eye to see what you typed. */
 export const Password = { args: { label: 'Password', help: '', type: 'password', value: 'correct horse' } };
 export const Disabled = { args: { value: 'robin@example.com', disabled: true } };
+
+/** For a long answer. Enter starts a new line, and the person can make the field taller. */
+export const Multiline = {
+  args: { label: 'Why are you leaving?', help: 'Optional. We read every answer.', type: 'text', multiline: true },
+};

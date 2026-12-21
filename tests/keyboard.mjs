@@ -201,6 +201,14 @@ const tests = {
 
     await show('<ana-text-field label="Password" type="password" disabled></ana-text-field>');
     await isSkipped();
+
+    await show('<form id="form"><ana-text-field id="x" label="Why" multiline></ana-text-field></form>');
+    await canTabThrough('x');
+    await page.keyboard.type('One');
+    await press('Enter');
+    await page.keyboard.type('Two');
+    expect('Enter starts a new line in a multiline field', (await get('x', 'value')) === 'One\nTwo');
+    expect('Enter does not send the form from a multiline field', (await count('submit form')) === 0);
   },
   'ana-toggletip': async () => {
     await show('<ana-toggletip id="x" label="About storage">Photos count. <a href="#" id="link">Read more</a></ana-toggletip>');
@@ -236,6 +244,7 @@ const tests = {
 const notControls = {
   'ana-avatar': '<ana-avatar name="Robin de Vries"></ana-avatar>',
   'ana-badge': '<ana-badge>Draft</ana-badge>',
+  'ana-banner': '<ana-banner tone="info"><p>Text</p></ana-banner>',
   'ana-icon': '<ana-icon name="info"></ana-icon>',
   'ana-card': '<ana-card><p>Text</p></ana-card>',
 };

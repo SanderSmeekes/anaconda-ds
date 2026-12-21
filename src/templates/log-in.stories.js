@@ -34,13 +34,18 @@ async function logIn(event) {
   done.hidden = false;
 }
 
+// The message was about the last time, so it goes away when something changes.
+function hideDone(event) {
+  event.currentTarget.querySelector('[data-part="done"]').hidden = true;
+}
+
 const page = ({ email = '', emailError = '', passwordError = '' } = {}) => html`
   <main
-    style="display: grid; place-items: center; box-sizing: border-box; min-height: 100vh; padding: var(--ana-space-4); background: var(--ana-color-surface-default)"
+    style="display: grid; place-items: center; box-sizing: border-box; min-height: 100vh; padding: var(--ana-space-4); background: var(--ana-color-surface-subtle)"
   >
     <ana-card style="width: 100%; max-width: 400px">
       <h1 slot="heading">Log in to Anaconda</h1>
-      <form novalidate style="display: grid; gap: var(--ana-space-4)" @submit=${logIn}>
+      <form novalidate style="display: grid; gap: var(--ana-space-4)" @submit=${logIn} @input=${hideDone}>
         <ana-text-field
           data-part="email"
           label="Email"

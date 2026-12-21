@@ -1,4 +1,5 @@
 // Turns the token files in /tokens into CSS variables in /src/tokens.
+import { readFileSync, writeFileSync } from 'node:fs';
 import StyleDictionary from 'style-dictionary';
 
 const builds = [
@@ -46,5 +47,18 @@ for (const { file, selector, from } of builds) {
   });
   await sd.buildAllPlatforms();
 }
+
+// One class for every text style in Figma: text/md/semibold is .ana-text-md-semibold.
+const { font } = JSON.parse(readFileSync('tokens/structure.tokens.json', 'utf8'));
+const keys = (group) => Object.keys(group).filter((key) => !key.startsWith('$'));
+const classes = keys(font.size).flatMap((size) =>
+  keys(font.weight).map(
+    (weight) => `.ana-text-${size}-${weight} {
+  margin: 0;
+  font: var(--ana-font-weight-${weight}) var(--ana-font-size-${size}) / var(--ana-font-line-height-${size}) var(--ana-font-family-body);
+}`,
+  ),
+);
+writeFileSync('src/tokens/text.css', `/* Do not edit. Made by scripts/build-tokens.mjs. */\n\n${classes.join('\n')}\n`);
 
 console.log('Tokens built in src/tokens');

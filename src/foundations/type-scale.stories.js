@@ -30,12 +30,9 @@ const render = ({ text, weight }) => html`
             <span>${px / 16}rem</span>
           </dt>
           <dd>
-            <p
-              style="font: var(--ana-font-weight-${weight}) var(--ana-font-size-${name}) / var(--ana-font-line-height-${name}) var(--ana-font-family-body)"
-            >
-              ${text}
-            </p>
-            <span>${use}</span>
+            <p class="ana-text-${name}-${weight}">${text}</p>
+            <span>${use}</span><br />
+            <code>ana-text-${name}-${weight}</code>
           </dd>
         </div>
       `,

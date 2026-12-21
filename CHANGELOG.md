@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.0
+
+*21 December 2026*
+
+- Changed: `--ana-color-surface-subtle` is now the background behind cards. In dark mode it is darker, because it had the same colour as a card.
+- Added a class for every text style, like `ana-text-2xl-semibold`.
+- `ana-avatar` shows a drawing of a person when there is no name.
+- The log-in page hides its message when you change a field.
+- `npm run check` finds text that is styled by hand, cards that do not stand out from the page, and versions that are not the same.
+
 ## 0.11.0
 
 *21 December 2026*

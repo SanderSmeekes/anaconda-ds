@@ -23,9 +23,13 @@
   margin: 0;
 }
 .type-scale p {
-  margin: 0 0 var(--ana-space-1);
+  margin-block-end: var(--ana-space-1);
   text-wrap: pretty;
 }
+.type-scale code {
+  font-size: var(--ana-font-size-xs);
+}
+.type-scale code,
 .type-scale span {
   color: var(--ana-color-text-muted);
 }

@@ -9,7 +9,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - `docs/tokens.md`: all tokens with their value and use. Edit the text by hand, but never the tables. They come from the token files.
 - `docs/decisions.md`: why things are the way they are. Read it before you suggest a change to the setup.
 - `src/recipes/`: one component, filled in for a need that comes back often. Storybook is the source. The Figma page `Recipes` has the same cards as filled instances to copy. Never make a recipe a component or a variant in Figma. If you add, rename or change a recipe, change it in both places and keep the Figma link in the description of the story correct.
-- `src/templates/`: whole pages built from the components. They only set the layout. If you need more than that, a component is missing something, so say so.
+- `src/templates/`: whole pages built from the components. They only set the layout, the background of the page and the look of loose text. Use a text class for loose text, like `class="ana-text-2xl-semibold"` for the title of a page. If you need more than that, a component is missing something, so say so.
 - `src/experiments/`: tests without rules. Never import from here in a component, and never copy a value from here.
 - `src/tokens/`: CSS made from `tokens/`. Never edit it by hand.
 - `src/components/<name>/`: one component and its stories.
@@ -24,6 +24,8 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - All themes have the same tokens. If you add one, add it to each theme.
 - Text has a contrast of at least 7:1 in every theme and mode. Disabled text and the edges of controls have at least 3:1. If a colour does not reach this, change the colour, not the rule.
 - Centre short text on its capitals with `text-box: trim-both cap alphabetic`. In Figma, set the vertical trim of the text to cap height.
+- A page with cards has `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
+- A message about something that worked, like "You are logged in", goes away when someone changes the form again.
 - A new colour token goes in both the light and the dark file.
 - Reuse the property names that exist: `variant` for emphasis, `tone` for meaning, `size`, `disabled`, `label`.
 - Every public property, slot and event needs a short comment. Storybook and AI tools read it.
@@ -33,7 +35,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - Add a test for those keys in `tests/keyboard.mjs`. Run `npm run build-storybook` and then `npm run test:keyboard`.
 - Every option of a property needs a story.
 - A new component gets the tag `draft`. Only the owner changes it to `stable`.
-- Run `npm run check` after each change, and add a line to `CHANGELOG.md`.
+- Run `npm run check` after each change, and add a line to `CHANGELOG.md`. Raise the version with `npm version minor --no-git-tag-version`, so it changes in both package files. Use the same version in the changelog.
 - Do not add a contribution model, a review step or another process. This is a sandbox for one person.
 - A mode is light or dark. A theme is a different look, like other colours and corners. Do not mix up the words.
 
@@ -106,7 +108,7 @@ These differences between Figma and code are on purpose. Do not report them as m
 - The heading of `ana-card` is a text property in Figma, so it is easy to change. In code it is a slot.
 - In the Person recipe, the avatar is next to the heading in code. In Figma it is in the content, because the heading is a text property.
 - `show actions` on `ana-card` exists only in Figma. In code, the row disappears when it is empty.
-- `type` on `ana-avatar` exists only in Figma, with the options `initials` and `photo`. In code this depends on `src`, and the initials come from `name`.
+- `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `name`, and the initials come from `name`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
 - The pressed state is not a variant in Figma. It is movement, not a new look.
 - `ana-tooltip` in Figma is only the hint. In code it also holds the control.

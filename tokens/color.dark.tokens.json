@@ -3,7 +3,7 @@
     "$type": "color",
     "surface": {
       "default": { "$value": "{theme.neutral.950}" },
-      "subtle": { "$value": "{theme.neutral.900}" },
+      "subtle": { "$value": "{theme.neutral.950}" },
       "raised": { "$value": "{theme.neutral.900}" },
       "inverse": { "$value": "{theme.neutral.100}" }
     },

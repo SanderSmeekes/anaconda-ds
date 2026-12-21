@@ -2,8 +2,8 @@
   "color": {
     "$type": "color",
     "surface": {
-      "default": { "$value": "{theme.neutral.0}", "$description": "Page background and field background." },
-      "subtle": { "$value": "{theme.neutral.50}", "$description": "Background for quiet areas." },
+      "default": { "$value": "{theme.neutral.0}", "$description": "Background of a page without cards, and of a field." },
+      "subtle": { "$value": "{theme.neutral.50}", "$description": "Background of a page with cards on it." },
       "raised": { "$value": "{theme.neutral.0}", "$description": "Cards that sit on top of the page." },
       "inverse": {
         "$value": "{theme.neutral.900}",

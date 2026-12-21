@@ -12,7 +12,7 @@
   --ana-color-feedback-critical-background: var(--ana-palette-red-900);
   --ana-color-feedback-critical-text: var(--ana-palette-red-300);
   --ana-color-surface-default: var(--ana-theme-neutral-950);
-  --ana-color-surface-subtle: var(--ana-theme-neutral-900);
+  --ana-color-surface-subtle: var(--ana-theme-neutral-950);
   --ana-color-surface-raised: var(--ana-theme-neutral-900);
   --ana-color-surface-inverse: var(--ana-theme-neutral-100);
   --ana-color-text-default: var(--ana-theme-neutral-50);

@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 14. A text style is also a class
+
+*21 December 2026*
+
+Figma had text styles, but code only had loose sizes. So the title of a page had to be styled by hand, and that breaks the rule that a template only sets the layout. Now every text style in Figma has a class with the same name. It is not a component, because a class works on any element, like `h1` or `p`.
+
 ## 13. The type scale has six sizes
 
 *21 December 2026*

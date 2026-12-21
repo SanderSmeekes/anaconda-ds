@@ -21,5 +21,8 @@ export const Initials = {};
 export const Photo = { args: { src: drawing } };
 export const Small = { args: { size: 'sm' } };
 
+/** You do not know the name yet, for example in an empty form. */
+export const WithoutName = { args: { name: '' } };
+
 /** The photo cannot load, so the initials take over. */
 export const BrokenPhoto = { args: { src: 'data:image/png;base64,broken' } };

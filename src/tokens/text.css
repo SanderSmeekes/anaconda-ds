@@ -1,0 +1,50 @@
+/* Do not edit. Made by scripts/build-tokens.mjs. */
+
+.ana-text-xs-regular {
+  margin: 0;
+  font: var(--ana-font-weight-regular) var(--ana-font-size-xs) / var(--ana-font-line-height-xs) var(--ana-font-family-body);
+}
+.ana-text-xs-semibold {
+  margin: 0;
+  font: var(--ana-font-weight-semibold) var(--ana-font-size-xs) / var(--ana-font-line-height-xs) var(--ana-font-family-body);
+}
+.ana-text-sm-regular {
+  margin: 0;
+  font: var(--ana-font-weight-regular) var(--ana-font-size-sm) / var(--ana-font-line-height-sm) var(--ana-font-family-body);
+}
+.ana-text-sm-semibold {
+  margin: 0;
+  font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / var(--ana-font-line-height-sm) var(--ana-font-family-body);
+}
+.ana-text-md-regular {
+  margin: 0;
+  font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md) var(--ana-font-family-body);
+}
+.ana-text-md-semibold {
+  margin: 0;
+  font: var(--ana-font-weight-semibold) var(--ana-font-size-md) / var(--ana-font-line-height-md) var(--ana-font-family-body);
+}
+.ana-text-lg-regular {
+  margin: 0;
+  font: var(--ana-font-weight-regular) var(--ana-font-size-lg) / var(--ana-font-line-height-lg) var(--ana-font-family-body);
+}
+.ana-text-lg-semibold {
+  margin: 0;
+  font: var(--ana-font-weight-semibold) var(--ana-font-size-lg) / var(--ana-font-line-height-lg) var(--ana-font-family-body);
+}
+.ana-text-xl-regular {
+  margin: 0;
+  font: var(--ana-font-weight-regular) var(--ana-font-size-xl) / var(--ana-font-line-height-xl) var(--ana-font-family-body);
+}
+.ana-text-xl-semibold {
+  margin: 0;
+  font: var(--ana-font-weight-semibold) var(--ana-font-size-xl) / var(--ana-font-line-height-xl) var(--ana-font-family-body);
+}
+.ana-text-2xl-regular {
+  margin: 0;
+  font: var(--ana-font-weight-regular) var(--ana-font-size-2xl) / var(--ana-font-line-height-2xl) var(--ana-font-family-body);
+}
+.ana-text-2xl-semibold {
+  margin: 0;
+  font: var(--ana-font-weight-semibold) var(--ana-font-size-2xl) / var(--ana-font-line-height-2xl) var(--ana-font-family-body);
+}

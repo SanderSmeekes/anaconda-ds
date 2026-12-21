@@ -8,6 +8,7 @@
 @import './tokens/structure.css';
 @import './tokens/color.light.css';
 @import './tokens/color.dark.css';
+@import './tokens/text.css';
 
 /* Browser parts, like scrollbars, follow the mode too. */
 :root,

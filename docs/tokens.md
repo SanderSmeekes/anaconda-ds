@@ -102,8 +102,8 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 
 | Token | Light | Dark | Use it for |
 | --- | --- | --- | --- |
-| `--ana-color-surface-default` | neutral 0 `#ffffff` | neutral 950 `#0f121a` | Page background and field background. |
-| `--ana-color-surface-subtle` | neutral 50 `#f6f7f9` | neutral 900 `#181c26` | Background for quiet areas. |
+| `--ana-color-surface-default` | neutral 0 `#ffffff` | neutral 950 `#0f121a` | Background of a page without cards, and of a field. |
+| `--ana-color-surface-subtle` | neutral 50 `#f6f7f9` | neutral 950 `#0f121a` | Background of a page with cards on it. |
 | `--ana-color-surface-raised` | neutral 0 `#ffffff` | neutral 900 `#181c26` | Cards that sit on top of the page. |
 | `--ana-color-surface-inverse` | neutral 900 `#181c26` | neutral 100 `#eceef2` | Small parts that must stand out from the page, like a tooltip. |
 | `--ana-color-text-default` | neutral 900 `#181c26` | neutral 50 `#f6f7f9` | Headings and body text. |
@@ -191,7 +191,7 @@ These follow the theme, except `full`. The values here are from Anaconda.
 
 ## Font
 
-The font comes from the theme. Anaconda uses [Geist](https://vercel.com/font), Fern uses [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) and Bubble uses [Nunito](https://fonts.google.com/specimen/Nunito). Always use a size together with the line height of the same name. You see all sizes on the page Type scale.
+The font comes from the theme. Anaconda uses [Geist](https://vercel.com/font), Fern uses [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) and Bubble uses [Nunito](https://fonts.google.com/specimen/Nunito). Always use a size together with the line height of the same name. You see all sizes on the page Type scale. For text outside a component, use a class that sets everything at once, like `ana-text-2xl-semibold`. It has the same name as the text style in Figma, `text/2xl/semibold`.
 
 <!-- table: font -->
 

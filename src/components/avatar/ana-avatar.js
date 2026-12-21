@@ -1,7 +1,7 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, nothing } from 'lit';
 
 /**
- * Shows who someone is, with a photo or with their initials.
+ * Shows who someone is, with a photo or with their initials. Without a name, you see a drawing of a person.
  * If the name is written next to it, add aria-hidden="true" so it is not read twice.
  *
  * @element ana-avatar
@@ -42,6 +42,10 @@ export class AnaAvatar extends LitElement {
     .initials {
       text-box: trim-both cap alphabetic;
     }
+    svg {
+      width: 60%;
+      fill: currentColor;
+    }
     img {
       width: 100%;
       height: 100%;
@@ -58,7 +62,7 @@ export class AnaAvatar extends LitElement {
 
   constructor() {
     super();
-    /** Full name. The initials come from the first and the last word. */
+    /** Full name. The initials come from the first and the last word. Screen readers skip an avatar without a name. */
     this.name = '';
     /** Address of the photo. Without a photo, or if it does not load, you see the initials. */
     this.src = '';
@@ -84,11 +88,19 @@ export class AnaAvatar extends LitElement {
 
   render() {
     const photo = this.src && !this.failed;
+    const named = this.name.trim() !== '';
     return html`
-      <div class="avatar" role="img" aria-label=${this.name}>
+      <div
+        class="avatar"
+        role=${named ? 'img' : nothing}
+        aria-label=${named ? this.name : nothing}
+        aria-hidden=${named ? nothing : 'true'}
+      >
         ${photo
           ? html`<img src=${this.src} alt="" @error=${() => (this.failed = true)} /><span class="edge"></span>`
-          : html`<span class="initials">${this.initials}</span>`}
+          : named
+            ? html`<span class="initials">${this.initials}</span>`
+            : html`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 20a8 6 0 0 1 16 0z" /></svg>`}
       </div>
     `;
   }

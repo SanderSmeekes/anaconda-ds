@@ -4,7 +4,10 @@
 // 2. Components, recipes, patterns and templates only use tokens that exist, and never the palette, the theme or a raw colour.
 // 3. Motion uses the motion tokens, all of them are used, and nothing is slower than 300ms.
 // 4. Text and control colours have enough contrast in every theme and mode.
-// 5. Every component has a status, and says how it works with a keyboard.
+// 5. A card stands out from the page behind it in every theme and mode.
+// 6. Recipes, patterns and templates use the text classes, and never style text by hand.
+// 7. The version is the same in package.json, package-lock.json and the changelog.
+// 8. Every component has a status, and says how it works with a keyboard.
 import { globSync, readFileSync } from 'node:fs';
 import { checkTokenFormat } from './token-format.mjs';
 
@@ -46,6 +49,24 @@ for (const file of globSync('src/components/**/ana-*.js')) {
   for (const [raw] of code.matchAll(/\b\d*\.?\d+m?s\b|cubic-bezier\([^)]*\)|\bease(?:-in)?(?:-out)?\b|\b(?:scale|blur)\([\d.]+(?:px)?\)|transition(?:-property)?:\s*all\b/g)) {
     errors.push(`${file}: ${raw} in motion, use a --ana-motion token on one property`);
   }
+}
+
+const textClasses = [...read('src/tokens/text.css').matchAll(/\.(ana-text-[\w-]+)/g)].map(([, name]) => name);
+for (const file of globSync('src/{recipes,patterns,templates}/**/*.js')) {
+  const code = read(file);
+  for (const [, name] of code.matchAll(/\b(ana-text-(?!field)[\w-]+)/g)) {
+    if (!textClasses.includes(name)) errors.push(`${file}: the class ${name} does not exist`);
+  }
+  for (const [raw] of code.matchAll(/\b(?:font-size|font-weight|line-height)\s*:/g)) {
+    errors.push(`${file}: ${raw} use a text class, like ana-text-2xl-semibold`);
+  }
+}
+
+const { version } = JSON.parse(read('package.json'));
+const lock = JSON.parse(read('package-lock.json'));
+const newest = read('CHANGELOG.md').match(/^## (\S+)/m)?.[1];
+for (const [where, found] of [['package-lock.json', lock.version], ['package-lock.json', lock.packages[''].version], ['CHANGELOG.md', newest]]) {
+  if (found !== version) errors.push(`package.json has version ${version}, but ${where} has ${found}`);
 }
 
 const allCode = globSync('src/components/**/ana-*.js').map(read).join();
@@ -104,6 +125,7 @@ for (const [combination, tokens] of combinations) {
     return next ? follow(tokens[next]) : value;
   };
   const resolve = (name) => follow(tokens[`--ana-color-${name}`]);
+  if (resolve('surface-raised') === resolve('surface-subtle')) errors.push(`${combination}: a card has the same colour as the page behind it`);
   for (const [fg, bg, min] of pairs) {
     const [hi, lo] = [luminance(resolve(fg)), luminance(resolve(bg))].sort((a, b) => b - a);
     const ratio = (hi + 0.05) / (lo + 0.05);

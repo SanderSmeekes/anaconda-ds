@@ -45,11 +45,7 @@ const page = ({ name = 'Robin de Vries', email = 'robin@example.com', nameError 
   >
     <div style="display: grid; gap: var(--ana-space-6); max-width: 560px; margin-inline: auto">
       <header style="display: grid; gap: var(--ana-space-2)">
-        <h1
-          style="margin: 0; font-size: var(--ana-font-size-2xl); line-height: var(--ana-font-line-height-2xl); font-weight: var(--ana-font-weight-semibold)"
-        >
-          Settings
-        </h1>
+        <h1 class="ana-text-2xl-semibold">Settings</h1>
         <p style="margin: 0; color: var(--ana-color-text-muted)">Change how others see you and what we send you.</p>
       </header>
 

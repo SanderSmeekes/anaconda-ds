@@ -45,6 +45,7 @@ The tables in `docs/how-it-works.md` say when to use a link or a button, a switc
 ## Making a page
 
 - A template MUST only set the layout, the background of the page and the look of loose text. If you need more than that, a component is missing something, so say so.
+- Rows with a line between them MUST be an `ana-list`. A loose line MUST be `<hr class="ana-divider">`. You MUST NOT draw your own lines with a border.
 - To go to another page, you MUST use `<a class="ana-link" href="…">`. To start an action, you MUST use `ana-button`. The rules are in `src/components/link/link.md`.
 - Loose text MUST use a text class, like `class="ana-text-3xl-semibold"` for the title of a page.
 - A page with cards MUST have `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.

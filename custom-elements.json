@@ -1355,6 +1355,118 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/list/ana-list-item.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One row in an `ana-list`: something at the start, the text, and something at the end.",
+          "name": "AnaListItem",
+          "slots": [
+            {
+              "description": "Something small before the text, like an `ana-avatar` or an `ana-icon`.",
+              "name": "start"
+            },
+            {
+              "description": "The text. Use one line, or two with the second line in `ana-text-sm-regular`.",
+              "name": ""
+            },
+            {
+              "description": "A button, a link, a badge or a number, after the text.",
+              "name": "end"
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-list-item",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "A row is not a control. The keyboard only stops at the controls in it."
+            }
+          ],
+          "rules": [
+            "The whole row MUST NOT be something you can press. Put a button or a link in `end`.",
+            "It SHOULD have at most one button in `end`."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaListItem",
+          "declaration": {
+            "name": "AnaListItem",
+            "module": "src/components/list/ana-list-item.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-list-item",
+          "declaration": {
+            "name": "AnaListItem",
+            "module": "src/components/list/ana-list-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/list/ana-list.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Rows of the same kind, with a line between them. A row is an `ana-list-item`, or a control like `ana-switch`.",
+          "name": "AnaList",
+          "slots": [
+            {
+              "description": "The rows.",
+              "name": ""
+            }
+          ],
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-list",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "A list is not a control. The keyboard only stops at the controls in the rows."
+            }
+          ],
+          "rules": [
+            "It SHOULD hold rows of the same kind, like settings or people.",
+            "It MUST NOT get your own lines or space between the rows. To separate two parts that are not rows, use `<hr class=\"ana-divider\">`."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaList",
+          "declaration": {
+            "name": "AnaList",
+            "module": "src/components/list/ana-list.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-list",
+          "declaration": {
+            "name": "AnaList",
+            "module": "src/components/list/ana-list.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/modal/ana-modal.js",
       "declarations": [
         {

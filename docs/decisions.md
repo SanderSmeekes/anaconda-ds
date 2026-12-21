@@ -2,6 +2,17 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 27. A list for rows, and a class for a loose line
+
+*21 December 2026*
+
+The settings pages drew their own lines and rows, and the space between them started to differ. There are two jobs, so there are two answers:
+
+- **`ana-list`** puts rows under each other, with the same space and a line between them. A row is an `ana-list-item`, with a place at the start, the text and a place at the end, or a control like `ana-switch`.
+- **`<hr class="ana-divider">`** is a loose line between two parts. It is a class, like `ana-link`, because HTML already has the element and a screen reader knows it.
+
+A list has no role for screen readers. Rows of switches are controls, not a list of things, and a list role would make a screen reader count them for nothing.
+
 ## 26. A required field stops the form by itself
 
 *21 December 2026*

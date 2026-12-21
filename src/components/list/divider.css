@@ -1,0 +1,8 @@
+/* A line between two parts that are not rows of a list. For rows, use ana-list. */
+.ana-divider {
+  width: 100%;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
+}

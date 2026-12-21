@@ -61,7 +61,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-banner`, `ana-select`, `ana-button-group`, `ana-drawer`, `ana-modal`, `ana-text-area`, `ana-toggletip`, `ana-tooltip`. If you build one of these in Figma, take it out of this list. If you add a component in code, put it in.
+Only in code for now: `ana-banner`, `ana-list`, `ana-list-item`, `ana-select`, `ana-button-group`, `ana-drawer`, `ana-modal`, `ana-text-area`, `ana-toggletip`, `ana-tooltip`. If you build one of these in Figma, take it out of this list. If you add a component in code, put it in.
 
 These differences between Figma and code are on purpose:
 
@@ -82,7 +82,7 @@ These differences between Figma and code are on purpose:
 - The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `name`, and the initials come from `name`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
-- The variant `text` of `ana-button` and the class `ana-link` are only in code for now.
+- The variant `text` of `ana-button`, and the classes `ana-link` and `ana-divider`, are only in code for now.
 - The pressed state is not a variant in Figma. It is movement, not a new look.
 - `ana-tooltip` in Figma is only the hint. In code it also holds the control.
 - `type`, `name`, `autocomplete` and `description` on the button and the text field exist only in code. They do not change how anything looks.

@@ -74,14 +74,13 @@ export const AccountSettings = {
         <div class="panels">
           <ana-card>
             <h2 slot="heading">Profile</h2>
-            <div class="photo">
-              <ana-avatar name="Mia Chen" src=${photo} aria-hidden="true"></ana-avatar>
-              <div>
-                <p class="ana-text-sm-semibold">Profile photo</p>
-                <p class="ana-text-xs-regular muted">JPG or PNG, up to 5 MB.</p>
-              </div>
-              <ana-button variant="secondary" size="sm">Change photo</ana-button>
-            </div>
+            <ana-list-item>
+              <ana-avatar slot="start" name="Mia Chen" src=${photo} aria-hidden="true"></ana-avatar>
+              <p class="ana-text-sm-semibold">Profile photo</p>
+              <p class="ana-text-xs-regular muted">JPG or PNG, up to 5 MB.</p>
+              <ana-button slot="end" variant="secondary" size="sm">Change photo</ana-button>
+            </ana-list-item>
+            <hr class="ana-divider" />
             <form novalidate @submit=${save} @input=${hideSaved}>
               <div class="names">
                 <ana-text-field data-part="first" label="First name" name="first" .value=${profile.first} autocomplete="given-name"></ana-text-field>
@@ -107,12 +106,12 @@ export const AccountSettings = {
           </ana-card>
           <ana-card>
             <h2 slot="heading">Email notifications</h2>
-            <div class="settings">
+            <ana-list>
               ${settings.map(
                 ({ name, text, on }) =>
                   html`<ana-switch placement="end" label=${name} help=${text} ?checked=${on}></ana-switch>`,
               )}
-            </div>
+            </ana-list>
             <p class="ana-text-xs-regular muted">Security and billing emails are always sent.</p>
           </ana-card>
         </div>

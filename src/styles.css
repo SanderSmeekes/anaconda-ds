@@ -10,6 +10,7 @@
 @import './tokens/color.dark.css';
 @import './tokens/text.css';
 @import './components/link/link.css';
+@import './components/list/divider.css';
 
 /* Browser parts, like scrollbars, follow the mode too. */
 :root,

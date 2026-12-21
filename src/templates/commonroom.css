@@ -27,24 +27,10 @@
   display: grid;
   gap: var(--ana-space-4);
 }
-.commonroom .photo {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: var(--ana-space-3);
-  padding-block-end: var(--ana-space-4);
-  border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
-}
 .commonroom .names {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--ana-space-4);
-}
-.commonroom .settings ana-switch {
-  padding-block: var(--ana-space-1);
-}
-.commonroom .settings ana-switch + ana-switch {
-  border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
 }
 .commonroom form {
   display: grid;

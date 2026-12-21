@@ -283,6 +283,8 @@ const tests = {
   },
 };
 const notControls = {
+  'ana-list': '<ana-list><ana-list-item>Row</ana-list-item></ana-list>',
+  'ana-list-item': '<ana-list-item>Row</ana-list-item>',
   'ana-avatar': '<ana-avatar name="Robin de Vries"></ana-avatar>',
   'ana-badge': '<ana-badge>Draft</ana-badge>',
   'ana-banner': '<ana-banner tone="info"><p>Text</p></ana-banner>',

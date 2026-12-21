@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.42.0
+
+*21 December 2026*
+
+- New components `ana-list` and `ana-list-item`, for rows with a line between them. They are only in code for now.
+- New class `ana-divider`, for a loose line.
+- The template Commonroom uses them, and has no lines of its own anymore. Decision 27 has the reasons.
+
 ## 0.41.0
 
 *21 December 2026*

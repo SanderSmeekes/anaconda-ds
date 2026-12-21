@@ -1,6 +1,6 @@
 # Anaconda
 
-<img src="public/logo.jpg" alt="The logo of Anaconda: the head of a snake with a green eye, on blue paper with a pink circle" width="320" height="320" />
+<img src="public/logo.webp" alt="The logo of Anaconda: a snake with a green eye and its mouth wide open, in front of a pink circle" width="360" height="303" />
 
 A small web components library to practise with design systems, AI and Figma. It has 15 components, three example pages, and three themes that each work in light and dark.
 

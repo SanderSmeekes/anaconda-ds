@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.26.1
+
+*21 December 2026*
+
+- The logo is no longer on the "Start here" page. You still see it in the sidebar and on GitHub.
+- The logo is now a snake with its mouth open, without a background. The blue version stays in the browser tab, because it is easier to see when it is small.
+
 ## 0.26.0
 
 *21 December 2026*

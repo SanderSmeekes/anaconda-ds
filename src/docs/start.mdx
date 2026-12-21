@@ -3,4 +3,4 @@ import text from '../../README.md?raw';
 
 <Meta title="About/Start here" />
 
-<Markdown>{text.replace('public/', '')}</Markdown>
+<Markdown>{text.replace(/<img[^>]*>\n+/, '')}</Markdown>

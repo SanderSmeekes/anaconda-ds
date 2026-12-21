@@ -11,7 +11,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - `src/recipes/`: one component, filled in for a need that comes back often. Storybook is the source. The Figma page `Recipes` has the same cards as filled instances to copy. Never make a recipe a component or a variant in Figma. If you add, rename or change a recipe, change it in both places and keep the Figma link in the description of the story correct.
 - `src/templates/`: whole pages built from the components. They only set the layout, the background of the page and the look of loose text. Use a text class for loose text, like `class="ana-text-3xl-semibold"` for the title of a page. If you need more than that, a component is missing something, so say so.
 - `src/experiments/`: tests without rules. Never import from here in a component, and never copy a value from here.
-- `public/`: the logo, large and small, and the icon for the browser. Never redraw, recolour or crop the logo.
+- `public/`: the logo. `logo.webp` and `logo-small.png` have no background, so they work in light and dark. `logo-square.jpg` and `favicon.png` are the blue version, for places that need a square, like the browser tab. Never redraw, recolour or crop the logo.
 - `src/tokens/`: CSS made from `tokens/`. Never edit it by hand.
 - `src/components/<name>/`: one component and its stories.
 - `custom-elements.json`: made from the code comments. Read this first to learn the API of every component.

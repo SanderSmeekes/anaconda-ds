@@ -5,6 +5,9 @@ import { LitElement, css, html } from 'lit';
  *
  * @element ana-switch
  * @fires change - When the switch is turned on or off. Read `checked`.
+ * @keyboard Tab - Moves to the switch. A disabled switch is skipped.
+ * @keyboard Space - Turns the switch on or off.
+ * @keyboard Enter - Turns the switch on or off.
  */
 export class AnaSwitch extends LitElement {
   /** @ignore */

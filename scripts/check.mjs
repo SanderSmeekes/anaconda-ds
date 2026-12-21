@@ -4,7 +4,7 @@
 // 2. Components, patterns and templates only use tokens that exist, and never the palette, the theme or a raw colour.
 // 3. Motion uses the motion tokens, all of them are used, and nothing is slower than 300ms.
 // 4. Text and control colours have enough contrast in every theme and mode.
-// 5. Every component has a status.
+// 5. Every component has a status, and says how it works with a keyboard.
 import { globSync, readFileSync } from 'node:fs';
 import { checkTokenFormat } from './token-format.mjs';
 
@@ -57,6 +57,12 @@ for (const [name, value] of Object.entries(core)) {
 
 for (const file of globSync('src/components/**/*.stories.js')) {
   if (!/tags: \['(draft|stable)'\]/.test(read(file))) errors.push(`${file}: add tags: ['draft'] or tags: ['stable']`);
+}
+
+const manifest = JSON.parse(read('custom-elements.json'));
+for (const { tagName, keyboard } of manifest.modules.flatMap(({ declarations }) => declarations)) {
+  if (tagName && !keyboard?.every(({ key, description }) => key && description))
+    errors.push(`${tagName}: add a comment like "@keyboard Enter - Starts the action.", or "@keyboard none - Why not."`);
 }
 
 const luminance = (hex) => {

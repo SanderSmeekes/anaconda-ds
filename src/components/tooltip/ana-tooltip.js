@@ -10,7 +10,9 @@ const GAP = 8;
  * Never put something in it that people need, because it does not open on touch.
  *
  * @element ana-tooltip
- * @slot - The control that the hint is about, like a ana-button.
+ * @slot - The control that the hint is about, like an ana-button.
+ * @keyboard Tab - Moves to the control and opens the hint at once. The hint closes when you leave.
+ * @keyboard Escape - Closes the hint. Focus stays on the control.
  */
 export class AnaTooltip extends LitElement {
   static properties = {

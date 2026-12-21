@@ -1,6 +1,7 @@
 import { setCustomElementsManifest } from '@storybook/web-components-vite';
 import { create } from 'storybook/theming';
 import manifest from '../custom-elements.json';
+import ComponentPage from './component-page.mdx';
 import '../src/styles.css';
 import './preview.css';
 
@@ -10,7 +11,10 @@ export default {
   tags: ['autodocs'],
   parameters: {
     backgrounds: { disable: true },
-    docs: { theme: create({ base: 'light', fontBase: 'var(--ana-font-family-body)' }) },
+    docs: {
+      page: ComponentPage,
+      theme: create({ base: 'light', fontBase: 'var(--ana-font-family-body)' }),
+    },
   },
   globalTypes: {
     theme: {

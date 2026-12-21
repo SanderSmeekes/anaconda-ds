@@ -23,6 +23,7 @@ Storybook opens at http://localhost:6006. Change the theme and the mode in the t
 | --- | --- |
 | `npm run storybook` | Builds the tokens and opens Storybook. Run it again after changing a token. |
 | `npm run check` | Tests the token files, and looks for missing tokens, raw colours, loose motion values and low contrast. |
+| `npm run test:keyboard` | Presses the keys of each component in a real browser. Run `npm run build-storybook` first, and `npx playwright install chromium` once. |
 | `npm run build-storybook` | Makes a version of Storybook you can put online. |
 
 ## Use it on a page

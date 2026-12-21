@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0
+
+*21 December 2026*
+
+- Every component page has a table with its keys.
+- `npm run check` fails if a component does not say how it works with a keyboard.
+- `npm run test:keyboard` presses the keys in a real browser. This also runs before the site is updated.
+
 ## 0.6.0
 
 *21 December 2026*

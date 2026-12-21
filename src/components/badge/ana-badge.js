@@ -5,6 +5,7 @@ import { LitElement, css, html } from 'lit';
  *
  * @element ana-badge
  * @slot - The status, in one or two words.
+ * @keyboard none - A badge is not a control, so the keyboard skips it.
  */
 export class AnaBadge extends LitElement {
   static properties = {

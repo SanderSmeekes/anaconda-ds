@@ -5,6 +5,7 @@ import { LitElement, css, html } from 'lit';
  * If the name is written next to it, add aria-hidden="true" so it is not read twice.
  *
  * @element ana-avatar
+ * @keyboard none - An avatar is not a control, so the keyboard skips it.
  */
 export class AnaAvatar extends LitElement {
   static properties = {

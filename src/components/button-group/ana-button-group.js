@@ -6,6 +6,8 @@ import { LitElement, css, html } from 'lit';
  *
  * @element ana-button-group
  * @slot - Two or more ana-button elements.
+ * @keyboard Tab - Moves to the next button in the group.
+ * @keyboard Shift + Tab - Moves to the previous button in the group.
  */
 export class AnaButtonGroup extends LitElement {
   static properties = {

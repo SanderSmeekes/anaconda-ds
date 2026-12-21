@@ -101,7 +101,13 @@
             "package": "lit"
           },
           "tagName": "ana-avatar",
-          "customElement": true
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "An avatar is not a control, so the keyboard skips it."
+            }
+          ]
         }
       ],
       "exports": [
@@ -167,7 +173,13 @@
             "package": "lit"
           },
           "tagName": "ana-badge",
-          "customElement": true
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "A badge is not a control, so the keyboard skips it."
+            }
+          ]
         }
       ],
       "exports": [
@@ -346,7 +358,21 @@
             "package": "lit"
           },
           "tagName": "ana-button",
-          "customElement": true
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the button. A disabled button is skipped."
+            },
+            {
+              "key": "Enter",
+              "description": "Starts the action."
+            },
+            {
+              "key": "Space",
+              "description": "Starts the action."
+            }
+          ]
         }
       ],
       "exports": [
@@ -432,7 +458,17 @@
             "package": "lit"
           },
           "tagName": "ana-button-group",
-          "customElement": true
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the next button in the group."
+            },
+            {
+              "key": "Shift + Tab",
+              "description": "Moves to the previous button in the group."
+            }
+          ]
         }
       ],
       "exports": [
@@ -493,7 +529,13 @@
             "package": "lit"
           },
           "tagName": "ana-card",
-          "customElement": true
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "A card is not a control, so the keyboard skips it. It only stops at the controls inside."
+            }
+          ]
         }
       ],
       "exports": [
@@ -634,7 +676,21 @@
             "package": "lit"
           },
           "tagName": "ana-switch",
-          "customElement": true
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the switch. A disabled switch is skipped."
+            },
+            {
+              "key": "Space",
+              "description": "Turns the switch on or off."
+            },
+            {
+              "key": "Enter",
+              "description": "Turns the switch on or off."
+            }
+          ]
         }
       ],
       "exports": [
@@ -879,7 +935,17 @@
             "package": "lit"
           },
           "tagName": "ana-text-field",
-          "customElement": true
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the field. A disabled field is skipped."
+            },
+            {
+              "key": "Enter",
+              "description": "Sends the form that the field is in."
+            }
+          ]
         }
       ],
       "exports": [
@@ -911,7 +977,7 @@
           "name": "AnaTooltip",
           "slots": [
             {
-              "description": "The control that the hint is about, like a ana-button.",
+              "description": "The control that the hint is about, like an ana-button.",
               "name": ""
             }
           ],
@@ -1032,7 +1098,17 @@
             "package": "lit"
           },
           "tagName": "ana-tooltip",
-          "customElement": true
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the control and opens the hint at once. The hint closes when you leave."
+            },
+            {
+              "key": "Escape",
+              "description": "Closes the hint. Focus stays on the control."
+            }
+          ]
         }
       ],
       "exports": [

@@ -27,6 +27,9 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - Reuse the property names that exist: `variant` for emphasis, `tone` for meaning, `size`, `disabled`, `label`.
 - Every public property, slot and event needs a short comment. Storybook and AI tools read it.
 - Use the native element inside the component (`button`, `input`). Every control needs a visible focus ring and a name.
+- Every component works with only a keyboard. Follow the [keyboard guidelines on MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Keyboard) and the keys of the matching [ARIA pattern](https://www.w3.org/WAI/ARIA/apg/patterns/). Never use a `tabindex` above 0.
+- Write the keys in the comment of the component, like `@keyboard Enter - Starts the action.` This becomes the Keyboard table in Storybook. If it is not a control, write `@keyboard none` with the reason.
+- Add a test for those keys in `tests/keyboard.mjs`. Run `npm run build-storybook` and then `npm run test:keyboard`.
 - Every option of a property needs a story.
 - A new component gets the tag `draft`. Only the owner changes it to `stable`.
 - Run `npm run check` after each change, and add a line to `CHANGELOG.md`.

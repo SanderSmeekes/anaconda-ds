@@ -6,6 +6,8 @@ import { LitElement, css, html, nothing } from 'lit';
  * @element ana-text-field
  * @fires input - On every key press. Read the new text from `value`.
  * @fires change - When the person leaves the field after changing it.
+ * @keyboard Tab - Moves to the field. A disabled field is skipped.
+ * @keyboard Enter - Sends the form that the field is in.
  */
 export class AnaTextField extends LitElement {
   /** @ignore */

@@ -8,6 +8,9 @@ const allowPress = { handleEvent() {}, passive: true };
  *
  * @element ana-button
  * @slot - The label. Start with a verb, like "Save changes".
+ * @keyboard Tab - Moves to the button. A disabled button is skipped.
+ * @keyboard Enter - Starts the action.
+ * @keyboard Space - Starts the action.
  */
 export class AnaButton extends LitElement {
   /** @ignore */

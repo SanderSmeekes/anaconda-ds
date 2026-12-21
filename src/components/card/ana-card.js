@@ -7,6 +7,7 @@ import { LitElement, css, html } from 'lit';
  * @slot - The content of the card.
  * @slot heading - The title. Use a real heading element, like h2.
  * @slot actions - Buttons at the bottom of the card.
+ * @keyboard none - A card is not a control, so the keyboard skips it. It only stops at the controls inside.
  */
 export class AnaCard extends LitElement {
   static styles = css`

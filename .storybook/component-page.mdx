@@ -1,0 +1,45 @@
+import { Controls, Description, Primary, Stories, Title, useOf } from '@storybook/addon-docs/blocks';
+import manifest from '../custom-elements.json';
+
+export const Keyboard = () => {
+  const { preparedMeta } = useOf('meta', ['meta']);
+  const rows = manifest.modules
+    .flatMap(({ declarations }) => declarations)
+    .find(({ tagName }) => tagName === preparedMeta.component)?.keyboard;
+  if (!rows) return null;
+  if (rows[0].key === 'none') return <p>{rows[0].description}</p>;
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th>Key</th>
+          <th>What it does</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ key, description }) => (
+          <tr key={key}>
+            <td>
+              <kbd>{key}</kbd>
+            </td>
+            <td>{description}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+};
+
+<Title />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+## Keyboard
+
+<Keyboard />
+
+<Stories />

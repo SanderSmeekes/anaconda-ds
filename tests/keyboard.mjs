@@ -1,0 +1,149 @@
+// Presses real keys in a real browser, so the keyboard tables in Storybook are true.
+// Run `npm run build-storybook` first. This tests that build.
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { preview } from 'vite';
+
+const manifest = JSON.parse(readFileSync('custom-elements.json', 'utf8'));
+const components = manifest.modules.flatMap(({ declarations }) => declarations).filter(({ tagName }) => tagName);
+
+const server = await preview({ build: { outDir: 'storybook-static' }, preview: { port: 6007 }, logLevel: 'error' });
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
+const page = await browser.newPage();
+const press = (key) => page.keyboard.press(key);
+
+const problems = [];
+const expect = (what, ok) => ok || problems.push(what);
+
+// Puts a piece of HTML between two links, so there is always something to come from and to go to.
+const show = async (html) => {
+  await page.evaluate((content) => {
+    window.events = [];
+    document.body.innerHTML = `<a href="#" id="before">Before</a>${content}<a href="#" id="after">After</a>`;
+    document.querySelector('#before').focus();
+  }, html);
+  await page.waitForTimeout(50);
+};
+const focused = () => page.evaluate(() => document.activeElement.id);
+const count = (event) => page.evaluate((name) => window.events.filter((item) => item === name).length, event);
+const get = (id, property) => page.evaluate(([i, p]) => document.getElementById(i)[p], [id, property]);
+const hasFocusRing = (id) =>
+  page.evaluate((i) => {
+    const { outlineStyle, outlineWidth } = getComputedStyle(document.getElementById(i).shadowRoot.activeElement);
+    return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
+  }, id);
+const isOpen = (id) =>
+  page.evaluate((i) => document.getElementById(i).shadowRoot.querySelector('.tip').matches(':popover-open'), id);
+
+// Tab reaches a control, shows a focus ring, and can leave it again in both directions.
+const canTabThrough = async (id) => {
+  await press('Tab');
+  expect('Tab moves to it', (await focused()) === id);
+  expect('it shows a focus ring', await hasFocusRing(id));
+  await press('Tab');
+  expect('Tab leaves it', (await focused()) === 'after');
+  await press('Shift+Tab');
+  expect('Shift + Tab goes back to it', (await focused()) === id);
+};
+// Tab goes past something that is not a control.
+const isSkipped = async () => {
+  await press('Tab');
+  expect('Tab skips it', (await focused()) === 'after');
+};
+
+const tests = {
+  'ana-button': async () => {
+    await show('<ana-button id="x">Save</ana-button>');
+    await canTabThrough('x');
+    await press('Enter');
+    expect('Enter starts the action', (await count('click x')) === 1);
+    await press('Space');
+    expect('Space starts the action', (await count('click x')) === 2);
+    expect('focus stays on the button', (await focused()) === 'x');
+
+    await page.evaluate(() => (document.getElementById('x').loading = true));
+    await press('Enter');
+    expect('a loading button ignores keys', (await count('click x')) === 2);
+    expect('a loading button keeps focus', (await focused()) === 'x');
+
+    await show('<ana-button disabled>Save</ana-button>');
+    await isSkipped();
+  },
+  'ana-button-group': async () => {
+    await show('<ana-button-group label="G"><ana-button id="x">A</ana-button><ana-button id="y">B</ana-button></ana-button-group>');
+    await press('Tab');
+    await press('Tab');
+    expect('Tab moves to the next button', (await focused()) === 'y');
+  },
+  'ana-switch': async () => {
+    await show('<ana-switch id="x" label="Updates"></ana-switch>');
+    await canTabThrough('x');
+    await press('Space');
+    expect('Space turns it on', await get('x', 'checked'));
+    await press('Enter');
+    expect('Enter turns it off', !(await get('x', 'checked')));
+    expect('it reports each change', (await count('change x')) === 2);
+
+    await show('<ana-switch label="Updates" disabled></ana-switch>');
+    await isSkipped();
+  },
+  'ana-text-field': async () => {
+    await show('<form id="form"><ana-text-field id="x" label="Name"></ana-text-field></form>');
+    await canTabThrough('x');
+    await page.keyboard.type('Robin');
+    expect('you can type in it', (await get('x', 'value')) === 'Robin');
+    await press('Enter');
+    expect('Enter sends the form', (await count('submit form')) === 1);
+
+    await show('<ana-text-field label="Name" disabled></ana-text-field>');
+    await isSkipped();
+  },
+  'ana-tooltip': async () => {
+    await show('<ana-tooltip id="x" text="Hint"><ana-button id="y">Share</ana-button></ana-tooltip>');
+    await press('Tab');
+    expect('Tab opens the hint', await isOpen('x'));
+    expect('focus is on the control, not on the hint', (await focused()) === 'y');
+    await press('Escape');
+    expect('Escape closes the hint', !(await isOpen('x')));
+    expect('Escape keeps focus on the control', (await focused()) === 'y');
+    await press('Shift+Tab');
+    await press('Tab');
+    expect('the hint opens again', await isOpen('x'));
+    await press('Tab');
+    expect('the hint closes when you leave', !(await isOpen('x')));
+  },
+};
+const notControls = {
+  'ana-avatar': '<ana-avatar name="Robin de Vries"></ana-avatar>',
+  'ana-badge': '<ana-badge>Draft</ana-badge>',
+  'ana-card': '<ana-card><p>Text</p></ana-card>',
+};
+for (const [name, html] of Object.entries(notControls)) {
+  tests[name] = async () => {
+    await show(html);
+    await isSkipped();
+  };
+}
+
+await page.goto('http://localhost:6007/iframe.html?id=overview--all-components&viewMode=story');
+await page.waitForSelector('ana-card');
+await page.evaluate(() => {
+  for (const type of ['click', 'change', 'submit'])
+    document.addEventListener(type, (event) => {
+      if (type === 'submit') event.preventDefault();
+      window.events.push(`${type} ${event.target.id || event.target.localName}`);
+    });
+});
+
+let failed = false;
+for (const { tagName } of components) {
+  problems.length = 0;
+  if (tests[tagName]) await tests[tagName]();
+  else problems.push('has no keyboard test, add one in tests/keyboard.mjs');
+  failed ||= problems.length > 0;
+  console.log(problems.length ? `✗ ${tagName}: ${problems.join('; ')}` : `✓ ${tagName}`);
+}
+
+await browser.close();
+await server.close();
+process.exit(failed ? 1 : 0);

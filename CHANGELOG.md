@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.21.0
+
+*21 December 2026*
+
+- Added `ana-icon`, with 15 icons from Lucide.
+- `ana-button` can show an icon, with `icon` and `icon-only`.
+- A password field has a button to show what you typed.
+- `npm run check` finds icons that do not exist.
+
 ## 0.20.0
 
 *21 December 2026*

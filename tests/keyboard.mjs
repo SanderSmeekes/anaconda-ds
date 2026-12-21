@@ -53,6 +53,9 @@ const isSkipped = async () => {
 
 const tests = {
   'ana-button': async () => {
+    await show('<ana-button id="x" icon="edit" icon-only>Edit</ana-button>');
+    await canTabThrough('x');
+
     await show('<ana-button id="x">Save</ana-button>');
     await canTabThrough('x');
     await press('Enter');
@@ -153,6 +156,21 @@ const tests = {
 
     await show('<ana-text-field label="Name" disabled></ana-text-field>');
     await isSkipped();
+
+    const inputType = () => page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('input').type);
+    await show('<ana-text-field id="x" label="Password" type="password"></ana-text-field>');
+    await press('Tab');
+    await press('Tab');
+    expect('Tab goes to the show button', (await focused()) === 'x' && (await hasFocusRing('x')));
+    await press('Enter');
+    expect('Enter shows the password', (await inputType()) === 'text');
+    await press('Space');
+    expect('Space hides the password', (await inputType()) === 'password');
+    await press('Tab');
+    expect('Tab leaves the field', (await focused()) === 'after');
+
+    await show('<ana-text-field label="Password" type="password" disabled></ana-text-field>');
+    await isSkipped();
   },
   'ana-tooltip': async () => {
     await show('<ana-tooltip id="x" text="Hint"><ana-button id="y">Share</ana-button></ana-tooltip>');
@@ -172,6 +190,7 @@ const tests = {
 const notControls = {
   'ana-avatar': '<ana-avatar name="Robin de Vries"></ana-avatar>',
   'ana-badge': '<ana-badge>Draft</ana-badge>',
+  'ana-icon': '<ana-icon name="info"></ana-icon>',
   'ana-card': '<ana-card><p>Text</p></ana-card>',
 };
 for (const [name, html] of Object.entries(notControls)) {

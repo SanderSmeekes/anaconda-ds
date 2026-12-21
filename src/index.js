@@ -5,6 +5,7 @@ export * from './components/button/ana-button.js';
 export * from './components/button-group/ana-button-group.js';
 export * from './components/card/ana-card.js';
 export * from './components/checkbox/ana-checkbox.js';
+export * from './components/icon/ana-icon.js';
 export * from './components/radio-group/ana-radio.js';
 export * from './components/radio-group/ana-radio-group.js';
 export * from './components/switch/ana-switch.js';

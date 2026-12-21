@@ -383,6 +383,29 @@
             },
             {
               "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of an icon before the text, like `add`. See ana-icon for the names.",
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "iconOnly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows only the icon. Still write the text, because screen readers need it, and put the button in an ana-tooltip.",
+              "default": "false",
+              "attribute": "icon-only",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "privacy": "public",
               "type": {
@@ -446,6 +469,24 @@
               "description": "Height of the button.",
               "default": "'md'",
               "fieldName": "size"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of an icon before the text, like `add`. See ana-icon for the names.",
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
+              "name": "icon-only",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows only the icon. Still write the text, because screen readers need it, and put the button in an ana-tooltip.",
+              "default": "false",
+              "fieldName": "iconOnly"
             },
             {
               "name": "disabled",
@@ -915,6 +956,113 @@
           "declaration": {
             "name": "AnaCheckbox",
             "module": "src/components/checkbox/ana-checkbox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/icon/ana-icon.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A small drawing that helps people find something faster. It takes the colour of the text around it.\nNext to text it is decoration, so screen readers skip it. Give it a label if there is no text.",
+          "name": "AnaIcon",
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "'add' | 'check' | 'close' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
+              },
+              "description": "Which icon. Choose it by what it means, not by how it looks.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Size. Use `sm` next to text of 14 or smaller.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the icon says, only if there is no text next to it.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "'add' | 'check' | 'close' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
+              },
+              "description": "Which icon. Choose it by what it means, not by how it looks.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Size. Use `sm` next to text of 14 or smaller.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the icon says, only if there is no text next to it.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-icon",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "An icon is not a control, so the keyboard skips it. For an icon you can press, use ana-button with `icon-only`."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaIcon",
+          "declaration": {
+            "name": "AnaIcon",
+            "module": "src/components/icon/ana-icon.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-icon",
+          "declaration": {
+            "name": "AnaIcon",
+            "module": "src/components/icon/ana-icon.js"
           }
         }
       ]
@@ -1581,7 +1729,7 @@
               "type": {
                 "text": "'text' | 'email' | 'tel' | 'url' | 'password'"
               },
-              "description": "Kind of text. Changes the keyboard on a phone.",
+              "description": "Kind of text. Changes the keyboard on a phone. A `password` gets a button to show it.",
               "default": "'text'",
               "attribute": "type"
             },
@@ -1607,6 +1755,17 @@
               "default": "false",
               "attribute": "disabled",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shown",
+              "privacy": "public",
+              "attribute": "shown",
+              "ignore": true,
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
             }
           ],
           "events": [
@@ -1673,7 +1832,7 @@
               "type": {
                 "text": "'text' | 'email' | 'tel' | 'url' | 'password'"
               },
-              "description": "Kind of text. Changes the keyboard on a phone.",
+              "description": "Kind of text. Changes the keyboard on a phone. A `password` gets a button to show it.",
               "default": "'text'",
               "fieldName": "type"
             },
@@ -1694,6 +1853,10 @@
               "description": "Blocks typing.",
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "shown",
+              "fieldName": "shown"
             }
           ],
           "superclass": {
@@ -1710,6 +1873,14 @@
             {
               "key": "Enter",
               "description": "Sends the form that the field is in."
+            },
+            {
+              "key": "Tab, in a password field",
+              "description": "Moves from the field to the button that shows the password."
+            },
+            {
+              "key": "Enter or Space, on that button",
+              "description": "Shows or hides the password."
             }
           ]
         }

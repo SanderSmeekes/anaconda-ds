@@ -167,6 +167,8 @@ Buttons, fields and avatars share these, so they line up next to each other.
 | --- | --- | --- |
 | `--ana-size-control-sm` | 28px | Height of small controls. |
 | `--ana-size-control-md` | 36px | Height of default controls. |
+| `--ana-size-icon-sm` | 16px | Icon next to text of 14 or smaller, and in every button. |
+| `--ana-size-icon-md` | 20px | Icon next to text of 16, or alone. |
 
 <!-- end -->
 

@@ -37,6 +37,14 @@
     "control-md": {
       "$value": { "value": 36, "unit": "px" },
       "$description": "Height of default controls."
+    },
+    "icon-sm": {
+      "$value": { "value": 16, "unit": "px" },
+      "$description": "Icon next to text of 14 or smaller, and in every button."
+    },
+    "icon-md": {
+      "$value": { "value": 20, "unit": "px" },
+      "$description": "Icon next to text of 16, or alone."
     }
   },
   "radius": {

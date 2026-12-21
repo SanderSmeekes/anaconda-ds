@@ -1,6 +1,6 @@
 # Anaconda
 
-A small web components library to practise with design systems, AI and Figma. It has 11 components, three example pages, and three themes that each work in light and dark.
+A small web components library to practise with design systems, AI and Figma. It has 12 components, three example pages, and three themes that each work in light and dark.
 
 This is a practice project, so things will change and break.
 
@@ -56,7 +56,7 @@ The themes are `anaconda`, `fern` and `bubble`.
 ## Things to try
 
 1. **Change a token.** Change `radius.md` in `tokens/structure.tokens.json`, then run `npm run storybook`.
-2. **Add a component with AI.** Ask for a `ana-checkbox`. See if it follows the rules in `CLAUDE.md`.
+2. **Add a component with AI.** Ask for an `ana-select`. See if it follows the rules in `CLAUDE.md`.
 3. **Take it to Figma.** Start with only the variables:
    > Read CLAUDE.md. Create the Figma variables from the tokens folder in my open file. Stop when the variables are done so I can check them.
 4. **Then one component:**
@@ -66,5 +66,7 @@ The themes are `anaconda`, `fern` and `bubble`.
 `CLAUDE.md` holds the instructions for AI tools. If the AI makes the same mistake twice, add a rule there.
 
 ## Thanks
+
+The icons come from [Lucide](https://lucide.dev), which is free to use under the ISC license.
 
 The ideas about motion and detail come from [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practical animation tips](https://emilkowal.ski/ui/7-practical-animation-tips) by Emil Kowalski.

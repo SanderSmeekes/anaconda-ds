@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
+import '../icon/ana-icon.js';
 
 /**
  * Lets someone type one line of text.
@@ -8,6 +9,8 @@ import { LitElement, css, html, nothing } from 'lit';
  * @fires change - When the person leaves the field after changing it.
  * @keyboard Tab - Moves to the field. A disabled field is skipped.
  * @keyboard Enter - Sends the form that the field is in.
+ * @keyboard Tab, in a password field - Moves from the field to the button that shows the password.
+ * @keyboard Enter or Space, on that button - Shows or hides the password.
  */
 export class AnaTextField extends LitElement {
   /** @ignore */
@@ -25,6 +28,8 @@ export class AnaTextField extends LitElement {
     type: {},
     autocomplete: {},
     disabled: { type: Boolean, reflect: true },
+    /** @ignore */
+    shown: { state: true },
   };
 
   static styles = css`
@@ -63,6 +68,41 @@ export class AnaTextField extends LitElement {
       color: var(--ana-color-action-disabled-text);
       cursor: not-allowed;
     }
+    .box {
+      position: relative;
+    }
+    .box:has(button) input {
+      padding-inline-end: calc(var(--ana-size-control-sm) + var(--ana-space-2));
+    }
+    /* Edge has its own button for this. */
+    input::-ms-reveal {
+      display: none;
+    }
+    button {
+      position: absolute;
+      inset-block-start: calc((var(--ana-size-control-md) - var(--ana-size-control-sm)) / 2);
+      inset-inline-end: var(--ana-space-1);
+      display: grid;
+      place-items: center;
+      width: var(--ana-size-control-sm);
+      height: var(--ana-size-control-sm);
+      padding: 0;
+      border: 0;
+      border-radius: var(--ana-radius-sm);
+      background: transparent;
+      color: var(--ana-color-text-muted);
+      cursor: pointer;
+    }
+    button:hover {
+      color: var(--ana-color-text-default);
+    }
+    button:focus-visible {
+      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+    }
+    button:disabled {
+      color: var(--ana-color-action-disabled-text);
+      cursor: not-allowed;
+    }
     p {
       margin: 0;
       color: var(--ana-color-text-muted);
@@ -88,7 +128,7 @@ export class AnaTextField extends LitElement {
     /** Key used when the form is sent. */
     this.name = '';
     /**
-     * Kind of text. Changes the keyboard on a phone.
+     * Kind of text. Changes the keyboard on a phone. A `password` gets a button to show it.
      * @type {'text' | 'email' | 'tel' | 'url' | 'password'}
      */
     this.type = 'text';
@@ -96,6 +136,8 @@ export class AnaTextField extends LitElement {
     this.autocomplete = '';
     /** Blocks typing. */
     this.disabled = false;
+    /** @ignore */
+    this.shown = false;
   }
 
   updated(changed) {
@@ -125,20 +167,33 @@ export class AnaTextField extends LitElement {
 
   render() {
     const message = this.error || this.help;
+    const password = this.type === 'password';
     return html`
       <label for="input">${this.label}</label>
-      <input
-        id="input"
-        type=${this.type}
-        autocomplete=${this.autocomplete || nothing}
-        .value=${this.value}
-        ?disabled=${this.disabled}
-        aria-invalid=${this.error ? 'true' : 'false'}
-        aria-describedby=${message ? 'message' : nothing}
-        @input=${this.handleInput}
-        @change=${this.handleChange}
-        @keydown=${this.handleKeydown}
-      />
+      <div class="box">
+        <input
+          id="input"
+          type=${password && this.shown ? 'text' : this.type}
+          autocomplete=${this.autocomplete || nothing}
+          .value=${this.value}
+          ?disabled=${this.disabled}
+          aria-invalid=${this.error ? 'true' : 'false'}
+          aria-describedby=${message ? 'message' : nothing}
+          @input=${this.handleInput}
+          @change=${this.handleChange}
+          @keydown=${this.handleKeydown}
+        />
+        ${password
+          ? html`<button
+              type="button"
+              aria-label=${this.shown ? 'Hide password' : 'Show password'}
+              ?disabled=${this.disabled}
+              @click=${() => (this.shown = !this.shown)}
+            >
+              <ana-icon name=${this.shown ? 'hide' : 'show'} size="sm"></ana-icon>
+            </button>`
+          : nothing}
+      </div>
       ${message ? html`<p id="message" class=${this.error ? 'error' : 'help'}>${message}</p>` : nothing}
     `;
   }

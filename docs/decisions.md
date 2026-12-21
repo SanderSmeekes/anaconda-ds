@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 17. Icons come from Lucide, and only a few
+
+*21 December 2026*
+
+The simple lines of Lucide fit with Geist, and it is free to use. Only the icons we use are in the system, so people and AI choose from a short list. The names say what an icon means, like `delete`, and not how it looks. This way we can change the drawing later without changing the pages.
+
 ## 16. Controls are 36 pixels high
 
 *21 December 2026*

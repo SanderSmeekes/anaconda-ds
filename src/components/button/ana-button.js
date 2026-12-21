@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
+import '../icon/ana-icon.js';
 
 // Safari on iPhone only shows the pressed state when something listens for touches.
 const allowPress = { handleEvent() {}, passive: true };
@@ -22,6 +23,8 @@ export class AnaButton extends LitElement {
   static properties = {
     variant: { reflect: true },
     size: { reflect: true },
+    icon: {},
+    iconOnly: { type: Boolean, reflect: true, attribute: 'icon-only' },
     disabled: { type: Boolean, reflect: true },
     loading: { type: Boolean, reflect: true },
     description: {},
@@ -70,9 +73,30 @@ export class AnaButton extends LitElement {
     .spinner {
       grid-area: 1 / 1;
     }
-    /* Cuts off the space above the capitals and below the baseline, so the text is in the real middle. */
     .label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ana-space-2);
+    }
+    /* Cuts off the space above the capitals and below the baseline, so the text is in the real middle. */
+    .text {
       text-box: trim-both cap alphabetic;
+    }
+    /* A square. The text is still there for screen readers. */
+    :host([icon-only]) button {
+      width: var(--ana-size-control-md);
+      padding: 0;
+    }
+    :host([icon-only][size='sm']) button {
+      width: var(--ana-size-control-sm);
+    }
+    :host([icon-only]) .text {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
     .spinner::before {
       content: '';
@@ -174,6 +198,10 @@ export class AnaButton extends LitElement {
      * @type {'sm' | 'md'}
      */
     this.size = 'md';
+    /** Name of an icon before the text, like `add`. See ana-icon for the names. */
+    this.icon = '';
+    /** Shows only the icon. Still write the text, because screen readers need it, and put the button in an ana-tooltip. */
+    this.iconOnly = false;
     /** Blocks the action. */
     this.disabled = false;
     /** Shows that the action is running and ignores new clicks. The button keeps focus. */
@@ -209,7 +237,9 @@ export class AnaButton extends LitElement {
         @click=${this.handleClick}
         @touchstart=${allowPress}
       >
-        <span class="label"><slot></slot></span>
+        <span class="label"
+          >${this.icon ? html`<ana-icon name=${this.icon} size="sm"></ana-icon>` : nothing}<span class="text"><slot></slot></span
+        ></span>
         <span class="spinner"></span>
       </button>
     `;

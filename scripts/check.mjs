@@ -7,7 +7,8 @@
 // 5. A card stands out from the page behind it in every theme and mode.
 // 6. Recipes, patterns and templates use the text classes, and never style text by hand.
 // 7. The version is the same in package.json, package-lock.json and the changelog.
-// 8. Every component has a status, and says how it works with a keyboard.
+// 8. Every icon that is used exists, and the list of names is complete.
+// 9. Every component has a status, and says how it works with a keyboard.
 import { globSync, readFileSync } from 'node:fs';
 import { checkTokenFormat } from './token-format.mjs';
 
@@ -48,6 +49,15 @@ for (const file of globSync('src/components/**/{ana-*,*-styles}.js')) {
   const code = read(file);
   for (const [raw] of code.matchAll(/\b\d*\.?\d+m?s\b|cubic-bezier\([^)]*\)|\bease(?:-in)?(?:-out)?\b|\b(?:scale|blur)\([\d.]+(?:px)?\)|transition(?:-property)?:\s*all\b/g)) {
     errors.push(`${file}: ${raw} in motion, use a --ana-motion token on one property`);
+  }
+}
+
+const iconNames = Object.fromEntries([...read('src/components/icon/icons.js').matchAll(/^ {2}(\w+): \w+,$/gm)].map(([, name]) => [name, true]));
+const documented = read('src/components/icon/ana-icon.js').match(/Which icon[\s\S]*?@type \{(.*)\}/)[1].match(/\w+/g);
+if (documented.join() !== Object.keys(iconNames).join()) errors.push('ana-icon.js: the list of names is not the same as in icons.js');
+for (const file of globSync('src/**/*.js')) {
+  for (const [, name] of read(file).matchAll(/<ana-icon[^>]*?\sname="([\w-]+)"|\sicon="([\w-]+)"/g).map((m) => [m[0], m[1] ?? m[2]])) {
+    if (!iconNames[name]) errors.push(`${file}: there is no icon called ${name}`);
   }
 }
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.0
+
+*21 December 2026*
+
+- Added `ana-toggletip`. The plus opens a short text and changes into a cross. It is only in code for now.
+- "How it works" explains when to use help text, a tooltip or a toggletip.
+
 ## 0.23.0
 
 *21 December 2026*

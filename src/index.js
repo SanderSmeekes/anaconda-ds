@@ -10,4 +10,5 @@ export * from './components/radio-group/ana-radio.js';
 export * from './components/radio-group/ana-radio-group.js';
 export * from './components/switch/ana-switch.js';
 export * from './components/text-field/ana-text-field.js';
+export * from './components/toggletip/ana-toggletip.js';
 export * from './components/tooltip/ana-tooltip.js';

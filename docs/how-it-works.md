@@ -23,6 +23,14 @@ Start with an experiment if you are not sure. Recipes, patterns and templates ar
 | Chooses as many things as they want from a list | A few times `ana-checkbox` |
 | Chooses one thing from 2 to 6 options | `ana-radio-group` |
 
+## Help text, tooltip or toggletip?
+
+| The text is | Use |
+| --- | --- |
+| Something people need to do it right | `help` on the field, or text on the page |
+| An extra that only some people want to know | `ana-toggletip` |
+| The name of a button with only an icon, or a short hint about a control | `ana-tooltip` |
+
 ## Status
 
 | Tag | What it means |

@@ -1,6 +1,6 @@
 # Anaconda
 
-A small web components library to practise with design systems, AI and Figma. It has 12 components, three example pages, and three themes that each work in light and dark.
+A small web components library to practise with design systems, AI and Figma. It has 13 components, three example pages, and three themes that each work in light and dark.
 
 This is a practice project, so things will change and break.
 

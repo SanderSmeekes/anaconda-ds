@@ -1921,6 +1921,150 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/toggletip/ana-toggletip.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A small button that opens a short explanation when you press it. It works with a mouse, a finger and a keyboard.\nUse it for something that only some people want to know. If everyone needs it, show the text on the page.",
+          "name": "AnaToggletip",
+          "slots": [
+            {
+              "description": "The explanation, in one to three sentences. It can have a link.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "handleBeforeToggle",
+              "parameters": [
+                {
+                  "name": "{ target: tip, newState }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleToggle",
+              "parameters": [
+                {
+                  "name": "{ target: tip }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the text is about, like \"About storage\". Always needed, because screen readers read it as the name of the button.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'top' | 'bottom'"
+              },
+              "description": "Side where the text opens. It moves to the other side if there is no room.",
+              "default": "'top'",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "attribute": "open",
+              "ignore": true,
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When it opens or closes. Read `open`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the text is about, like \"About storage\". Always needed, because screen readers read it as the name of the button.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'top' | 'bottom'"
+              },
+              "description": "Side where the text opens. It moves to the other side if there is no room.",
+              "default": "'top'",
+              "fieldName": "placement"
+            },
+            {
+              "name": "open",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-toggletip",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the button. If it is open, the next Tab goes to a link in the text."
+            },
+            {
+              "key": "Enter or Space",
+              "description": "Opens or closes the text."
+            },
+            {
+              "key": "Escape",
+              "description": "Closes the text. Focus stays on the button."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaToggletip",
+          "declaration": {
+            "name": "AnaToggletip",
+            "module": "src/components/toggletip/ana-toggletip.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-toggletip",
+          "declaration": {
+            "name": "AnaToggletip",
+            "module": "src/components/toggletip/ana-toggletip.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/tooltip/ana-tooltip.js",
       "declarations": [
         {
@@ -1989,11 +2133,6 @@
                   "default": "false"
                 }
               ],
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "position",
               "privacy": "private"
             },
             {

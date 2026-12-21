@@ -27,6 +27,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - A switch works right away. Never put it in a form with a save button, and never add one save button for a whole page that also has switches. Use `help` for an explanation, not loose text next to it. In a list of settings, use `placement="end"`.
 - An icon next to text is decoration. An icon alone needs a name: use `icon-only` on `ana-button` and still write the text, or `label` on `ana-icon`. Put an `icon-only` button in an `ana-tooltip`.
 - Only use an icon if it helps people find something faster. Never put one on every button or in front of every title. A new icon comes from [Lucide](https://lucide.dev) and goes in `src/components/icon/icons.js`.
+- To choose between help text, a tooltip and a toggletip, use the table in `docs/how-it-works.md`. Never put something people need in one of the two.
 - To choose between a switch, a checkbox and a radio, use the table in `docs/how-it-works.md`.
 - A `critical` button is only for deleting something or for an action you cannot undo. Say exactly what happens, like "Delete account", and never use it next to a primary button.
 - A page with cards has `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
@@ -112,6 +113,8 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-tooltip` | `placement` | | `text` | |
 
 Next to every component is a native Figma spec, called `ana-button spec` for the button, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. If you add or change a property, change the spec too. Edit it with `figma.spec`, and never draw it with frames and text layers.
+
+`ana-toggletip` is only in code for now.
 
 These differences between Figma and code are on purpose. Do not report them as mistakes:
 

@@ -172,6 +172,22 @@ const tests = {
     await show('<ana-text-field label="Password" type="password" disabled></ana-text-field>');
     await isSkipped();
   },
+  'ana-toggletip': async () => {
+    await show('<ana-toggletip id="x" label="About storage">Photos count. <a href="#" id="link">Read more</a></ana-toggletip>');
+    await canTabThrough('x');
+    await press('Enter');
+    expect('Enter opens the text', await isOpen('x'));
+    expect('focus stays on the button', (await focused()) === 'x');
+    await press('Tab');
+    expect('Tab goes to the link in the text', (await focused()) === 'link');
+    await press('Escape');
+    expect('Escape closes the text', !(await isOpen('x')));
+    expect('Escape brings focus back to the button', (await focused()) === 'x');
+    await press('Space');
+    expect('Space opens the text', await isOpen('x'));
+    await press('Space');
+    expect('Space closes the text', !(await isOpen('x')));
+  },
   'ana-tooltip': async () => {
     await show('<ana-tooltip id="x" text="Hint"><ana-button id="y">Share</ana-button></ana-tooltip>');
     await press('Tab');

@@ -9,7 +9,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - `docs/tokens.md`: all tokens with their value and use. Edit the text by hand, but never the tables. They come from the token files.
 - `docs/decisions.md`: why things are the way they are. Read it before you suggest a change to the setup.
 - `src/recipes/`: one component, filled in for a need that comes back often. Storybook is the source. The Figma page `Recipes` has the same cards as filled instances to copy. Never make a recipe a component or a variant in Figma. If you add, rename or change a recipe, change it in both places and keep the Figma link in the description of the story correct.
-- `src/templates/`: whole pages built from the components. They only set the layout, the background of the page and the look of loose text. Use a text class for loose text, like `class="ana-text-2xl-semibold"` for the title of a page. If you need more than that, a component is missing something, so say so.
+- `src/templates/`: whole pages built from the components. They only set the layout, the background of the page and the look of loose text. Use a text class for loose text, like `class="ana-text-3xl-semibold"` for the title of a page. If you need more than that, a component is missing something, so say so.
 - `src/experiments/`: tests without rules. Never import from here in a component, and never copy a value from here.
 - `src/tokens/`: CSS made from `tokens/`. Never edit it by hand.
 - `src/components/<name>/`: one component and its stories.
@@ -24,6 +24,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - All themes have the same tokens. If you add one, add it to each theme.
 - Text has a contrast of at least 7:1 in every theme and mode. Disabled text and the edges of controls have at least 3:1. If a colour does not reach this, change the colour, not the rule.
 - Centre short text on its capitals with `text-box: trim-both cap alphabetic`. In Figma, set the vertical trim of the text to cap height.
+- A switch works right away. Never put it in a form with a save button, and never add one save button for a whole page that also has switches. Use `help` for an explanation, not loose text next to it.
 - A page with cards has `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
 - A message about something that worked, like "You are logged in", goes away when someone changes the form again.
 - A new colour token goes in both the light and the dark file.
@@ -93,7 +94,7 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-avatar` | `size`, `type` | | `initials` | |
 | `ana-badge` | `tone` | | `label` | |
 | `ana-text-field` | `state` | `show help` | `label`, `help`, `error`, `value` | |
-| `ana-switch` | `checked`, `state` | | `label` | |
+| `ana-switch` | `checked`, `state` | `show help` | `label`, `help` | |
 | `ana-card` | | `show actions` | `heading` | `content`, `actions` |
 | `ana-tooltip` | `placement` | | `text` | |
 
@@ -102,6 +103,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 These differences between Figma and code are on purpose. Do not report them as mistakes:
 
 - `state` exists only in Figma. It covers hover, focus, disabled and loading. In code, hover and focus come from the browser, and `disabled` and `loading` are properties.
+- `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.
 - `label` on the button and badge is the default slot in code. The default text of the button in Figma is "Button".
 - The label of a loading button has no fill in Figma. It only keeps the width of the button.

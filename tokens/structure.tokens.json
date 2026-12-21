@@ -85,6 +85,10 @@
       "2xl": {
         "$value": { "value": 22, "unit": "px" },
         "$description": "The title of a page."
+      },
+      "3xl": {
+        "$value": { "value": 28, "unit": "px" },
+        "$description": "The title of a page."
       }
     },
     "line-height": {
@@ -106,6 +110,9 @@
       },
       "2xl": {
         "$value": { "value": 30, "unit": "px" }
+      },
+      "3xl": {
+        "$value": { "value": 36, "unit": "px" }
       }
     }
   },

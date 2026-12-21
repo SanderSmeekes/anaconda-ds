@@ -84,6 +84,9 @@ const tests = {
     expect('Enter turns it off', !(await get('x', 'checked')));
     expect('it reports each change', (await count('change x')) === 2);
 
+    await show('<ana-switch id="x" label="Updates" help="Every Monday."></ana-switch>');
+    await canTabThrough('x');
+
     await show('<ana-switch label="Updates" disabled></ana-switch>');
     await isSkipped();
   },

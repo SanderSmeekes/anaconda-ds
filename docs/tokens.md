@@ -191,7 +191,7 @@ These follow the theme, except `full`. The values here are from Anaconda.
 
 ## Font
 
-The font comes from the theme. Anaconda uses [Geist](https://vercel.com/font), Fern uses [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) and Bubble uses [Nunito](https://fonts.google.com/specimen/Nunito). Always use a size together with the line height of the same name. You see all sizes on the page Type scale. For text outside a component, use a class that sets everything at once, like `ana-text-2xl-semibold`. It has the same name as the text style in Figma, `text/2xl/semibold`.
+The font comes from the theme. Anaconda uses [Geist](https://vercel.com/font), Fern uses [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) and Bubble uses [Nunito](https://fonts.google.com/specimen/Nunito). Always use a size together with the line height of the same name. You see all sizes on the page Type scale. For text outside a component, use a class that sets everything at once, like `ana-text-3xl-semibold`. It has the same name as the text style in Figma, `text/3xl/semibold`.
 
 <!-- table: font -->
 
@@ -206,12 +206,14 @@ The font comes from the theme. Anaconda uses [Geist](https://vercel.com/font), F
 | `--ana-font-size-lg` | 18px | An introduction, or a small heading. |
 | `--ana-font-size-xl` | 20px | The heading of a card. |
 | `--ana-font-size-2xl` | 22px | The title of a page. |
+| `--ana-font-size-3xl` | 28px | The title of a page. |
 | `--ana-font-line-height-xs` | 16px |  |
 | `--ana-font-line-height-sm` | 20px |  |
 | `--ana-font-line-height-md` | 24px |  |
 | `--ana-font-line-height-lg` | 26px |  |
 | `--ana-font-line-height-xl` | 28px |  |
 | `--ana-font-line-height-2xl` | 30px |  |
+| `--ana-font-line-height-3xl` | 36px |  |
 
 <!-- end -->
 

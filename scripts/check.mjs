@@ -58,7 +58,7 @@ for (const file of globSync('src/{recipes,patterns,templates}/**/*.js')) {
     if (!textClasses.includes(name)) errors.push(`${file}: the class ${name} does not exist`);
   }
   for (const [raw] of code.matchAll(/\b(?:font-size|font-weight|line-height)\s*:/g)) {
-    errors.push(`${file}: ${raw} use a text class, like ana-text-2xl-semibold`);
+    errors.push(`${file}: ${raw} use a text class, like ana-text-3xl-semibold`);
   }
 }
 

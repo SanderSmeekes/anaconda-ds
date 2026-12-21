@@ -48,3 +48,11 @@
   margin: 0;
   font: var(--ana-font-weight-semibold) var(--ana-font-size-2xl) / var(--ana-font-line-height-2xl) var(--ana-font-family-body);
 }
+.ana-text-3xl-regular {
+  margin: 0;
+  font: var(--ana-font-weight-regular) var(--ana-font-size-3xl) / var(--ana-font-line-height-3xl) var(--ana-font-family-body);
+}
+.ana-text-3xl-semibold {
+  margin: 0;
+  font: var(--ana-font-weight-semibold) var(--ana-font-size-3xl) / var(--ana-font-line-height-3xl) var(--ana-font-family-body);
+}

@@ -563,7 +563,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Turns one setting on or off. The change works right away, without a save button.",
+          "description": "Turns one setting on or off. The change works right away, so never put it in a form with a save button.",
           "name": "AnaSwitch",
           "members": [
             {
@@ -586,6 +586,17 @@
               "description": "Name of the setting. Say what is on, like \"Email updates\".",
               "default": "''",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the label, like when it happens.",
+              "default": "''",
+              "attribute": "help"
             },
             {
               "kind": "field",
@@ -642,6 +653,15 @@
               "description": "Name of the setting. Say what is on, like \"Email updates\".",
               "default": "''",
               "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the label, like when it happens.",
+              "default": "''",
+              "fieldName": "help"
             },
             {
               "name": "checked",

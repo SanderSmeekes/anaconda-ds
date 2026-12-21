@@ -1,7 +1,7 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, nothing } from 'lit';
 
 /**
- * Turns one setting on or off. The change works right away, without a save button.
+ * Turns one setting on or off. The change works right away, so never put it in a form with a save button.
  *
  * @element ana-switch
  * @fires change - When the switch is turned on or off. Read `checked`.
@@ -18,6 +18,7 @@ export class AnaSwitch extends LitElement {
 
   static properties = {
     label: {},
+    help: {},
     checked: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
     name: { reflect: true },
@@ -28,11 +29,13 @@ export class AnaSwitch extends LitElement {
       display: inline-block;
     }
     button {
-      display: inline-flex;
+      display: inline-grid;
+      grid-template-columns: auto 1fr;
       align-items: center;
-      gap: var(--ana-space-3);
+      column-gap: var(--ana-space-3);
       min-height: var(--ana-size-control-md);
-      padding: 0;
+      /* Keeps the first line in the middle, also when there is help under it. */
+      padding: calc((var(--ana-size-control-md) - var(--ana-font-line-height-md)) / 2) 0;
       border: 0;
       border-radius: var(--ana-radius-sm);
       background: transparent;
@@ -47,8 +50,13 @@ export class AnaSwitch extends LitElement {
       outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
       outline-offset: 2px;
     }
+    .help {
+      grid-column: 2;
+      color: var(--ana-color-text-muted);
+      font-size: var(--ana-font-size-sm);
+      line-height: var(--ana-font-line-height-sm);
+    }
     .track {
-      flex: none;
       box-sizing: border-box;
       width: 44px;
       height: 24px;
@@ -96,6 +104,8 @@ export class AnaSwitch extends LitElement {
     this.internals = this.attachInternals();
     /** Name of the setting. Say what is on, like "Email updates". */
     this.label = '';
+    /** Extra help under the label, like when it happens. */
+    this.help = '';
     /** Whether the setting is on. */
     this.checked = false;
     /** Blocks the switch. */
@@ -129,12 +139,15 @@ export class AnaSwitch extends LitElement {
       <button
         type="button"
         role="switch"
+        aria-labelledby="label"
+        aria-describedby=${this.help ? 'help' : nothing}
         aria-checked=${this.checked ? 'true' : 'false'}
         ?disabled=${this.disabled}
         @click=${this.handleClick}
       >
         <span class="track"><span class="thumb"></span></span>
-        <span>${this.label}</span>
+        <span id="label">${this.label}</span>
+        ${this.help ? html`<span id="help" class="help">${this.help}</span>` : nothing}
       </button>
     `;
   }

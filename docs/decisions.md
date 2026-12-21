@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 15. A larger size for the title of a page
+
+*21 December 2026*
+
+22 looked small on a wide page, and an AI made up its own size of 48 because of that. The scale of 1.125 goes on with 25 and 28. 28 is now `3xl`, with a line height of 36, and it is the title of a page. This adds one size to decision 13.
+
 ## 14. A text style is also a class
 
 *21 December 2026*

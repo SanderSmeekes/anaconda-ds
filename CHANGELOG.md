@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.0
+
+*21 December 2026*
+
+- `ana-switch` has a `help` text.
+- Added the size `3xl`, 28 pixels, for the title of a page. `2xl` is now for the title of a part of a page.
+- Added the page Projects to Templates. It shows a page title, the background behind cards, and a list of cards.
+
 ## 0.12.0
 
 *21 December 2026*

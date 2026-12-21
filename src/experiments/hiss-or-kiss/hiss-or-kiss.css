@@ -14,6 +14,13 @@ hiss-or-kiss {
   margin-inline: auto;
   padding: var(--ana-space-4);
 }
+/* On a high screen, the buttons stay close to the card. */
+.hk:has(.hk-stack) {
+  grid-template-rows: auto minmax(380px, 620px) auto auto;
+  align-content: start;
+  height: 100dvh;
+  min-height: 560px;
+}
 .hk :is(h1, p) {
   margin: 0;
   text-wrap: pretty;
@@ -44,8 +51,6 @@ hiss-or-kiss {
 
 .hk-stack {
   display: grid;
-  min-height: 380px;
-  max-height: 620px;
 }
 .hk-card {
   position: relative;

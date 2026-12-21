@@ -220,6 +220,25 @@ const tests = {
     await press('Enter');
     expect('then the form is sent', (await count('submit form')) === 1);
   },
+  'ana-select': async () => {
+    const list = '<option value="a">A</option><option value="b">B</option><option value="c">C</option>';
+    await show(`<form id="form"><ana-select id="x" label="Pick">${list}</ana-select></form>`);
+    expect('without a value, the first option counts', (await get('x', 'value')) === 'a');
+    await canTabThrough('x');
+    await press('ArrowDown');
+    expect('Arrow down chooses the next option', (await get('x', 'value')) === 'b');
+    expect('it fires change', (await count('change x')) === 1);
+    await press('ArrowUp');
+    expect('Arrow up chooses the previous option', (await get('x', 'value')) === 'a');
+
+    await show(`<form id="form"><ana-select id="x" label="Pick" required><option value="">Choose</option>${list}</ana-select></form>`);
+    await page.evaluate(() => document.getElementById('form').requestSubmit());
+    await page.waitForTimeout(50);
+    expect('an empty required select stops the form', (await count('submit form')) === 0 && (await get('x', 'error')) !== '');
+
+    await show(`<ana-select label="Pick" disabled>${list}</ana-select>`);
+    await isSkipped();
+  },
   'ana-text-area': async () => {
     await show('<form id="form"><ana-text-area id="x" label="Why"></ana-text-area></form>');
     await canTabThrough('x');

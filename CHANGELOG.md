@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.41.0
+
+*21 December 2026*
+
+- New component `ana-select`, for one option from a long list. It is the select of the browser with our look, and has the same label, help, error and `required` as `ana-text-field`. It is only in code for now.
+- "How it works" explains when to use a radio group or a select.
+
 ## 0.40.0
 
 *21 December 2026*

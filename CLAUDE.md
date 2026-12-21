@@ -40,7 +40,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 
 ## Choosing
 
-The tables in `docs/how-it-works.md` say when to use a link or a button, a switch, a checkbox or a radio, a text field or a text area, help text, a tooltip or a toggletip, and a modal, a drawer or a page.
+The tables in `docs/how-it-works.md` say when to use a link or a button, a switch, a checkbox or a radio, a radio group or a select, a text field or a text area, help text, a tooltip or a toggletip, and a modal, a drawer or a page.
 
 ## Making a page
 

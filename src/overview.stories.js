@@ -50,6 +50,7 @@ export const AllComponents = {
           error="Add the last part of the address, like .com."
         ></ana-text-field>
         <ana-text-area label="About this project"></ana-text-area>
+        <ana-select label="Language"><option>English</option><option>Nederlands</option></ana-select>
       </div>
       <div style=${column}>
         <ana-radio-group label="Who can see your profile?" value="team">

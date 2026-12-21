@@ -42,6 +42,13 @@ A block has the name of its job, like "Pricing", and not of its look, like "Thre
 | Goes to another page or place | `<a class="ana-link" href="…">` |
 | Does something | `ana-button`. In a message, with `variant="text"` |
 
+## Radio group or select?
+
+| There are | Use |
+| --- | --- |
+| 2 to 6 options, and people should see them all | `ana-radio-group` |
+| 7 or more options, like a language or a time zone | `ana-select` |
+
 ## Text field or text area?
 
 | Someone types | Use |

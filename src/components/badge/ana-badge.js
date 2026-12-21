@@ -33,6 +33,10 @@ export class AnaBadge extends LitElement {
       background: var(--ana-color-feedback-positive-background);
       color: var(--ana-color-feedback-positive-text);
     }
+    :host([tone='warning']) {
+      background: var(--ana-color-feedback-warning-background);
+      color: var(--ana-color-feedback-warning-text);
+    }
     :host([tone='critical']) {
       background: var(--ana-color-feedback-critical-background);
       color: var(--ana-color-feedback-critical-text);
@@ -43,7 +47,7 @@ export class AnaBadge extends LitElement {
     super();
     /**
      * The meaning of the status. The text must say it too, not only the colour.
-     * @type {'neutral' | 'info' | 'positive' | 'critical'}
+     * @type {'neutral' | 'info' | 'positive' | 'warning' | 'critical'}
      */
     this.tone = 'neutral';
   }

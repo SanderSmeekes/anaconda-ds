@@ -105,16 +105,17 @@ const pairs = [
     ['border-focus', `surface-${s}`, 3],
     ['border-critical', `surface-${s}`, 3],
     ['action-primary-default', `surface-${s}`, 3],
+    ['action-critical-default', `surface-${s}`, 3],
   ]),
   ['text-inverse', 'surface-inverse', TEXT],
   // A ghost button gets this fill on hover.
   ['text-default', 'action-secondary-default', TEXT],
   ['action-disabled-text', 'action-disabled-default', 3],
-  ...['primary', 'secondary'].flatMap((v) => [
+  ...['primary', 'secondary', 'critical'].flatMap((v) => [
     [`action-${v}-text`, `action-${v}-default`, TEXT],
     [`action-${v}-text`, `action-${v}-hover`, TEXT],
   ]),
-  ...['neutral', 'info', 'positive', 'critical'].map((t) => [`feedback-${t}-text`, `feedback-${t}-background`, TEXT]),
+  ...['neutral', 'info', 'positive', 'warning', 'critical'].map((t) => [`feedback-${t}-text`, `feedback-${t}-background`, TEXT]),
 ];
 const combinations = Object.entries(themes).flatMap(([theme, choices]) =>
   Object.entries(modes).map(([mode, colors]) => [`${theme} ${mode}`, { ...core, ...choices, ...colors }]),

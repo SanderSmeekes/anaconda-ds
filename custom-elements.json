@@ -280,7 +280,7 @@
               "name": "tone",
               "privacy": "public",
               "type": {
-                "text": "'neutral' | 'info' | 'positive' | 'critical'"
+                "text": "'neutral' | 'info' | 'positive' | 'warning' | 'critical'"
               },
               "description": "The meaning of the status. The text must say it too, not only the colour.",
               "default": "'neutral'",
@@ -292,7 +292,7 @@
             {
               "name": "tone",
               "type": {
-                "text": "'neutral' | 'info' | 'positive' | 'critical'"
+                "text": "'neutral' | 'info' | 'positive' | 'warning' | 'critical'"
               },
               "description": "The meaning of the status. The text must say it too, not only the colour.",
               "default": "'neutral'",
@@ -362,9 +362,9 @@
               "name": "variant",
               "privacy": "public",
               "type": {
-                "text": "'primary' | 'secondary' | 'ghost'"
+                "text": "'primary' | 'secondary' | 'ghost' | 'critical'"
               },
-              "description": "How much attention the button asks for.",
+              "description": "How much attention the button asks for. Use `critical` only to delete something or for an action you cannot undo.",
               "default": "'primary'",
               "attribute": "variant",
               "reflects": true
@@ -432,9 +432,9 @@
             {
               "name": "variant",
               "type": {
-                "text": "'primary' | 'secondary' | 'ghost'"
+                "text": "'primary' | 'secondary' | 'ghost' | 'critical'"
               },
-              "description": "How much attention the button asks for.",
+              "description": "How much attention the button asks for. Use `critical` only to delete something or for an action you cannot undo.",
               "default": "'primary'",
               "fieldName": "variant"
             },

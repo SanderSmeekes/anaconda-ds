@@ -30,6 +30,11 @@
         "hover": { "$value": "{theme.neutral.700}" },
         "text": { "$value": "{theme.neutral.50}" }
       },
+      "critical": {
+        "default": { "$value": "{palette.red.300}" },
+        "hover": { "$value": "{palette.red.200}" },
+        "text": { "$value": "{theme.neutral.950}" }
+      },
       "disabled": {
         "default": { "$value": "{theme.neutral.800}" },
         "text": { "$value": "{theme.neutral.500}" }
@@ -47,6 +52,10 @@
       "positive": {
         "background": { "$value": "{palette.green.900}" },
         "text": { "$value": "{palette.green.300}" }
+      },
+      "warning": {
+        "background": { "$value": "{palette.yellow.900}" },
+        "text": { "$value": "{palette.yellow.300}" }
       },
       "critical": {
         "background": { "$value": "{palette.red.900}" },

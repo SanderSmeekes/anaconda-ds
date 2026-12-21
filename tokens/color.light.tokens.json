@@ -33,6 +33,11 @@
         "hover": { "$value": "{theme.neutral.200}" },
         "text": { "$value": "{theme.neutral.900}" }
       },
+      "critical": {
+        "default": { "$value": "{palette.red.600}", "$description": "Fill of an action that deletes something or cannot be undone." },
+        "hover": { "$value": "{palette.red.700}" },
+        "text": { "$value": "{theme.neutral.0}" }
+      },
       "disabled": {
         "default": { "$value": "{theme.neutral.100}", "$description": "Fill of any disabled control." },
         "text": { "$value": "{theme.neutral.500}" }
@@ -50,6 +55,10 @@
       "positive": {
         "background": { "$value": "{palette.green.50}" },
         "text": { "$value": "{palette.green.700}" }
+      },
+      "warning": {
+        "background": { "$value": "{palette.yellow.50}" },
+        "text": { "$value": "{palette.yellow.700}" }
       },
       "critical": {
         "background": { "$value": "{palette.red.50}" },

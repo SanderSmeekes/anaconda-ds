@@ -5,10 +5,14 @@
 :root, [data-theme], [data-mode="light"] {
   --ana-color-text-critical: var(--ana-palette-red-600); /** Error messages. */
   --ana-color-border-critical: var(--ana-palette-red-600); /** Border of a field with an error. */
+  --ana-color-action-critical-default: var(--ana-palette-red-600); /** Fill of an action that deletes something or cannot be undone. */
+  --ana-color-action-critical-hover: var(--ana-palette-red-700);
   --ana-color-feedback-info-background: var(--ana-palette-blue-50);
   --ana-color-feedback-info-text: var(--ana-palette-blue-700);
   --ana-color-feedback-positive-background: var(--ana-palette-green-50);
   --ana-color-feedback-positive-text: var(--ana-palette-green-700);
+  --ana-color-feedback-warning-background: var(--ana-palette-yellow-50);
+  --ana-color-feedback-warning-text: var(--ana-palette-yellow-700);
   --ana-color-feedback-critical-background: var(--ana-palette-red-50);
   --ana-color-feedback-critical-text: var(--ana-palette-red-700);
   --ana-color-surface-default: var(--ana-theme-neutral-0); /** Background of a page without cards, and of a field. */
@@ -27,6 +31,7 @@
   --ana-color-action-secondary-default: var(--ana-theme-neutral-100); /** Fill of a supporting action. */
   --ana-color-action-secondary-hover: var(--ana-theme-neutral-200);
   --ana-color-action-secondary-text: var(--ana-theme-neutral-900);
+  --ana-color-action-critical-text: var(--ana-theme-neutral-0);
   --ana-color-action-disabled-default: var(--ana-theme-neutral-100); /** Fill of any disabled control. */
   --ana-color-action-disabled-text: var(--ana-theme-neutral-500);
   --ana-color-feedback-neutral-background: var(--ana-theme-neutral-100);

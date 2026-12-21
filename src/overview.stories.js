@@ -21,6 +21,7 @@ export const AllComponents = {
           <ana-button>Primary</ana-button>
           <ana-button variant="secondary">Secondary</ana-button>
           <ana-button variant="ghost">Ghost</ana-button>
+          <ana-button variant="critical">Critical</ana-button>
         </div>
         <div style=${row}>
           <ana-button size="sm">Small</ana-button>
@@ -36,6 +37,7 @@ export const AllComponents = {
           <ana-badge>Draft</ana-badge>
           <ana-badge tone="info">In review</ana-badge>
           <ana-badge tone="positive">Published</ana-badge>
+          <ana-badge tone="warning">Expired</ana-badge>
           <ana-badge tone="critical">Failed</ana-badge>
         </div>
         <ana-text-field label="Project name" help="Your team will see this name."></ana-text-field>

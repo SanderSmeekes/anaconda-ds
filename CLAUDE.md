@@ -20,11 +20,12 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - Use `--ana-color-*` for colour in a component. Never use `--ana-palette-*`, `--ana-theme-*` or a raw colour.
 - If no token fits, stop and ask. Do not add a token to solve one case.
 - A token file ends in `.tokens.json`. A colour is an object with `colorSpace`, `components` and `hex`. A size or a time is an object with `value` and `unit`.
-- The layers are primitives, theme, color and structure, component. A token points to a layer below, never to its own layer. Greys and the main colour go through the theme. Red, green and the blue of a message point to the palette, because their meaning is the same in every theme.
+- The layers are primitives, theme, color and structure, component. A token points to a layer below, never to its own layer. Greys and the main colour go through the theme. Red, green, yellow and the blue of a message point to the palette, because their meaning is the same in every theme.
 - All themes have the same tokens. If you add one, add it to each theme.
 - Text has a contrast of at least 7:1 in every theme and mode. Disabled text and the edges of controls have at least 3:1. If a colour does not reach this, change the colour, not the rule.
 - Centre short text on its capitals with `text-box: trim-both cap alphabetic`. In Figma, set the vertical trim of the text to cap height.
 - A switch works right away. Never put it in a form with a save button, and never add one save button for a whole page that also has switches. Use `help` for an explanation, not loose text next to it. In a list of settings, use `placement="end"`.
+- A `critical` button is only for deleting something or for an action you cannot undo. Say exactly what happens, like "Delete account", and never use it next to a primary button.
 - A page with cards has `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
 - A message about something that worked, like "You are logged in", goes away when someone changes the form again.
 - A new colour token goes in both the light and the dark file.
@@ -77,6 +78,7 @@ Work in this order: variables, then components, then the Overview page, then the
 - Keep the names, with a slash for each level: `color.action.primary.default` becomes `color/action/primary/default`.
 - Keep the links between the layers. A Color variable points to a Theme or Primitives variable, a Theme colour points to a Primitives variable, and some Structure variables point to a Theme variable. Never copy a value that is a link in the token file.
 - Copy `$description` to the variable description.
+- In a component description, use curly quotes. Figma changes straight quotes to `&quot;`.
 - Set the code syntax for Web to the CSS name, like `var(--ana-color-action-primary-default)`.
 - Hide the Primitives and Theme collections from publishing. People still switch the theme with the modes of the Theme collection, so check that this works before you go on.
 - Motion tokens go in Figma too. A duration or a delay is a variable of the type timing, in seconds, so `120ms` becomes `0.12`. An easing is a variable of the type easing. A scale or a blur is a number.
@@ -90,7 +92,7 @@ Use the code names for components and properties, so both sides can be compared.
 
 | Component | Variant properties | Boolean | Text | Slots |
 | --- | --- | --- | --- | --- |
-| `ana-app-header` | `Breakpoint` | `Show context`, `Show action`, `Show account` | `Brand`, `Context`, `Account name` | |
+| `ana-app-header` | `breakpoint` | `show context`, `show action`, `show account` | `brand`, `context`, `account` | |
 | `ana-button` | `variant`, `size`, `state` | | `label` | |
 | `ana-button-group` | `orientation` | | | |
 | `ana-avatar` | `size`, `type` | | `initials` | |
@@ -104,11 +106,12 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 These differences between Figma and code are on purpose. Do not report them as mistakes:
 
-- `ana-app-header` is called `App header` in Figma, on the page Playground. `Breakpoint` and the three `Show` properties exist only there. In code, the header changes with its own width, and a part disappears when it is empty.
+- `breakpoint` and the three `show` properties of `ana-app-header` exist only in Figma. In code, the header changes with its own width, and a part disappears when it is empty. The button is a slot in code.
 - `state` exists only in Figma. It covers hover, focus, disabled and loading. In code, hover and focus come from the browser, and `disabled` and `loading` are properties.
 - `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.
 - `label` on the button and badge is the default slot in code. The default text of the button in Figma is "Button".
+- A field has no placeholder, on purpose. It disappears when you type, and people think that the field is already filled in. Use `help`. The type `password` exists only in code. In Figma, type dots in `value`.
 - The label of a loading button has no fill in Figma. It only keeps the width of the button.
 - The heading of `ana-card` is a text property in Figma, so it is easy to change. In code it is a slot.
 - In the Person recipe, the avatar is next to the heading in code. In Figma it is in the content, because the heading is a text property.

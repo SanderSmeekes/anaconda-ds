@@ -108,6 +108,14 @@ export class AnaButton extends LitElement {
       background: var(--ana-color-action-secondary-hover);
     }
 
+    :host([variant='critical']) button {
+      background: var(--ana-color-action-critical-default);
+      color: var(--ana-color-action-critical-text);
+    }
+    :host([variant='critical']) button:hover {
+      background: var(--ana-color-action-critical-hover);
+    }
+
     :host([variant='ghost']) button {
       background: transparent;
       color: var(--ana-color-text-default);
@@ -157,8 +165,8 @@ export class AnaButton extends LitElement {
     /** @ignore */
     this.internals = this.attachInternals();
     /**
-     * How much attention the button asks for.
-     * @type {'primary' | 'secondary' | 'ghost'}
+     * How much attention the button asks for. Use `critical` only to delete something or for an action you cannot undo.
+     * @type {'primary' | 'secondary' | 'ghost' | 'critical'}
      */
     this.variant = 'primary';
     /**

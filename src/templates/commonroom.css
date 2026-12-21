@@ -77,7 +77,7 @@
 
 @media (min-width: 1120px) {
   .commonroom main {
-    padding-block: 56px 48px;
+    padding-block: var(--ana-space-12);
   }
   .commonroom .projects {
     grid-template-columns: repeat(3, 1fr);

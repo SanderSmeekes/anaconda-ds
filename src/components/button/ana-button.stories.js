@@ -8,7 +8,7 @@ export default {
   args: { label: 'Button', variant: 'primary', size: 'md', disabled: false, loading: false },
   argTypes: {
     label: { control: 'text', description: 'Text in the default slot.' },
-    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'] },
+    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'critical'] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
   },
   render: ({ label, variant, size, disabled, loading }) =>
@@ -18,6 +18,7 @@ export default {
 export const Primary = {};
 export const Secondary = { args: { variant: 'secondary' } };
 export const Ghost = { args: { variant: 'ghost' } };
+export const Critical = { args: { variant: 'critical', label: 'Delete account' } };
 export const Small = { args: { size: 'sm' } };
 export const Disabled = { args: { disabled: true } };
 export const Loading = { args: { loading: true } };

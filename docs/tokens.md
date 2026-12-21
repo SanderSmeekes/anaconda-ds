@@ -67,7 +67,7 @@ This is what each theme chooses:
 
 Text always has a contrast of at least 7:1, in every theme and mode. That is stricter than the usual 4.5:1. Only disabled text has less.
 
-Red, green and the blue of a message are not part of a theme. An error has to look like an error everywhere.
+Red, green, yellow and the blue of a message are not part of a theme. An error has to look like an error everywhere.
 
 ### Add a theme
 
@@ -120,6 +120,9 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 | `--ana-color-action-secondary-default` | neutral 100 `#eceef2` | neutral 800 `#2b3140` | Fill of a supporting action. |
 | `--ana-color-action-secondary-hover` | neutral 200 `#dadee6` | neutral 700 `#3c4456` |  |
 | `--ana-color-action-secondary-text` | neutral 900 `#181c26` | neutral 50 `#f6f7f9` |  |
+| `--ana-color-action-critical-default` | red 600 `#992721` | red 300 `#ffa79f` | Fill of an action that deletes something or cannot be undone. |
+| `--ana-color-action-critical-hover` | red 700 `#87221d` | red 200 `#ffc6c0` |  |
+| `--ana-color-action-critical-text` | neutral 0 `#ffffff` | neutral 950 `#0f121a` |  |
 | `--ana-color-action-disabled-default` | neutral 100 `#eceef2` | neutral 800 `#2b3140` | Fill of any disabled control. |
 | `--ana-color-action-disabled-text` | neutral 500 `#7a8396` | neutral 500 `#7a8396` |  |
 | `--ana-color-feedback-neutral-background` | neutral 100 `#eceef2` | neutral 800 `#2b3140` |  |
@@ -128,6 +131,8 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 | `--ana-color-feedback-info-text` | blue 700 `#1835a0` | blue 300 `#9db5ff` |  |
 | `--ana-color-feedback-positive-background` | green 50 `#e9f7f0` | green 900 `#113d2c` |  |
 | `--ana-color-feedback-positive-text` | green 700 `#145a3f` | green 300 `#7fd6ab` |  |
+| `--ana-color-feedback-warning-background` | yellow 50 `#fff5d6` | yellow 900 `#422f05` |  |
+| `--ana-color-feedback-warning-text` | yellow 700 `#664700` | yellow 300 `#f0cd6a` |  |
 | `--ana-color-feedback-critical-background` | red 50 `#fdefee` | red 900 `#571a17` |  |
 | `--ana-color-feedback-critical-text` | red 700 `#87221d` | red 300 `#ffa79f` |  |
 
@@ -139,14 +144,16 @@ The space inside and between things.
 
 <!-- table: space -->
 
-| Token | Value |
-| --- | --- |
-| `--ana-space-1` | 4px |
-| `--ana-space-2` | 8px |
-| `--ana-space-3` | 12px |
-| `--ana-space-4` | 16px |
-| `--ana-space-6` | 24px |
-| `--ana-space-8` | 32px |
+| Token | Value | Use it for |
+| --- | --- | --- |
+| `--ana-space-1` | 4px |  |
+| `--ana-space-2` | 8px |  |
+| `--ana-space-3` | 12px |  |
+| `--ana-space-4` | 16px |  |
+| `--ana-space-6` | 24px |  |
+| `--ana-space-8` | 32px |  |
+| `--ana-space-12` | 48px | Between parts of a page, not inside a component. |
+| `--ana-space-16` | 64px | Between large parts of a page, not inside a component. |
 
 <!-- end -->
 
@@ -265,10 +272,15 @@ Only for other tokens. Do not use these in a component.
 | `--ana-palette-blue-700` | `#1835a0` |
 | `--ana-palette-blue-900` | `#172454` |
 | `--ana-palette-red-50` | `#fdefee` |
+| `--ana-palette-red-200` | `#ffc6c0` |
 | `--ana-palette-red-300` | `#ffa79f` |
 | `--ana-palette-red-600` | `#992721` |
 | `--ana-palette-red-700` | `#87221d` |
 | `--ana-palette-red-900` | `#571a17` |
+| `--ana-palette-yellow-50` | `#fff5d6` |
+| `--ana-palette-yellow-300` | `#f0cd6a` |
+| `--ana-palette-yellow-700` | `#664700` |
+| `--ana-palette-yellow-900` | `#422f05` |
 | `--ana-palette-green-50` | `#e9f7f0` |
 | `--ana-palette-green-300` | `#7fd6ab` |
 | `--ana-palette-green-700` | `#145a3f` |

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19.0
+
+*21 December 2026*
+
+- `ana-button` has the variant `critical`, for deleting something.
+- `ana-badge` has the tone `warning`.
+- The App header in Figma is now called `ana-app-header`, with the property names from the code. It has its own page and a spec.
+- Added the spaces `12` and `16`, 48 and 64 pixels, for the space between parts of a page.
+
 ## 0.18.0
 
 *21 December 2026*

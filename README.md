@@ -1,10 +1,10 @@
-# Pebble
+# Anaconda
 
 A small web components library to practise with design systems, AI and Figma. It has 5 components, a light and a dark theme, and one set of tokens.
 
 This is a practice project, so things will change and break.
 
-**[Open the Storybook](https://sandersmeekes.github.io/pebble-ds/)**. It updates after every push to `main`.
+**[Open the Storybook](https://sandersmeekes.github.io/anaconda-ds/)**. It updates after every push to `main`.
 
 ## Start
 
@@ -28,8 +28,8 @@ Storybook opens at http://localhost:6006. Switch between light and dark in the t
 ## Use it on a page
 
 ```js
-import 'pebble-ds';
-import 'pebble-ds/styles.css';
+import 'anaconda-ds';
+import 'anaconda-ds/styles.css';
 ```
 
 ```html

@@ -1,4 +1,4 @@
-# Pebble
+# Anaconda
 
 A small web components library for practice. Code comes first, Figma follows. Built with Lit in plain JavaScript, so there is no TypeScript step.
 

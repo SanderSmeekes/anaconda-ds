@@ -4,6 +4,7 @@
 
 *21 December 2026*
 
+- The icons, `ana-checkbox`, `ana-radio-group`, the icon in a button and the show password button are in Figma, with specs.
 - Added an experiment with [Morphicons](https://www.morphicons.com), where one icon changes into another.
 
 ## 0.21.0

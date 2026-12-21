@@ -96,23 +96,28 @@ Use the code names for components and properties, so both sides can be compared.
 | Component | Variant properties | Boolean | Text | Slots |
 | --- | --- | --- | --- | --- |
 | `ana-app-header` | `breakpoint` | `show context`, `show action`, `show account` | `brand`, `context`, `account` | |
-| `ana-button` | `variant`, `size`, `state` | | `label` | |
+| `ana-button` | `variant`, `size`, `state` | `show icon` | `label` | |
+| `ana-button icon-only` | `variant`, `size`, `state` | | | |
+| `ana-checkbox` | `checked`, `state` | `show help` | `label`, `help`, `error` | |
+| `ana-radio` | `checked`, `state` | `show help` | `label`, `help` | |
+| `ana-radio-group` | | `show help`, `show error` | `label`, `help`, `error` | `options` |
 | `ana-button-group` | `orientation` | | | |
 | `ana-avatar` | `size`, `type` | | `initials` | |
 | `ana-badge` | `tone` | | `label` | |
-| `ana-text-field` | `state` | `show help` | `label`, `help`, `error`, `value` | |
+| `ana-text-field` | `state` | `show help`, `show password button` | `label`, `help`, `error`, `value` | |
 | `ana-switch` | `checked`, `state`, `placement` | `show help` | `label`, `help` | |
 | `ana-card` | | `show actions` | `heading` | `content`, `actions` |
 | `ana-tooltip` | `placement` | | `text` | |
 
 Next to every component is a native Figma spec, called `ana-button spec` for the button, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. If you add or change a property, change the spec too. Edit it with `figma.spec`, and never draw it with frames and text layers.
 
-`ana-checkbox`, `ana-radio-group`, `ana-icon`, the icon in `ana-button` and the show button in a password field are only in code for now.
-
 These differences between Figma and code are on purpose. Do not report them as mistakes:
 
 - `breakpoint` and the three `show` properties of `ana-app-header` exist only in Figma. In code, the header changes with its own width, and a part disappears when it is empty. The button is a slot in code.
 - `state` exists only in Figma. It covers hover, focus, disabled and loading. In code, hover and focus come from the browser, and `disabled` and `loading` are properties.
+- Each icon is a component in Figma, like `ana-icon/add`. The button has an instance swap `icon`, and the text field `password icon`. An icon is one filled shape there, so it keeps its colour when you swap it and it scales well.
+- `ana-button icon-only` is one component with `ana-button` in code. There, the property `icon-only` does this.
+- In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
 - `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.
 - `label` on the button and badge is the default slot in code. The default text of the button in Figma is "Button".

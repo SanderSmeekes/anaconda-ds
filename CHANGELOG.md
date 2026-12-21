@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.38.0
+
+*21 December 2026*
+
+- New blocks in Feedback: Problem, Success and No results. In Figma too.
+
 ## 0.37.1
 
 *21 December 2026*

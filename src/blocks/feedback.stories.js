@@ -38,3 +38,53 @@ export const Confirm = {
     </ana-card>
   `,
 };
+
+/**
+ * For something that did not load or save. Say what is safe, and what someone can do. Do not blame them, and do not show a code.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=48-178" target="_blank" rel="noreferrer">Open Problem in Figma</a>
+ */
+export const Problem = {
+  render: () => html`
+    <ana-card style="max-width: 400px">
+      <h2 slot="heading">We could not load your projects</h2>
+      <p>Your work is saved. Check your connection and try again.</p>
+      <p>Still not working? <a class="ana-link" href="#contact">Tell us what happened</a>.</p>
+      <ana-button slot="actions">Try again</ana-button>
+    </ana-card>
+  `,
+};
+
+/**
+ * For something that worked, on its own page or in place of the form. Say what happens next. For something small, use a banner.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=48-202" target="_blank" rel="noreferrer">Open Success in Figma</a>
+ */
+export const Success = {
+  render: () => html`
+    <ana-card style="max-width: 400px">
+      <h2 slot="heading">Your invite is on its way</h2>
+      <p>Mia gets an email with a link. The link works for 7 days.</p>
+      <p><a class="ana-link" href="#team">Go to your team</a></p>
+      <ana-button slot="actions" variant="secondary">Invite someone else</ana-button>
+    </ana-card>
+  `,
+};
+
+/**
+ * For a search or a filter without results. Repeat what someone was looking for, and help them on. `role="status"` makes a screen reader say it.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=48-249" target="_blank" rel="noreferrer">Open No results in Figma</a>
+ */
+export const NoResults = {
+  render: () => html`
+    <div style="display: grid; gap: var(--ana-space-4); max-width: 400px">
+      <ana-text-field label="Search projects" value="webiste"></ana-text-field>
+      <ana-card role="status">
+        <h2 slot="heading">No projects called “webiste”</h2>
+        <p>Check the spelling, or use fewer words.</p>
+        <ana-button slot="actions" variant="secondary">Clear search</ana-button>
+      </ana-card>
+    </div>
+  `,
+};

@@ -51,6 +51,34 @@ const isSkipped = async () => {
   expect('Tab skips it', (await focused()) === 'after');
 };
 
+// A modal and a drawer keep the keyboard inside until they close.
+const dialogTest = async (name) => {
+  await show(
+    `<ana-button id="opener">Open</ana-button><${name} id="x" heading="Title"><ana-text-field id="field" label="Name"></ana-text-field><ana-button id="ok" slot="actions">OK</ana-button></${name}>`,
+  );
+  await page.evaluate(() => document.querySelector('#opener').addEventListener('click', () => (document.querySelector('#x').open = true)));
+  await press('Tab');
+  await press('Enter');
+  await page.waitForTimeout(50);
+  expect('it opens', await get('x', 'open'));
+  const inside = () => page.evaluate(() => !['before', 'after', 'opener'].includes(document.activeElement.id));
+  expect('focus moves inside', (await focused()) === 'x');
+  await press('Tab');
+  expect('Tab moves to the next control', (await focused()) === 'field');
+  await press('Tab');
+  expect('Tab moves to the actions', (await focused()) === 'ok');
+  await press('Shift+Tab');
+  expect('Shift + Tab goes back', (await focused()) === 'field');
+  for (let i = 0; i < 5; i++) {
+    await press('Tab');
+    expect('Tab does not leave it', await inside());
+  }
+  await press('Escape');
+  await page.waitForTimeout(50);
+  expect('Escape closes it', !(await get('x', 'open')));
+  expect('focus goes back to the button that opened it', (await focused()) === 'opener');
+};
+
 const tests = {
   'ana-button': async () => {
     await show('<ana-button id="x" icon="edit" icon-only>Edit</ana-button>');
@@ -99,6 +127,8 @@ const tests = {
     await show('<ana-checkbox label="Agree" disabled></ana-checkbox>');
     await isSkipped();
   },
+  'ana-modal': async () => dialogTest('ana-modal'),
+  'ana-drawer': async () => dialogTest('ana-drawer'),
   'ana-radio-group': async () => {
     const options = '<ana-radio value="a" label="A"></ana-radio><ana-radio value="b" label="B"></ana-radio><ana-radio value="c" label="C"></ana-radio>';
     await show(`<form id="form"><ana-radio-group id="x" label="Pick" value="b">${options}</ana-radio-group></form>`);

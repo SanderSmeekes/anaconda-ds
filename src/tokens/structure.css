@@ -16,6 +16,7 @@
   --ana-size-icon-sm: 16px; /** Icon next to text of 14 or smaller, and in every button. */
   --ana-size-icon-md: 20px; /** Icon next to text of 16, or alone. */
   --ana-radius-full: 999px; /** Round ends, like the switch track. */
+  --ana-opacity-backdrop: 0.6; /** How much of the page behind a modal or a drawer gets dark. */
   --ana-border-width-default: 1px;
   --ana-border-width-focus: 2px;
   --ana-font-weight-regular: 400;

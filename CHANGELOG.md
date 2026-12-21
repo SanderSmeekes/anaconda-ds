@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.26.0
+
+*21 December 2026*
+
+- Added `ana-modal` and `ana-drawer`. They are only in code for now.
+- Added the tokens `color.surface.backdrop` and `opacity.backdrop`, for the dark layer over the page.
+- Anaconda has a logo. You see it in Storybook, in the browser tab and on GitHub.
+- "How it works" explains when to use a modal, a drawer or a page.
+
 ## 0.25.0
 
 *21 December 2026*

@@ -1,6 +1,8 @@
 # Anaconda
 
-A small web components library to practise with design systems, AI and Figma. It has 13 components, three example pages, and three themes that each work in light and dark.
+<img src="public/logo.jpg" alt="The logo of Anaconda: the head of a snake with a green eye, on blue paper with a pink circle" width="320" height="320" />
+
+A small web components library to practise with design systems, AI and Figma. It has 15 components, three example pages, and three themes that each work in light and dark.
 
 This is a practice project, so things will change and break.
 

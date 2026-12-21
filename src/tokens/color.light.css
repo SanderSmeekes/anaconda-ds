@@ -17,6 +17,7 @@
   --ana-color-feedback-critical-text: var(--ana-palette-red-700);
   --ana-color-surface-default: var(--ana-theme-neutral-0); /** Background of a page without cards, and of a field. */
   --ana-color-surface-subtle: var(--ana-theme-neutral-50); /** Background of a page with cards on it. */
+  --ana-color-surface-backdrop: var(--ana-theme-neutral-950); /** The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`. */
   --ana-color-surface-raised: var(--ana-theme-neutral-0); /** Cards that sit on top of the page. */
   --ana-color-surface-inverse: var(--ana-theme-neutral-900); /** Small parts that must stand out from the page, like a tooltip. */
   --ana-color-text-default: var(--ana-theme-neutral-900); /** Headings and body text. */

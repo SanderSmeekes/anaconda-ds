@@ -962,6 +962,137 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/drawer/ana-drawer.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Opens on the side of the page, for details or a task that belongs to the page behind it, like filters.\nIf someone needs it all the time, put it on the page.",
+          "name": "AnaDrawer",
+          "slots": [
+            {
+              "description": "The content. It scrolls if it is long, and the actions stay in view.",
+              "name": ""
+            },
+            {
+              "description": "Buttons at the bottom. The most important one comes first.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The title. Always needed.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it is open. Set it to true to open it.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Side of the page. Use `end` for details and tasks, and `start` for a menu.",
+              "default": "'end'",
+              "attribute": "placement",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "description": "When it closes, in any way. `open` is false then.",
+              "name": "close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "The title. Always needed.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it is open. Set it to true to open it.",
+              "default": "false",
+              "fieldName": "open"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Side of the page. Use `end` for details and tasks, and `start` for a menu.",
+              "default": "'end'",
+              "fieldName": "placement"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-drawer",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the next control inside. It does not leave the drawer."
+            },
+            {
+              "key": "Shift + Tab",
+              "description": "Moves to the previous control inside."
+            },
+            {
+              "key": "Escape",
+              "description": "Closes the drawer. Focus goes back to the button that opened it."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaDrawer",
+          "declaration": {
+            "name": "AnaDrawer",
+            "module": "src/components/drawer/ana-drawer.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-drawer",
+          "declaration": {
+            "name": "AnaDrawer",
+            "module": "src/components/drawer/ana-drawer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/icon/ana-icon.js",
       "declarations": [
         {
@@ -1078,6 +1209,116 @@
           "declaration": {
             "name": "AnaIcon",
             "module": "src/components/icon/ana-icon.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/modal/ana-modal.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Asks for one answer or one short task before someone goes on. The rest of the page waits.\nOnly use it if the page really has to wait. For something longer, use a drawer or a page.",
+          "name": "AnaModal",
+          "slots": [
+            {
+              "description": "The content. Keep it short.",
+              "name": ""
+            },
+            {
+              "description": "Buttons at the bottom. The most important one comes first.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The title. Always needed.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it is open. Set it to true to open it.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "description": "When it closes, in any way. `open` is false then.",
+              "name": "close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "The title. Always needed.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it is open. Set it to true to open it.",
+              "default": "false",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-modal",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the next control inside. It does not leave the modal."
+            },
+            {
+              "key": "Shift + Tab",
+              "description": "Moves to the previous control inside."
+            },
+            {
+              "key": "Escape",
+              "description": "Closes the modal. Focus goes back to the button that opened it."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaModal",
+          "declaration": {
+            "name": "AnaModal",
+            "module": "src/components/modal/ana-modal.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-modal",
+          "declaration": {
+            "name": "AnaModal",
+            "module": "src/components/modal/ana-modal.js"
           }
         }
       ]

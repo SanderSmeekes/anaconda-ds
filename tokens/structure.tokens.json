@@ -57,6 +57,13 @@
       "$description": "Round ends, like the switch track."
     }
   },
+  "opacity": {
+    "$type": "number",
+    "backdrop": {
+      "$value": 0.6,
+      "$description": "How much of the page behind a modal or a drawer gets dark."
+    }
+  },
   "border-width": {
     "$type": "dimension",
     "default": {

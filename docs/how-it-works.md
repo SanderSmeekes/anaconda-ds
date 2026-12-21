@@ -31,6 +31,14 @@ Start with an experiment if you are not sure. Recipes, patterns and templates ar
 | An extra that only some people want to know | `ana-toggletip` |
 | The name of a button with only an icon, or a short hint about a control | `ana-tooltip` |
 
+## Modal, drawer or page?
+
+| Someone | Use |
+| --- | --- |
+| Has to answer one question or do one short task before going on | `ana-modal` |
+| Looks at details or does a task that belongs to the page behind it | `ana-drawer` |
+| Does something with many steps, or needs to share the link | A page |
+
 ## Status
 
 | Tag | What it means |

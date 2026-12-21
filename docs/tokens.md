@@ -104,6 +104,7 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 | --- | --- | --- | --- |
 | `--ana-color-surface-default` | neutral 0 `#ffffff` | neutral 950 `#0f121a` | Background of a page without cards, and of a field. |
 | `--ana-color-surface-subtle` | neutral 50 `#f6f7f9` | neutral 950 `#0f121a` | Background of a page with cards on it. |
+| `--ana-color-surface-backdrop` | neutral 950 `#0f121a` | neutral 950 `#0f121a` | The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`. |
 | `--ana-color-surface-raised` | neutral 0 `#ffffff` | neutral 900 `#181c26` | Cards that sit on top of the page. |
 | `--ana-color-surface-inverse` | neutral 900 `#181c26` | neutral 100 `#eceef2` | Small parts that must stand out from the page, like a tooltip. |
 | `--ana-color-text-default` | neutral 900 `#181c26` | neutral 50 `#f6f7f9` | Headings and body text. |
@@ -184,6 +185,18 @@ These follow the theme, except `full`. The values here are from Anaconda.
 | `--ana-radius-md` | 8px | Buttons and fields. |
 | `--ana-radius-lg` | 16px | Cards. |
 | `--ana-radius-full` | 999px | Round ends, like the switch track. |
+
+<!-- end -->
+
+## Opacity
+
+Only for the dark layer over the page. Never use it to make text lighter, because then the contrast is not checked.
+
+<!-- table: opacity -->
+
+| Token | Value | Use it for |
+| --- | --- | --- |
+| `--ana-opacity-backdrop` | 0.6 | How much of the page behind a modal or a drawer gets dark. |
 
 <!-- end -->
 

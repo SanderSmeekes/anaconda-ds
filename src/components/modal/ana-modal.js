@@ -1,0 +1,76 @@
+import { LitElement, css, html } from 'lit';
+import '../button/ana-button.js';
+import { DialogController, dialogStyles } from '../dialog.js';
+
+/**
+ * Asks for one answer or one short task before someone goes on. The rest of the page waits.
+ * Only use it if the page really has to wait. For something longer, use a drawer or a page.
+ *
+ * @element ana-modal
+ * @slot - The content. Keep it short.
+ * @slot actions - Buttons at the bottom. The most important one comes first.
+ * @fires close - When it closes, in any way. `open` is false then.
+ * @keyboard Tab - Moves to the next control inside. It does not leave the modal.
+ * @keyboard Shift + Tab - Moves to the previous control inside.
+ * @keyboard Escape - Closes the modal. Focus goes back to the button that opened it.
+ */
+export class AnaModal extends LitElement {
+  static properties = {
+    heading: {},
+    open: { type: Boolean, reflect: true },
+  };
+
+  static styles = [
+    dialogStyles,
+    css`
+      dialog {
+        width: min(440px, calc(100vw - 2 * var(--ana-space-4)));
+        max-height: calc(100dvh - 2 * var(--ana-space-4));
+        margin: auto;
+        border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+        border-radius: var(--ana-radius-lg);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        dialog {
+          transform: scale(var(--ana-motion-scale-enter));
+        }
+        @starting-style {
+          dialog[open] {
+            transform: scale(var(--ana-motion-scale-enter));
+          }
+        }
+      }
+    `,
+  ];
+
+  constructor() {
+    super();
+    /** @ignore */
+    this.dialog = new DialogController(this);
+    /** The title. Always needed. */
+    this.heading = '';
+    /** Whether it is open. Set it to true to open it. */
+    this.open = false;
+  }
+
+  render() {
+    const { dialog } = this;
+    return html`
+      <dialog
+        aria-labelledby="heading"
+        @close=${dialog.handleClose}
+        @pointerdown=${dialog.handlePointerdown}
+        @click=${dialog.handleClick}
+      >
+        <header>
+          <h2 id="heading">${this.heading}</h2>
+          <ana-button variant="ghost" icon="close" icon-only @click=${dialog.close}>Close</ana-button>
+        </header>
+        <div class="content"><slot></slot></div>
+        <slot name="actions" hidden @slotchange=${dialog.handleActions}></slot>
+      </dialog>
+    `;
+  }
+}
+
+customElements.define('ana-modal', AnaModal);

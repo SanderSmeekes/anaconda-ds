@@ -4,6 +4,7 @@
     "surface": {
       "default": { "$value": "{theme.neutral.950}" },
       "subtle": { "$value": "{theme.neutral.950}" },
+      "backdrop": { "$value": "{theme.neutral.950}" },
       "raised": { "$value": "{theme.neutral.900}" },
       "inverse": { "$value": "{theme.neutral.100}" }
     },

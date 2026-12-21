@@ -4,6 +4,7 @@
     "surface": {
       "default": { "$value": "{theme.neutral.0}", "$description": "Background of a page without cards, and of a field." },
       "subtle": { "$value": "{theme.neutral.50}", "$description": "Background of a page with cards on it." },
+      "backdrop": { "$value": "{theme.neutral.950}", "$description": "The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`." },
       "raised": { "$value": "{theme.neutral.0}", "$description": "Cards that sit on top of the page." },
       "inverse": {
         "$value": "{theme.neutral.900}",

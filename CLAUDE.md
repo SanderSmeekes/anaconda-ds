@@ -33,6 +33,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - A page with cards has `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
 - A message about something that worked, like "You are logged in", goes away when someone changes the form again.
 - A new colour token goes in both the light and the dark file.
+- A property is for meaning or content. Never add one for movement or another detail of the style, like `morph` or `animated`. That goes in a token or in the component.
 - Reuse the property names that exist: `variant` for emphasis, `tone` for meaning, `size`, `disabled`, `label`.
 - Every public property, slot and event needs a short comment. Storybook and AI tools read it.
 - Use the native element inside the component (`button`, `input`). Every control needs a visible focus ring and a name.

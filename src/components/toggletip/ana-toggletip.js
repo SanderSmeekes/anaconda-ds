@@ -19,6 +19,7 @@ export class AnaToggletip extends LitElement {
 
   static properties = {
     label: {},
+    icon: { reflect: true },
     placement: { reflect: true },
     /** @ignore */
     open: { state: true },
@@ -87,6 +88,12 @@ export class AnaToggletip extends LitElement {
     /** What the text is about, like "About storage". Always needed, because screen readers read it as the name of the button. */
     this.label = '';
     /**
+     * What the button looks like. `add` changes into a cross when it is open. `info` stays the same and gets a background.
+     * Use one of the two in the whole product.
+     * @type {'add' | 'info'}
+     */
+    this.icon = 'add';
+    /**
      * Side where the text opens. It moves to the other side if there is no room.
      * @type {'top' | 'bottom'}
      */
@@ -128,7 +135,7 @@ export class AnaToggletip extends LitElement {
   render() {
     return html`
       <button type="button" popovertarget="tip" aria-label=${this.label} ?data-open=${this.open}>
-        <ana-icon name=${this.open ? 'close' : 'add'} size="sm"></ana-icon>
+        <ana-icon name=${this.open && this.icon === 'add' ? 'close' : this.icon} size="sm"></ana-icon>
       </button>
       <div class="tip" id="tip" popover @beforetoggle=${this.handleBeforeToggle} @toggle=${this.handleToggle}><slot></slot></div>
     `;

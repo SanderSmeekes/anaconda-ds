@@ -6,7 +6,9 @@ Choices that are easy to forget, with the reason. Newest first. If you change yo
 
 *21 December 2026*
 
-Many products use an "i" for extra information. We use a plus, because it changes into a cross and that shows well that you can close the text. The risk is that people think the plus adds something. For this sandbox that is fine. Test it with people before you use it in a real product, and choose the "i" if they do not understand it.
+Many products use an "i" for extra information. We use a plus, because it changes into a cross and that shows well that you can close the text. The risk is that people think the plus adds something. For this sandbox that is fine. Test it with people before you use it in a real product, and choose the "i" with `icon="info"` if they do not understand it.
+
+There is no property to turn the change of shape on or off. A property is for meaning or content. Movement is something the system decides once, so it is the same everywhere.
 
 ## 18. Icons that belong together change shape
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.0
+
+*21 December 2026*
+
+- `ana-toggletip` has the property `icon`, with `add` or `info`.
+
 ## 0.24.1
 
 *21 December 2026*

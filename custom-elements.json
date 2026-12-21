@@ -1967,6 +1967,18 @@
             },
             {
               "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "'add' | 'info'"
+              },
+              "description": "What the button looks like. `add` changes into a cross when it is open. `info` stays the same and gets a background.\nUse one of the two in the whole product.",
+              "default": "'add'",
+              "attribute": "icon",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "placement",
               "privacy": "public",
               "type": {
@@ -2007,6 +2019,15 @@
               "description": "What the text is about, like \"About storage\". Always needed, because screen readers read it as the name of the button.",
               "default": "''",
               "fieldName": "label"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "'add' | 'info'"
+              },
+              "description": "What the button looks like. `add` changes into a cross when it is open. `info` stays the same and gets a background.\nUse one of the two in the whole product.",
+              "default": "'add'",
+              "fieldName": "icon"
             },
             {
               "name": "placement",

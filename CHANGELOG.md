@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.1
+
+*21 December 2026*
+
+- Fixed: on the settings page, the avatar only follows the name, and "Saved" goes away when you change a field.
+
 ## 0.12.0
 
 *21 December 2026*

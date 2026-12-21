@@ -11,10 +11,11 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const parts = (root) =>
   Object.fromEntries([...root.querySelectorAll('[data-part]')].map((element) => [element.dataset.part, element]));
 
-// The avatar follows the name while you type.
-function showName(event) {
-  const { avatar } = parts(event.currentTarget.closest('ana-card'));
-  avatar.name = event.target.value;
+// The avatar follows the name while you type. The message was about the last time, so it goes away.
+function update(event) {
+  const { avatar, name, saved } = parts(event.currentTarget);
+  avatar.name = name.value;
+  saved.hidden = true;
 }
 
 // There is no server, so saving only waits a moment.
@@ -51,7 +52,7 @@ const page = ({ name = 'Robin de Vries', email = 'robin@example.com', nameError 
 
       <ana-card>
         <h2 slot="heading">Profile</h2>
-        <form novalidate style="display: grid; gap: var(--ana-space-4)" @submit=${saveProfile} @input=${showName}>
+        <form novalidate style="display: grid; gap: var(--ana-space-4)" @submit=${saveProfile} @input=${update}>
           <ana-avatar data-part="avatar" name=${name} aria-hidden="true"></ana-avatar>
           <ana-text-field
             data-part="name"

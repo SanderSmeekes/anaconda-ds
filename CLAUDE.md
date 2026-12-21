@@ -25,6 +25,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - Text has a contrast of at least 7:1 in every theme and mode. Disabled text and the edges of controls have at least 3:1. If a colour does not reach this, change the colour, not the rule.
 - Centre short text on its capitals with `text-box: trim-both cap alphabetic`. In Figma, set the vertical trim of the text to cap height.
 - A switch works right away. Never put it in a form with a save button, and never add one save button for a whole page that also has switches. Use `help` for an explanation, not loose text next to it. In a list of settings, use `placement="end"`.
+- To choose between a switch, a checkbox and a radio, use the table in `docs/how-it-works.md`.
 - A `critical` button is only for deleting something or for an action you cannot undo. Say exactly what happens, like "Delete account", and never use it next to a primary button.
 - A page with cards has `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
 - A message about something that worked, like "You are logged in", goes away when someone changes the form again.
@@ -103,6 +104,8 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-tooltip` | `placement` | | `text` | |
 
 Next to every component is a native Figma spec, called `ana-button spec` for the button, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. If you add or change a property, change the spec too. Edit it with `figma.spec`, and never draw it with frames and text layers.
+
+`ana-checkbox` and `ana-radio-group` are only in code for now.
 
 These differences between Figma and code are on purpose. Do not report them as mistakes:
 

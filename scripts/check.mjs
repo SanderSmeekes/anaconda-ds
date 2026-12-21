@@ -32,7 +32,7 @@ for (const [a, b] of [['light', 'dark'], ['dark', 'light']]) {
 }
 
 const known = { ...core, ...modes.light };
-const strict = [...globSync('src/components/**/ana-*.js'), ...globSync('src/{recipes,patterns,templates}/**/*.js')];
+const strict = [...globSync('src/components/**/{ana-*,*-styles}.js'), ...globSync('src/{recipes,patterns,templates}/**/*.js')];
 for (const file of strict.filter((name) => !/components.*stories/.test(name))) {
   const code = read(file);
   for (const [, name] of code.matchAll(/var\((--ana-[\w-]+)/g)) {
@@ -44,7 +44,7 @@ for (const file of strict.filter((name) => !/components.*stories/.test(name))) {
   }
 }
 
-for (const file of globSync('src/components/**/ana-*.js')) {
+for (const file of globSync('src/components/**/{ana-*,*-styles}.js')) {
   const code = read(file);
   for (const [raw] of code.matchAll(/\b\d*\.?\d+m?s\b|cubic-bezier\([^)]*\)|\bease(?:-in)?(?:-out)?\b|\b(?:scale|blur)\([\d.]+(?:px)?\)|transition(?:-property)?:\s*all\b/g)) {
     errors.push(`${file}: ${raw} in motion, use a --ana-motion token on one property`);
@@ -69,7 +69,7 @@ for (const [where, found] of [['package-lock.json', lock.version], ['package-loc
   if (found !== version) errors.push(`package.json has version ${version}, but ${where} has ${found}`);
 }
 
-const allCode = globSync('src/components/**/ana-*.js').map(read).join();
+const allCode = globSync('src/components/**/{ana-*,*-styles}.js').map(read).join();
 for (const [name, value] of Object.entries(core)) {
   if (!name.startsWith('--ana-motion')) continue;
   if (!allCode.includes(name)) errors.push(`${name} is not used by any component`);

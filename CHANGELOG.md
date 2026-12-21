@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.0
+
+*21 December 2026*
+
+- Added `ana-checkbox` and `ana-radio-group`. They are only in code for now.
+- "How it works" explains when to use a switch, a checkbox or a radio.
+
 ## 0.19.0
 
 *21 December 2026*

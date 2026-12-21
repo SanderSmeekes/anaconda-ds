@@ -49,6 +49,11 @@ export const AllComponents = {
         ></ana-text-field>
       </div>
       <div style=${column}>
+        <ana-radio-group label="Who can see your profile?" value="team">
+          <ana-radio value="everyone" label="Everyone"></ana-radio>
+          <ana-radio value="team" label="Only my team"></ana-radio>
+        </ana-radio-group>
+        <ana-checkbox label="I agree to the terms" checked></ana-checkbox>
         <ana-card>
           <h2 slot="heading">Notifications</h2>
           <p>Choose what we send you.</p>

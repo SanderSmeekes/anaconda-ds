@@ -14,6 +14,15 @@ This is a sandbox for one person. It has just enough structure to learn from, an
 
 Start with an experiment if you are not sure. Recipes, patterns and templates are examples to look at and copy, so they are never components that you import. The recipes are also on the page Recipes in the Figma file, as filled cards to copy. They are not components there either. If a template needs something that does not exist, add it to a component first.
 
+## Switch, checkbox or radio?
+
+| Someone | Use |
+| --- | --- |
+| Turns one thing on or off, and it works right away | `ana-switch` |
+| Says yes or no to one thing, and then saves the form | `ana-checkbox` |
+| Chooses as many things as they want from a list | A few times `ana-checkbox` |
+| Chooses one thing from 2 to 6 options | `ana-radio-group` |
+
 ## Status
 
 | Tag | What it means |

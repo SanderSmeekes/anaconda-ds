@@ -82,6 +82,52 @@ const tests = {
     await press('Tab');
     expect('Tab moves to the next button', (await focused()) === 'y');
   },
+  'ana-checkbox': async () => {
+    await show('<form id="form"><ana-checkbox id="x" label="Agree"></ana-checkbox></form>');
+    await canTabThrough('x');
+    await press('Space');
+    expect('Space turns it on', await get('x', 'checked'));
+    await press('Space');
+    expect('Space turns it off', !(await get('x', 'checked')));
+    expect('it reports each change', (await count('change x')) === 2);
+    await press('Enter');
+    expect('Enter sends the form', (await count('submit form')) === 1);
+
+    await show('<ana-checkbox label="Agree" disabled></ana-checkbox>');
+    await isSkipped();
+  },
+  'ana-radio-group': async () => {
+    const options = '<ana-radio value="a" label="A"></ana-radio><ana-radio value="b" label="B"></ana-radio><ana-radio value="c" label="C"></ana-radio>';
+    await show(`<form id="form"><ana-radio-group id="x" label="Pick" value="b">${options}</ana-radio-group></form>`);
+    await canTabThrough('x');
+    await press('ArrowDown');
+    expect('Arrow down chooses the next option', (await get('x', 'value')) === 'c');
+    await press('ArrowLeft');
+    expect('Arrow left chooses the previous option', (await get('x', 'value')) === 'b');
+    await press('ArrowRight');
+    await press('ArrowUp');
+    expect('Arrow right and Arrow up do the same', (await get('x', 'value')) === 'b');
+    expect('it reports each change', (await count('change x')) === 4);
+    await press('Enter');
+    expect('Enter sends the form', (await count('submit form')) === 1);
+
+    await show(`<ana-radio-group id="x" label="Pick">${options}</ana-radio-group>`);
+    await press('Tab');
+    expect('nothing is chosen yet', (await get('x', 'value')) === '');
+    await press('Space');
+    expect('Space chooses the first option', (await get('x', 'value')) === 'a');
+
+    await show(`<ana-radio-group label="Pick" disabled>${options}</ana-radio-group>`);
+    await isSkipped();
+  },
+  'ana-radio': async () => {
+    await show(
+      '<ana-radio-group id="x" label="Pick" value="a"><ana-radio value="a" label="A"></ana-radio><ana-radio value="b" label="B" disabled></ana-radio><ana-radio value="c" label="C"></ana-radio></ana-radio-group>',
+    );
+    await press('Tab');
+    await press('ArrowDown');
+    expect('a disabled option is skipped', (await get('x', 'value')) === 'c');
+  },
   'ana-switch': async () => {
     await show('<ana-switch id="x" label="Updates"></ana-switch>');
     await canTabThrough('x');

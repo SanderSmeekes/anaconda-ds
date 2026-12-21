@@ -104,8 +104,8 @@ export class AnaToggletip extends LitElement {
   /** @private */
   handleBeforeToggle({ target: tip, newState }) {
     this.open = newState === 'open';
-    // Nobody sees it before it has the right place.
-    if (this.open) tip.style.visibility = 'hidden';
+    // Nobody sees it before it has the right place, but the keyboard can already go to a link in it.
+    if (this.open) tip.style.opacity = 0;
     // Focus on a link in the text would get lost, so it goes back to the button.
     else if (this !== document.activeElement && this.contains(document.activeElement)) this.renderRoot.querySelector('button').focus();
   }
@@ -116,7 +116,7 @@ export class AnaToggletip extends LitElement {
     if (this.open) {
       const place = () => placeTip(tip, this.renderRoot.querySelector('button'), this.placement);
       place();
-      tip.style.visibility = '';
+      tip.style.opacity = '';
       this.moves = new AbortController();
       const { signal } = this.moves;
       document.addEventListener('scroll', place, { signal, capture: true, passive: true });

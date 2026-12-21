@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.0
+
+*21 December 2026*
+
+- New page "Component API" in Storybook, with the choices about properties, slots and events, and what is still open.
+- `npm run check` finds a mistake in the table of property names on that page.
+
 ## 0.26.1
 
 *21 December 2026*

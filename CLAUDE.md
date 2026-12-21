@@ -7,6 +7,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - `tokens/`: the source of all design decisions, in the [Design Tokens format 2025.10](https://www.designtokens.org/tr/2025.10/format/). Primitives hold the palette, theme holds the choices that make a look, structure holds space, size, radius, type and motion, and color holds colours by purpose.
 - `docs/how-it-works.md`: where something belongs, and what the statuses mean.
 - `docs/tokens.md`: all tokens with their value and use. Edit the text by hand, but never the tables. They come from the token files.
+- `docs/component-api.md`: the choices about properties, slots and events. Read it before you add a component or a property. `npm run check` compares its table of shared names with the code.
 - `docs/decisions.md`: why things are the way they are. Read it before you suggest a change to the setup.
 - `src/recipes/`: one component, filled in for a need that comes back often. Storybook is the source. The Figma page `Recipes` has the same cards as filled instances to copy. Never make a recipe a component or a variant in Figma. If you add, rename or change a recipe, change it in both places and keep the Figma link in the description of the story correct.
 - `src/templates/`: whole pages built from the components. They only set the layout, the background of the page and the look of loose text. Use a text class for loose text, like `class="ana-text-3xl-semibold"` for the title of a page. If you need more than that, a component is missing something, so say so.

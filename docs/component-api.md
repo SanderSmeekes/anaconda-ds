@@ -1,0 +1,100 @@
+# Component API
+
+The API of a component is everything you can set or listen to: its properties, slots and events. This page has the choices that count for all components. For one component, open its own page.
+
+Some of these choices have a longer story. Those have a number, and you find them in [Decisions](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/decisions.md).
+
+## The short version
+
+1. A property is for meaning or content, never for a detail of the style.
+2. The same thing has the same name in every component.
+3. Text is a property. Anything that can hold other elements is a slot.
+4. The default is the most common choice, and everything you turn on is off at first.
+5. Events have the names that the browser already uses.
+6. Figma uses the names from the code.
+
+## Properties
+
+| We decided | Why |
+| --- | --- |
+| A property is for meaning or content. There is no `morph`, `animated` or `color` | The system decides the style once, so it is the same everywhere (decision 19) |
+| `variant` says how much attention something asks for, `tone` says what it means | They are two different questions. A button has a `variant`, a badge has a `tone` |
+| Options are words, like `primary`, `sm` or `start` | You can read them, and the look can change without a new name |
+| Sides are `start` and `end`, not left and right | They also work in a language that goes from right to left |
+| Only `sm` and `md` as sizes | Nothing needed more yet. They are the same heights in every component (decision 16) |
+| Something you turn on is off by default, like `disabled` or `loading` | In HTML, you turn something on by writing its name. There is no way to write "off" |
+| No property for hover, focus or pressed | The browser already knows these. In Figma they are the variant `state` |
+| The error text and the error state are one property, `error` | If `error` has text, the field is in the error state. A red field without a reason cannot happen |
+| An icon is chosen by what it means, like `delete` | The drawing can change later without changing the pages (decision 17) |
+| No placeholder on a field | It disappears when you type, and it looks like the field is already filled in. Use `help` |
+
+## Names we use again
+
+Look here before you add a property. These names are in two or more components.
+
+| Property | What it means | Components |
+| --- | --- | --- |
+| `label` | The name of the control, or the question | `ana-button-group`, `ana-checkbox`, `ana-icon`, `ana-radio`, `ana-radio-group`, `ana-switch`, `ana-text-field`, `ana-toggletip` |
+| `help` | Extra help under the control. It disappears when it is empty | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-switch`, `ana-text-field` |
+| `error` | What went wrong and how to fix it. Replaces the help | `ana-checkbox`, `ana-radio-group`, `ana-text-field` |
+| `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-text-field` |
+| `checked` | Whether it is on | `ana-checkbox`, `ana-switch` |
+| `disabled` | Blocks it | `ana-button`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-switch`, `ana-text-field` |
+| `name` | The key when the form is sent. On an avatar it is the name of a person, and on an icon it says which icon | `ana-avatar`, `ana-checkbox`, `ana-icon`, `ana-radio-group`, `ana-switch`, `ana-text-field` |
+| `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes | `ana-button`, `ana-text-field` |
+| `size` | `sm` or `md` | `ana-avatar`, `ana-button`, `ana-icon` |
+| `icon` | Which icon you see | `ana-button`, `ana-toggletip` |
+| `placement` | The side where something is or opens | `ana-drawer`, `ana-switch`, `ana-toggletip`, `ana-tooltip` |
+| `heading` | The title | `ana-drawer`, `ana-modal` |
+| `open` | Whether it is open | `ana-drawer`, `ana-modal` |
+
+## Slots
+
+| We decided | Why |
+| --- | --- |
+| The main content has no name, so it goes straight in the element | It reads like normal HTML: `<ana-button>Save changes</ana-button>` |
+| Buttons go in the slot `actions`, in every component that has them | You always know where they go, and the space around them is right |
+| The most important button comes first | It is the first one you read and the first one you reach with the keyboard |
+| A slot that is empty takes no space | You do not need a property to hide it |
+| The heading of a card is a slot, the heading of a modal and a drawer is a property | A card can be anywhere, so the page picks the level, like `h2` or `h3`. A modal and a drawer always start with an `h2` |
+
+## Events
+
+| We decided | Why |
+| --- | --- |
+| We use names from the browser: `change`, `input`, `close` and `toggle` | People and AI already know them |
+| An event carries no data. Read it from the component, like `checked` or `value` | There is only one place that knows the answer |
+| A button has no event of its own. Listen to `click` | The browser already has it |
+
+## HTML and the keyboard
+
+| We decided | Why |
+| --- | --- |
+| Inside is the real element, like `button`, `input` or `dialog` | The browser then does the keyboard and the screen reader for us |
+| Fields and choices work in a normal form | You only need a `name`, no extra code |
+| A button with only an icon still has a text, with `icon-only` | Screen readers need it |
+| A loading button keeps its focus and its width | Nothing jumps, and people do not lose their place |
+
+## One component or two?
+
+| We decided | Why |
+| --- | --- |
+| Modal and drawer are two components | They share their code, but you choose them for another reason |
+| Tooltip and toggletip are two components | One opens on hover, the other when you press it. Only the second works on a phone |
+| Switch and checkbox are two components | A switch works right away, a checkbox waits until you save |
+| A button with only an icon is the same component as a button | It does the same thing, so it only needs `icon-only`. In Figma it is separate, so you see fewer variants in one place |
+| A recipe is never a component | It is one component, filled in. In Figma you copy it |
+
+## Figma
+
+Properties have the same name in Figma and in code. Some exist on only one side, like `state` and `show help` in Figma, or `type` in code. The full list is in [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md).
+
+## Still open
+
+These do not follow the rules above yet, or we did not choose.
+
+- **`name` has three meanings.** It is the key in a form, the name of a person on an avatar, and the icon on `ana-icon`.
+- **`label` is sometimes invisible.** You see it on a field, but on an icon, a toggletip and a button group only screen readers use it.
+- **A button and a badge have no `label` in code.** Their text goes straight in the element. In Figma it is the property `label`.
+- **No `required`.** A field cannot say yet that someone must fill it in.
+- **You cannot open a toggletip from the outside.** A modal and a drawer have `open`, a toggletip does not.

@@ -52,6 +52,7 @@ The themes are `anaconda`, `fern` and `bubble`.
 - [How it works](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/how-it-works.md): where something belongs and how to add it.
 - [Tokens](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/tokens.md): every token, its value and when to use it.
 - [Decisions](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/decisions.md): what was chosen and why.
+- [Component API](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/component-api.md): how properties, slots and events work in all components.
 - [Changelog](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CHANGELOG.md): what changed in each version.
 - [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md): the rules for AI tools.
 

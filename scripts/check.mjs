@@ -9,6 +9,7 @@
 // 7. The version is the same in package.json, package-lock.json and the changelog.
 // 8. Every icon that is used exists, and the list of names is complete.
 // 9. Every component has a status, and says how it works with a keyboard.
+// 10. The page Component API lists the right components for every property that is shared.
 import { globSync, readFileSync } from 'node:fs';
 import { checkTokenFormat } from './token-format.mjs';
 
@@ -97,6 +98,20 @@ const manifest = JSON.parse(read('custom-elements.json'));
 for (const { tagName, keyboard } of manifest.modules.flatMap(({ declarations }) => declarations)) {
   if (tagName && !keyboard?.every(({ key, description }) => key && description))
     errors.push(`${tagName}: add a comment like "@keyboard Enter - Starts the action.", or "@keyboard none - Why not."`);
+}
+
+const used = {};
+for (const { tagName, attributes = [] } of manifest.modules.flatMap(({ declarations }) => declarations)) {
+  for (const { name, description } of tagName ? attributes : []) if (description) (used[name] ??= []).push(tagName);
+}
+const shared = Object.fromEntries(
+  [...read('docs/component-api.md').split('## Names we use again')[1].split('\n## ')[0].matchAll(/^\| `([\w-]+)` \|.*\| (.*) \|$/gm)].map(
+    ([, name, components]) => [name, components.match(/ana-[\w-]+/g).sort().join(', ')],
+  ),
+);
+for (const name of new Set([...Object.keys(shared), ...Object.keys(used)])) {
+  const expected = used[name]?.length > 1 ? used[name].sort().join(', ') : undefined;
+  if (shared[name] !== expected) errors.push(`docs/component-api.md: ${name} should have ${expected ?? 'no row'}, and has ${shared[name] ?? 'no row'}`);
 }
 
 const luminance = (hex) => {

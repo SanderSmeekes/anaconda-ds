@@ -26,6 +26,7 @@ Some of these choices have a longer story. Those have a number, and you find the
 | No property for hover, focus or pressed | The browser already knows these. In Figma they are the variant `state` |
 | The error text and the error state are one property, `error` | If `error` has text, the field is in the error state. A red field without a reason cannot happen |
 | An icon is chosen by what it means, like `delete` | The drawing can change later without changing the pages (decision 17) |
+| `placement` on a drawer only counts on a larger screen | On a phone it always comes from the bottom, so nobody has to set that by hand |
 | No placeholder on a field | It disappears when you type, and it looks like the field is already filled in. Use `help` |
 
 ## Names we use again

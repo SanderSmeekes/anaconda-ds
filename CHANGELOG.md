@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.1
+
+*21 December 2026*
+
+- On a screen smaller than 600 pixels, `ana-drawer` comes from the bottom. It is as high as its content, and the page stays visible above it.
+- The pictures of the logo have a new file name, so browsers do not show the old one.
+
 ## 0.27.0
 
 *21 December 2026*

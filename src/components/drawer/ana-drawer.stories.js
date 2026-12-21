@@ -26,7 +26,7 @@ export default {
   `,
 };
 
-/** Press the button. The page behind it stays where it was. */
+/** Press the button. The page behind it stays where it was. Choose Mobile in the toolbar to see it come from the bottom. */
 export const End = {};
 export const Start = { args: { placement: 'start' } };
 

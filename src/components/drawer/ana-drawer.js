@@ -4,6 +4,7 @@ import { DialogController, dialogStyles } from '../dialog.js';
 
 /**
  * Opens on the side of the page, for details or a task that belongs to the page behind it, like filters.
+ * On a phone it comes from the bottom.
  * If someone needs it all the time, put it on the page.
  *
  * @element ana-drawer
@@ -24,29 +25,19 @@ export class AnaDrawer extends LitElement {
   static styles = [
     dialogStyles,
     css`
-      /* It moves over the whole width, so it also slides the right way in a language from right to left. */
+      /* On a phone it comes from the bottom, and it is only as high as it needs to be. */
       :host {
-        --away: 100%;
-      }
-      :host([placement='start']),
-      :host(:dir(rtl)) {
-        --away: -100%;
-      }
-      :host([placement='start']:dir(rtl)) {
-        --away: 100%;
+        --away: translateY(100%);
       }
       dialog {
-        width: min(420px, calc(100vw - var(--ana-space-12)));
-        height: 100dvh;
-        max-height: none;
-        margin-block: 0;
-        margin-inline: auto 0;
-        border-inline-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
-      }
-      :host([placement='start']) dialog {
-        margin-inline: 0 auto;
-        border-inline-start: 0;
-        border-inline-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
+        width: 100%;
+        max-width: none;
+        max-height: calc(100dvh - var(--ana-space-12));
+        margin: auto 0 0;
+        border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
+        border-radius: var(--ana-radius-lg) var(--ana-radius-lg) 0 0;
+        /* Keeps the buttons above the line at the bottom of an iPhone. */
+        padding-block-end: env(safe-area-inset-bottom);
       }
       .content {
         flex: 1;
@@ -55,11 +46,37 @@ export class AnaDrawer extends LitElement {
         padding-block-start: var(--ana-space-4);
         border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
       }
+      @media (min-width: 600px) {
+        /* On a larger screen it comes from the side. In a language from right to left, the sides are the other way around. */
+        :host,
+        :host([placement='start']:dir(rtl)) {
+          --away: translateX(100%);
+        }
+        :host([placement='start']),
+        :host(:dir(rtl)) {
+          --away: translateX(-100%);
+        }
+        dialog {
+          width: 420px;
+          height: 100dvh;
+          max-height: none;
+          margin: 0;
+          margin-inline-start: auto;
+          border-block-start: 0;
+          border-inline-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
+          border-radius: 0;
+        }
+        :host([placement='start']) dialog {
+          margin-inline: 0 auto;
+          border-inline-start: 0;
+          border-inline-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
+        }
+      }
       @media (prefers-reduced-motion: no-preference) {
         /* It slides and does not fade, because it comes from outside the page. */
         dialog {
           opacity: 1;
-          transform: translateX(var(--away));
+          transform: var(--away);
         }
         dialog[open],
         dialog[open]::backdrop {
@@ -68,7 +85,7 @@ export class AnaDrawer extends LitElement {
         @starting-style {
           dialog[open] {
             opacity: 1;
-            transform: translateX(var(--away));
+            transform: var(--away);
           }
         }
       }
@@ -84,7 +101,7 @@ export class AnaDrawer extends LitElement {
     /** Whether it is open. Set it to true to open it. */
     this.open = false;
     /**
-     * Side of the page. Use `end` for details and tasks, and `start` for a menu.
+     * Side of the page. Use `end` for details and tasks, and `start` for a menu. On a phone it always comes from the bottom.
      * @type {'start' | 'end'}
      */
     this.placement = 'end';

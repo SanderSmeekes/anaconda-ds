@@ -966,7 +966,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Opens on the side of the page, for details or a task that belongs to the page behind it, like filters.\nIf someone needs it all the time, put it on the page.",
+          "description": "Opens on the side of the page, for details or a task that belongs to the page behind it, like filters.\nOn a phone it comes from the bottom.\nIf someone needs it all the time, put it on the page.",
           "name": "AnaDrawer",
           "slots": [
             {
@@ -1009,7 +1009,7 @@
               "type": {
                 "text": "'start' | 'end'"
               },
-              "description": "Side of the page. Use `end` for details and tasks, and `start` for a menu.",
+              "description": "Side of the page. Use `end` for details and tasks, and `start` for a menu. On a phone it always comes from the bottom.",
               "default": "'end'",
               "attribute": "placement",
               "reflects": true
@@ -1045,7 +1045,7 @@
               "type": {
                 "text": "'start' | 'end'"
               },
-              "description": "Side of the page. Use `end` for details and tasks, and `start` for a menu.",
+              "description": "Side of the page. Use `end` for details and tasks, and `start` for a menu. On a phone it always comes from the bottom.",
               "default": "'end'",
               "fieldName": "placement"
             }

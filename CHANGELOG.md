@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0
+
+*21 December 2026*
+
+- Added a settings page to Templates, where someone changes their profile and notifications.
+
 ## 0.10.0
 
 *21 December 2026*

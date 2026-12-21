@@ -264,147 +264,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/switch/pb-switch.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Turns one setting on or off. The change works right away, without a save button.",
-          "name": "PbSwitch",
-          "members": [
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "handleClick",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the setting. Say what is on, like \"Email updates\".",
-              "default": "''",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "checked",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the setting is on.",
-              "default": "false",
-              "attribute": "checked",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Blocks the switch.",
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "privacy": "public",
-              "type": {
-                "text": "string"
-              },
-              "description": "Key used when the form is sent.",
-              "default": "''",
-              "attribute": "name",
-              "reflects": true
-            }
-          ],
-          "events": [
-            {
-              "name": "change",
-              "type": {
-                "text": "Event"
-              },
-              "description": "When the switch is turned on or off. Read `checked`."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Name of the setting. Say what is on, like \"Email updates\".",
-              "default": "''",
-              "fieldName": "label"
-            },
-            {
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the setting is on.",
-              "default": "false",
-              "fieldName": "checked"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Blocks the switch.",
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "description": "Key used when the form is sent.",
-              "default": "''",
-              "fieldName": "name"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "pb-switch",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PbSwitch",
-          "declaration": {
-            "name": "PbSwitch",
-            "module": "src/components/switch/pb-switch.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "pb-switch",
-          "declaration": {
-            "name": "PbSwitch",
-            "module": "src/components/switch/pb-switch.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/text-field/pb-text-field.js",
       "declarations": [
         {
@@ -624,6 +483,147 @@
           "declaration": {
             "name": "PbTextField",
             "module": "src/components/text-field/pb-text-field.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/switch/pb-switch.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Turns one setting on or off. The change works right away, without a save button.",
+          "name": "PbSwitch",
+          "members": [
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the setting. Say what is on, like \"Email updates\".",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the setting is on.",
+              "default": "false",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the switch.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the switch is turned on or off. Read `checked`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the setting. Say what is on, like \"Email updates\".",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the setting is on.",
+              "default": "false",
+              "fieldName": "checked"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the switch.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "fieldName": "name"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "pb-switch",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PbSwitch",
+          "declaration": {
+            "name": "PbSwitch",
+            "module": "src/components/switch/pb-switch.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "pb-switch",
+          "declaration": {
+            "name": "PbSwitch",
+            "module": "src/components/switch/pb-switch.js"
           }
         }
       ]

@@ -38,6 +38,7 @@ export class PbSwitch extends LitElement {
         var(--pb-font-family-body);
       text-align: start;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
     button:focus-visible {
       outline: var(--pb-border-width-focus) solid var(--pb-color-border-focus);
@@ -81,7 +82,7 @@ export class PbSwitch extends LitElement {
     }
     @media (prefers-reduced-motion: no-preference) {
       .thumb {
-        transition: transform 120ms ease-out;
+        transition: transform var(--pb-motion-duration-move) var(--pb-motion-easing-out);
       }
     }
   `;

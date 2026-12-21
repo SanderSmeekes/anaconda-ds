@@ -63,6 +63,7 @@ export class PbTextField extends LitElement {
     p {
       margin: 0;
       color: var(--pb-color-text-muted);
+      text-wrap: pretty;
     }
     p.error {
       color: var(--pb-color-text-critical);

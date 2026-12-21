@@ -25,11 +25,13 @@ export class PbCard extends LitElement {
     }
     ::slotted([slot='heading']) {
       margin: 0;
+      text-wrap: balance;
       font: var(--pb-font-weight-semibold) var(--pb-font-size-lg) / var(--pb-font-line-height-lg)
         var(--pb-font-family-body);
     }
     ::slotted(p) {
       margin: 0;
+      text-wrap: pretty;
     }
     slot[name='actions'] {
       display: flex;

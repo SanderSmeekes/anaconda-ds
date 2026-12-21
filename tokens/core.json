@@ -87,5 +87,20 @@
       "md": { "$value": "24px" },
       "lg": { "$value": "28px" }
     }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "press": { "$value": "120ms", "$description": "Answer to a press. Must feel direct." },
+      "move": { "$value": "200ms", "$description": "A part that moves from one place to another." }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "out": { "$value": [0.33, 1, 0.68, 1], "$description": "Starts fast and slows down. For anything a person starts." }
+    },
+    "scale": {
+      "$type": "number",
+      "press": { "$value": 0.97, "$description": "Size of a small control while it is pressed." }
+    }
   }
 }

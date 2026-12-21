@@ -2,3 +2,23 @@
 @import './tokens/core.css';
 @import './tokens/color.light.css';
 @import './tokens/color.dark.css';
+
+/* Browser parts, like scrollbars, follow the theme too. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Colours the area behind the page, which shows when you scroll past the edge. */
+html {
+  background: var(--pb-color-surface-default);
+}
+
+/* On a Mac, light text on dark looks too heavy without this. */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

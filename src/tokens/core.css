@@ -52,4 +52,8 @@
   --pb-font-line-height-sm: 20px;
   --pb-font-line-height-md: 24px;
   --pb-font-line-height-lg: 28px;
+  --pb-motion-duration-press: 0.12s; /** Answer to a press. Must feel direct. */
+  --pb-motion-duration-move: 0.2s; /** A part that moves from one place to another. */
+  --pb-motion-easing-out: cubic-bezier(0.33, 1, 0.68, 1); /** Starts fast and slows down. For anything a person starts. */
+  --pb-motion-scale-press: 0.97; /** Size of a small control while it is pressed. */
 }

@@ -1,7 +1,8 @@
 // Small guard rails, useful for you and for an AI agent working in this repo.
 // 1. Light and dark have the same colour tokens.
 // 2. Components only use tokens that exist, and never the palette or a raw colour.
-// 3. Text and control colours have enough contrast in both themes.
+// 3. Motion uses the motion tokens.
+// 4. Text and control colours have enough contrast in both themes.
 import { globSync, readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(path, 'utf8');
@@ -30,6 +31,13 @@ for (const file of globSync('src/components/**/pb-*.js')) {
   }
   for (const [raw] of code.matchAll(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\(/gi)) {
     errors.push(`${file}: raw colour ${raw}, use a token`);
+  }
+}
+
+for (const file of globSync('src/components/**/pb-*.js')) {
+  const code = read(file);
+  for (const [raw] of code.matchAll(/\b\d*\.?\d+m?s\b|cubic-bezier\([^)]*\)|transition:\s*all\b/g)) {
+    errors.push(`${file}: ${raw} in motion, use a --pb-motion token on one property`);
   }
 }
 

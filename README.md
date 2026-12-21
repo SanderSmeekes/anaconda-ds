@@ -22,7 +22,7 @@ Storybook opens at http://localhost:6006. Switch between light and dark in the t
 | Command | What it does |
 | --- | --- |
 | `npm run storybook` | Builds the tokens and opens Storybook. Run it again after changing a token. |
-| `npm run check` | Looks for missing tokens, raw colours and low contrast. |
+| `npm run check` | Looks for missing tokens, raw colours, loose motion values and low contrast. |
 | `npm run build-storybook` | Makes a version of Storybook you can put online. |
 
 ## Use it on a page
@@ -49,3 +49,7 @@ Add `data-theme="dark"` to any element to make that part dark.
 5. **Find the differences.** Change a radius in Figma by hand, then ask the AI to compare `pb-button` in Figma and code.
 
 `CLAUDE.md` holds the instructions for AI tools. If the AI makes the same mistake twice, add a rule there.
+
+## Thanks
+
+The ideas about motion and detail come from [Craft](https://craft.gustavofior.com/) by Gustavo Fior.

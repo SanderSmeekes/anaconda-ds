@@ -20,6 +20,19 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - Every option of a property needs a story.
 - Run `npm run check` after each change.
 
+## How it should feel
+
+Based on [Craft](https://craft.gustavofior.com/) by Gustavo Fior.
+
+- Hover is instant. Never put a transition on a hover colour.
+- A small control shrinks a little while pressed. Use `--pb-motion-scale-press`. Do not use it on a card, because a large surface moves too much.
+- Use a CSS `transition` for anything a person can turn on and off, so they can change their mind halfway. Use `@keyframes` only for something that cannot be interrupted, like a spinner.
+- Never block clicks while something moves.
+- Name the property that moves. Never use `transition: all`.
+- Put movement inside `@media (prefers-reduced-motion: no-preference)`.
+- For a rounded box inside another, the inner radius is the outer radius minus the space between them, and never below 0.
+- Use `font-variant-numeric: tabular-nums` for numbers that change or line up in a column.
+
 ## Building this in Figma
 
 Work in this order: variables, then components, then the Overview page. Finish and check one component before you start the next.
@@ -36,6 +49,7 @@ Work in this order: variables, then components, then the Overview page. Finish a
 - Copy `$description` to the variable description.
 - Set the code syntax for Web to the CSS name, like `var(--pb-color-action-primary-default)`.
 - Hide the `palette` variables from publishing.
+- Skip the `motion` tokens. They only exist in code.
 - The font is Figtree. Figma does not know the name "Figtree Variable".
 
 ### Components
@@ -56,4 +70,5 @@ These differences between Figma and code are on purpose. Do not report them as m
 - `pb-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.
 - `label` on the button and badge is the default slot in code.
 - The content and actions of `pb-card` are slots in code. Use slots in Figma too if the file supports them.
+- The pressed state exists only in code. It is movement, not a new look.
 - `type` and `name` exist only in code. They do not change how anything looks.

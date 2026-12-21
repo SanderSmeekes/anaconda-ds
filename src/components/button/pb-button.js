@@ -1,5 +1,8 @@
 import { LitElement, css, html } from 'lit';
 
+// Safari on iPhone only shows the pressed state when something listens for touches.
+const allowPress = { handleEvent() {}, passive: true };
+
 /**
  * Starts an action. Use one primary button per section.
  *
@@ -39,6 +42,7 @@ export class PbButton extends LitElement {
       font: var(--pb-font-weight-semibold) var(--pb-font-size-md) / var(--pb-font-line-height-md)
         var(--pb-font-family-body);
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
     button:hover {
       background: var(--pb-color-action-primary-hover);
@@ -79,6 +83,16 @@ export class PbButton extends LitElement {
     :host([variant='ghost']) button:disabled {
       background: transparent;
     }
+
+    /* Only the press moves. Hover stays instant. */
+    @media (prefers-reduced-motion: no-preference) {
+      button {
+        transition: transform var(--pb-motion-duration-press) var(--pb-motion-easing-out);
+      }
+      button:active:not(:disabled) {
+        transform: scale(var(--pb-motion-scale-press));
+      }
+    }
   `;
 
   constructor() {
@@ -112,7 +126,11 @@ export class PbButton extends LitElement {
   }
 
   render() {
-    return html`<button type="button" ?disabled=${this.disabled} @click=${this.handleClick}><slot></slot></button>`;
+    return html`
+      <button type="button" ?disabled=${this.disabled} @click=${this.handleClick} @touchstart=${allowPress}>
+        <slot></slot>
+      </button>
+    `;
   }
 }
 

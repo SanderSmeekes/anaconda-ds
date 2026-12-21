@@ -1,6 +1,6 @@
 {
   "name": "anaconda-ds",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "A small web components library to practise design systems, AI and Figma.",
   "type": "module",

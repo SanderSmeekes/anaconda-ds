@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+*21 December 2026*
+
+- The rules for Figma now include the motion tokens.
+
 ## 0.5.0
 
 *21 December 2026*

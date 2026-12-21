@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 11. The motion tokens go in Figma too
+
+*21 December 2026*
+
+This replaces decision 5. Figma has variable types for time and easing, and prototypes and animations can use them. So the same values now live in both places.
+
 ## 10. Themes are a real layer
 
 *21 December 2026*
@@ -34,7 +40,7 @@ There is one theme, and no component needs a value of its own. An extra layer wo
 
 ## 5. The motion tokens stay in code
 
-*21 December 2026*
+*21 December 2026, replaced by decision 11*
 
 They describe time and movement, and the Figma components only show how something looks when it is still.
 

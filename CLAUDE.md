@@ -69,7 +69,7 @@ Work in this order: variables, then components, then the Overview page, then the
 - Copy `$description` to the variable description.
 - Set the code syntax for Web to the CSS name, like `var(--ana-color-action-primary-default)`.
 - Hide the Primitives and Theme collections from publishing. People still switch the theme with the modes of the Theme collection, so check that this works before you go on.
-- Skip the `motion` tokens and `theme.press`. They only exist in code.
+- Motion tokens go in Figma too. A duration or a delay is a variable of the type timing, in seconds, so `120ms` becomes `0.12`. An easing is a variable of the type easing. A scale or a blur is a number.
 - The fonts are Geist, Source Serif 4 and Nunito. Figma does not know the names that end in "Variable".
 
 ### Components
@@ -95,6 +95,6 @@ These differences between Figma and code are on purpose. Do not report them as m
 - The content and actions of `ana-card` are slots in code. Use slots in Figma too if the file supports them.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials` and `photo`. In code this depends on `src`, and the initials come from `name`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
-- The pressed state exists only in code. It is movement, not a new look.
+- The pressed state is not a variant in Figma. It is movement, not a new look.
 - `ana-tooltip` in Figma is only the hint. In code it also holds the control.
 - `type`, `name`, `autocomplete` and `description` on the button and the text field exist only in code. They do not change how anything looks.

@@ -67,22 +67,27 @@ const luminance = (hex) => {
     .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
+// Stricter than the usual minimum of 4.5, because that still looks weak on a filled button.
+const TEXT = 7;
 const pairs = [
   ...['default', 'subtle', 'raised'].flatMap((s) => [
-    ['text-default', `surface-${s}`, 4.5],
-    ['text-muted', `surface-${s}`, 4.5],
-    ['text-critical', `surface-${s}`, 4.5],
+    ['text-default', `surface-${s}`, TEXT],
+    ['text-muted', `surface-${s}`, TEXT],
+    ['text-critical', `surface-${s}`, TEXT],
     ['border-strong', `surface-${s}`, 3],
     ['border-focus', `surface-${s}`, 3],
     ['border-critical', `surface-${s}`, 3],
     ['action-primary-default', `surface-${s}`, 3],
   ]),
-  ['text-inverse', 'surface-inverse', 4.5],
+  ['text-inverse', 'surface-inverse', TEXT],
+  // A ghost button gets this fill on hover.
+  ['text-default', 'action-secondary-default', TEXT],
+  ['action-disabled-text', 'action-disabled-default', 3],
   ...['primary', 'secondary'].flatMap((v) => [
-    [`action-${v}-text`, `action-${v}-default`, 4.5],
-    [`action-${v}-text`, `action-${v}-hover`, 4.5],
+    [`action-${v}-text`, `action-${v}-default`, TEXT],
+    [`action-${v}-text`, `action-${v}-hover`, TEXT],
   ]),
-  ...['neutral', 'info', 'positive', 'critical'].map((t) => [`feedback-${t}-text`, `feedback-${t}-background`, 4.5]),
+  ...['neutral', 'info', 'positive', 'critical'].map((t) => [`feedback-${t}-text`, `feedback-${t}-background`, TEXT]),
 ];
 const combinations = Object.entries(themes).flatMap(([theme, choices]) =>
   Object.entries(modes).map(([mode, colors]) => [`${theme} ${mode}`, { ...core, ...choices, ...colors }]),

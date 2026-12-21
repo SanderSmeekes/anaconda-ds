@@ -58,9 +58,9 @@ export class AnaButton extends LitElement {
     .spinner {
       grid-area: 1 / 1;
     }
+    /* Cuts off the space above the capitals and below the baseline, so the text is in the real middle. */
     .label {
-      display: inline-flex;
-      align-items: center;
+      text-box: trim-both cap alphabetic;
     }
     .spinner::before {
       content: '';

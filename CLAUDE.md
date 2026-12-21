@@ -21,6 +21,8 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - A token file ends in `.tokens.json`. A colour is an object with `colorSpace`, `components` and `hex`. A size or a time is an object with `value` and `unit`.
 - The layers are primitives, theme, color and structure, component. A token points to a layer below, never to its own layer. Greys and the main colour go through the theme. Red, green and the blue of a message point to the palette, because their meaning is the same in every theme.
 - All themes have the same tokens. If you add one, add it to each theme.
+- Text has a contrast of at least 7:1 in every theme and mode. Disabled text and the edges of controls have at least 3:1. If a colour does not reach this, change the colour, not the rule.
+- Centre short text on its capitals with `text-box: trim-both cap alphabetic`. In Figma, set the vertical trim of the text to cap height.
 - A new colour token goes in both the light and the dark file.
 - Reuse the property names that exist: `variant` for emphasis, `tone` for meaning, `size`, `disabled`, `label`.
 - Every public property, slot and event needs a short comment. Storybook and AI tools read it.
@@ -91,7 +93,8 @@ These differences between Figma and code are on purpose. Do not report them as m
 
 - `state` exists only in Figma. It covers hover, focus, disabled and loading. In code, hover and focus come from the browser, and `disabled` and `loading` are properties.
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.
-- `label` on the button and badge is the default slot in code.
+- `label` on the button and badge is the default slot in code. The default text of the button in Figma is "Button".
+- The label of a loading button has no fill in Figma. It only keeps the width of the button.
 - The content and actions of `ana-card` are slots in code. Use slots in Figma too if the file supports them.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials` and `photo`. In code this depends on `src`, and the initials come from `name`.
 - `label` on `ana-button-group` exists only in code, for screen readers.

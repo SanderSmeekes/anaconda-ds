@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 12. Text has a contrast of 7:1
+
+*21 December 2026*
+
+The usual minimum is 4.5:1. White on the first blue reached 6:1, but it still looked weak on a button. So the rule is now 7:1 for all text, except disabled text.
+
 ## 11. The motion tokens go in Figma too
 
 *21 December 2026*

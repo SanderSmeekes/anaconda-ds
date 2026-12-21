@@ -5,7 +5,7 @@ export default {
   title: 'Components/Button',
   component: 'ana-button',
   tags: ['draft'],
-  args: { label: 'Save changes', variant: 'primary', size: 'md', disabled: false, loading: false },
+  args: { label: 'Button', variant: 'primary', size: 'md', disabled: false, loading: false },
   argTypes: {
     label: { control: 'text', description: 'Text in the default slot.' },
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'] },

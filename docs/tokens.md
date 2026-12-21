@@ -11,7 +11,7 @@ A component asks for a job. The job points to the theme, and the theme points to
 | The component asks for a job | `color.action.primary.default` | `color.action.primary.default` |
 | The job points to the theme | `theme.accent.600` | `theme.accent.400` |
 | The theme points to the palette | `palette.blue.600` | `palette.blue.400` |
-| The palette holds the value | `#2f55e0` | `#7d9bff` |
+| The palette holds the value | `#1f45d1` | `#7d9bff` |
 
 There are four groups:
 
@@ -48,15 +48,15 @@ This is what each theme chooses:
 | `theme.neutral.200` | neutral 200 `#dadee6` | sand 200 `#dfd9c7` | mauve 200 `#ebd0dd` |
 | `theme.neutral.300` | neutral 300 `#c0c6d2` | sand 300 `#c8c0aa` | mauve 300 `#d3b3c3` |
 | `theme.neutral.500` | neutral 500 `#7a8396` | sand 500 `#857d68` | mauve 500 `#8e7080` |
-| `theme.neutral.600` | neutral 600 `#5a6376` | sand 600 `#635c4a` | mauve 600 `#6b5060` |
+| `theme.neutral.600` | neutral 600 `#4b5262` | sand 600 `#565040` | mauve 600 `#614957` |
 | `theme.neutral.700` | neutral 700 `#3c4456` | sand 700 `#464032` | mauve 700 `#4b3542` |
 | `theme.neutral.800` | neutral 800 `#2b3140` | sand 800 `#332e23` | mauve 800 `#37262f` |
 | `theme.neutral.900` | neutral 900 `#181c26` | sand 900 `#201d15` | mauve 900 `#24181f` |
 | `theme.neutral.950` | neutral 950 `#0f121a` | sand 950 `#14120c` | mauve 950 `#170e13` |
 | `theme.accent.300` | blue 300 `#9db5ff` | forest 300 `#a3d9b8` | pink 300 `#ffb0d3` |
 | `theme.accent.400` | blue 400 `#7d9bff` | forest 400 `#7cc39a` | pink 400 `#ff8dc0` |
-| `theme.accent.600` | blue 600 `#2f55e0` | forest 600 `#1f6b45` | pink 600 `#b8246f` |
-| `theme.accent.700` | blue 700 `#2443bc` | forest 700 `#175235` | pink 700 `#951a58` |
+| `theme.accent.600` | blue 600 `#1f45d1` | forest 600 `#1c5f3d` | pink 600 `#9c1e5e` |
+| `theme.accent.700` | blue 700 `#1835a0` | forest 700 `#164a2f` | pink 700 `#7a1749` |
 | `theme.radius.sm` | 4px | 2px | 8px |
 | `theme.radius.md` | 8px | 2px | 999px |
 | `theme.radius.lg` | 16px | 4px | 32px |
@@ -64,6 +64,8 @@ This is what each theme chooses:
 | `theme.press.scale` | 0.97 | 0.98 | 0.95 |
 
 <!-- end -->
+
+Text always has a contrast of at least 7:1, in every theme and mode. That is stricter than the usual 4.5:1. Only disabled text has less.
 
 Red, green and the blue of a message are not part of a theme. An error has to look like an error everywhere.
 
@@ -105,15 +107,15 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 | `--ana-color-surface-raised` | neutral 0 `#ffffff` | neutral 900 `#181c26` | Cards that sit on top of the page. |
 | `--ana-color-surface-inverse` | neutral 900 `#181c26` | neutral 100 `#eceef2` | Small parts that must stand out from the page, like a tooltip. |
 | `--ana-color-text-default` | neutral 900 `#181c26` | neutral 50 `#f6f7f9` | Headings and body text. |
-| `--ana-color-text-muted` | neutral 600 `#5a6376` | neutral 300 `#c0c6d2` | Help text and secondary information. |
-| `--ana-color-text-critical` | red 600 `#c7332b` | red 300 `#ffa79f` | Error messages. |
+| `--ana-color-text-muted` | neutral 600 `#4b5262` | neutral 300 `#c0c6d2` | Help text and secondary information. |
+| `--ana-color-text-critical` | red 600 `#992721` | red 300 `#ffa79f` | Error messages. |
 | `--ana-color-text-inverse` | neutral 0 `#ffffff` | neutral 900 `#181c26` | Text on an inverse surface. |
 | `--ana-color-border-default` | neutral 200 `#dadee6` | neutral 800 `#2b3140` | Decorative borders, like a card edge. |
 | `--ana-color-border-strong` | neutral 500 `#7a8396` | neutral 500 `#7a8396` | Borders that show where a control is. |
-| `--ana-color-border-focus` | accent 600 `#2f55e0` | accent 400 `#7d9bff` | Focus ring on every interactive element. |
-| `--ana-color-border-critical` | red 600 `#c7332b` | red 300 `#ffa79f` | Border of a field with an error. |
-| `--ana-color-action-primary-default` | accent 600 `#2f55e0` | accent 400 `#7d9bff` | Fill of the main action and of a switch that is on. |
-| `--ana-color-action-primary-hover` | accent 700 `#2443bc` | accent 300 `#9db5ff` |  |
+| `--ana-color-border-focus` | accent 600 `#1f45d1` | accent 400 `#7d9bff` | Focus ring on every interactive element. |
+| `--ana-color-border-critical` | red 600 `#992721` | red 300 `#ffa79f` | Border of a field with an error. |
+| `--ana-color-action-primary-default` | accent 600 `#1f45d1` | accent 400 `#7d9bff` | Fill of the main action and of a switch that is on. |
+| `--ana-color-action-primary-hover` | accent 700 `#1835a0` | accent 300 `#9db5ff` |  |
 | `--ana-color-action-primary-text` | neutral 0 `#ffffff` | neutral 950 `#0f121a` | Text and marks on a primary fill. |
 | `--ana-color-action-secondary-default` | neutral 100 `#eceef2` | neutral 800 `#2b3140` | Fill of a supporting action. |
 | `--ana-color-action-secondary-hover` | neutral 200 `#dadee6` | neutral 700 `#3c4456` |  |
@@ -122,12 +124,12 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 | `--ana-color-action-disabled-text` | neutral 500 `#7a8396` | neutral 500 `#7a8396` |  |
 | `--ana-color-feedback-neutral-background` | neutral 100 `#eceef2` | neutral 800 `#2b3140` |  |
 | `--ana-color-feedback-neutral-text` | neutral 700 `#3c4456` | neutral 200 `#dadee6` |  |
-| `--ana-color-feedback-info-background` | blue 50 `#edf2ff` | blue 900 `#1b2a63` |  |
-| `--ana-color-feedback-info-text` | blue 700 `#2443bc` | blue 300 `#9db5ff` |  |
+| `--ana-color-feedback-info-background` | blue 50 `#edf2ff` | blue 900 `#172454` |  |
+| `--ana-color-feedback-info-text` | blue 700 `#1835a0` | blue 300 `#9db5ff` |  |
 | `--ana-color-feedback-positive-background` | green 50 `#e9f7f0` | green 900 `#113d2c` |  |
-| `--ana-color-feedback-positive-text` | green 700 `#17694a` | green 300 `#7fd6ab` |  |
+| `--ana-color-feedback-positive-text` | green 700 `#145a3f` | green 300 `#7fd6ab` |  |
 | `--ana-color-feedback-critical-background` | red 50 `#fdefee` | red 900 `#571a17` |  |
-| `--ana-color-feedback-critical-text` | red 700 `#a3261f` | red 300 `#ffa79f` |  |
+| `--ana-color-feedback-critical-text` | red 700 `#87221d` | red 300 `#ffa79f` |  |
 
 <!-- end -->
 
@@ -243,7 +245,7 @@ Only for other tokens. Do not use these in a component.
 | `--ana-palette-neutral-200` | `#dadee6` |
 | `--ana-palette-neutral-300` | `#c0c6d2` |
 | `--ana-palette-neutral-500` | `#7a8396` |
-| `--ana-palette-neutral-600` | `#5a6376` |
+| `--ana-palette-neutral-600` | `#4b5262` |
 | `--ana-palette-neutral-700` | `#3c4456` |
 | `--ana-palette-neutral-800` | `#2b3140` |
 | `--ana-palette-neutral-900` | `#181c26` |
@@ -251,17 +253,17 @@ Only for other tokens. Do not use these in a component.
 | `--ana-palette-blue-50` | `#edf2ff` |
 | `--ana-palette-blue-300` | `#9db5ff` |
 | `--ana-palette-blue-400` | `#7d9bff` |
-| `--ana-palette-blue-600` | `#2f55e0` |
-| `--ana-palette-blue-700` | `#2443bc` |
-| `--ana-palette-blue-900` | `#1b2a63` |
+| `--ana-palette-blue-600` | `#1f45d1` |
+| `--ana-palette-blue-700` | `#1835a0` |
+| `--ana-palette-blue-900` | `#172454` |
 | `--ana-palette-red-50` | `#fdefee` |
 | `--ana-palette-red-300` | `#ffa79f` |
-| `--ana-palette-red-600` | `#c7332b` |
-| `--ana-palette-red-700` | `#a3261f` |
+| `--ana-palette-red-600` | `#992721` |
+| `--ana-palette-red-700` | `#87221d` |
 | `--ana-palette-red-900` | `#571a17` |
 | `--ana-palette-green-50` | `#e9f7f0` |
 | `--ana-palette-green-300` | `#7fd6ab` |
-| `--ana-palette-green-700` | `#17694a` |
+| `--ana-palette-green-700` | `#145a3f` |
 | `--ana-palette-green-900` | `#113d2c` |
 | `--ana-palette-sand-0` | `#fffdf7` |
 | `--ana-palette-sand-50` | `#f8f5ec` |
@@ -269,7 +271,7 @@ Only for other tokens. Do not use these in a component.
 | `--ana-palette-sand-200` | `#dfd9c7` |
 | `--ana-palette-sand-300` | `#c8c0aa` |
 | `--ana-palette-sand-500` | `#857d68` |
-| `--ana-palette-sand-600` | `#635c4a` |
+| `--ana-palette-sand-600` | `#565040` |
 | `--ana-palette-sand-700` | `#464032` |
 | `--ana-palette-sand-800` | `#332e23` |
 | `--ana-palette-sand-900` | `#201d15` |
@@ -280,18 +282,18 @@ Only for other tokens. Do not use these in a component.
 | `--ana-palette-mauve-200` | `#ebd0dd` |
 | `--ana-palette-mauve-300` | `#d3b3c3` |
 | `--ana-palette-mauve-500` | `#8e7080` |
-| `--ana-palette-mauve-600` | `#6b5060` |
+| `--ana-palette-mauve-600` | `#614957` |
 | `--ana-palette-mauve-700` | `#4b3542` |
 | `--ana-palette-mauve-800` | `#37262f` |
 | `--ana-palette-mauve-900` | `#24181f` |
 | `--ana-palette-mauve-950` | `#170e13` |
 | `--ana-palette-forest-300` | `#a3d9b8` |
 | `--ana-palette-forest-400` | `#7cc39a` |
-| `--ana-palette-forest-600` | `#1f6b45` |
-| `--ana-palette-forest-700` | `#175235` |
+| `--ana-palette-forest-600` | `#1c5f3d` |
+| `--ana-palette-forest-700` | `#164a2f` |
 | `--ana-palette-pink-300` | `#ffb0d3` |
 | `--ana-palette-pink-400` | `#ff8dc0` |
-| `--ana-palette-pink-600` | `#b8246f` |
-| `--ana-palette-pink-700` | `#951a58` |
+| `--ana-palette-pink-600` | `#9c1e5e` |
+| `--ana-palette-pink-700` | `#7a1749` |
 
 <!-- end -->

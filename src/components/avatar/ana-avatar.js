@@ -38,6 +38,9 @@ export class AnaAvatar extends LitElement {
       height: var(--ana-size-control-sm);
       font-size: var(--ana-font-size-sm);
     }
+    .initials {
+      text-box: trim-both cap alphabetic;
+    }
     img {
       width: 100%;
       height: 100%;
@@ -84,7 +87,7 @@ export class AnaAvatar extends LitElement {
       <div class="avatar" role="img" aria-label=${this.name}>
         ${photo
           ? html`<img src=${this.src} alt="" @error=${() => (this.failed = true)} /><span class="edge"></span>`
-          : this.initials}
+          : html`<span class="initials">${this.initials}</span>`}
       </div>
     `;
   }

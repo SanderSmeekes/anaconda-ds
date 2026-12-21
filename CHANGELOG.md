@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0
+
+*21 December 2026*
+
+- All text now has a contrast of at least 7:1, except disabled text. The blue, pink, green, red and some greys are darker. `npm run check` tests this.
+- The label of `ana-button` and the initials of `ana-avatar` are in the real middle.
+
 ## 0.5.1
 
 *21 December 2026*

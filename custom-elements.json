@@ -4,72 +4,6 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "src/components/badge/ana-badge.js",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Shows a short status. It is not interactive.",
-          "name": "AnaBadge",
-          "slots": [
-            {
-              "description": "The status, in one or two words.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "tone",
-              "privacy": "public",
-              "type": {
-                "text": "'neutral' | 'info' | 'positive' | 'critical'"
-              },
-              "description": "The meaning of the status. The text must say it too, not only the colour.",
-              "default": "'neutral'",
-              "attribute": "tone",
-              "reflects": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "tone",
-              "type": {
-                "text": "'neutral' | 'info' | 'positive' | 'critical'"
-              },
-              "description": "The meaning of the status. The text must say it too, not only the colour.",
-              "default": "'neutral'",
-              "fieldName": "tone"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "ana-badge",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "AnaBadge",
-          "declaration": {
-            "name": "AnaBadge",
-            "module": "src/components/badge/ana-badge.js"
-          }
-        },
-        {
-          "kind": "custom-element-definition",
-          "name": "ana-badge",
-          "declaration": {
-            "name": "AnaBadge",
-            "module": "src/components/badge/ana-badge.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/avatar/ana-avatar.js",
       "declarations": [
         {
@@ -185,6 +119,72 @@
           "declaration": {
             "name": "AnaAvatar",
             "module": "src/components/avatar/ana-avatar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/badge/ana-badge.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows a short status. It is not interactive.",
+          "name": "AnaBadge",
+          "slots": [
+            {
+              "description": "The status, in one or two words.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "privacy": "public",
+              "type": {
+                "text": "'neutral' | 'info' | 'positive' | 'critical'"
+              },
+              "description": "The meaning of the status. The text must say it too, not only the colour.",
+              "default": "'neutral'",
+              "attribute": "tone",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'info' | 'positive' | 'critical'"
+              },
+              "description": "The meaning of the status. The text must say it too, not only the colour.",
+              "default": "'neutral'",
+              "fieldName": "tone"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-badge",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaBadge",
+          "declaration": {
+            "name": "AnaBadge",
+            "module": "src/components/badge/ana-badge.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-badge",
+          "declaration": {
+            "name": "AnaBadge",
+            "module": "src/components/badge/ana-badge.js"
           }
         }
       ]

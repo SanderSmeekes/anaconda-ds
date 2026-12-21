@@ -19,3 +19,13 @@ export const settled = {
   'banner-in-card': { answer: 'kiss', issue },
   'form-drawer-five': { answer: 'hiss', issue },
 };
+
+// The rules that came from these cards, for each topic. The game shows them after you swipe.
+// The text is the same as in the component or in CLAUDE.md, and npm run check compares them.
+export const rules = {
+  delete: 'Deleting something MUST ask first in an ana-modal, also if it is something small.',
+  disabled: 'It MUST NOT be `disabled` because a form is not complete. Let people press it, and show what is missing.',
+  error: 'An error MUST be below the field that is wrong. A banner at the top MAY come with it, but it MUST NOT be the only message.',
+  primary: 'A page SHOULD have only one primary button. Other cards use `secondary`. An open modal or drawer has its own.',
+  banner: 'A message about one card SHOULD be in that card. A message about the whole page goes at the top.',
+};

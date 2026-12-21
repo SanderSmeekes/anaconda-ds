@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.36.0
+
+*21 December 2026*
+
+- After you swipe in "Hiss or Kiss", it shows if your answer fits a rule you made before, or goes against it.
+- You can always skip the reason.
+
 ## 0.35.0
 
 *21 December 2026*

@@ -2,7 +2,7 @@ hiss-or-kiss {
   position: relative;
   isolation: isolate;
   display: block;
-  overflow: clip;
+  overflow-x: clip;
   background: var(--ana-color-surface-subtle);
   color: var(--ana-color-text-default);
 }
@@ -32,7 +32,7 @@ hiss-or-kiss:has([data-asking])::before {
 }
 /* On a high screen, the buttons stay close to the card. */
 .hk:has(.hk-stack) {
-  grid-template-rows: auto minmax(340px, 620px) auto auto;
+  grid-template-rows: auto minmax(240px, 620px) auto auto;
   align-content: start;
   height: 100dvh;
   min-height: 560px;

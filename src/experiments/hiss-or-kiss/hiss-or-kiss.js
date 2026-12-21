@@ -1,12 +1,12 @@
 import { LitElement, html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { version } from '../../../package.json';
-import { settled } from './settled.js';
+import { rules, settled } from './settled.js';
 import { rounds, situations, topics } from './situations.js';
 
 const names = { hiss: 'Hiss', kiss: 'Kiss', depends: 'It depends' };
 const tones = { hiss: 'critical', kiss: 'positive', depends: 'warning' };
-const questions = { hiss: 'Why is it wrong?', kiss: 'Why is it right? You can skip this', depends: 'It is right if…' };
+const questions = { hiss: 'Why is it wrong?', kiss: 'Why is it right?', depends: 'It is right if…' };
 const rest = { hiss: [-1, 0], kiss: [1, 0], depends: [0, -1] }; // The side where the card waits while you write.
 const ISSUE = 'https://github.com/SanderSmeekes/anaconda-ds/issues/new';
 const LONGEST = 7500; // GitHub does not open a longer address.
@@ -35,7 +35,7 @@ class HissOrKiss extends LitElement {
     answers: { state: true },
     round: { state: true },
     asking: { state: true },
-    error: { state: true },
+    typed: { state: true },
     status: { state: true },
   };
 
@@ -46,7 +46,7 @@ class HissOrKiss extends LitElement {
     this.answers = [];
     this.round = 0;
     this.asking = '';
-    this.error = '';
+    this.typed = false;
     this.status = '';
     this.missing = '';
   }
@@ -244,22 +244,20 @@ class HissOrKiss extends LitElement {
 
   back = () => {
     this.asking = '';
-    this.error = '';
+    this.typed = false;
     this.draw(this.top, 0, 0);
+  };
+
+  handleTyping = (event) => {
+    this.typed = Boolean(event.currentTarget.value.trim());
   };
 
   handleWhy = (event) => {
     event.preventDefault();
     const why = this.querySelector('[name="why"]').value.trim();
-    // A yes is often just a yes. A no needs a reason to become a rule.
-    if (!why && this.asking !== 'kiss') {
-      this.error = 'Write one reason. Without it, this cannot become a rule.';
-      this.querySelector('[name="why"]').focus();
-      return;
-    }
     const answer = this.asking;
     this.asking = '';
-    this.error = '';
+    this.typed = false;
     this.leave(answer, why);
   };
 
@@ -311,16 +309,37 @@ class HissOrKiss extends LitElement {
     this.goTo(0);
   };
 
-  // Playing a settled card again: say it if the answer is not the same.
-  changed(id, answer) {
-    const before = this.deck === 'settled' && settled[id].answer;
-    return before && before !== answer ? ` Last time: ${names[before]}.` : '';
+  // Does this answer fit with what was decided before? Only after the swipe, so it does not change your mind.
+  compare(id, answer) {
+    const { topic, rule = topic, against = [] } = situations[id];
+    const before = settled[id]?.answer;
+    const text = rules[rule]?.replaceAll('`', '');
+    if (before) return { text, fits: before === answer, title: before === answer ? 'Settled before, and you say the same' : `Settled before: you said ${names[before]}` };
+    if (!text) return undefined;
+    const fits = !against.includes(answer);
+    return { text, fits, title: fits ? 'This fits a rule you made' : 'This goes against a rule you made' };
+  }
+
+  renderNote(id, answer) {
+    const note = this.compare(id, answer);
+    if (!note) return nothing;
+    return html`
+      <ana-banner tone=${note.fits ? 'neutral' : 'warning'}>
+        <p><strong>${note.title}.</strong> ${note.text}</p>
+      </ana-banner>
+    `;
+  }
+
+  // Only what does not fit is news.
+  conflict(id, answer) {
+    const note = this.compare(id, answer);
+    return note && !note.fits ? ` ${note.title}.` : '';
   }
 
   get report() {
     const lines = this.results.map(
       ({ title, rows }) =>
-        `## ${title}\n\n${rows.map(({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${why ? `${answer === 'depends' ? ' It is right if' : ' Why'}: "${why}"` : ''}${this.changed(id, answer)} (\`${id}\`)`).join('\n')}`,
+        `## ${title}\n\n${rows.map(({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${why ? `${answer === 'depends' ? ' It is right if' : ' Why'}: "${why}"` : ''}${this.conflict(id, answer)} (\`${id}\`)`).join('\n')}`,
     );
     return `# Hiss or Kiss${this.deck === 'settled' ? ', settled cards' : ''}
 
@@ -395,9 +414,10 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
       ${this.asking
         ? html`
             <form class="hk-why" @submit=${this.handleWhy}>
-              <ana-text-field name="why" label=${questions[this.asking]} error=${this.error}></ana-text-field>
+              ${this.renderNote(this.left[0], this.asking)}
+              <ana-text-field name="why" label=${questions[this.asking]} @input=${this.handleTyping}></ana-text-field>
               <div>
-                <ana-button type="submit">Next</ana-button>
+                <ana-button type="submit">${this.typed ? 'Next' : 'Skip'}</ana-button>
                 <ana-button variant="ghost" @click=${this.back}>Back</ana-button>
               </div>
             </form>
@@ -426,9 +446,8 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
                       <ana-badge tone=${tones[answer]}>${names[answer]}</ana-badge>
                       <div>
                         <p class="ana-text-md-regular">${situations[id].text}</p>
-                        <p class="ana-text-sm-regular hk-muted">
-                          ${why && answer === 'depends' ? 'It is right if… ' : ''}${why}${this.changed(id, answer)}
-                        </p>
+                        ${why ? html`<p class="ana-text-sm-regular hk-muted">${answer === 'depends' ? 'It is right if… ' : ''}${why}</p>` : nothing}
+                        ${this.conflict(id, answer) ? html`<p class="ana-text-sm-semibold">${this.conflict(id, answer).trim()}</p>` : nothing}
                       </div>
                     </li>
                   `,

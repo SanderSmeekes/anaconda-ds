@@ -15,7 +15,7 @@
 // 13. Every card of Hiss or Kiss is in one round, or it is settled.
 // 14. The page Component API lists the right components for every property that is shared.
 import { globSync, readFileSync } from 'node:fs';
-import { settled } from '../src/experiments/hiss-or-kiss/settled.js';
+import { rules as gameRules, settled } from '../src/experiments/hiss-or-kiss/settled.js';
 import { rounds, situations, topics } from '../src/experiments/hiss-or-kiss/situations.js';
 import { checkTokenFormat } from './token-format.mjs';
 
@@ -132,6 +132,10 @@ for (const [id, { topic }] of Object.entries(situations)) {
   const places = rounds.flat().filter((card) => card === id).length + (id in settled ? 1 : 0);
   if (places !== 1) errors.push(`Hiss or Kiss: ${id} should be in one round or in settled.js, and it is in ${places} places`);
   if (!topics[topic]) errors.push(`Hiss or Kiss: ${id} has a topic that does not exist: ${topic}`);
+}
+const allRules = manifest.modules.flatMap(({ declarations }) => declarations.flatMap(({ rules = [] }) => rules)).join('\n') + read('CLAUDE.md');
+for (const [topic, rule] of Object.entries(gameRules)) {
+  if (!allRules.includes(rule)) errors.push(`Hiss or Kiss: the rule about ${topic} in settled.js is not the same as in the component or CLAUDE.md`);
 }
 for (const id of [...rounds.flat(), ...Object.keys(settled)]) if (!situations[id]) errors.push(`Hiss or Kiss: there is no card called ${id}`);
 

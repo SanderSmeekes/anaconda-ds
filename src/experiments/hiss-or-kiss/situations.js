@@ -2,6 +2,7 @@ import { html } from 'lit';
 
 // Every card is a gap: something the system has no rule for yet, or a rule we are not sure about.
 // `text` says what a picture cannot show. It never says what is right.
+// If a card is about a rule we already have, `rule` is its topic, and `against` has the answers that do not fit with it.
 // Read docs/hiss-or-kiss.md before you add, change or settle a card.
 
 const card = (heading, content, actions) => html`
@@ -204,6 +205,8 @@ export const situations = {
   },
   'back-undo': {
     topic: 'back',
+    rule: 'delete',
+    against: ['kiss', 'depends'],
     text: 'Someone pressed Delete. The photo is gone right away, but they can take it back.',
     render: () => html`
       <ana-banner><p>Beach.jpg is deleted.</p><ana-button slot="actions" variant="text" size="sm">Undo</ana-button></ana-banner>

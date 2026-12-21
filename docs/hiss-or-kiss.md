@@ -7,9 +7,9 @@ A game to find the rules we do not have yet. You see a situation with real compo
 ## How it stays alive
 
 1. **Play.** The owner plays a round of five cards and saves it to GitHub. It becomes an issue with the label [`rules`](https://github.com/SanderSmeekes/anaconda-ds/labels/rules).
-2. **Suggest.** An agent reads the issue and suggests one rule for each topic, with MUST, MUST NOT, SHOULD or MAY, and says where it goes. It also says which rule we already have that does not agree, and which answers are not clear. It MUST NOT write anything in the repo before the owner says yes.
+2. **Suggest.** An agent reads the issue and suggests one rule for each topic, with MUST, MUST NOT, SHOULD or MAY, and says where it goes. It also says which rule we already have that does not agree, and which answers are not clear. A reason is not mandatory, so ask for one if you cannot make a rule without it. It MUST NOT write anything in the repo before the owner says yes.
 3. **Write.** The rule goes where `CLAUDE.md` says it belongs. The reason goes in `docs/decisions.md`, with a link to the issue.
-4. **Settle.** The card moves from its round to `settled.js`, with the answer. It is a test now: `npm run exam` shows if an agent makes the same choice.
+4. **Settle.** The card moves from its round to `settled.js`, with the answer. The rule goes in the same file, so the game can show it when a later answer goes against it. The card is a test now: `npm run exam` shows if an agent makes the same choice.
 5. **Refill.** New cards come from real gaps. If there are no gaps, there is no new round, and that is good.
 
 ## Where new cards come from
@@ -25,6 +25,7 @@ A game to find the rules we do not have yet. You see a situation with real compo
 - A card MUST show one question, and the text MUST NOT say what is right.
 - A topic MUST have two or three cards that are almost the same. Where the answers differ, that is the rule.
 - A round MUST have five cards, from whole topics. Do not put two cards of the same topic next to each other.
+- A card that could go against a rule MUST say so with `rule` and `against`. The game shows it after the swipe, never before.
 - A card MUST NOT be about contrast, the keyboard or screen readers. Those are not a matter of taste.
 - A card MUST be possible with the components we have.
 

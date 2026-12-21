@@ -1,0 +1,135 @@
+/* The three sizes from Figma: compact, medium from 600px, and wide from 1120px. */
+.commonroom {
+  --side: var(--ana-space-4);
+  min-height: 100vh;
+  background: var(--ana-color-surface-default);
+  color: var(--ana-color-text-default);
+}
+.commonroom .bar {
+  border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
+}
+.commonroom .bar > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--ana-space-1) var(--ana-space-4);
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: var(--ana-space-3) var(--side);
+}
+.commonroom .where {
+  grid-row: 2;
+}
+.commonroom .account {
+  display: flex;
+  align-items: center;
+  gap: var(--ana-space-3);
+}
+.commonroom .slash,
+.commonroom .account span {
+  display: none;
+}
+.commonroom main {
+  display: grid;
+  gap: var(--ana-space-6);
+  box-sizing: border-box;
+  max-width: calc(var(--width, 1120px) + 2 * var(--side));
+  margin-inline: auto;
+  padding: var(--ana-space-6) var(--side) var(--ana-space-8);
+}
+.commonroom .intro {
+  display: grid;
+  gap: var(--ana-space-2);
+}
+.commonroom .muted {
+  color: var(--ana-color-text-muted);
+}
+.commonroom .title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--ana-space-4);
+}
+.commonroom .panels {
+  display: grid;
+  gap: var(--ana-space-4);
+}
+.commonroom .photo {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--ana-space-3);
+  padding-block-end: var(--ana-space-4);
+  border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
+}
+.commonroom .names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ana-space-4);
+}
+.commonroom .setting {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  align-items: center;
+  gap: var(--ana-space-3);
+  padding-block: var(--ana-space-2);
+}
+.commonroom .setting + .setting {
+  border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
+}
+/* ana-switch has no option for a label on the left. This cuts off its own label, but a screen reader still reads it. */
+.commonroom .setting ana-switch {
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  width: 44px;
+  white-space: nowrap;
+}
+.commonroom .save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ana-space-3);
+  padding-block-start: var(--ana-space-4);
+  border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
+}
+.commonroom .save ana-button-group {
+  margin-inline-start: auto;
+}
+
+@media (min-width: 600px) {
+  .commonroom {
+    --side: var(--ana-space-6);
+  }
+  .commonroom .bar > div {
+    display: flex;
+    padding-block: var(--ana-space-4);
+  }
+  .commonroom .slash {
+    display: inline;
+  }
+  .commonroom .account {
+    margin-inline-start: auto;
+  }
+  .commonroom main {
+    gap: var(--ana-space-8);
+    padding-block: var(--ana-space-8);
+  }
+  .commonroom .panels {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--ana-space-6);
+  }
+}
+
+@media (min-width: 1120px) {
+  .commonroom .account span {
+    display: inline;
+  }
+  .commonroom main {
+    padding-block: 56px 48px;
+  }
+  .commonroom .projects {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

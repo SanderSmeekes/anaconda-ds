@@ -93,7 +93,7 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-card` | | `show actions` | `heading` | `content`, `actions` |
 | `ana-tooltip` | `placement` | | `text` | |
 
-Next to every component is a frame called `Spec`, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. If you add or change a property, change the Spec too.
+Next to every component is a native Figma spec, called `ana-button spec` for the button, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. If you add or change a property, change the spec too. Edit it with `figma.spec`, and never draw it with frames and text layers.
 
 These differences between Figma and code are on purpose. Do not report them as mistakes:
 

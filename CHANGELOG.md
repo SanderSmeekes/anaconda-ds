@@ -4,7 +4,7 @@
 
 *21 December 2026*
 
-- Every component in Figma has a Spec next to it, with its properties, events and keys.
+- Every component in Figma has a native Figma spec next to it, with its properties, events and keys.
 
 ## 0.9.0
 

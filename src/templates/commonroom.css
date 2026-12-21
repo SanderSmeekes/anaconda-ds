@@ -65,22 +65,11 @@
   grid-template-columns: 1fr 1fr;
   gap: var(--ana-space-4);
 }
-.commonroom .setting {
-  display: grid;
-  grid-template-columns: 1fr 44px;
-  align-items: center;
-  gap: var(--ana-space-3);
-  padding-block: var(--ana-space-2);
+.commonroom .settings ana-switch {
+  padding-block: var(--ana-space-1);
 }
-.commonroom .setting + .setting {
+.commonroom .settings ana-switch + ana-switch {
   border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
-}
-/* ana-switch has no option for a label on the left. This cuts off its own label, but a screen reader still reads it. */
-.commonroom .setting ana-switch {
-  overflow: clip;
-  overflow-clip-margin: 4px;
-  width: 44px;
-  white-space: nowrap;
 }
 .commonroom form {
   display: grid;

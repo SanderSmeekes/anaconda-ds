@@ -21,6 +21,7 @@ export class AnaSwitch extends LitElement {
     help: {},
     checked: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
+    placement: { reflect: true },
     name: { reflect: true },
   };
 
@@ -64,6 +65,21 @@ export class AnaSwitch extends LitElement {
       border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
       border-radius: var(--ana-radius-full);
       background: var(--ana-color-surface-default);
+    }
+    /* For a list of settings, so all switches are below each other on the right. */
+    :host([placement='end']) {
+      display: block;
+    }
+    :host([placement='end']) button {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      width: 100%;
+    }
+    :host([placement='end']) .track {
+      grid-area: 1 / 2 / span 2;
+    }
+    :host([placement='end']) .help {
+      grid-column: 1;
     }
     .thumb {
       display: block;
@@ -110,6 +126,11 @@ export class AnaSwitch extends LitElement {
     this.checked = false;
     /** Blocks the switch. */
     this.disabled = false;
+    /**
+     * Side of the switch: before the label, or at the end of the row. Use `end` for a list of settings in a card.
+     * @type {'start' | 'end'}
+     */
+    this.placement = 'start';
     /** Key used when the form is sent. */
     this.name = '';
   }

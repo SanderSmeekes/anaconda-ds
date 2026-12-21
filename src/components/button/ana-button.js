@@ -33,20 +33,29 @@ export class AnaButton extends LitElement {
       display: inline-block;
     }
     button {
+      position: relative;
       display: inline-grid;
       place-items: center;
       box-sizing: border-box;
       width: 100%;
       min-height: var(--ana-size-control-md);
-      padding: 0 var(--ana-space-4);
+      padding: 0 var(--ana-space-3);
       border: 0;
       border-radius: var(--ana-radius-md);
       background: var(--ana-color-action-primary-default);
       color: var(--ana-color-action-primary-text);
-      font: var(--ana-font-weight-semibold) var(--ana-font-size-md) / var(--ana-font-line-height-md)
+      font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
         var(--ana-font-family-body);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
+    }
+    /* A finger needs more room than the button shows. */
+    @media (pointer: coarse) {
+      button::after {
+        content: '';
+        position: absolute;
+        inset: calc(-1 * var(--ana-space-1)) 0;
+      }
     }
     button:hover {
       background: var(--ana-color-action-primary-hover);
@@ -109,9 +118,7 @@ export class AnaButton extends LitElement {
 
     :host([size='sm']) button {
       min-height: var(--ana-size-control-sm);
-      padding: 0 var(--ana-space-3);
-      font-size: var(--ana-font-size-sm);
-      line-height: var(--ana-font-line-height-sm);
+      padding: 0 var(--ana-space-2);
     }
 
     :host([disabled]) button:disabled {

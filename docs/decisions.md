@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 16. Controls are 36 pixels high
+
+*21 December 2026*
+
+Buttons of 44 with a text of 16 took too much attention next to the content. A button is now 36 high with a text of 14, and a small one is 28. Fields and avatars have the same heights, so everything in one row lines up. The text in a field stays 16, because an iPhone zooms in on a field with smaller text. On a touch screen, the area you can tap is 4 pixels larger at the top and at the bottom, so it is still 44.
+
 ## 15. A larger size for the title of a page
 
 *21 December 2026*

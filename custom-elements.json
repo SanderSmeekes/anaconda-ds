@@ -624,6 +624,18 @@
             },
             {
               "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Side of the switch: before the label, or at the end of the row. Use `end` for a list of settings in a card.",
+              "default": "'start'",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "name",
               "privacy": "public",
               "type": {
@@ -680,6 +692,15 @@
               "description": "Blocks the switch.",
               "default": "false",
               "fieldName": "disabled"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Side of the switch: before the label, or at the end of the row. Use `end` for a list of settings in a card.",
+              "default": "'start'",
+              "fieldName": "placement"
             },
             {
               "name": "name",

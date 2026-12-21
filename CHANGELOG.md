@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0
+
+*21 December 2026*
+
+- Changed: controls are smaller. A button and a field are 36 pixels high instead of 44, and a small button is 28. The text of a button is 14.
+- `ana-switch` has the property `placement`. With `end`, the switch is on the right side of the row.
+- The Commonroom pages moved from Experiments to Templates. They replace the simple Projects page.
+
 ## 0.16.0
 
 *21 December 2026*

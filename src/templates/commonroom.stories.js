@@ -1,17 +1,14 @@
 import { html } from 'lit';
 import '../index.js';
 import './commonroom.css';
+// A drawing, so there is no photo of a real person in the repo.
+import photo from './person.svg';
 
 export default {
-  title: 'Experiments/Commonroom',
-  tags: ['!autodocs', 'experiment'],
+  title: 'Templates/Commonroom',
+  tags: ['!autodocs', 'draft'],
   parameters: { layout: 'fullscreen' },
 };
-
-// A drawing, so there is no photo of a real person in the repo.
-const photo = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88"><path fill="#f3d9c4" d="M0 0h88v88H0z"/><circle cx="44" cy="36" r="16" fill="#8a4b32"/><path fill="#24504a" d="M12 88c0-20 14-30 32-30s32 10 32 30z"/></svg>',
-)}`;
 
 const page = (where, content) => html`
   <div class="commonroom">
@@ -120,17 +117,10 @@ export const AccountSettings = {
           </ana-card>
           <ana-card>
             <h2 slot="heading">Email notifications</h2>
-            <div>
+            <div class="settings">
               ${settings.map(
-                ({ name, text, on }) => html`
-                  <div class="setting">
-                    <div>
-                      <p class="ana-text-sm-semibold" aria-hidden="true">${name}</p>
-                      <p class="ana-text-sm-regular muted">${text}</p>
-                    </div>
-                    <ana-switch label=${name} ?checked=${on}></ana-switch>
-                  </div>
-                `,
+                ({ name, text, on }) =>
+                  html`<ana-switch placement="end" label=${name} help=${text} ?checked=${on}></ana-switch>`,
               )}
             </div>
             <p class="ana-text-xs-regular muted">Security and billing emails are always sent.</p>
@@ -146,6 +136,7 @@ const projects = [
   { name: 'Spring newsletter', tone: 'neutral', status: 'Draft', text: 'Goes out on 3 March', who: ['Mia Chen'], when: 'Changed on Thursday' },
 ];
 
+/** The page is `surface-subtle`, so the cards stand out. */
 export const Projects = {
   render: () =>
     page(

@@ -24,7 +24,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - All themes have the same tokens. If you add one, add it to each theme.
 - Text has a contrast of at least 7:1 in every theme and mode. Disabled text and the edges of controls have at least 3:1. If a colour does not reach this, change the colour, not the rule.
 - Centre short text on its capitals with `text-box: trim-both cap alphabetic`. In Figma, set the vertical trim of the text to cap height.
-- A switch works right away. Never put it in a form with a save button, and never add one save button for a whole page that also has switches. Use `help` for an explanation, not loose text next to it.
+- A switch works right away. Never put it in a form with a save button, and never add one save button for a whole page that also has switches. Use `help` for an explanation, not loose text next to it. In a list of settings, use `placement="end"`.
 - A page with cards has `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
 - A message about something that worked, like "You are logged in", goes away when someone changes the form again.
 - A new colour token goes in both the light and the dark file.
@@ -95,7 +95,7 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-avatar` | `size`, `type` | | `initials` | |
 | `ana-badge` | `tone` | | `label` | |
 | `ana-text-field` | `state` | `show help` | `label`, `help`, `error`, `value` | |
-| `ana-switch` | `checked`, `state` | `show help` | `label`, `help` | |
+| `ana-switch` | `checked`, `state`, `placement` | `show help` | `label`, `help` | |
 | `ana-card` | | `show actions` | `heading` | `content`, `actions` |
 | `ana-tooltip` | `placement` | | `text` | |
 

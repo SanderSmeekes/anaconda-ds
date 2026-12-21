@@ -158,8 +158,8 @@ Buttons, fields and avatars share these, so they line up next to each other.
 
 | Token | Value | Use it for |
 | --- | --- | --- |
-| `--ana-size-control-sm` | 32px | Height of small controls. |
-| `--ana-size-control-md` | 44px | Height of default controls. |
+| `--ana-size-control-sm` | 28px | Height of small controls. |
+| `--ana-size-control-md` | 36px | Height of default controls. |
 
 <!-- end -->
 

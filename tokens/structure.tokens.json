@@ -23,11 +23,11 @@
   "size": {
     "$type": "dimension",
     "control-sm": {
-      "$value": { "value": 32, "unit": "px" },
+      "$value": { "value": 28, "unit": "px" },
       "$description": "Height of small controls."
     },
     "control-md": {
-      "$value": { "value": 44, "unit": "px" },
+      "$value": { "value": 36, "unit": "px" },
       "$description": "Height of default controls."
     }
   },

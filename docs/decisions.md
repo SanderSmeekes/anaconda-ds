@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 20. A rule lives close to what it is about
+
+*21 December 2026*
+
+All rules were in `CLAUDE.md`, also the ones for Figma or for one component. An agent then reads a lot that it does not need, and the important rules do not stand out. Now `CLAUDE.md` has the rules for the whole system, a component has its own rules in its comment, and Figma has its own page. If a script can check a rule, it is also in `npm run check`, because an agent can miss a sentence but not a check that fails.
+
+MUST and MUST NOT are only for real mistakes. SHOULD is for the rest.
+
 ## 19. The toggletip has a plus, for now
 
 *21 December 2026*
@@ -118,4 +126,4 @@ It keeps the code short and easy to read. The comments in the code describe the 
 
 *21 December 2026*
 
-The goal is to learn how AI takes a system from code to Figma. If the two differ, code is right, unless the difference is listed in `CLAUDE.md`.
+The goal is to learn how AI takes a system from code to Figma. If the two differ, code is right, unless the difference is listed in `docs/figma.md`.

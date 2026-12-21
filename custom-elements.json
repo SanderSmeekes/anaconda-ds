@@ -338,7 +338,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Starts an action. Use one primary button per section.",
+          "description": "Starts an action.",
           "name": "AnaButton",
           "slots": [
             {
@@ -544,6 +544,14 @@
               "key": "Space",
               "description": "Starts the action."
             }
+          ],
+          "rules": [
+            "A section SHOULD have only one primary button.",
+            "`critical` MUST only be for deleting something, or for an action you cannot undo.",
+            "The text of a `critical` button MUST say exactly what happens, like \"Delete account\".",
+            "A `critical` button MUST NOT be next to a primary button.",
+            "A button with `icon-only` MUST still have a text. It SHOULD be in an ana-tooltip.",
+            "If the action takes time, the button SHOULD use `loading`."
           ]
         }
       ],
@@ -1191,6 +1199,11 @@
               "key": "none",
               "description": "An icon is not a control, so the keyboard skips it. For an icon you can press, use ana-button with `icon-only`."
             }
+          ],
+          "rules": [
+            "An icon without text next to it MUST have a `label`.",
+            "It SHOULD only be there if it helps people find something faster.",
+            "It MUST NOT be on every button or in front of every title."
           ]
         }
       ],
@@ -1301,6 +1314,10 @@
               "key": "Escape",
               "description": "Closes the modal. Focus goes back to the button that opened it."
             }
+          ],
+          "rules": [
+            "It MUST NOT open from another modal.",
+            "It MUST NOT open by itself when a page loads."
           ]
         }
       ],
@@ -1692,7 +1709,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Turns one setting on or off. The change works right away, so never put it in a form with a save button.",
+          "description": "Turns one setting on or off. The change works right away.",
           "name": "AnaSwitch",
           "members": [
             {
@@ -1860,6 +1877,12 @@
               "key": "Enter",
               "description": "Turns the switch on or off."
             }
+          ],
+          "rules": [
+            "It MUST NOT be in a form with a save button.",
+            "A page with switches MUST NOT have one save button for the whole page.",
+            "An explanation SHOULD be in `help`, not in loose text next to it.",
+            "In a list of settings, it SHOULD have `placement=\"end\"`."
           ]
         }
       ],
@@ -2138,6 +2161,9 @@
               "key": "Enter or Space, on that button",
               "description": "Shows or hides the password."
             }
+          ],
+          "rules": [
+            "It MUST NOT get a placeholder. That disappears when you type, and it looks like the field is already filled in. Use `help`."
           ]
         }
       ],
@@ -2166,7 +2192,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A small button that opens a short explanation when you press it. It works with a mouse, a finger and a keyboard.\nUse it for something that only some people want to know. If everyone needs it, show the text on the page.",
+          "description": "A small button that opens a short explanation when you press it. It works with a mouse, a finger and a keyboard.\nUse it for something that only some people want to know.",
           "name": "AnaToggletip",
           "slots": [
             {
@@ -2303,6 +2329,9 @@
               "key": "Escape",
               "description": "Closes the text. Focus stays on the button."
             }
+          ],
+          "rules": [
+            "It MUST NOT hold something people need. Put that on the page."
           ]
         }
       ],
@@ -2331,7 +2360,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Shows a short hint about a control on hover and on keyboard focus.\nNever put something in it that people need, because it does not open on touch.",
+          "description": "Shows a short hint about a control on hover and on keyboard focus.",
           "name": "AnaTooltip",
           "slots": [
             {
@@ -2461,6 +2490,9 @@
               "key": "Escape",
               "description": "Closes the hint. Focus stays on the control."
             }
+          ],
+          "rules": [
+            "It MUST NOT hold something people need, because it does not open on touch."
           ]
         }
       ],

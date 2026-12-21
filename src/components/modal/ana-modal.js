@@ -10,6 +10,8 @@ import { DialogController, dialogStyles } from '../dialog.js';
  * @slot - The content. Keep it short.
  * @slot actions - Buttons at the bottom. The most important one comes first.
  * @fires close - When it closes, in any way. `open` is false then.
+ * @rule It MUST NOT open from another modal.
+ * @rule It MUST NOT open by itself when a page loads.
  * @keyboard Tab - Moves to the next control inside. It does not leave the modal.
  * @keyboard Shift + Tab - Moves to the previous control inside.
  * @keyboard Escape - Closes the modal. Focus goes back to the button that opened it.

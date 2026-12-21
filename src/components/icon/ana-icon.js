@@ -21,6 +21,9 @@ const draw = (tag, attributes) => {
  * Next to text it is decoration, so screen readers skip it. Give it a label if there is no text.
  *
  * @element ana-icon
+ * @rule An icon without text next to it MUST have a `label`.
+ * @rule It SHOULD only be there if it helps people find something faster.
+ * @rule It MUST NOT be on every button or in front of every title.
  * @keyboard none - An icon is not a control, so the keyboard skips it. For an icon you can press, use ana-button with `icon-only`.
  */
 export class AnaIcon extends LitElement {

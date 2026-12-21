@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.28.0
+
+*21 December 2026*
+
+- `CLAUDE.md` starts with the 10 most important rules, and says MUST, MUST NOT or SHOULD.
+- A component can have its own rules, with `@rule` in its comment. You see them under Rules on its page in Storybook.
+- The instructions for Figma are now in `docs/figma.md`.
+- The icon in the browser tab is now the head of the new snake.
+
 ## 0.27.1
 
 *21 December 2026*

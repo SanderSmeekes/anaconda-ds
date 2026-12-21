@@ -88,7 +88,7 @@ Look here before you add a property. These names are in two or more components.
 
 ## Figma
 
-Properties have the same name in Figma and in code. Some exist on only one side, like `state` and `show help` in Figma, or `type` in code. The full list is in [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md).
+Properties have the same name in Figma and in code. Some exist on only one side, like `state` and `show help` in Figma, or `type` in code. The full list is in [Working in Figma](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/figma.md).
 
 ## Still open
 

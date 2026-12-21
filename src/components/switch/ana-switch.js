@@ -1,10 +1,14 @@
 import { LitElement, css, html, nothing } from 'lit';
 
 /**
- * Turns one setting on or off. The change works right away, so never put it in a form with a save button.
+ * Turns one setting on or off. The change works right away.
  *
  * @element ana-switch
  * @fires change - When the switch is turned on or off. Read `checked`.
+ * @rule It MUST NOT be in a form with a save button.
+ * @rule A page with switches MUST NOT have one save button for the whole page.
+ * @rule An explanation SHOULD be in `help`, not in loose text next to it.
+ * @rule In a list of settings, it SHOULD have `placement="end"`.
  * @keyboard Tab - Moves to the switch. A disabled switch is skipped.
  * @keyboard Space - Turns the switch on or off.
  * @keyboard Enter - Turns the switch on or off.

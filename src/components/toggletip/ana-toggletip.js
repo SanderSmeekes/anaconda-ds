@@ -4,11 +4,12 @@ import { placeTip, tipStyles } from '../tip-styles.js';
 
 /**
  * A small button that opens a short explanation when you press it. It works with a mouse, a finger and a keyboard.
- * Use it for something that only some people want to know. If everyone needs it, show the text on the page.
+ * Use it for something that only some people want to know.
  *
  * @element ana-toggletip
  * @slot - The explanation, in one to three sentences. It can have a link.
  * @fires toggle - When it opens or closes. Read `open`.
+ * @rule It MUST NOT hold something people need. Put that on the page.
  * @keyboard Tab - Moves to the button. If it is open, the next Tab goes to a link in the text.
  * @keyboard Enter or Space - Opens or closes the text.
  * @keyboard Escape - Closes the text. Focus stays on the button.

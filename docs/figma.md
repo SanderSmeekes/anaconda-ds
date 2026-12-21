@@ -1,0 +1,85 @@
+# Working in Figma
+
+Read this before you change anything in the [Figma file](https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS). The rules in [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md) count here too.
+
+## The most important rules
+
+- You MUST follow the code. If Figma and code are different, code is right, unless the difference is in the list at the end of this page.
+- You MUST use the names from the code for variables, components and properties.
+- You MUST keep the links between the layers. You MUST NOT copy a value that is a link in the token file.
+- You MUST use a text style for text in a component. The exceptions are under Variables.
+- You MUST change the native spec next to a component if you add or change a property. You MUST NOT draw a spec with frames and text layers.
+- You MUST NOT make a recipe a component or a variant. It is a filled card to copy.
+- You MUST NOT report a difference from the list at the end of this page as a mistake.
+
+## How to work
+
+Work in this order: variables, then components, then the Overview page, then the templates. Finish and check one component before you start the next.
+
+## Variables
+
+| File | Collection | Modes |
+| --- | --- | --- |
+| `tokens/primitives.tokens.json` | Primitives | Value |
+| `tokens/theme.*.tokens.json` | Theme | Anaconda, Fern, Bubble |
+| `tokens/structure.tokens.json` | Structure | Value |
+| `tokens/color.light.tokens.json`, `tokens/color.dark.tokens.json` | Color | Light, Dark |
+
+- Keep the names, with a slash for each level: `color.action.primary.default` becomes `color/action/primary/default`.
+- Keep the links between the layers. A Color variable points to a Theme or Primitives variable, a Theme colour points to a Primitives variable, and some Structure variables point to a Theme variable.
+- Copy `$description` to the variable description.
+- In a component description, use curly quotes. Figma changes straight quotes to `&quot;`.
+- Set the code syntax for Web to the CSS name, like `var(--ana-color-action-primary-default)`.
+- Hide the Primitives and Theme collections from publishing. People still switch the theme with the modes of the Theme collection, so check that this works before you go on.
+- Motion tokens go in Figma too. A duration or a delay is a variable of the type timing, in seconds, so `120ms` becomes `0.12`. An easing is a variable of the type easing. A scale or a blur is a number.
+- Every size has two text styles, like `text/md/regular` and `text/md/semibold`. The font, weight, size and line height of a style are all variables. If you add a size, add both styles.
+- Text in a component uses a text style. The label of `ana-button` and the initials of `ana-avatar` do not: they need the vertical trim to be in the middle, and a text style would switch that off. Connect those to the four font variables.
+- Centre short text on its capitals: set the vertical trim of the text to cap height.
+- The fonts are Geist, Source Serif 4 and Nunito. Figma does not know the names that end in "Variable".
+
+## Components
+
+Use the code names for components and properties, so both sides can be compared.
+
+| Component | Variant properties | Boolean | Text | Slots |
+| --- | --- | --- | --- | --- |
+| `ana-app-header` | `breakpoint` | `show context`, `show action`, `show account` | `brand`, `context`, `account` | |
+| `ana-button` | `variant`, `size`, `state` | `show icon` | `label` | |
+| `ana-button icon-only` | `variant`, `size`, `state` | | | |
+| `ana-checkbox` | `checked`, `state` | `show help` | `label`, `help`, `error` | |
+| `ana-radio` | `checked`, `state` | `show help` | `label`, `help` | |
+| `ana-radio-group` | | `show help`, `show error` | `label`, `help`, `error` | `options` |
+| `ana-button-group` | `orientation` | | | |
+| `ana-avatar` | `size`, `type` | | `initials` | |
+| `ana-badge` | `tone` | | `label` | |
+| `ana-text-field` | `state` | `show help`, `show password button` | `label`, `help`, `error`, `value` | |
+| `ana-switch` | `checked`, `state`, `placement` | `show help` | `label`, `help` | |
+| `ana-card` | | `show actions` | `heading` | `content`, `actions` |
+| `ana-tooltip` | `placement` | | `text` | |
+
+Next to every component is a native Figma spec, called `ana-button spec` for the button, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. Edit it with `figma.spec`.
+
+The page `Recipes` has the same cards as `src/recipes/` in Storybook, as filled instances. If you add, rename or change a recipe, change it in both places, and keep the Figma link in the description of the story correct.
+
+`ana-toggletip`, `ana-modal` and `ana-drawer` are only in code for now.
+
+These differences between Figma and code are on purpose:
+
+- `breakpoint` and the three `show` properties of `ana-app-header` exist only in Figma. In code, the header changes with its own width, and a part disappears when it is empty. The button is a slot in code.
+- `state` exists only in Figma. It covers hover, focus, disabled and loading. In code, hover and focus come from the browser, and `disabled` and `loading` are properties.
+- Each icon is a component in Figma, like `ana-icon/add`. The button has an instance swap `icon`, and the text field `password icon`. An icon is one filled shape there, so it keeps its colour when you swap it and it scales well.
+- `ana-button icon-only` is one component with `ana-button` in code. There, the property `icon-only` does this.
+- In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
+- `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.
+- `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.
+- `label` on the button and badge is the default slot in code. The default text of the button in Figma is "Button".
+- A field has no placeholder, on purpose. It disappears when you type, and people think that the field is already filled in. Use `help`. The type `password` exists only in code. In Figma, type dots in `value`.
+- The label of a loading button has no fill in Figma. It only keeps the width of the button.
+- The heading of `ana-card` is a text property in Figma, so it is easy to change. In code it is a slot.
+- In the Person recipe, the avatar is next to the heading in code. In Figma it is in the content, because the heading is a text property.
+- `show actions` on `ana-card` exists only in Figma. In code, the row disappears when it is empty.
+- `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `name`, and the initials come from `name`.
+- `label` on `ana-button-group` exists only in code, for screen readers.
+- The pressed state is not a variant in Figma. It is movement, not a new look.
+- `ana-tooltip` in Figma is only the hint. In code it also holds the control.
+- `type`, `name`, `autocomplete` and `description` on the button and the text field exist only in code. They do not change how anything looks.

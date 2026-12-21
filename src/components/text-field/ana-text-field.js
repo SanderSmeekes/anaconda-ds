@@ -7,6 +7,7 @@ import '../icon/ana-icon.js';
  * @element ana-text-field
  * @fires input - On every key press. Read the new text from `value`.
  * @fires change - When the person leaves the field after changing it.
+ * @rule It MUST NOT get a placeholder. That disappears when you type, and it looks like the field is already filled in. Use `help`.
  * @keyboard Tab - Moves to the field. A disabled field is skipped.
  * @keyboard Enter - Sends the form that the field is in.
  * @keyboard Tab, in a password field - Moves from the field to the button that shows the password.

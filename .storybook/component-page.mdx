@@ -1,11 +1,26 @@
-import { Controls, Description, Primary, Stories, Title, useOf } from '@storybook/addon-docs/blocks';
+import { Controls, Description, Heading, Markdown, Primary, Stories, Title, useOf } from '@storybook/addon-docs/blocks';
 import manifest from '../custom-elements.json';
 
-export const Keyboard = () => {
+export const useComponent = () => {
   const { preparedMeta } = useOf('meta', ['meta']);
-  const rows = manifest.modules
+  return manifest.modules
     .flatMap(({ declarations }) => declarations)
-    .find(({ tagName }) => tagName === preparedMeta.component)?.keyboard;
+    .find(({ tagName }) => tagName === preparedMeta.component);
+};
+
+export const Rules = () => {
+  const rules = useComponent()?.rules;
+  if (!rules) return null;
+  return (
+    <>
+      <Heading>Rules</Heading>
+      <Markdown>{rules.map((rule) => `- ${rule.replace(/\b(MUST NOT|MUST|SHOULD NOT|SHOULD)\b/g, '**$1**')}`).join('\n')}</Markdown>
+    </>
+  );
+};
+
+export const Keyboard = () => {
+  const rows = useComponent()?.keyboard;
   if (!rows) return null;
   if (rows[0].key === 'none') return <p>{rows[0].description}</p>;
   return (
@@ -37,6 +52,8 @@ export const Keyboard = () => {
 <Primary />
 
 <Controls />
+
+<Rules />
 
 ## Keyboard
 

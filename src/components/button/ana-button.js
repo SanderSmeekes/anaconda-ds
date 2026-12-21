@@ -5,10 +5,16 @@ import '../icon/ana-icon.js';
 const allowPress = { handleEvent() {}, passive: true };
 
 /**
- * Starts an action. Use one primary button per section.
+ * Starts an action.
  *
  * @element ana-button
  * @slot - The label. Start with a verb, like "Save changes".
+ * @rule A section SHOULD have only one primary button.
+ * @rule `critical` MUST only be for deleting something, or for an action you cannot undo.
+ * @rule The text of a `critical` button MUST say exactly what happens, like "Delete account".
+ * @rule A `critical` button MUST NOT be next to a primary button.
+ * @rule A button with `icon-only` MUST still have a text. It SHOULD be in an ana-tooltip.
+ * @rule If the action takes time, the button SHOULD use `loading`.
  * @keyboard Tab - Moves to the button. A disabled button is skipped.
  * @keyboard Enter - Starts the action.
  * @keyboard Space - Starts the action.

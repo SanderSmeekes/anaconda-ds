@@ -55,18 +55,19 @@ The themes are `anaconda`, `fern` and `bubble`.
 - [Component API](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/component-api.md): how properties, slots and events work in all components.
 - [Changelog](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CHANGELOG.md): what changed in each version.
 - [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md): the rules for AI tools.
+- [Working in Figma](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/figma.md): how to build in Figma, and which differences are on purpose.
 
 ## Things to try
 
 1. **Change a token.** Change `radius.md` in `tokens/structure.tokens.json`, then run `npm run storybook`.
 2. **Add a component with AI.** Ask for an `ana-select`. See if it follows the rules in `CLAUDE.md`.
 3. **Take it to Figma.** Start with only the variables:
-   > Read CLAUDE.md. Create the Figma variables from the tokens folder in my open file. Stop when the variables are done so I can check them.
+   > Read docs/figma.md. Create the Figma variables from the tokens folder in my open file. Stop when the variables are done so I can check them.
 4. **Then one component:**
-   > Build ana-button in Figma from the code, using the variables. Follow the component table in CLAUDE.md.
+   > Build ana-button in Figma from the code, using the variables. Follow the component table in docs/figma.md.
 5. **Find the differences.** Change a radius in Figma by hand, then ask the AI to compare `ana-button` in Figma and code.
 
-`CLAUDE.md` holds the instructions for AI tools. If the AI makes the same mistake twice, add a rule there.
+`CLAUDE.md` holds the instructions for AI tools. If the AI makes the same mistake twice, add a rule. A rule for one component goes in the comment of that component.
 
 ## Thanks
 

@@ -35,6 +35,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - Write the keys in the comment of the component, like `@keyboard Enter - Starts the action.` This becomes the Keyboard table in Storybook. If it is not a control, write `@keyboard none` with the reason.
 - Add a test for those keys in `tests/keyboard.mjs`. Run `npm run build-storybook` and then `npm run test:keyboard`.
 - Every option of a property needs a story.
+- A page has one story. Never make extra stories for a screen size, a theme or a mode, because the toolbar in Storybook switches those.
 - A new component gets the tag `draft`. Only the owner changes it to `stable`.
 - Run `npm run check` after each change, and add a line to `CHANGELOG.md`. Raise the version with `npm version minor --no-git-tag-version`, so it changes in both package files. Use the same version in the changelog.
 - Do not add a contribution model, a review step or another process. This is a sandbox for one person.

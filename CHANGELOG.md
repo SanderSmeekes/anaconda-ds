@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.1
+
+*21 December 2026*
+
+- Each experiment has one story per page. Choose Mobile, Tablet or Desktop in the toolbar.
+
 ## 0.15.0
 
 *21 December 2026*

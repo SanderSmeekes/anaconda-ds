@@ -5,15 +5,7 @@ import './commonroom-2.css';
 export default {
   title: 'Experiments/Commonroom, version 2',
   tags: ['!autodocs', 'experiment'],
-  parameters: {
-    layout: 'fullscreen',
-    viewport: {
-      options: {
-        tablet: { name: 'Tablet', styles: { width: '834px', height: '900px' } },
-        mobile: { name: 'Mobile', styles: { width: '390px', height: '844px' } },
-      },
-    },
-  },
+  parameters: { layout: 'fullscreen' },
 };
 
 // A drawing, so there is no photo of a real person in the repo.
@@ -116,8 +108,6 @@ export const Projects = {
       `,
     ),
 };
-export const ProjectsTablet = { ...Projects, globals: { viewport: { value: 'tablet' } } };
-export const ProjectsMobile = { ...Projects, globals: { viewport: { value: 'mobile' } } };
 
 const parts = (root) =>
   Object.fromEntries([...root.querySelectorAll('[data-part]')].map((element) => [element.dataset.part, element]));
@@ -196,5 +186,3 @@ export const AccountSettings = {
       `,
     ),
 };
-export const AccountSettingsTablet = { ...AccountSettings, globals: { viewport: { value: 'tablet' } } };
-export const AccountSettingsMobile = { ...AccountSettings, globals: { viewport: { value: 'mobile' } } };

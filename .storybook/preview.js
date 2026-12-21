@@ -11,6 +11,13 @@ export default {
   tags: ['autodocs'],
   parameters: {
     backgrounds: { disable: true },
+    viewport: {
+      options: {
+        mobile: { name: 'Mobile', styles: { width: '390px', height: '844px' }, type: 'mobile' },
+        tablet: { name: 'Tablet', styles: { width: '834px', height: '1112px' }, type: 'tablet' },
+        desktop: { name: 'Desktop', styles: { width: '1440px', height: '900px' }, type: 'desktop' },
+      },
+    },
     docs: {
       page: ComponentPage,
       theme: create({ base: 'light', fontBase: 'var(--ana-font-family-body)' }),

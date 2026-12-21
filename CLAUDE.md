@@ -33,7 +33,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 - `tokens/`: the source of all design decisions, in the [Design Tokens format 2025.10](https://www.designtokens.org/tr/2025.10/format/). Primitives hold the palette, theme holds the choices that make a look, structure holds space, size, radius, type and motion, and color holds colours by purpose.
 - `src/tokens/`: CSS made from `tokens/`.
 - `src/components/<name>/`: one component and its stories.
-- `src/recipes/`: one component, filled in for a need that comes back often. Storybook is the source. The same cards are in Figma, so change a recipe in both places.
+- `src/blocks/`: components filled in for one job, like pricing. One file is one folder in Storybook, and `docs/how-it-works.md` says which one. Look here before you make something new. Storybook is the source. The same blocks are in Figma, so change a block in both places.
 - `src/templates/`: whole pages built from the components.
 - `src/experiments/`: tests without rules.
 - `public/`: the logo. `snake.webp` and `snake-small.png` have no background, so they work in light and dark. `snake-icon.png` is a close-up of the head on pink, for the browser tab. `logo-square.jpg` is the blue version, for places that need a large square. You MUST NOT redraw, recolour or crop the logo. If you replace a picture, give the file a new name, because browsers keep the old one for a while.

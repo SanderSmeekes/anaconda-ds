@@ -1,11 +1,11 @@
 // Small guard rails, useful for you and for an AI agent working in this repo.
 // 0. The token files follow the Design Tokens format.
 // 1. Light and dark have the same colour tokens.
-// 2. Components, recipes, patterns and templates only use tokens that exist, and never the palette, the theme or a raw colour.
+// 2. Components, blocks and templates only use tokens that exist, and never the palette, the theme or a raw colour.
 // 3. Motion uses the motion tokens, all of them are used, and nothing is slower than 300ms.
 // 4. Text and control colours have enough contrast in every theme and mode.
 // 5. A card stands out from the page behind it in every theme and mode.
-// 6. Recipes, patterns and templates use the text classes, and never style text by hand.
+// 6. Blocks and templates use the text classes, and never style text by hand.
 // 7. The version is the same in package.json, package-lock.json and the changelog.
 // 8. Every icon that is used exists, and the list of names is complete.
 // 9. Every component has a status, and says how it works with a keyboard.
@@ -13,7 +13,8 @@
 // 11. README.md has the right number of components and themes, and docs/figma.md knows every component.
 // 12. A link in a story has the class ana-link and an href.
 // 13. Every card of Hiss or Kiss is in one round, or it is settled.
-// 14. The page Component API lists the right components for every property that is shared.
+// 14. Every block is in a folder from docs/how-it-works.md and has a link to Figma.
+// 15. The page Component API lists the right components for every property that is shared.
 import { globSync, readFileSync } from 'node:fs';
 import { rules as gameRules, settled } from '../src/experiments/hiss-or-kiss/settled.js';
 import { rounds, situations, topics } from '../src/experiments/hiss-or-kiss/situations.js';
@@ -40,7 +41,7 @@ for (const [a, b] of [['light', 'dark'], ['dark', 'light']]) {
 }
 
 const known = { ...core, ...modes.light };
-const strict = [...globSync('src/components/**/{ana-*,*-styles,dialog}.js'), ...globSync('src/{recipes,patterns,templates}/**/*.js')];
+const strict = [...globSync('src/components/**/{ana-*,*-styles,dialog}.js'), ...globSync('src/{blocks,templates}/**/*.js')];
 for (const file of strict.filter((name) => !/components.*stories/.test(name))) {
   const code = read(file);
   for (const [, name] of code.matchAll(/var\((--ana-[\w-]+)/g)) {
@@ -72,7 +73,7 @@ for (const file of globSync('src/**/*.js')) {
 }
 
 const textClasses = [...read('src/tokens/text.css').matchAll(/\.(ana-text-[\w-]+)/g)].map(([, name]) => name);
-for (const file of globSync('src/{recipes,patterns,templates}/**/*.js')) {
+for (const file of globSync('src/{blocks,templates}/**/*.js')) {
   const code = read(file);
   for (const [, name] of code.matchAll(/\b(ana-text-(?!field|area)[\w-]+)/g)) {
     if (!textClasses.includes(name)) errors.push(`${file}: the class ${name} does not exist`);
@@ -87,6 +88,16 @@ for (const file of globSync('src/**/*.stories.js')) {
   for (const [raw] of code.matchAll(/<a\s[^>]*/g)) {
     if (!/class="[^"]*\bana-link\b/.test(raw) || !/\shref=/.test(raw)) errors.push(`${file}: a link needs class="ana-link" and an href: ${raw.slice(0, 60)}`);
   }
+}
+
+const folders = [...read('docs/how-it-works.md').split('## Which folder is a block in?')[1].split('\n## ')[0].matchAll(/^\| ([A-Z]\w+) \|/gm)].map(([, name]) => name);
+for (const file of globSync('src/blocks/*.stories.js')) {
+  const code = read(file);
+  const folder = code.match(/title: 'Blocks\/(\w+)'/)?.[1];
+  if (!folders.includes(folder)) errors.push(`${file}: there is no folder called ${folder} in docs/how-it-works.md`);
+  const links = code.match(/figma\.com\/design\/[^"]*node-id=\d+-\d+/g)?.length ?? 0;
+  const stories = code.match(/^export const /gm).length;
+  if (links !== stories) errors.push(`${file}: ${stories} blocks, but ${links} links to Figma`);
 }
 
 const { version } = JSON.parse(read('package.json'));

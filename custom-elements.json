@@ -780,6 +780,10 @@
               "name": ""
             },
             {
+              "description": "An image at the top, from edge to edge. It is always 16:9, so cards next to each other line up.",
+              "name": "media"
+            },
+            {
               "description": "The title. Use a real heading element, like h2.",
               "name": "heading"
             },
@@ -811,6 +815,9 @@
               "key": "none",
               "description": "A card is not a control, so the keyboard skips it. It only stops at the controls inside."
             }
+          ],
+          "rules": [
+            "An image in `media` MUST have an `alt`. If it adds nothing to the text, use `alt=\"\"`."
           ]
         }
       ],

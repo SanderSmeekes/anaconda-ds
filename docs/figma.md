@@ -9,7 +9,7 @@ Read this before you change anything in the [Figma file](https://www.figma.com/d
 - You MUST keep the links between the layers. You MUST NOT copy a value that is a link in the token file.
 - You MUST use a text style for text in a component. The exceptions are under Variables.
 - You MUST change the native spec next to a component if you add or change a property. You MUST NOT draw a spec with frames and text layers.
-- You MUST NOT make a recipe a component or a variant. It is a filled card to copy.
+- You MUST NOT make a block a component or a variant. It is an example to copy.
 - You MUST NOT report a difference from the list at the end of this page as a mistake.
 
 ## How to work
@@ -54,12 +54,12 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-badge` | `tone` | | `label` | |
 | `ana-text-field` | `state` | `show help`, `show password button` | `label`, `help`, `error`, `value` | |
 | `ana-switch` | `checked`, `state`, `placement` | `show help` | `label`, `help` | |
-| `ana-card` | | `show actions` | `heading` | `content`, `actions` |
+| `ana-card` | | `show media`, `show actions` | `heading` | `content`, `actions` |
 | `ana-tooltip` | `placement` | | `text` | |
 
 Next to every component is a native Figma spec, called `ana-button spec` for the button, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. Edit it with `figma.spec`.
 
-The page `Recipes` has the same cards as `src/recipes/` in Storybook, as filled instances. If you add, rename or change a recipe, change it in both places, and keep the Figma link in the description of the story correct.
+The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
 Only in code for now: `ana-banner`, `ana-button-group`, `ana-drawer`, `ana-modal`, `ana-text-area`, `ana-toggletip`, `ana-tooltip`. If you build one of these in Figma, take it out of this list. If you add a component in code, put it in.
 
@@ -76,8 +76,10 @@ These differences between Figma and code are on purpose:
 - A field has no placeholder, on purpose. It disappears when you type, and people think that the field is already filled in. Use `help`. The type `password` exists only in code. In Figma, type dots in `value`.
 - The label of a loading button has no fill in Figma. It only keeps the width of the button.
 - The heading of `ana-card` is a text property in Figma, so it is easy to change. In code it is a slot.
-- In the Person recipe, the avatar is next to the heading in code. In Figma it is in the content, because the heading is a text property.
-- `show actions` on `ana-card` exists only in Figma. In code, the row disappears when it is empty.
+- The heading of `ana-card` cannot hold a badge in Figma. In the block Pricing, "Most chosen" is next to the price there, and next to the name in code.
+- In the block Person, the avatar is next to the heading in code. In Figma it is in the content, because the heading is a text property.
+- `show actions` and `show media` on `ana-card` exist only in Figma. In code, the row and the image disappear when they are empty.
+- The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `name`, and the initials come from `name`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
 - The variant `text` of `ana-button` and the class `ana-link` are only in code for now.

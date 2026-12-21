@@ -7,12 +7,24 @@ This is a sandbox for one person. It has just enough structure to learn from, an
 | It is | When | Where | Rules |
 | --- | --- | --- | --- |
 | A component | One part with one job, useful in many places | `src/components` | All of them |
-| A recipe | One component, filled in for a need that comes back often | A story in `src/recipes` | Only uses components, adds no new styles |
-| A pattern | A few components that solve one task together | A story in `src/patterns` | Only uses components, adds no new styles |
-| A template | A whole page, built from components and patterns | A story in `src/templates` | Only uses components and text classes, and only sets the layout |
+| A block | Components filled in for one job, like comparing plans | A story in `src/blocks` | Only uses components and text classes, and only sets the layout |
+| A template | A whole page, built from components and blocks | A story in `src/templates` | Only uses components and text classes, and only sets the layout |
 | An experiment | You want to find something out | A story in `src/experiments` | None. It may be ugly and it may break rules |
 
-Start with an experiment if you are not sure. Recipes, patterns and templates are examples to look at and copy, so they are never components that you import. The recipes are also on the page Recipes in the Figma file, as filled cards to copy. They are not components there either. If a template needs something that does not exist, add it to a component first.
+Start with an experiment if you are not sure. Blocks and templates are examples to look at and copy, so they are never components that you import. The blocks are also on the page Blocks in the Figma file, to copy. They are not components there either. If a block or a template needs something that does not exist, add it to a component first.
+
+## Which folder is a block in?
+
+| Folder | For |
+| --- | --- |
+| Commerce | Choosing, buying and paying |
+| Content | Reading and following |
+| People | Who someone is, and who works together |
+| Settings | Choices that someone makes once and changes later |
+| Projects | The things people work on |
+| Feedback | The moments that are easy to forget: nothing here yet, are you sure, something went wrong |
+
+A block has the name of its job, like "Pricing", and not of its look, like "Three cards". If it fits in two folders, choose the one where someone would look first.
 
 ## Switch, checkbox or radio?
 

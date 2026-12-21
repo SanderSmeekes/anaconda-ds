@@ -86,7 +86,7 @@ Look here before you add a property. These names are in two or more components.
 | Text field and text area are two components | Enter does something else, one grows and the other does not, and a `type` like `password` only fits one line (decision 21) |
 | Switch and checkbox are two components | A switch works right away, a checkbox waits until you save |
 | A button with only an icon is the same component as a button | It does the same thing, so it only needs `icon-only`. In Figma it is separate, so you see fewer variants in one place |
-| A recipe is never a component | It is one component, filled in. In Figma you copy it |
+| A block is never a component | It is a few components, filled in for one job. In Figma you copy it |
 
 ## Figma
 

@@ -2,6 +2,16 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 24. Blocks, and no recipes or patterns
+
+*21 December 2026*
+
+A recipe was one component, filled in. A pattern was a few components together, but there was never one. An article card would be a recipe and pricing cards a pattern, and for someone who is looking for them that is the same thing. So both are a block now, and there are three levels: a component, a block and a template.
+
+Blocks are in folders by what they are for, like Commerce and Feedback. The component they are made of does not matter to the person who needs one.
+
+The article card showed that `ana-card` could not hold an image. It now has the slot `media`.
+
 ## 23. The first rules from Hiss or Kiss
 
 *21 December 2026*

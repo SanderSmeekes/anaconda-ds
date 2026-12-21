@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.37.0
+
+*21 December 2026*
+
+- New: blocks. Components filled in for one job, in six folders: Commerce, Content, People, Settings, Projects and Feedback. They replace the recipes, which are all in these folders now. In Figma too.
+- New blocks: Pricing, Article and Articles.
+- `ana-card` can have an image at the top, in the slot `media`. In a row of cards, the buttons are on one line.
+- `npm run check` finds a block without a link to Figma, or in a folder that does not exist.
+
 ## 0.36.0
 
 *21 December 2026*

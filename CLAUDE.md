@@ -90,6 +90,7 @@ Use the code names for components and properties, so both sides can be compared.
 
 | Component | Variant properties | Boolean | Text | Slots |
 | --- | --- | --- | --- | --- |
+| `ana-app-header` | `Breakpoint` | `Show context`, `Show action`, `Show account` | `Brand`, `Context`, `Account name` | |
 | `ana-button` | `variant`, `size`, `state` | | `label` | |
 | `ana-button-group` | `orientation` | | | |
 | `ana-avatar` | `size`, `type` | | `initials` | |
@@ -103,6 +104,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 These differences between Figma and code are on purpose. Do not report them as mistakes:
 
+- `ana-app-header` is called `App header` in Figma, on the page Playground. `Breakpoint` and the three `Show` properties exist only there. In code, the header changes with its own width, and a part disappears when it is empty.
 - `state` exists only in Figma. It covers hover, focus, disabled and loading. In code, hover and focus come from the browser, and `disabled` and `loading` are properties.
 - `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0
+
+*21 December 2026*
+
+- Added `ana-app-header`, made after the App header in Figma. The Commonroom pages use it.
+
 ## 0.17.1
 
 *21 December 2026*

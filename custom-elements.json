@@ -4,6 +4,137 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/components/app-header/ana-app-header.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The bar at the top of every page. It shows the name of the app, where you are, and who is logged in.\nIt changes with the space it gets, so give it the full width of the page.",
+          "name": "AnaAppHeader",
+          "slots": [
+            {
+              "description": "One button, like \"Log in\". Keep the label short, because it stays visible on a phone.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "brand",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the app.",
+              "default": "''",
+              "attribute": "brand"
+            },
+            {
+              "kind": "field",
+              "name": "context",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where you are, like \"Settings\". Leave it empty to hide it.",
+              "default": "''",
+              "attribute": "context"
+            },
+            {
+              "kind": "field",
+              "name": "account",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
+              "default": "''",
+              "attribute": "account"
+            },
+            {
+              "kind": "field",
+              "name": "photo",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the photo of that person. Without a photo, you see the initials.",
+              "default": "''",
+              "attribute": "photo"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "brand",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the app.",
+              "default": "''",
+              "fieldName": "brand"
+            },
+            {
+              "name": "context",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where you are, like \"Settings\". Leave it empty to hide it.",
+              "default": "''",
+              "fieldName": "context"
+            },
+            {
+              "name": "account",
+              "type": {
+                "text": "string"
+              },
+              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
+              "default": "''",
+              "fieldName": "account"
+            },
+            {
+              "name": "photo",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the photo of that person. Without a photo, you see the initials.",
+              "default": "''",
+              "fieldName": "photo"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-app-header",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "The header is not a control, so the keyboard skips it. It only stops at the button in the actions."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaAppHeader",
+          "declaration": {
+            "name": "AnaAppHeader",
+            "module": "src/components/app-header/ana-app-header.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-app-header",
+          "declaration": {
+            "name": "AnaAppHeader",
+            "module": "src/components/app-header/ana-app-header.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/avatar/ana-avatar.js",
       "declarations": [
         {

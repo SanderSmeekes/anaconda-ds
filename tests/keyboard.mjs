@@ -69,6 +69,13 @@ const tests = {
     await show('<ana-button disabled>Save</ana-button>');
     await isSkipped();
   },
+  'ana-app-header': async () => {
+    await show('<ana-app-header brand="App" context="Settings" account="Mia Chen"></ana-app-header>');
+    await isSkipped();
+
+    await show('<ana-app-header brand="App"><ana-button id="x" slot="actions">Log in</ana-button></ana-app-header>');
+    await canTabThrough('x');
+  },
   'ana-button-group': async () => {
     await show('<ana-button-group label="G"><ana-button id="x">A</ana-button><ana-button id="y">B</ana-button></ana-button-group>');
     await press('Tab');

@@ -12,17 +12,7 @@ export default {
 
 const page = (where, content) => html`
   <div class="commonroom">
-    <header class="bar">
-      <div>
-        <span class="ana-text-xl-semibold">Commonroom</span>
-        <span class="slash muted" aria-hidden="true">/</span>
-        <span class="where muted ana-text-sm-semibold">${where}</span>
-        <div class="account">
-          <span class="ana-text-sm-semibold" aria-hidden="true">Mia Chen</span>
-          <ana-avatar name="Mia Chen" src=${photo} size="sm"></ana-avatar>
-        </div>
-      </div>
-    </header>
+    <ana-app-header brand="Commonroom" context=${where} account="Mia Chen" photo=${photo}></ana-app-header>
     <main>${content}</main>
   </div>
 `;

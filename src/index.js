@@ -1,3 +1,4 @@
+export * from './components/app-header/ana-app-header.js';
 export * from './components/avatar/ana-avatar.js';
 export * from './components/badge/ana-badge.js';
 export * from './components/button/ana-button.js';

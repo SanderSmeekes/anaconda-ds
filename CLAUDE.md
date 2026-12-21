@@ -93,6 +93,8 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-card` | | `show actions` | `heading` | `content`, `actions` |
 | `ana-tooltip` | `placement` | | `text` | |
 
+Next to every component is a frame called `Spec`, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. If you add or change a property, change the Spec too.
+
 These differences between Figma and code are on purpose. Do not report them as mistakes:
 
 - `state` exists only in Figma. It covers hover, focus, disabled and loading. In code, hover and focus come from the browser, and `disabled` and `loading` are properties.

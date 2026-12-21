@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.1
+
+*21 December 2026*
+
+- Every component in Figma has a Spec next to it, with its properties, events and keys.
+
 ## 0.9.0
 
 *21 December 2026*

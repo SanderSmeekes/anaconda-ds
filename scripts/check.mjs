@@ -1,7 +1,7 @@
 // Small guard rails, useful for you and for an AI agent working in this repo.
 // 0. The token files follow the Design Tokens format.
 // 1. Light and dark have the same colour tokens.
-// 2. Components, patterns and templates only use tokens that exist, and never the palette, the theme or a raw colour.
+// 2. Components, recipes, patterns and templates only use tokens that exist, and never the palette, the theme or a raw colour.
 // 3. Motion uses the motion tokens, all of them are used, and nothing is slower than 300ms.
 // 4. Text and control colours have enough contrast in every theme and mode.
 // 5. Every component has a status, and says how it works with a keyboard.
@@ -29,7 +29,7 @@ for (const [a, b] of [['light', 'dark'], ['dark', 'light']]) {
 }
 
 const known = { ...core, ...modes.light };
-const strict = [...globSync('src/components/**/ana-*.js'), ...globSync('src/{patterns,templates}/**/*.js')];
+const strict = [...globSync('src/components/**/ana-*.js'), ...globSync('src/{recipes,patterns,templates}/**/*.js')];
 for (const file of strict.filter((name) => !/components.*stories/.test(name))) {
   const code = read(file);
   for (const [, name] of code.matchAll(/var\((--ana-[\w-]+)/g)) {

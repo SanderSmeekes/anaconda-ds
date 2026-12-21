@@ -8,6 +8,7 @@ A small web components library for practice. Code comes first, Figma follows. Bu
 - `docs/how-it-works.md`: where something belongs, and what the statuses mean.
 - `docs/tokens.md`: all tokens with their value and use. Edit the text by hand, but never the tables. They come from the token files.
 - `docs/decisions.md`: why things are the way they are. Read it before you suggest a change to the setup.
+- `src/recipes/`: one component, filled in for a need that comes back often. Recipes only live in Storybook. Never make them a component or a variant in Figma.
 - `src/templates/`: whole pages built from the components. They only set the layout. If you need more than that, a component is missing something, so say so.
 - `src/experiments/`: tests without rules. Never import from here in a component, and never copy a value from here.
 - `src/tokens/`: CSS made from `tokens/`. Never edit it by hand.
@@ -81,16 +82,16 @@ Work in this order: variables, then components, then the Overview page, then the
 
 Use the code names for components and properties, so both sides can be compared.
 
-| Component | Variant properties | Boolean | Text |
-| --- | --- | --- | --- |
-| `ana-button` | `variant`, `size`, `state` | | `label` |
-| `ana-button-group` | `orientation` | | |
-| `ana-avatar` | `size`, `type` | | `initials` |
-| `ana-badge` | `tone` | | `label` |
-| `ana-text-field` | `state` | `show help` | `label`, `help`, `error`, `value` |
-| `ana-switch` | `checked`, `state` | | `label` |
-| `ana-card` | | `show actions` | `heading` |
-| `ana-tooltip` | `placement` | | `text` |
+| Component | Variant properties | Boolean | Text | Slots |
+| --- | --- | --- | --- | --- |
+| `ana-button` | `variant`, `size`, `state` | | `label` | |
+| `ana-button-group` | `orientation` | | | |
+| `ana-avatar` | `size`, `type` | | `initials` | |
+| `ana-badge` | `tone` | | `label` | |
+| `ana-text-field` | `state` | `show help` | `label`, `help`, `error`, `value` | |
+| `ana-switch` | `checked`, `state` | | `label` | |
+| `ana-card` | | `show actions` | `heading` | `content`, `actions` |
+| `ana-tooltip` | `placement` | | `text` | |
 
 These differences between Figma and code are on purpose. Do not report them as mistakes:
 
@@ -98,7 +99,8 @@ These differences between Figma and code are on purpose. Do not report them as m
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.
 - `label` on the button and badge is the default slot in code. The default text of the button in Figma is "Button".
 - The label of a loading button has no fill in Figma. It only keeps the width of the button.
-- The content and actions of `ana-card` are slots in code. Use slots in Figma too if the file supports them.
+- The heading of `ana-card` is a text property in Figma, so it is easy to change. In code it is a slot.
+- `show actions` on `ana-card` exists only in Figma. In code, the row disappears when it is empty.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials` and `photo`. In code this depends on `src`, and the initials come from `name`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
 - The pressed state is not a variant in Figma. It is movement, not a new look.

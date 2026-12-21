@@ -10,6 +10,7 @@ export default {
         'How it works',
         'Foundations',
         'Components',
+        'Recipes',
         'Patterns',
         'Templates',
         'Experiments',

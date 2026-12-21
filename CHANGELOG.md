@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0
+
+*21 December 2026*
+
+- Added a Recipes section, with 6 ways to fill `ana-card`.
+- `ana-card` is in Figma, with a slot for the content and a slot for the actions.
+
 ## 0.7.0
 
 *21 December 2026*

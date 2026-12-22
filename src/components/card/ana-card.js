@@ -7,8 +7,12 @@ import { LitElement, css, html } from 'lit';
  * @slot - The content of the card.
  * @slot media - An image at the top, from edge to edge. It is always 16:9, so cards next to each other line up.
  * @slot heading - The title. Use a real heading element, like h2.
+ * @slot end - One badge or one small button next to the title, at the end of the row.
  * @slot actions - Buttons at the bottom of the card.
  * @rule An image in `media` MUST have an `alt`. If it adds nothing to the text, use `alt=""`.
+ * @rule The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary.
+ * @rule A card MUST NOT get a red border or background for a dangerous action. Use a `critical` button, that asks first in a modal.
+ * @rule A card fills the space it gets, so its place on the page MUST have a width.
  * @keyboard none - A card is not a control, so the keyboard skips it. It only stops at the controls inside.
  */
 export class AnaCard extends LitElement {
@@ -16,9 +20,8 @@ export class AnaCard extends LitElement {
     :host {
       display: flex;
       flex-direction: column;
-      gap: var(--ana-space-4);
       box-sizing: border-box;
-      padding: var(--ana-space-6);
+      container-type: inline-size;
       border: var(--ana-border-width-default) solid var(--ana-color-border-default);
       border-radius: var(--ana-radius-lg);
       background: var(--ana-color-surface-raised);
@@ -26,18 +29,46 @@ export class AnaCard extends LitElement {
       font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)
         var(--ana-font-family-body);
     }
+    .card {
+      --space: var(--ana-space-6);
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: var(--ana-space-4);
+      padding: var(--space);
+    }
+    /* A card under 360 pixels, like on a phone. The border of 2 pixels does not count here. */
+    @container (max-width: 357px) {
+      .card {
+        --space: var(--ana-space-4);
+      }
+    }
     /* Fills the space inside the card, up to the border. */
     ::slotted([slot='media']) {
       display: block;
-      width: calc(100% + 2 * var(--ana-space-6));
+      width: calc(100% + 2 * var(--space));
       max-width: none;
       aspect-ratio: 16 / 9;
-      margin: calc(-1 * var(--ana-space-6)) calc(-1 * var(--ana-space-6)) 0;
+      margin: calc(-1 * var(--space)) calc(-1 * var(--space)) 0;
       border-radius: calc(var(--ana-radius-lg) - var(--ana-border-width-default))
         calc(var(--ana-radius-lg) - var(--ana-border-width-default)) 0 0;
       object-fit: cover;
     }
+    .header {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: var(--ana-space-3);
+    }
+    slot[name='end'] {
+      display: flex;
+      flex: none;
+      align-items: center;
+      /* As high as the first line of the title, so a long title does not move it. */
+      height: var(--ana-font-line-height-xl);
+    }
     ::slotted([slot='heading']) {
+      min-width: 0;
       margin: 0;
       text-wrap: balance;
       font: var(--ana-font-weight-semibold) var(--ana-font-size-xl) / var(--ana-font-line-height-xl)
@@ -60,17 +91,23 @@ export class AnaCard extends LitElement {
   `;
 
   /** @private */
-  handleActions(event) {
-    // Without actions, the row would still leave a gap.
-    event.target.hidden = event.target.assignedElements().length === 0;
+  handleSlot({ target }) {
+    // An empty part would still leave a gap.
+    target.hidden = target.assignedElements().length === 0;
+    if (target.name !== 'actions') target.parentElement.hidden = [...target.parentElement.children].every((slot) => slot.hidden);
   }
 
   render() {
     return html`
-      <slot name="media"></slot>
-      <slot name="heading"></slot>
-      <slot></slot>
-      <slot name="actions" hidden @slotchange=${this.handleActions}></slot>
+      <div class="card">
+        <slot name="media"></slot>
+        <div class="header" hidden>
+          <slot name="heading" hidden @slotchange=${this.handleSlot}></slot>
+          <slot name="end" hidden @slotchange=${this.handleSlot}></slot>
+        </div>
+        <slot></slot>
+        <slot name="actions" hidden @slotchange=${this.handleSlot}></slot>
+      </div>
     `;
   }
 }

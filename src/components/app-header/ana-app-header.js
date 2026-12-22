@@ -141,7 +141,7 @@ export class AnaAppHeader extends LitElement {
             ${this.account
               ? html`<div class="account">
                   <span class="name" aria-hidden="true">${this.account}</span>
-                  <ana-avatar name=${this.account} src=${this.photo} size="sm"></ana-avatar>
+                  <ana-avatar label=${this.account} src=${this.photo} size="sm"></ana-avatar>
                 </div>`
               : nothing}
           </div>

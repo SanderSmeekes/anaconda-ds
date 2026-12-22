@@ -133,7 +133,7 @@ export class AnaSelect extends LitElement {
               html`<option value=${value} ?disabled=${disabled} .selected=${live(value === this.value)}>${textContent}</option>`,
           )}
         </select>
-        <ana-icon name="open"></ana-icon>
+        <ana-icon icon="open"></ana-icon>
       </div>
       ${message ? html`<p id="message" class=${this.error ? 'error' : 'help'}>${message}</p>` : nothing}
       <slot @slotchange=${() => this.requestUpdate()}></slot>

@@ -163,7 +163,7 @@ export class AnaTextField extends LitElement {
               ?disabled=${this.disabled}
               @click=${() => (this.shown = !this.shown)}
             >
-              <ana-icon name=${this.shown ? 'hide' : 'show'} size="sm"></ana-icon>
+              <ana-icon icon=${this.shown ? 'hide' : 'show'} size="sm"></ana-icon>
             </button>`
           : nothing}
       </div>

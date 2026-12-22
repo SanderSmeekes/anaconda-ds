@@ -136,7 +136,7 @@ export class AnaToggletip extends LitElement {
   render() {
     return html`
       <button type="button" popovertarget="tip" aria-label=${this.label} ?data-open=${this.open}>
-        <ana-icon name=${this.open && this.icon === 'add' ? 'close' : this.icon} size="sm"></ana-icon>
+        <ana-icon icon=${this.open && this.icon === 'add' ? 'close' : this.icon} size="sm"></ana-icon>
       </button>
       <div class="tip" id="tip" popover @beforetoggle=${this.handleBeforeToggle} @toggle=${this.handleToggle}><slot></slot></div>
     `;

@@ -2,6 +2,28 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 31. One place next to the title of a card, and less space on a phone
+
+*22 December 2026*
+
+`ana-card` has the slot `end`, next to the title, for one badge or one small button. More than one thing there makes the title hard to find, so the rest goes in the content or in `actions`.
+
+The space inside is 24, or 16 if the card is under 360 pixels. It follows the width of the card and not of the screen, so a card in a narrow column gets it too.
+
+There is no red card for dangerous actions. The `critical` button and the question in a modal already say it, and a red card shouts before anyone does something.
+
+## 30. Name is for forms, label is what something is called
+
+*22 December 2026*
+
+`name` meant three things. Now it is only the key in a form.
+
+- **`ana-icon`** has `icon`, the same word as on `ana-button` and `ana-toggletip`.
+- **`ana-avatar`** has `label` for the person. `label` is always the name of the part. Sometimes you see it, sometimes only a screen reader says it.
+- **The text of a button and a badge stays in the element.** That is how HTML works, so people and AI write it right without reading the docs. In Figma it is the property `label`.
+
+The old names do not work anymore. This is a sandbox, so nobody else uses them yet.
+
 ## 29. Radius tall for parts that can grow
 
 *22 December 2026*

@@ -17,7 +17,7 @@ export const Person = {
   render: () => html`
     <ana-card style="max-width: 400px">
       <div slot="heading" style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--ana-space-3)">
-        <ana-avatar name="Robin de Vries" aria-hidden="true"></ana-avatar>
+        <ana-avatar label="Robin de Vries" aria-hidden="true"></ana-avatar>
         <h2 style="margin: 0; font: inherit">Robin de Vries</h2>
       </div>
       <p>Works on the new website and the weekly summary.</p>

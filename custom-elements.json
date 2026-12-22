@@ -139,7 +139,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Shows who someone is, with a photo or with their initials. Without a name, you see a drawing of a person.\nIf the name is written next to it, add aria-hidden=\"true\" so it is not read twice.",
+          "description": "Shows who someone is, with a photo or with their initials. Without a `label`, you see a drawing of a person.\nIf the name is written next to it, add aria-hidden=\"true\" so it is not read twice.",
           "name": "AnaAvatar",
           "members": [
             {
@@ -150,14 +150,14 @@
             },
             {
               "kind": "field",
-              "name": "name",
+              "name": "label",
               "privacy": "public",
               "type": {
                 "text": "string"
               },
-              "description": "Full name. The initials come from the first and the last word. Screen readers skip an avatar without a name.",
+              "description": "The full name of the person. The initials come from the first and the last word. Screen readers skip an avatar without a `label`.",
               "default": "''",
-              "attribute": "name"
+              "attribute": "label"
             },
             {
               "kind": "field",
@@ -196,13 +196,13 @@
           ],
           "attributes": [
             {
-              "name": "name",
+              "name": "label",
               "type": {
                 "text": "string"
               },
-              "description": "Full name. The initials come from the first and the last word. Screen readers skip an avatar without a name.",
+              "description": "The full name of the person. The initials come from the first and the last word. Screen readers skip an avatar without a `label`.",
               "default": "''",
-              "fieldName": "name"
+              "fieldName": "label"
             },
             {
               "name": "src",
@@ -788,6 +788,10 @@
               "name": "heading"
             },
             {
+              "description": "One badge or one small button next to the title, at the end of the row.",
+              "name": "end"
+            },
+            {
               "description": "Buttons at the bottom of the card.",
               "name": "actions"
             }
@@ -795,10 +799,10 @@
           "members": [
             {
               "kind": "method",
-              "name": "handleActions",
+              "name": "handleSlot",
               "parameters": [
                 {
-                  "name": "event"
+                  "name": "{ target }"
                 }
               ],
               "privacy": "private"
@@ -817,7 +821,10 @@
             }
           ],
           "rules": [
-            "An image in `media` MUST have an `alt`. If it adds nothing to the text, use `alt=\"\"`."
+            "An image in `media` MUST have an `alt`. If it adds nothing to the text, use `alt=\"\"`.",
+            "The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary.",
+            "A card MUST NOT get a red border or background for a dangerous action. Use a `critical` button, that asks first in a modal.",
+            "A card fills the space it gets, so its place on the page MUST have a width."
           ]
         }
       ],
@@ -1232,7 +1239,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A small drawing that helps people find something faster. It takes the colour of the text around it.\nA few icons change shape into each other when you change the name, like `show` and `hide`. You do not have to do anything for that.\nNext to text it is decoration, so screen readers skip it. Give it a label if there is no text.",
+          "description": "A small drawing that helps people find something faster. It takes the colour of the text around it.\nA few icons change shape into each other when you change `icon`, like `show` and `hide`. You do not have to do anything for that.\nNext to text it is decoration, so screen readers skip it. Give it a label if there is no text.",
           "name": "AnaIcon",
           "members": [
             {
@@ -1252,14 +1259,14 @@
             },
             {
               "kind": "field",
-              "name": "name",
+              "name": "icon",
               "privacy": "public",
               "type": {
                 "text": "'add' | 'check' | 'close' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
-              "attribute": "name",
+              "attribute": "icon",
               "reflects": true
             },
             {
@@ -1288,13 +1295,13 @@
           ],
           "attributes": [
             {
-              "name": "name",
+              "name": "icon",
               "type": {
                 "text": "'add' | 'check' | 'close' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
-              "fieldName": "name"
+              "fieldName": "icon"
             },
             {
               "name": "size",

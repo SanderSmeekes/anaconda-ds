@@ -31,8 +31,8 @@ export const AllComponents = {
           <ana-button size="sm" loading>Loading</ana-button>
         </div>
         <div style=${row}>
-          <ana-avatar name="Robin de Vries"></ana-avatar>
-          <ana-avatar name="Sam Bakker" size="sm"></ana-avatar>
+          <ana-avatar label="Robin de Vries"></ana-avatar>
+          <ana-avatar label="Sam Bakker" size="sm"></ana-avatar>
         </div>
         <div style=${row}>
           <ana-badge>Draft</ana-badge>

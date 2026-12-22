@@ -21,6 +21,8 @@ Some of these choices have a longer story. Those have a number, and you find the
 | `variant` says how much attention something asks for, `tone` says what it means | They are two different questions. A button has a `variant`, a badge has a `tone` |
 | Options are words, like `primary`, `sm` or `start` | You can read them, and the look can change without a new name |
 | Sides are `start` and `end`, not left and right | They also work in a language that goes from right to left |
+| `name` is only for forms | One name had three meanings. A person on an avatar is its `label`, and the drawing on `ana-icon` is `icon`, like on a button (decision 30) |
+| `label` is always the name of the part, also when you cannot see it | It is the same question: what is this called? Only the place differs, on the screen or in a screen reader (decision 30) |
 | Only `sm` and `md` as sizes | Nothing needed more yet. They are the same heights in every component (decision 16) |
 | Something you turn on is off by default, like `disabled` or `loading` | In HTML, you turn something on by writing its name. There is no way to write "off" |
 | No property for hover, focus or pressed | The browser already knows these. In Figma they are the variant `state` |
@@ -35,18 +37,18 @@ Look here before you add a property. These names are in two or more components.
 
 | Property | What it means | Components |
 | --- | --- | --- |
-| `label` | The name of the control, or the question | `ana-button-group`, `ana-checkbox`, `ana-icon`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field`, `ana-toggletip` |
+| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-button-group`, `ana-checkbox`, `ana-icon`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field`, `ana-toggletip` |
 | `help` | Extra help under the control. It disappears when it is empty | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `error` | What went wrong and how to fix it. Replaces the help | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `checked` | Whether it is on | `ana-checkbox`, `ana-switch` |
 | `disabled` | Blocks it | `ana-button`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
-| `name` | The key when the form is sent. On an avatar it is the name of a person, and on an icon it says which icon | `ana-avatar`, `ana-checkbox`, `ana-icon`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `name` | The key when the form is sent, and nothing else | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes | `ana-button`, `ana-text-field` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `required` | Someone must fill it in before the form is sent | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `size` | `sm` or `md`. The avatar also has `lg` | `ana-avatar`, `ana-button`, `ana-icon` |
-| `icon` | Which icon you see | `ana-button`, `ana-toggletip` |
+| `icon` | Which icon you see | `ana-button`, `ana-icon`, `ana-toggletip` |
 | `placement` | The side where something is or opens | `ana-drawer`, `ana-switch`, `ana-toggletip`, `ana-tooltip` |
 | `heading` | The title | `ana-drawer`, `ana-modal` |
 | `open` | Whether it is open | `ana-drawer`, `ana-modal` |
@@ -55,7 +57,8 @@ Look here before you add a property. These names are in two or more components.
 
 | We decided | Why |
 | --- | --- |
-| The main content has no name, so it goes straight in the element | It reads like normal HTML: `<ana-button>Save changes</ana-button>` |
+| The main content has no name, so it goes straight in the element | It reads like normal HTML: `<ana-button>Save changes</ana-button>`. That is why a button and a badge have no `label` in code. Figma has no text without a name, so there it is `label` (decision 30) |
+| `start` and `end` are the places before and after the text, in a row or next to a title | The same words as for sides, so you only learn them once |
 | Buttons go in the slot `actions`, in every component that has them | You always know where they go, and the space around them is right |
 | The most important button comes first | It is the first one you read and the first one you reach with the keyboard |
 | A slot that is empty takes no space | You do not need a property to hide it |
@@ -95,9 +98,6 @@ Properties have the same name in Figma and in code. Some exist on only one side,
 
 ## Still open
 
-These do not follow the rules above yet, or we did not choose.
+Nothing right now. If something does not follow the choices above, write it here and make an issue.
 
-- **`name` has three meanings.** It is the key in a form, the name of a person on an avatar, and the icon on `ana-icon`.
-- **`label` is sometimes invisible.** You see it on a field, but on an icon, a toggletip and a button group only screen readers use it.
-- **A button and a badge have no `label` in code.** Their text goes straight in the element. In Figma it is the property `label`.
-- **You cannot open a toggletip from the outside.** A modal and a drawer have `open`, a toggletip does not.
+A toggletip has no `open`, on purpose. No page needs to open one from the outside. If one does, it works the same as on a modal.

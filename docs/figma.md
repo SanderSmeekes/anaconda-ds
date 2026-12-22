@@ -55,7 +55,7 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-badge` | `tone` | | `label` | |
 | `ana-text-field` | `state` | `show help`, `show password button` | `label`, `help`, `error`, `value` | |
 | `ana-switch` | `checked`, `state`, `placement` | `show help` | `label`, `help` | |
-| `ana-card` | | `show media`, `show actions` | `heading` | `content`, `actions` |
+| `ana-card` | `width` | `show media`, `show end`, `show actions` | `heading` | `end`, `content`, `actions` |
 | `ana-tooltip` | `placement` | | `text` | |
 | `ana-toggletip` | `open`, `state`, `placement` | | `text` | |
 | `ana-banner` | `tone` | `show actions` | `message` | `actions` |
@@ -86,11 +86,11 @@ These differences between Figma and code are on purpose:
 - A field has no placeholder, on purpose. It disappears when you type, and people think that the field is already filled in. Use `help`. The type `password` exists only in code. In Figma, type dots in `value`.
 - The label of a loading button has no fill in Figma. It only keeps the width of the button.
 - The heading of `ana-card` is a text property in Figma, so it is easy to change. In code it is a slot.
-- The heading of `ana-card` cannot hold a badge in Figma. In the block Pricing, "Most chosen" is next to the price there, and next to the name in code.
+- `width` on `ana-card` exists only in Figma. Use `narrow` for a card under 360 pixels. In code, the space inside follows the width by itself. Cards in one row MUST have the same `width`.
 - In the block Person, the avatar is next to the heading in code. In Figma it is in the content, because the heading is a text property.
-- `show actions` and `show media` on `ana-card` exist only in Figma. In code, the row and the image disappear when they are empty.
+- `show actions`, `show end` and `show media` on `ana-card` exist only in Figma. In code, those parts disappear when they are empty.
 - The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.
-- `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `name`, and the initials come from `name`.
+- `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `label`, and the initials come from `label`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
 - The class `ana-link` is only in code. A link is text, not a component.
 - `screen` on `ana-drawer` exists only in Figma. In code the drawer comes from the bottom below 600 pixels.

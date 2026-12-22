@@ -8,17 +8,17 @@ export default {
   tags: ['draft'],
   args: { name: 'notifications', size: 'md', label: '' },
   argTypes: {
-    name: { control: 'select', options: Object.keys(icons) },
+    icon: { control: 'select', options: Object.keys(icons) },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
   },
-  render: ({ name, size, label }) => html`<ana-icon name=${name} size=${size} label=${label}></ana-icon>`,
+  render: ({ icon, size, label }) => html`<ana-icon icon=${icon} size=${size} label=${label}></ana-icon>`,
 };
 
 export const Default = {};
 export const Small = { args: { size: 'sm' } };
 
 /** There is no text here, so the icon has a label for screen readers. */
-export const WithLabel = { args: { name: 'warning', label: 'Warning' } };
+export const WithLabel = { args: { icon: 'warning', label: 'Warning' } };
 
 /** Press a button. These icons change shape, and all others switch at once. Press again halfway, and it turns around. */
 export const Changing = {
@@ -47,7 +47,7 @@ export const All = {
       ${Object.keys(icons).map(
         (name) => html`
           <li class="ana-text-sm-regular" style="display: flex; align-items: center; gap: var(--ana-space-2)">
-            <ana-icon name=${name}></ana-icon>${name}
+            <ana-icon icon=${name}></ana-icon>${name}
           </li>
         `,
       )}

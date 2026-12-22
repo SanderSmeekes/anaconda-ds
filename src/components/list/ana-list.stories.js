@@ -9,19 +9,19 @@ export default {
   render: () => html`
     <ana-list style="max-width: 440px">
       <ana-list-item>
-        <ana-avatar slot="start" name="Mia Chen"></ana-avatar>
+        <ana-avatar slot="start" label="Mia Chen"></ana-avatar>
         <p class="ana-text-md-semibold">Mia Chen</p>
         <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">mia.chen@example.com</p>
         <ana-badge slot="end">Owner</ana-badge>
       </ana-list-item>
       <ana-list-item>
-        <ana-avatar slot="start" name="Sam Okafor"></ana-avatar>
+        <ana-avatar slot="start" label="Sam Okafor"></ana-avatar>
         <p class="ana-text-md-semibold">Sam Okafor</p>
         <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">sam@example.com</p>
         <ana-button slot="end" variant="secondary" size="sm">Remove</ana-button>
       </ana-list-item>
       <ana-list-item>
-        <ana-avatar slot="start" name="Robin de Vries"></ana-avatar>
+        <ana-avatar slot="start" label="Robin de Vries"></ana-avatar>
         <p class="ana-text-md-semibold">Robin de Vries</p>
         <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">Invited yesterday</p>
         <ana-button slot="end" variant="secondary" size="sm">Send again</ana-button>

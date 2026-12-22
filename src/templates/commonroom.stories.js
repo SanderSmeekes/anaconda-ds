@@ -75,7 +75,7 @@ export const AccountSettings = {
           <ana-card>
             <h2 slot="heading">Profile</h2>
             <ana-list-item>
-              <ana-avatar slot="start" name="Mia Chen" src=${photo} aria-hidden="true"></ana-avatar>
+              <ana-avatar slot="start" label="Mia Chen" src=${photo} aria-hidden="true"></ana-avatar>
               <p class="ana-text-sm-semibold">Profile photo</p>
               <p class="ana-text-xs-regular muted">JPG or PNG, up to 5 MB.</p>
               <ana-button slot="end" variant="secondary" size="sm">Change photo</ana-button>
@@ -140,10 +140,10 @@ export const Projects = {
             ({ name, tone, status, text, who, when }) => html`
               <ana-card>
                 <h2 slot="heading">${name}</h2>
-                <div><ana-badge tone=${tone}>${status}</ana-badge></div>
+                <ana-badge slot="end" tone=${tone}>${status}</ana-badge>
                 <p>${text}</p>
                 <div class="people">
-                  ${who.map((person) => html`<ana-avatar name=${person} size="sm"></ana-avatar>`)}
+                  ${who.map((person) => html`<ana-avatar label=${person} size="sm"></ana-avatar>`)}
                   <span class="ana-text-sm-regular muted">${when}</span>
                 </div>
                 <ana-button slot="actions" variant="secondary">Open project</ana-button>

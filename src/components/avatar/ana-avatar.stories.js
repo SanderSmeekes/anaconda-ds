@@ -10,11 +10,11 @@ export default {
   title: 'Components/Avatar',
   component: 'ana-avatar',
   tags: ['draft'],
-  args: { name: 'Robin de Vries', src: '', size: 'md' },
+  args: { label: 'Robin de Vries', src: '', size: 'md' },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },
-  render: ({ name, src, size }) => html`<ana-avatar name=${name} src=${src} size=${size}></ana-avatar>`,
+  render: ({ label, src, size }) => html`<ana-avatar label=${label} src=${src} size=${size}></ana-avatar>`,
 };
 
 export const Initials = {};
@@ -25,7 +25,7 @@ export const Small = { args: { size: 'sm' } };
 export const Large = { args: { size: 'lg', src: drawing } };
 
 /** You do not know the name yet, for example in an empty form. */
-export const WithoutName = { args: { name: '' } };
+export const WithoutName = { args: { label: '' } };
 
 /** The photo cannot load, so the initials take over. */
 export const BrokenPhoto = { args: { src: 'data:image/png;base64,broken' } };

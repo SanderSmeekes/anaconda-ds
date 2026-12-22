@@ -270,7 +270,7 @@ export class AnaButton extends LitElement {
         @touchstart=${allowPress}
       >
         <span class="label"
-          >${this.icon ? html`<ana-icon name=${this.icon} size="sm"></ana-icon>` : nothing}<span class="text"><slot></slot></span
+          >${this.icon ? html`<ana-icon icon=${this.icon} size="sm"></ana-icon>` : nothing}<span class="text"><slot></slot></span
         ></span>
         <span class="spinner"></span>
       </button>

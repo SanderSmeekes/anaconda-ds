@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.44.0
+
+*22 December 2026*
+
+- **Changed:** `ana-icon` uses `icon` instead of `name`, and `ana-avatar` uses `label` instead of `name`. `name` is only for forms now. Decision 30.
+- New slot `end` on `ana-card`, for one badge or one small button next to the title. The Projects template and the block Pricing use it.
+- A card under 360 pixels has 16 pixels of space inside instead of 24. In Figma it is the variant `width`. Decision 31.
+- "Still open" on the page Component API is empty: every point has an answer.
+- The warning sign next to the code of blocks and links is gone. It only said that they are not a component.
+
 ## 0.43.0
 
 *22 December 2026*

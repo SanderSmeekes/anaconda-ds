@@ -17,7 +17,7 @@ const draw = (tag, attributes) => {
 
 /**
  * A small drawing that helps people find something faster. It takes the colour of the text around it.
- * A few icons change shape into each other when you change the name, like `show` and `hide`. You do not have to do anything for that.
+ * A few icons change shape into each other when you change `icon`, like `show` and `hide`. You do not have to do anything for that.
  * Next to text it is decoration, so screen readers skip it. Give it a label if there is no text.
  *
  * @element ana-icon
@@ -28,7 +28,7 @@ const draw = (tag, attributes) => {
  */
 export class AnaIcon extends LitElement {
   static properties = {
-    name: { reflect: true },
+    icon: { reflect: true },
     size: { reflect: true },
     label: {},
   };
@@ -65,7 +65,7 @@ export class AnaIcon extends LitElement {
      * Which icon. Choose it by what it means, not by how it looks.
      * @type {'add' | 'check' | 'close' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'}
      */
-    this.name = '';
+    this.icon = '';
     /**
      * Size. Use `sm` next to text of 14 or smaller.
      * @type {'sm' | 'md'}
@@ -76,9 +76,9 @@ export class AnaIcon extends LitElement {
   }
 
   willUpdate(changed) {
-    if (!changed.has('name')) return;
-    const before = changed.get('name');
-    if (this.createMorph && isPair(before, this.name) && !lessMotion.matches) this.changeShape(before);
+    if (!changed.has('icon')) return;
+    const before = changed.get('icon');
+    if (this.createMorph && isPair(before, this.icon) && !lessMotion.matches) this.changeShape(before);
     else this.show();
   }
 
@@ -93,9 +93,9 @@ export class AnaIcon extends LitElement {
     this.motion = null;
     this.morph?.destroy();
     this.morph = null;
-    this.svg.replaceChildren(...(icons[this.name] ?? []).map(([tag, attributes]) => draw(tag, attributes)));
+    this.svg.replaceChildren(...(icons[this.icon] ?? []).map(([tag, attributes]) => draw(tag, attributes)));
     // Only an icon that can change loads the code for it.
-    if (!this.createMorph && pairs.flat().includes(this.name)) ({ createMorph: this.createMorph } = await import('morphicons/dom'));
+    if (!this.createMorph && pairs.flat().includes(this.icon)) ({ createMorph: this.createMorph } = await import('morphicons/dom'));
   }
 
   /** @private */
@@ -113,7 +113,7 @@ export class AnaIcon extends LitElement {
       easing: tokens.getPropertyValue('--ana-motion-easing-out'),
     });
     this.motion = motion;
-    const target = icons[this.name];
+    const target = icons[this.icon];
     const frame = () => {
       if (this.motion !== motion) return;
       const { progress } = motion.effect.getComputedTiming();

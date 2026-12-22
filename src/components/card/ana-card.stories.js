@@ -39,3 +39,38 @@ export const WithImage = {
     </ana-card>
   `,
 };
+
+/** One badge next to the title. */
+export const WithBadge = {
+  render: () => html`
+    <ana-card style="max-width: 400px">
+      <h2 slot="heading">Museum website</h2>
+      <ana-badge slot="end" tone="positive">Live</ana-badge>
+      <p>Buying a ticket now takes two steps.</p>
+    </ana-card>
+  `,
+};
+
+/** Or one small button. If the title is long, the button stays on the first line. */
+export const WithButton = {
+  render: () => html`
+    <ana-card style="max-width: 400px">
+      <h2 slot="heading">People who can change this project and invite others</h2>
+      <ana-button slot="end" size="sm" variant="secondary">Edit</ana-button>
+      <p>Robin de Vries and Sam Bakker.</p>
+    </ana-card>
+  `,
+};
+
+/** Narrower than 360 pixels, the space inside gets smaller by itself. */
+export const Narrow = {
+  render: () => html`
+    <ana-card style="max-width: 320px">
+      <img slot="media" src=${museum} alt="" />
+      <h2 slot="heading">Museum website</h2>
+      <ana-badge slot="end" tone="positive">Live</ana-badge>
+      <p>Buying a ticket now takes two steps.</p>
+      <ana-button slot="actions" variant="secondary">Open project</ana-button>
+    </ana-card>
+  `,
+};

@@ -1,7 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
 
 /**
- * Shows who someone is, with a photo or with their initials. Without a name, you see a drawing of a person.
+ * Shows who someone is, with a photo or with their initials. Without a `label`, you see a drawing of a person.
  * If the name is written next to it, add aria-hidden="true" so it is not read twice.
  *
  * @element ana-avatar
@@ -9,7 +9,7 @@ import { LitElement, css, html, nothing } from 'lit';
  */
 export class AnaAvatar extends LitElement {
   static properties = {
-    name: {},
+    label: {},
     src: {},
     size: { reflect: true },
     /** @ignore */
@@ -67,8 +67,8 @@ export class AnaAvatar extends LitElement {
 
   constructor() {
     super();
-    /** Full name. The initials come from the first and the last word. Screen readers skip an avatar without a name. */
-    this.name = '';
+    /** The full name of the person. The initials come from the first and the last word. Screen readers skip an avatar without a `label`. */
+    this.label = '';
     /** Address of the photo. Without a photo, or if it does not load, you see the initials. */
     this.src = '';
     /**
@@ -86,19 +86,19 @@ export class AnaAvatar extends LitElement {
 
   /** @private */
   get initials() {
-    const words = this.name.trim().split(/\s+/);
+    const words = this.label.trim().split(/\s+/);
     const picked = words.length > 1 ? [words[0], words.at(-1)] : words;
     return picked.map((word) => [...word][0] ?? '').join('').toUpperCase();
   }
 
   render() {
     const photo = this.src && !this.failed;
-    const named = this.name.trim() !== '';
+    const named = this.label.trim() !== '';
     return html`
       <div
         class="avatar"
         role=${named ? 'img' : nothing}
-        aria-label=${named ? this.name : nothing}
+        aria-label=${named ? this.label : nothing}
         aria-hidden=${named ? nothing : 'true'}
       >
         ${photo

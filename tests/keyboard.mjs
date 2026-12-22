@@ -347,6 +347,7 @@ const notControls = {
   'ana-badge': '<ana-badge>Draft</ana-badge>',
   'ana-banner': '<ana-banner tone="info"><p>Text</p></ana-banner>',
   'ana-icon': '<ana-icon icon="info"></ana-icon>',
+  'ana-media': '<ana-media caption="Text"><img src="data:," alt=""></ana-media>',
   'ana-card': '<ana-card><p>Text</p></ana-card>',
   'ana-stepper': '<ana-stepper label="Order" current="2"><ana-step label="One"></ana-step><ana-step label="Two"></ana-step></ana-stepper>',
   'ana-step': '<ana-step label="One"></ana-step>',

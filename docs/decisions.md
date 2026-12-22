@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 36. Pages to read: media and prose
+
+*22 December 2026*
+
+All pages were about settings and forms. The template Stories has an overview and an article, and it showed what was missing:
+
+- **`ana-media`** is an image or a video with a caption and a credit. It is always 16:9 for now, the same as in a card. Our own play button is not worth it, because the browser has one that works with the keyboard and with subtitles.
+- **`ana-prose`** is a class for long text, because an article is normal HTML. The text is 18, with lines of about 70 letters.
+- **The topic above the title is a link,** and not a badge, because a badge is a status.
+
+Things from another site, like a post, are left out. They can follow people, so they first need a button that asks.
+
 ## 35. Anaconda is ink now, with blue for what is chosen
 
 *22 December 2026*

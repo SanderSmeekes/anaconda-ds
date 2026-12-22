@@ -47,7 +47,7 @@ The tables in `docs/how-it-works.md` say when to use a link or a button, a list 
 - A template MUST only set the layout, the background of the page and the look of loose text. If you need more than that, a component is missing something, so say so.
 - Rows with a line between them MUST be an `ana-list`. A loose line MUST be `<hr class="ana-divider">`. You MUST NOT draw your own lines with a border.
 - To go to another page, you MUST use `<a class="ana-link" href="…">`. To start an action, you MUST use `ana-button`. The rules are in `src/components/link/link.md`.
-- Loose text MUST use a text class, like `class="ana-text-3xl-semibold"` for the title of a page.
+- Loose text MUST use a text class, like `class="ana-text-3xl-semibold"` for the title of a page. Long text to read, like an article, MUST be in the class `ana-prose`. The rules are in `src/components/prose/prose.md`.
 - A page with cards MUST have `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
 - A page MUST have one story. You MUST NOT make extra stories for a screen size, a theme or a mode, because the toolbar in Storybook switches those.
 - A field that someone must fill in MUST have `required`. Do not check it with your own script, because the component already stops the form and shows the error.

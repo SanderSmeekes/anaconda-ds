@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.49.0
+
+*22 December 2026*
+
+- New template Stories, with an overview of stories and one article to read.
+- New component `ana-media`, for an image or a video with a caption. It is only in code for now. Decision 36.
+- New class `ana-prose`, for long text.
+- Four new drawings and a short video, for the examples.
+
 ## 0.48.0
 
 *22 December 2026*

@@ -1699,6 +1699,102 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/media/ana-media.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An image or a video on a page, with a caption and the name of who made it. It is always 16:9, so nothing jumps while it loads.",
+          "name": "AnaMedia",
+          "slots": [
+            {
+              "description": "One `img` or one `video`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "caption",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the image or the video adds to the story, in one or two sentences.",
+              "default": "''",
+              "attribute": "caption"
+            },
+            {
+              "kind": "field",
+              "name": "credit",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Who made it, like \"Photo: Sam Bakker\".",
+              "default": "''",
+              "attribute": "credit"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "caption",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the image or the video adds to the story, in one or two sentences.",
+              "default": "''",
+              "fieldName": "caption"
+            },
+            {
+              "name": "credit",
+              "type": {
+                "text": "string"
+              },
+              "description": "Who made it, like \"Photo: Sam Bakker\".",
+              "default": "''",
+              "fieldName": "credit"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-media",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "An image is not a control, so the keyboard skips it. A video has the controls and the keys of the browser."
+            }
+          ],
+          "rules": [
+            "An image MUST have an `alt` that says what you see. If it adds nothing to the text, use `alt=\"\"`. The caption does not replace it.",
+            "A video MUST have `controls` and MUST NOT play by itself. A video with speech MUST have subtitles, with a `track`.",
+            "It MUST NOT be in an `ana-card`. A card has its own slot `media`."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaMedia",
+          "declaration": {
+            "name": "AnaMedia",
+            "module": "src/components/media/ana-media.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-media",
+          "declaration": {
+            "name": "AnaMedia",
+            "module": "src/components/media/ana-media.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/modal/ana-modal.js",
       "declarations": [
         {

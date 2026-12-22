@@ -1,0 +1,108 @@
+/* Two pages: the overview of all stories, and one story. */
+.stories {
+  --side: var(--ana-space-4);
+  min-height: 100vh;
+  background: var(--ana-color-surface-subtle);
+  color: var(--ana-color-text-default);
+}
+.stories .muted {
+  color: var(--ana-color-text-muted);
+}
+.stories [hidden] {
+  display: none;
+}
+
+/* The overview */
+.stories .overview {
+  display: grid;
+  gap: var(--ana-space-8);
+  box-sizing: border-box;
+  max-width: calc(1120px + 2 * var(--side));
+  margin-inline: auto;
+  padding: var(--ana-space-6) var(--side) var(--ana-space-12);
+}
+.stories .top,
+.stories .featured,
+.stories .grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ana-space-4);
+}
+.stories .top {
+  gap: var(--ana-space-8);
+}
+.stories .featured {
+  align-content: start;
+}
+.stories .featured > div {
+  display: grid;
+  gap: var(--ana-space-2);
+}
+.stories .short-news {
+  align-self: start;
+}
+
+/* One story */
+.stories.article {
+  background: var(--ana-color-surface-default);
+}
+.stories article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: center;
+  gap: var(--ana-space-8);
+  padding: var(--ana-space-6) var(--side) var(--ana-space-12);
+}
+.stories article > header {
+  display: grid;
+  gap: var(--ana-space-4);
+}
+.stories .writer {
+  display: flex;
+  align-items: center;
+  gap: var(--ana-space-3);
+  margin-block-start: var(--ana-space-2);
+}
+.stories .more {
+  padding: var(--ana-space-8) var(--side) var(--ana-space-12);
+  background: var(--ana-color-surface-subtle);
+}
+.stories .more > div {
+  display: grid;
+  gap: var(--ana-space-6);
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+@media (min-width: 600px) {
+  .stories {
+    --side: var(--ana-space-6);
+  }
+  .stories .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stories .overview,
+  .stories article {
+    padding-block-start: var(--ana-space-12);
+  }
+}
+
+@media (min-width: 960px) {
+  .stories .top {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .stories .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* The text is in the middle. The images are wider, so the page has some rhythm. */
+  .stories article {
+    grid-template-columns: minmax(0, 120px) minmax(0, 640px) minmax(0, 120px);
+    row-gap: var(--ana-space-12);
+  }
+  .stories article > * {
+    grid-column: 2;
+  }
+  .stories article > ana-media {
+    grid-column: 1 / -1;
+  }
+}

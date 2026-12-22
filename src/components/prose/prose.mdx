@@ -1,0 +1,16 @@
+import { Canvas, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import { NoSign } from '../../../.storybook/no-sign.jsx';
+import text from './prose.md?raw';
+import * as ProseStories from './prose.stories.js';
+
+<Meta of={ProseStories} />
+
+<NoSign />
+
+# Prose
+
+Makes long text good to read, like an article. It is a class and not a component, because it styles normal HTML that can come from anywhere.
+
+<Canvas of={ProseStories.Default} />
+
+<Markdown>{text}</Markdown>

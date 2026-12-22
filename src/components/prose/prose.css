@@ -1,0 +1,66 @@
+/* Long text that people read from top to bottom, like an article. Put it on the element around the text.
+   It styles normal HTML, so the text can come from anywhere. */
+.ana-prose {
+  /* About 70 letters on a line. Longer, and people lose the next line. */
+  max-width: 640px;
+  color: var(--ana-color-text-default);
+  /* A longer line needs more space to the next one, so it takes the line height of a bigger size. */
+  font: var(--ana-font-weight-regular) var(--ana-font-size-lg) / var(--ana-font-line-height-2xl) var(--ana-font-family-body);
+}
+.ana-prose > * {
+  margin: 0;
+}
+.ana-prose > * + * {
+  margin-block-start: var(--ana-space-6);
+}
+.ana-prose h2 {
+  font: var(--ana-font-weight-semibold) var(--ana-font-size-2xl) / var(--ana-font-line-height-2xl) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-2xl);
+}
+.ana-prose h3 {
+  font: var(--ana-font-weight-semibold) var(--ana-font-size-lg) / var(--ana-font-line-height-lg) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-lg);
+}
+/* A title is closer to the text it belongs to than to the text before it. */
+.ana-prose > * + :is(h2, h3) {
+  margin-block-start: var(--ana-space-12);
+}
+.ana-prose > :is(h2, h3) + * {
+  margin-block-start: var(--ana-space-3);
+}
+.ana-prose strong {
+  font-weight: var(--ana-font-weight-semibold);
+}
+.ana-prose :is(ul, ol) {
+  display: grid;
+  gap: var(--ana-space-2);
+  padding-inline-start: var(--ana-space-6);
+}
+.ana-prose li::marker {
+  color: var(--ana-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ana-prose blockquote {
+  position: relative;
+  padding-inline-start: var(--ana-space-8);
+  text-wrap: balance;
+  font: var(--ana-font-weight-semibold) var(--ana-font-size-2xl) / var(--ana-font-line-height-2xl) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-2xl);
+}
+.ana-prose > * + blockquote,
+.ana-prose > blockquote + :not(h2, h3) {
+  margin-block-start: var(--ana-space-8);
+}
+/* The mark hangs next to the quote, so the lines still start at the same place. */
+.ana-prose blockquote::before {
+  content: '“';
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--ana-color-text-muted);
+}
+.ana-prose blockquote footer {
+  margin-block-start: var(--ana-space-2);
+  color: var(--ana-color-text-muted);
+  font: var(--ana-font-weight-regular) var(--ana-font-size-sm) / var(--ana-font-line-height-sm) var(--ana-font-family-body);
+  letter-spacing: normal;
+}

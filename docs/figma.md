@@ -71,7 +71,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-accordion`, `ana-accordion-item`, `ana-step`, `ana-stepper`, `ana-tab`, `ana-tabs`. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: `ana-accordion`, `ana-accordion-item`, `ana-media`, `ana-step`, `ana-stepper`, `ana-tab`, `ana-tabs`. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 
@@ -92,6 +92,7 @@ These differences between Figma and code are on purpose:
 - The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `label`, and the initials come from `label`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
+- The class `ana-prose` is only in code for now.
 - The class `ana-link` is only in code. A link is text, not a component.
 - `screen` on `ana-drawer` exists only in Figma. In code the drawer comes from the bottom below 600 pixels.
 - `open` on `ana-toggletip` exists only in Figma, to show the text. Its `label` is only in code, for screen readers.

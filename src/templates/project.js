@@ -46,22 +46,29 @@ const newProject = (id = 'website') => {
   };
 };
 
+// What you did in a project stays while you walk through the prototype.
+const kept = new Map();
+export const currentProject = (id) => {
+  if (!kept.has(id)) kept.set(id, newProject(id));
+  return kept.get(id);
+};
+
+/** The colour and the word for how far it is. A project that is a draft or already online keeps its own word. */
+export const statusOf = ({ published, items, tone, status }) => {
+  if (published) return ['positive', 'Published'];
+  return items.every(({ approved }) => approved) ? ['positive', 'Ready'] : [tone, status];
+};
+
 /** One project: what someone has to do comes first, and what happened is next to it. */
 export const projectPage = (project = newProject()) => {
   const left = project.items.filter(({ approved }) => !approved);
-  const [tone, status] = project.published ? ['positive', 'Published'] : left.length ? ['info', 'In review'] : ['positive', 'Ready'];
+  const [tone, status] = statusOf(project);
 
   const update = (element, changes) => {
     Object.assign(project, changes);
     const root = element.closest('.commonroom').parentElement;
     render(projectPage(project), root);
     return root;
-  };
-  const toProjects = async (event) => {
-    event.preventDefault();
-    const element = event.currentTarget;
-    const { projectsPage } = await import('./projects.js');
-    goTo(element, projectsPage());
   };
   const happened = (text) => [{ time: 'Just now', text }, ...project.history];
 
@@ -102,7 +109,7 @@ export const projectPage = (project = newProject()) => {
   return page(html`
     <div class="title">
       <ana-breadcrumb>
-        <ana-breadcrumb-item label="Projects" href="#projects" @click=${toProjects}></ana-breadcrumb-item>
+        <ana-breadcrumb-item label="Projects" href="#projects"></ana-breadcrumb-item>
         <ana-breadcrumb-item label=${project.title}></ana-breadcrumb-item>
       </ana-breadcrumb>
       <div class="title-row">
@@ -198,8 +205,8 @@ export const projectPage = (project = newProject()) => {
       ${project.toast.text}
       ${project.toast.undo ? html`<ana-button slot="actions" variant="text" size="sm" @click=${project.toast.undo}>Undo</ana-button>` : nothing}
     </ana-toast>
-  `);
+  `, '', 'projects');
 };
 
 /** The button on a card in the overview opens it. */
-export const openProject = (id) => ({ currentTarget }) => goTo(currentTarget, projectPage(newProject(id)));
+export const openProject = (id) => ({ currentTarget }) => goTo(currentTarget, () => projectPage(currentProject(id)), `#${id}`);

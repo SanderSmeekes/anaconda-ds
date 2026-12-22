@@ -59,65 +59,136 @@ const suggest = ({ currentTarget: search }) => {
   );
 };
 
-/** A real site opens another page. Here, the new page takes the place of the one you are on. */
-export const goTo = (element, content) => {
+/* Going from page to page. There is no server, so the new page takes the place of the one you are on. */
+
+// Only the prototype uses this. In a story, the back button belongs to Storybook.
+let visited = null;
+
+/** Lets the back button of the browser work, from the page that is in `root` now. */
+export const keepHistory = (root, draw) => {
+  visited = [{ draw }];
+  history.scrollRestoration = 'manual';
+  history.replaceState({ page: 0 }, '');
+  onpopstate = ({ state }) => {
+    // Without a state, someone followed a link inside the page.
+    const place = visited?.[state?.page];
+    if (!place || !root.isConnected) return;
+    render(place.draw(), root);
+    scrollTo(0, place.scroll ?? 0);
+  };
+};
+
+/** `draw` makes the page, or is the page. With a function, you see the newest version if you come back. */
+export const goTo = (element, draw, address) => {
   // The part that Storybook fills is around the page.
   const root = element.closest('.commonroom, .stories').parentElement;
-  render(content, root);
+  const make = typeof draw === 'function' ? draw : () => draw;
+  if (visited) {
+    const now = history.state?.page ?? 0;
+    visited[now].scroll = scrollY;
+    visited = [...visited.slice(0, now + 1), { draw: make }];
+    history.pushState({ page: now + 1 }, '', address);
+  }
+  render(make(), root);
   root.querySelector('h1').focus();
   scrollTo(0, 0);
+};
+
+// The pages use this file, so it can only get them when someone goes there.
+const places = {
+  'log-in': async () => {
+    const { logInPage } = await import('./log-in.js');
+    return () => logInPage();
+  },
+  stories: async () => {
+    const { storiesPage } = await import('./stories.js');
+    return () => storiesPage();
+  },
+  projects: async () => {
+    const { projectsPage } = await import('./projects.js');
+    return () => projectsPage();
+  },
+  shop: async () => {
+    const [{ shopPage }, { currentOrder }] = await Promise.all([import('./shop.js'), import('./checkout.js')]);
+    return () => shopPage(currentOrder());
+  },
+  cart: async () => {
+    const { cartPage, currentOrder } = await import('./checkout.js');
+    return () => cartPage(currentOrder());
+  },
+  people: async () => {
+    const { currentTeam, peoplePage } = await import('./people.js');
+    return () => peoplePage(currentTeam());
+  },
+  settings: async () => {
+    const { accountSettings, currentPlan } = await import('./account-settings.js');
+    return () => accountSettings(currentPlan());
+  },
+};
+
+/** The page that belongs to the name in a link. Nothing if there is no such page. */
+export const pageFor = async (name) => {
+  if (Object.hasOwn(places, name)) return places[name]();
+  if (stories.some(({ id }) => id === name)) {
+    const { articlePage } = await import('./stories.js');
+    return () => articlePage(name);
+  }
+  if (projects.some(({ id }) => id === name)) {
+    const { currentProject, projectPage } = await import('./project.js');
+    return () => projectPage(currentProject(name));
+  }
+  return people.some(({ id }) => id === name) ? places.people() : undefined;
+};
+
+/** Put this on the click of a whole page. Every link in it then goes to the right page, also a link inside a component. */
+export const follow = async (event) => {
+  const { currentTarget, defaultPrevented, button, metaKey, ctrlKey, shiftKey } = event;
+  if (defaultPrevented || button || metaKey || ctrlKey || shiftKey) return;
+  const address = event.composedPath().find(({ localName }) => localName === 'a')?.getAttribute('href');
+  if (!address?.startsWith('#')) return;
+  // A link to a page that we do not have stays where it is.
+  event.preventDefault();
+  const draw = await pageFor(address.slice(1));
+  if (draw && currentTarget.isConnected) goTo(currentTarget, draw, address);
 };
 
 const showAll = (event) => {
   event.preventDefault();
   const asked = new FormData(event.currentTarget).get('q').trim();
-  if (asked) goTo(event.currentTarget, resultsPage(asked));
+  if (asked) goTo(event.currentTarget, () => resultsPage(asked));
 };
 
-// The pages use this file, so it can only get them when someone goes there.
-const toSettings = async (event) => {
-  event.preventDefault();
-  const element = event.currentTarget;
-  const { accountSettings } = await import('./account-settings.js');
-  goTo(element, accountSettings());
-};
-const toPeople = async (event) => {
-  event.preventDefault();
-  const element = event.currentTarget;
-  const { peoplePage } = await import('./people.js');
-  goTo(element, peoplePage());
-};
-const logOut = async ({ currentTarget: element }) => {
-  const { logInPage } = await import('./log-in.js');
-  goTo(element, logInPage());
-};
+const logOut = async ({ currentTarget }) => goTo(currentTarget, await pageFor('log-in'), '#log-in');
 
 /** The menu below the avatar in the header, for someone who is logged in. */
 export const accountMenu = (name, email, team = false) => html`
   <ana-menu slot="account" label=${`Your account, ${name}`} heading=${name} help=${email}>
     <ana-avatar slot="button" label=${name} size="sm"></ana-avatar>
-    <ana-menu-item label="Account settings" icon="settings" href="#settings" @click=${toSettings}></ana-menu-item>
-    ${team ? html`<ana-menu-item label="People and roles" icon="user" href="#people" @click=${toPeople}></ana-menu-item>` : nothing}
+    <ana-menu-item label="Account settings" icon="settings" href="#settings"></ana-menu-item>
+    ${team ? html`<ana-menu-item label="People and roles" icon="user" href="#people"></ana-menu-item>` : nothing}
     <ana-menu-item label="Log out" icon="leave" separate @click=${logOut}></ana-menu-item>
   </ana-menu>
 `;
 
 /** Enter sends the form, so the page with all results opens. The form is empty, because the search is in the header. */
-export const header = (asked = '') => html`
+export const header = (asked = '', part = '') => html`
   <form id="find" role="none" @submit=${showAll}></form>
-  <ana-app-header brand="Commonroom" href="#start">
+  <ana-app-header brand="Commonroom" href="#stories">
     ${logo}
+    <ana-nav-item slot="links" label="Stories" href="#stories" ?here=${part === 'stories'}></ana-nav-item>
+    <ana-nav-item slot="links" label="Projects" href="#projects" ?here=${part === 'projects'}></ana-nav-item>
+    <ana-nav-item slot="links" label="Shop" href="#shop" ?here=${part === 'shop'}></ana-nav-item>
     <ana-search slot="search" label="Search" name="q" form="find" .value=${asked} @input=${suggest}></ana-search>
     ${accountMenu('Mia Chen', 'mia.chen@example.com', true)}
   </ana-app-header>
 `;
 
 /** The header for someone who is not logged in yet. */
-export const simpleHeader = html`<ana-app-header brand="Commonroom" href="#start">${logo}</ana-app-header>`;
+export const simpleHeader = html`<ana-app-header brand="Commonroom">${logo}</ana-app-header>`;
 
-export const page = (content, asked) => html`
-  <div class="commonroom">
-    ${header(asked)}
+export const page = (content, asked, part) => html`
+  <div class="commonroom" @click=${follow}>
+    ${header(asked, part)}
     <main>${content}</main>
   </div>
 `;

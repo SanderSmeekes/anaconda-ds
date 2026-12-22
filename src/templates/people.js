@@ -25,6 +25,10 @@ const newTeam = () => ({
 const first = ({ name }) => name.split(' ')[0];
 const isEmail = (text) => /^\S+@\S+\.\S+$/.test(text);
 
+// The team stays the same while you walk through the prototype.
+let kept = null;
+export const currentTeam = () => (kept ??= newTeam());
+
 /** Who can do what. Someone changes a role or takes someone out, and a toast says it worked, with a way back. */
 export const peoplePage = (team = newTeam()) => {
   const { people, sort, editing } = team;

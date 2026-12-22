@@ -1,8 +1,5 @@
 /* The way from the cart to the thank you page: the task on the left, and what you pay next to it.
    The cart is a list straight on the page. Every step after it is a few cards. */
-.commonroom:has(.checkout ana-breadcrumb) {
-  background-color: var(--ana-color-surface-default);
-}
 .commonroom .checkout,
 .commonroom .checkout :is(.steps, form, .fields, .in-drawer, .chosen) {
   display: grid;

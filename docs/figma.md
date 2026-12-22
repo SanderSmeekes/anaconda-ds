@@ -92,7 +92,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: nothing. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: `ana-nav-item`. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 
@@ -108,7 +108,7 @@ These differences between Figma and code are on purpose:
 - The text below the heading of `ana-timeline-item` is only in code for now. `show line` is only in Figma. In code, the last item has no line by itself.
 - In code, you put a normal HTML `table` in `ana-table`. Figma has no table, so there it is made of `ana-table row` and `ana-table cell`, and on a phone of `ana-table block` and `ana-table fact`.
 - `ana-toast` has one button in Figma, `show action`. In code that is the slot `actions`.
-- The template Project is only in code for now.
+- The templates Project detail and Shop, and the slot `links` of `ana-app-header`, are only in code for now. The cart is white in Figma, and has the same background as the other steps in code.
 - `show all` on `ana-filter` exists only in Figma. In code, that button is there if an option is on.
 - In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
 - `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.

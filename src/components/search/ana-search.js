@@ -1,4 +1,4 @@
-import { well } from '../gloss-styles.js';
+import { solidGlass, topLight, well } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../icon/ana-icon.js';
 import './ana-search-result.js';
@@ -93,19 +93,15 @@ export class AnaSearch extends LitElement {
       width: 100%;
       height: var(--height);
       border-radius: var(--ana-radius-full);
-      --fill: var(--ana-color-action-secondary-default);
+      /* The same look as a field in a form, only round. */
+      border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
+      --fill: var(--ana-color-surface-default);
       ${well}
-    }
-    .bar:hover {
-      --fill: var(--ana-color-action-secondary-hover);
-    }
-    /* The bar gets the colour of a field, so you see that you can type. */
-    .bar:has(input:focus) {
-      --fill: var(--ana-color-surface-raised);
     }
     .bar:has(input:focus-visible) {
       outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-      outline-offset: 0;
+      outline-offset: 2px;
+      --halo: var(--glass-halo);
     }
     :host([data-small]) .bar {
       position: absolute;
@@ -127,7 +123,7 @@ export class AnaSearch extends LitElement {
       flex: none;
       place-items: center;
       width: var(--height);
-      height: var(--height);
+      height: 100%;
       margin-inline-end: calc(-1 * var(--ana-space-1));
       color: var(--ana-color-text-muted);
     }
@@ -135,7 +131,8 @@ export class AnaSearch extends LitElement {
       flex: 1;
       min-width: 0;
       height: 100%;
-      padding: 0;
+      /* The text stops before the round end of the bar. */
+      padding: 0 var(--ana-space-3) 0 0;
       border: 0;
       outline: 0;
       background: transparent;
@@ -147,6 +144,7 @@ export class AnaSearch extends LitElement {
       color: var(--ana-color-text-muted);
       opacity: 1;
     }
+    .bar:hover .glass,
     .bar:hover input::placeholder {
       color: var(--ana-color-text-default);
     }
@@ -165,16 +163,8 @@ export class AnaSearch extends LitElement {
       color: var(--ana-color-text-default);
     }
 
-    /* With results, the bar and the panel are one shape, with one line around both. Each one cuts off its line where they meet. */
-    .bar[data-open] {
-      border-radius: var(--ana-radius-lg) var(--ana-radius-lg) 0 0;
-      box-shadow: none;
-      clip-path: inset(calc(-1 * var(--ana-space-1)) calc(-1 * var(--ana-space-1)) 0);
-    }
-
     /* The results */
     .panel {
-      --around: calc(-1 * var(--ana-space-16));
       position: fixed;
       inset: auto;
       overflow: hidden auto;
@@ -182,14 +172,13 @@ export class AnaSearch extends LitElement {
       max-height: min(480px, 70vh);
       margin: 0;
       padding: 0;
-      border: 0;
-      border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
-      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-      border-radius: 0 0 var(--ana-radius-lg) var(--ana-radius-lg);
-      clip-path: inset(0 var(--around) var(--around));
-      background: var(--ana-color-surface-raised);
+      border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+      border-radius: var(--ana-radius-lg);
+      ${solidGlass}
       color: inherit;
-      box-shadow: var(--ana-shadow-floating);
+      box-shadow:
+        ${topLight},
+        var(--ana-shadow-floating);
       overscroll-behavior: contain;
     }
     .inner {
@@ -300,21 +289,30 @@ export class AnaSearch extends LitElement {
         transform: translateX(calc(var(--room) - var(--height)));
         transition-duration: var(--ana-motion-duration-exit);
       }
-      /* The results roll out of the bar. */
+      /* The results drop out of the bar. */
       .panel {
-        clip-path: inset(0 var(--around) 100%);
-        transition-property: clip-path, display, overlay;
+        opacity: 0;
+        transform: translateY(calc(-1 * var(--ana-space-2)));
+        transition-property: opacity, transform, display, overlay;
         transition-duration: var(--ana-motion-duration-exit);
         transition-timing-function: var(--ana-motion-easing-out);
         transition-behavior: allow-discrete;
       }
       .panel:popover-open {
-        clip-path: inset(0 var(--around) var(--around));
-        transition-property: clip-path, height, display, overlay;
-        transition-duration: var(--ana-motion-duration-spring);
+        opacity: 1;
+        transform: none;
+        transition-property: opacity, transform, height, display, overlay;
+        transition-duration: var(--ana-motion-duration-move);
         @starting-style {
-          clip-path: inset(0 var(--around) 100%);
+          opacity: 0;
+          transform: translateY(calc(-1 * var(--ana-space-2)));
         }
+      }
+      .glass {
+        transition: color var(--ana-motion-duration-move) var(--ana-motion-easing-out);
+      }
+      input::placeholder {
+        transition: color var(--ana-motion-duration-move) var(--ana-motion-easing-out);
       }
       .highlight[data-on] {
         transition-property: transform, height;
@@ -400,12 +398,16 @@ export class AnaSearch extends LitElement {
         const options = { signal: this.moves.signal, capture: true, passive: true };
         document.addEventListener('scroll', () => this.place(), options);
         window.addEventListener('resize', () => this.place(), options);
+        // The bar in a header gets wider. The results go with it.
+        const size = new ResizeObserver(() => this.place());
+        size.observe(this.renderRoot.querySelector('.bar'));
+        this.moves.signal.addEventListener('abort', () => size.disconnect());
       } else panel.hidePopover();
     }
     if (!visible) return;
     this.place();
-    // A real number, so the panel can glide to its new height. The 1 is the line above it.
-    panel.style.height = `${this.renderRoot.querySelector('.inner').offsetHeight + 1}px`;
+    // A real number, so the panel can glide to its new height. The 2 is the line around it.
+    panel.style.height = `${this.renderRoot.querySelector('.inner').offsetHeight + 2}px`;
 
     const highlight = this.renderRoot.querySelector('.highlight');
     const option = this.renderRoot.querySelector('[aria-selected="true"]');
@@ -426,10 +428,10 @@ export class AnaSearch extends LitElement {
     if (this.small) this.style.setProperty('--room', `${this.getBoundingClientRect().right - 2 * GAP}px`);
     if (!panel?.matches(':popover-open')) return;
     const bar = this.renderRoot.querySelector('.bar').getBoundingClientRect();
-    // The same width and the same sides as the bar, right below it.
+    // The same width and the same sides as the bar, a bit below it.
     panel.style.width = `${bar.width}px`;
     panel.style.left = `${bar.left}px`;
-    panel.style.top = `${bar.bottom}px`;
+    panel.style.top = `${bar.bottom + GAP}px`;
   }
 
   /** @private */
@@ -525,7 +527,7 @@ export class AnaSearch extends LitElement {
             <ana-icon icon="search"></ana-icon>
           </button>`
         : nothing}
-      <div class="bar" ?inert=${small && !opened} ?data-open=${visible}>
+      <div class="bar" ?inert=${small && !opened}>
         <span class="glass"><ana-icon icon="search" size="sm"></ana-icon></span>
         <input
           type="search"

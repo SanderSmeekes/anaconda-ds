@@ -63,7 +63,7 @@ The tables in `docs/how-it-works.md` say when to use a link or a button, a list 
 - The keys MUST follow the [keyboard guidelines on MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Keyboard) and the matching [ARIA pattern](https://www.w3.org/WAI/ARIA/apg/patterns/). You MUST NOT use a `tabindex` above 0.
 - Write the keys in the comment of the component, like `@keyboard Enter - Starts the action.` This becomes the Keyboard table in Storybook. If it is not a control, write `@keyboard none` with the reason.
 - The first story MUST have a control that works for every property. Put each one in `args` and use it in `render`. A property with a few options gets `inline-radio`. `npm run test:controls` checks this.
-- A surface or a fill MUST use the styles in `gloss-styles.js`, like `glass` for a card and `shine` for a fill with a colour. In a theme without gloss they do nothing. Something that floats over text MUST use `solidGlass`. `npm run test:contrast` checks if the text is still easy to read.
+- A surface or a fill MUST use the styles in `gloss-styles.js`, like `solidGlass` for a card, `glass` only for navigation that stays in place and `shine` for a fill with a colour. In a theme without gloss they do nothing. Something that floats over text MUST use `solidGlass`. `npm run test:contrast` checks if the text is still easy to read.
 - Add a test for those keys in `tests/keyboard.mjs`. Run `npm run build-storybook` and then `npm run test:keyboard`.
 - A rule for only one component goes in its comment, like `@rule It MUST NOT open by itself when a page loads.` This becomes the Rules list in Storybook. You MUST NOT put it in this file.
 - Every public property, slot and event MUST have a short comment.
@@ -93,7 +93,7 @@ The tables in `docs/how-it-works.md` say when to use a link or a button, a list 
 
 Based on [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practical animation tips](https://emilkowal.ski/ui/7-practical-animation-tips) by Emil Kowalski.
 
-- Hover is instant. Never put a transition on a hover colour.
+- Hover is instant on something with a fill, like a button. Never put a transition on that colour. Only a line or a small icon fades: the line of a link, the edge of a card you can press and the icon in the search, with `--ana-motion-duration-move` (decision 44).
 - A small control shrinks a little while pressed. Use `--ana-motion-scale-press`. Do not use it on a card, because a large surface moves too much.
 - Something that appears starts at `--ana-motion-scale-enter` and fades in. Never start at `scale(0)`.
 - Something that opens grows from the control that opened it. Set `transform-origin`, because the default is the centre.

@@ -1,0 +1,24 @@
+import { Markdown, Meta } from '@storybook/addon-docs/blocks';
+import text from '../../docs/themes.md?raw';
+import '../index.js';
+import './themes.css';
+
+<Meta title="Foundations/Themes" />
+
+export const parts = text.split('<!-- preview -->');
+
+export const themes = { anaconda: 'Anaconda', fern: 'Fern', bubble: 'Bubble', glossy: 'Glossy' };
+
+<Markdown>{parts[0]}</Markdown>
+
+<div className="themes sb-unstyled">
+  {Object.entries(themes).map(([theme, name]) => (
+    <div key={theme} data-theme={theme} data-mode="light">
+      <strong>{name}</strong>
+      <ana-badge tone="info">New</ana-badge>
+      <ana-button size="sm">Save</ana-button>
+    </div>
+  ))}
+</div>
+
+<Markdown>{parts[1]}</Markdown>

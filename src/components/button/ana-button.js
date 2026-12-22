@@ -1,4 +1,4 @@
-import { frost, shine } from '../gloss-styles.js';
+import { frost, pressed, shine } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../icon/ana-icon.js';
 
@@ -78,6 +78,7 @@ export class AnaButton extends LitElement {
     button:focus-visible {
       outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
       outline-offset: 2px;
+      --halo: var(--glass-halo);
     }
 
     /* The label keeps its place while loading, so the width does not jump. */
@@ -154,7 +155,7 @@ export class AnaButton extends LitElement {
     }
 
     :host(:is([variant='ghost'], [variant='text'])) button {
-      box-shadow: none;
+      box-shadow: var(--halo, none);
     }
     :host([variant='ghost']) button {
       background: transparent;
@@ -172,11 +173,12 @@ export class AnaButton extends LitElement {
     }
     :host([variant='text']) .text {
       text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
       text-decoration-thickness: 1px;
       text-underline-offset: 0.25em;
     }
     :host([variant='text']) button:hover .text {
-      text-decoration-thickness: 2px;
+      text-decoration-color: currentColor;
     }
 
     :host([size='sm']) button {
@@ -200,13 +202,22 @@ export class AnaButton extends LitElement {
       background: transparent;
     }
 
+    :host(:not([variant='text'], [disabled], [loading])) button:active {
+      ${pressed}
+    }
+
     /* Press and loading move. Hover stays instant. */
     @media (prefers-reduced-motion: no-preference) {
       button {
-        transition: transform var(--ana-motion-duration-press) var(--ana-motion-easing-out);
+        transition-property: transform, box-shadow;
+        transition-duration: var(--ana-motion-duration-press);
+        transition-timing-function: var(--ana-motion-easing-out);
       }
       button:active:not(:disabled, [aria-disabled='true']) {
         transform: scale(var(--ana-motion-scale-press));
+      }
+      :host([variant='text']) .text {
+        transition: text-decoration-color var(--ana-motion-duration-move) var(--ana-motion-easing-out);
       }
       .label,
       .spinner {

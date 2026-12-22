@@ -31,6 +31,7 @@ export const fieldStyles = css`
   :is(input, textarea, select):focus-visible {
     outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
     outline-offset: 2px;
+    --halo: var(--glass-halo);
   }
   :is(input, textarea, select)[aria-invalid='true'] {
     border-color: var(--ana-color-border-critical);

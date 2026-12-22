@@ -3,21 +3,23 @@
   border-radius: var(--ana-radius-sm);
   color: inherit;
   text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
 .ana-link:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
 }
 .ana-link:focus-visible {
   outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
   outline-offset: 2px;
+  box-shadow: var(--glass-halo, none);
 }
 
 /* On the link in the title of an ana-card. The link lies over the whole card, so you can press all of it.
    It is still one normal link, so people can open it in a new tab. */
 .ana-link-card {
-  text-decoration-line: none;
+  text-decoration-color: transparent;
 }
 .ana-link-card::after {
   position: absolute;
@@ -26,7 +28,7 @@
   content: '';
 }
 .ana-link-card:is(:hover, :focus-visible) {
-  text-decoration-line: underline;
+  text-decoration-color: currentColor;
 }
 .ana-link-card:focus-visible {
   outline: none;
@@ -37,4 +39,14 @@
 }
 ana-card:not([variant='plain']):has(.ana-link-card:hover) {
   border-color: var(--ana-color-border-strong);
+}
+
+/* The line gets darker, or comes in. It fades, because a line that jumps feels hard. */
+@media (prefers-reduced-motion: no-preference) {
+  .ana-link {
+    transition: text-decoration-color var(--ana-motion-duration-move) var(--ana-motion-easing-out);
+  }
+  ana-card:has(.ana-link-card) {
+    transition: border-color var(--ana-motion-duration-move) var(--ana-motion-easing-out);
+  }
 }

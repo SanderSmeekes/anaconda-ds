@@ -9,6 +9,7 @@ export default {
         'About',
         ['Start here', 'Overview', 'How it works', 'Component API', 'Decisions', 'Hiss or Kiss', 'Changelog'],
         'Foundations',
+        ['Themes', 'Tokens'],
         'Components',
         'Blocks',
         ['Commerce', 'Content', 'People', 'Settings', 'Projects', 'Feedback'],

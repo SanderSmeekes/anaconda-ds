@@ -1,4 +1,4 @@
-import { glow, shine } from '../gloss-styles.js';
+import { glow, hollow, shine } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../icon/ana-icon.js';
 import './ana-step.js';
@@ -63,6 +63,7 @@ export class AnaStepper extends LitElement {
       font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / 1 var(--ana-font-family-body);
       font-variant-numeric: tabular-nums;
       text-box: trim-both cap alphabetic;
+      box-shadow: ${hollow};
     }
     /* From the edge of this circle to the edge of the next one. */
     li:not(:last-child)::before {
@@ -103,7 +104,9 @@ export class AnaStepper extends LitElement {
     }
     /* Only the circle: the line after it is still to come. */
     .now .mark {
-      border-color: var(--ana-color-selected-default);
+      --fill: var(--ana-color-selected-default);
+      border-color: var(--fill);
+      box-shadow: ${hollow}, ${glow};
     }
     .now .name {
       font-weight: var(--ana-font-weight-semibold);
@@ -161,6 +164,7 @@ export class AnaStepper extends LitElement {
       height: var(--ana-space-1);
       border-radius: var(--ana-radius-full);
       background: var(--ana-color-border-default);
+      box-shadow: ${hollow};
     }
     .parts .done,
     .parts .now {

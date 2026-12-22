@@ -36,7 +36,7 @@ Work in this order: variables, then components, then the Overview page, then the
 - Text in a component uses a text style. The label of `ana-button` and the initials of `ana-avatar` do not: they need the vertical trim to be in the middle, and a text style would switch that off. Connect those to the four font variables.
 - When you clone a component or a layer with the Plugin API, the copy loses its links to component properties. Link them again, and check in an instance that changing the property changes the layer.
 - Centre short text on its capitals: set the vertical trim of the text to cap height.
-- The fonts are Geist, Source Serif 4 and Nunito. Figma does not know the names that end in "Variable".
+- The fonts are Geist, Source Serif 4 and Nunito. Glossy uses Figtree, but only in code for now. Figma does not know the names that end in "Variable".
 
 ## Components
 

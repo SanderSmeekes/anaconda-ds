@@ -41,7 +41,8 @@ const hide = ([selectors, scrolled]) => {
       const box = element.getBoundingClientRect();
       const space = getComputedStyle(element);
       const [top, right, bottom, left] = ['Top', 'Right', 'Bottom', 'Left'].map((side) => parseFloat(space[`padding${side}`]) || 0);
-      const [x, y, width, height] = [box.x + left, box.y + top, box.width - left - right, box.height - top - bottom];
+      // And one pixel less, because the line around a field can be on half a pixel.
+      const [x, y, width, height] = [box.x + left + 1, box.y + top + 1, box.width - left - right - 2, box.height - top - bottom - 2];
       if (hit && width > 4 && height > 4) found.push({ name: `${host ?? ''} ${element.localName}`.trim(), x: x + (scrolled ? 0 : scrollX), y: y + (scrolled ? 0 : scrollY), width, height, color: getComputedStyle(element).color });
       if (element.shadowRoot) look(element.shadowRoot);
     }

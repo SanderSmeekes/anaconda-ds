@@ -1,0 +1,22 @@
+/* A small look at every theme. Only for the page Themes. */
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--ana-space-3);
+  margin-block: var(--ana-space-6);
+}
+.themes > div {
+  display: flex;
+  align-items: center;
+  gap: var(--ana-space-2);
+  padding: var(--ana-space-4);
+  border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  border-radius: var(--ana-radius-lg);
+  background: var(--ana-color-surface-raised);
+  color: var(--ana-color-text-default);
+  font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md) var(--ana-font-family-body);
+}
+.themes strong {
+  flex: 1;
+  font-weight: var(--ana-font-weight-semibold);
+}

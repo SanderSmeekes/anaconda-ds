@@ -2,6 +2,31 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 45. Glass is for navigation, and Glossy has its own font
+
+*22 December 2026*
+
+Apple has [a guide for Liquid Glass](https://developer.apple.com/documentation/TechnologyOverviews/adopting-liquid-glass). Two of its ideas also work here.
+
+- **Glass is a layer above the content.** So in Glossy only the header is glass. Cards were a bit see-through, with nothing behind them. Now they are solid, and the blur costs a phone less.
+- **Do not use it too often.** The light on buttons, badges and messages stays, because that is not glass.
+
+**A button in Glossy goes in, and does not get smaller.** The browser draws the text again at the end of the movement, and you could see it jump. Now the light goes away, like pressing something soft.
+
+We did not take over the very round buttons. Bubble already has those, and the corners of 12 pixels work well.
+
+Glossy now uses Figtree. We compared six fonts on the settings page. Figtree is rounder than Geist, so it fits the soft light, and small text is still easy to read. With the same font as Anaconda, Glossy looked like the same theme with a shine on it.
+
+## 44. The search is a field, and the line of a link fades
+
+*22 December 2026*
+
+This replaces the part about one shape in decision 43. The bar and the results as one shape felt heavy, with a thick line around half of the page.
+
+- **The search looks like a field in a form:** the background of a field, with the same line and the same ring around it. Only the corners are rounder, because it is not part of a form.
+- **The results are a panel again,** a bit below the bar. They keep the same width as the bar, also while the bar gets wider. That was the real problem before.
+- **The line below a link is a bit lighter, and gets the full colour on hover.** It fades in 200 ms. Before, the line jumped from 1 to 2 pixels, and that felt hard. This changes decision 4 for lines and small icons. A button still answers at once.
+
 ## 43. Glass needs something that moves behind it
 
 *22 December 2026*
@@ -349,7 +374,7 @@ They describe time and movement, and the Figma components only show how somethin
 
 ## 4. Hover is instant, press moves
 
-*21 December 2026*
+*21 December 2026, changed for links by decision 44*
 
 People hover all day, so a fade makes everything feel slow. A press happens once and needs an answer.
 

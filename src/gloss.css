@@ -12,9 +12,12 @@
 /* Blurring costs a phone some work, also with a blur of zero. So this is not a token, and only on where it does something. */
 [data-theme] {
   --glass-filter: none;
+  --glass-halo: 0 0 transparent;
 }
 [data-theme='glossy'] {
   --glass-filter: blur(24px) saturate(1.6);
+  /* The soft light around a focus ring. The ring itself stays, because that is what you have to see. */
+  --glass-halo: 0 0 0 6px color-mix(in srgb, var(--ana-color-border-focus) 18%, transparent), 0 0 16px 2px color-mix(in srgb, var(--ana-color-border-focus) 32%, transparent);
 }
 
 /* Some people turn off see-through parts, because text is easier to read without them. */

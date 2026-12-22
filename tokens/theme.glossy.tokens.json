@@ -46,13 +46,13 @@
     "font": {
       "$type": "fontFamily",
       "body": {
-        "$value": ["Geist Variable", "Geist", "system-ui", "sans-serif"],
+        "$value": ["Figtree Variable", "Figtree", "system-ui", "sans-serif"],
         "$description": "In Figma, use the font named Geist."
       }
     },
     "press": {
       "$type": "number",
-      "scale": { "$value": 0.97 }
+      "scale": { "$value": 1 }
     },
     "gloss": {
       "$type": "number",

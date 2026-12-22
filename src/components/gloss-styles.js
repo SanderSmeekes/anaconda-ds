@@ -2,6 +2,7 @@ import { css } from 'lit';
 
 // The look of glass, made with the tokens in `color.gloss`. In a theme without gloss they are all zero.
 // Then every part here is see-through, and you see the normal colour below it.
+// `--halo` is the soft light around a focus ring. Set it to `--glass-halo` when something has the focus.
 
 const light = (part) => css`color-mix(in srgb, white calc(${part} * var(--ana-color-gloss-shine)), transparent)`;
 const edge = css`color-mix(in srgb, white calc(100% * var(--ana-color-gloss-rim)), transparent)`;
@@ -16,17 +17,18 @@ export const shine = css`
   box-shadow:
     inset 0 1px 1px ${light(css`180%`)},
     inset 0 -1px 3px ${light(css`100%`)},
-    0 10px 20px -8px color-mix(in srgb, var(--fill) calc(100% * var(--ana-color-gloss-glow)), transparent);
+    0 10px 20px -8px color-mix(in srgb, var(--fill) calc(100% * var(--ana-color-gloss-glow)), transparent),
+    var(--halo, 0 0 transparent);
 `;
 
-/** For a surface that lies on the page, like a card. */
+/** For navigation that stays in place while the page moves below it, like the header. Not for content. */
 export const glass = css`
   border-color: color-mix(in srgb, white calc(100% * var(--ana-color-gloss-rim)), var(--ana-color-border-default));
   background: color-mix(in srgb, transparent calc(100% * var(--ana-color-gloss-clear)), var(--ana-color-surface-raised));
   backdrop-filter: var(--glass-filter);
 `;
 
-/** For a surface that floats over text, like the results of a search. You do not see through it, so the text stays easy to read. */
+/** For a surface with content, like a card or the results of a search. You do not see through it, so the text stays easy to read. */
 export const solidGlass = css`
   border-color: color-mix(in srgb, white calc(100% * var(--ana-color-gloss-rim)), var(--ana-color-border-default));
   background: var(--ana-color-surface-raised);
@@ -45,13 +47,16 @@ export const frost = css`
   box-shadow:
     inset 0 0 0 1px ${edge},
     0 1px 2px ${shade},
-    0 6px 14px -8px ${shade};
+    0 6px 14px -8px ${shade},
+    var(--halo, 0 0 transparent);
 `;
 
 /** For something you type in. It lies a bit deeper than the surface around it. Set `--fill` to its colour. */
 export const well = css`
   background: var(--fill);
-  box-shadow: inset 0 1px 2px ${shade};
+  box-shadow:
+    inset 0 1px 2px ${shade},
+    var(--halo, 0 0 transparent);
 `;
 
 /** A soft shadow below a small part, like the thumb of a switch. */
@@ -75,3 +80,14 @@ export const darkGlass = css`
 
 /** The shadow in its own colour, for a thin line. Set `--fill` to that colour. */
 export const glow = css`0 2px 8px color-mix(in srgb, var(--fill) calc(100% * var(--ana-color-gloss-glow)), transparent)`;
+
+/** For a button while you press it. The light goes away and the surface goes in, so the text can stay in its place. */
+export const pressed = css`
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, black calc(250% * var(--ana-color-gloss-depth)), transparent),
+    0 2px 6px -4px color-mix(in srgb, var(--fill, transparent) calc(100% * var(--ana-color-gloss-glow)), transparent),
+    var(--halo, 0 0 transparent);
+`;
+
+/** For something that is still empty, like a step to come. A small dent, with light on the lower edge. */
+export const hollow = css`inset 0 2px 3px ${shade}, 0 1px 0 ${edge}`;

@@ -65,8 +65,8 @@ This is what each theme chooses:
 | `theme.radius.md` | 8px | 2px | 999px | 12px |
 | `theme.radius.lg` | 16px | 4px | 32px | 20px |
 | `theme.radius.tall` | 8px | 2px | 18px | 12px |
-| `theme.font.body` | Geist Variable, Geist, system-ui, sans-serif | Source Serif 4 Variable, Source Serif 4, Georgia, serif | Nunito Variable, Nunito, system-ui, sans-serif | Geist Variable, Geist, system-ui, sans-serif |
-| `theme.press.scale` | 0.97 | 0.98 | 0.95 | 0.97 |
+| `theme.font.body` | Geist Variable, Geist, system-ui, sans-serif | Source Serif 4 Variable, Source Serif 4, Georgia, serif | Nunito Variable, Nunito, system-ui, sans-serif | Figtree Variable, Figtree, system-ui, sans-serif |
+| `theme.press.scale` | 0.97 | 0.98 | 0.95 | 1 |
 | `theme.gloss.shine.light` | 0 | 0 | 0 | 0.3 |
 | `theme.gloss.shine.dark` | 0 | 0 | 0 | 0.4 |
 | `theme.gloss.depth.light` | 0 | 0 | 0 | 0.16 |

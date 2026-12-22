@@ -55,6 +55,7 @@ export class AnaSwitch extends LitElement {
     button:focus-visible {
       outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
       outline-offset: 2px;
+      --halo: var(--glass-halo);
     }
     .help {
       grid-column: 2;

@@ -1,4 +1,4 @@
-import { glass, topLight } from '../gloss-styles.js';
+import { solidGlass, topLight } from '../gloss-styles.js';
 import { LitElement, css, html } from 'lit';
 
 /**
@@ -33,7 +33,7 @@ export class AnaCard extends LitElement {
       container-type: inline-size;
       border: var(--ana-border-width-default) solid var(--ana-color-border-default);
       border-radius: var(--ana-radius-lg);
-      ${glass}
+      ${solidGlass}
       box-shadow:
         ${topLight},
         var(--ana-shadow-raised);
@@ -75,7 +75,6 @@ export class AnaCard extends LitElement {
       border-width: 0;
       background: none;
       box-shadow: none;
-      backdrop-filter: none;
     }
     :host([variant='plain']) .card {
       --space: 0px;

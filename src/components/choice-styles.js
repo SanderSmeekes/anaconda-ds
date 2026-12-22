@@ -44,6 +44,7 @@ export const choiceStyles = css`
   input:focus-visible {
     outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
     outline-offset: 2px;
+    --halo: var(--glass-halo);
   }
   input:checked {
     border-color: var(--ana-color-selected-default);

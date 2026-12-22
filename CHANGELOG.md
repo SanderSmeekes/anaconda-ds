@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.56.0
+
+*22 December 2026*
+
+- The search looks like a field in a form, only round. The results are a panel below it, with the same width. Decision 44.
+- The line of a link fades when you hover. It does not jump to a thicker line anymore.
+- Glossy has its own font, Figtree, and only the header is glass. Cards are solid. Decision 45.
+- A button in Glossy does not get smaller when you press it, because the text moved a little. The light goes away instead.
+- In Glossy, steps to come are a small dent, and a focus ring has soft light around it.
+- New page [Themes](https://sandersmeekes.github.io/anaconda-ds/?path=/docs/foundations-themes--docs), with the known issues of each theme.
+
 ## 0.55.0
 
 *22 December 2026*

@@ -5,6 +5,7 @@ import './type-scale.css';
 export default {
   title: 'Foundations/Type scale',
   tags: ['!autodocs'],
+  parameters: { layout: 'padded' },
   argTypes: {
     text: { control: 'text', description: 'The text of the examples.' },
     weight: { control: 'inline-radio', options: ['regular', 'semibold'] },

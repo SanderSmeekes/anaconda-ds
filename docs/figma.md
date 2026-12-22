@@ -44,7 +44,7 @@ Use the code names for components and properties, so both sides can be compared.
 
 | Component | Variant properties | Boolean | Text | Slots |
 | --- | --- | --- | --- | --- |
-| `ana-app-header` | `breakpoint` | `show context`, `show action`, `show account` | `brand`, `context`, `account` | |
+| `ana-app-header` | `breakpoint` | `show logo`, `show search`, `show context`, `show action`, `show account` | `brand`, `context`, `account` | |
 | `ana-button` | `variant` (also `text`), `size`, `state` | `show icon` | `label` | |
 | `ana-button icon-only` | `variant`, `size`, `state` | | | |
 | `ana-checkbox` | `checked`, `state` | `show help` | `label`, `help`, `error` | |
@@ -55,7 +55,7 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-badge` | `tone` | | `label` | |
 | `ana-text-field` | `state` | `show help`, `show password button` | `label`, `help`, `error`, `value` | |
 | `ana-switch` | `checked`, `state`, `placement` | `show help` | `label`, `help` | |
-| `ana-card` | `width` | `show media`, `show end`, `show actions` | `heading` | `end`, `content`, `actions` |
+| `ana-card` | `variant`, `width` | `show media`, `show end`, `show actions` | `heading` | `end`, `content`, `actions` |
 | `ana-tooltip` | `placement` | | `text` | |
 | `ana-toggletip` | `open`, `state`, `placement` | | `text` | |
 | `ana-banner` | `tone` | `show actions` | `message` | `actions` |
@@ -66,16 +66,25 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-list` | | | | `rows` |
 | `ana-list-item` | | `show help`, `show line`, `show start`, `show end` | `label`, `help` | `start`, `end` |
 | `ana-divider` | | | | |
+| `ana-accordion` | `variant` | | | `items` |
+| `ana-accordion-item` | `variant`, `open`, `state` | `show help`, `show line` | `heading`, `help` | `content` |
+| `ana-tabs` | `more` | | | `tabs`, `content` |
+| `ana-tab` | `open`, `state` | | `label` | |
+| `ana-stepper` | `orientation`, `width` | | `count`, `name` | `steps` |
+| `ana-step` | `orientation`, `status` | `show help`, `show line before`, `show line after` | `label`, `help`, `number` | |
+| `ana-search` | `state` | `show focus` | `label`, `value` | |
+| `ana-search-result` | `state` | `show help`, `show image` | `label`, `help` | |
+| `ana-media` | | `show caption`, `show credit` | `caption`, `credit` | |
 
 Next to every component is a native Figma spec, called `ana-button spec` for the button, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. Edit it with `figma.spec`.
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-accordion`, `ana-accordion-item`, `ana-media`, `ana-search`, `ana-search-result`, `ana-step`, `ana-stepper`, `ana-tab`, `ana-tabs`. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: nothing. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 
-- `breakpoint` and the three `show` properties of `ana-app-header` exist only in Figma. In code, the header changes with its own width, and a part disappears when it is empty. The button is a slot in code.
+- `breakpoint` and the `show` properties of `ana-app-header` exist only in Figma. In code, the header changes with its own width, and a part disappears when it is empty. The button, the search and the logo are slots in code. In Figma, swap the logo with the property `logo`.
 - `state` exists only in Figma. It covers hover, focus, disabled and loading. In code, hover and focus come from the browser, and `disabled` and `loading` are properties.
 - Each icon is a component in Figma, like `ana-icon/add`. The button has an instance swap `icon`, and the text field `password icon`. An icon is one filled shape there, so it keeps its colour when you swap it and it scales well.
 - `ana-button icon-only` is one component with `ana-button` in code. There, the property `icon-only` does this.
@@ -86,14 +95,20 @@ These differences between Figma and code are on purpose:
 - A field has no placeholder, on purpose. It disappears when you type, and people think that the field is already filled in. Use `help`. The type `password` exists only in code. In Figma, type dots in `value`.
 - The label of a loading button has no fill in Figma. It only keeps the width of the button.
 - The heading of `ana-card` is a text property in Figma, so it is easy to change. In code it is a slot.
-- `width` on `ana-card` exists only in Figma. Use `narrow` only on a phone. In code this goes by itself. The blocks Pricing and Articles and the desktop template Projects still use `narrow` in Figma, and have to change. Cards in one row MUST have the same `width`.
+- `width` on `ana-card` exists only in Figma. Use `narrow` only on a phone. In code this goes by itself. Cards in one row MUST have the same `width`.
 - In the block Person, the avatar is next to the heading in code. In Figma it is in the content, because the heading is a text property.
 - `show actions`, `show end` and `show media` on `ana-card` exist only in Figma. In code, those parts disappear when they are empty.
-- The `variant` of `ana-card` and the slot `logo` of `ana-app-header` exist only in code for now.
+- `ana-search-panel` is a component in Figma, to put below the search. In code it is a part of `ana-search`.
+- The class `ana-link-card` is only in code. In Figma, nothing shows that you can press all of a card.
+- In Figma, a step gets its `status`, `number` and lines by hand. In code they come from `current` on `ana-stepper`. The width `narrow` goes by itself in code, and so does `more` on `ana-tabs`.
+- In Figma, the content of the open tab is a slot of `ana-tabs`. In code it is inside `ana-tab`.
+- An inline `ana-accordion` sticks out 12 above and below in code, so the first title lines up. Figma cannot do that.
+- The credit of `ana-media` is on its own line in Figma. In code it comes right after the caption.
+- The shadows are effect styles in Figma, `shadow/raised` and `shadow/floating`, because a variable cannot hold a shadow.
 - The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `label`, and the initials come from `label`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
-- The class `ana-prose` is only in code for now.
+- The class `ana-prose` is only in code. The template Article shows how it looks in Figma.
 - The class `ana-link` is only in code. A link is text, not a component.
 - `screen` on `ana-drawer` exists only in Figma. In code the drawer comes from the bottom below 600 pixels.
 - `open` on `ana-toggletip` exists only in Figma, to show the text. Its `label` is only in code, for screen readers.

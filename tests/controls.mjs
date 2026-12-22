@@ -28,6 +28,11 @@ for (const { tagName, attributes = [] } of components) {
   await page.goto(`http://localhost:6013/iframe.html?id=${story.id}&viewMode=story`);
   await page.waitForSelector(tagName, { state: 'attached' });
   const missing = [];
+  // A story can start with the old name of a property. Then nothing happens, and the first example is empty.
+  const source = readFileSync(story.importPath, 'utf8');
+  const start = source.match(/\n  args: \{(.*)\},?\n/)?.[1] ?? '';
+  for (const [, name] of start.matchAll(/(?:^|, | )'?([\w-]+)'?: /g))
+    if (!attributes.some((attribute) => attribute.name === name) && !source.includes(`${name}: { control: 'text', description:`)) missing.push(`${name} does not exist`);
   for (const { name, fieldName, type } of attributes) {
     const field = fieldName ?? name;
     const read = () => page.evaluate(([tag, key]) => document.querySelector(tag)[key], [tagName, field]);

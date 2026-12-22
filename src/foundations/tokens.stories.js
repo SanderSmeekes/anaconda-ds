@@ -6,6 +6,7 @@ import './tokens.css';
 export default {
   title: 'Foundations/Token examples',
   tags: ['!autodocs'],
+  parameters: { layout: 'padded' },
 };
 
 // Reads the token files, so this page is never out of date.

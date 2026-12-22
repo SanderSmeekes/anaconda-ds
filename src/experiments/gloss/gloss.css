@@ -1,0 +1,72 @@
+/* The page behind the glass. Glass only looks like glass if there is something to see through it. */
+.gloss {
+  --main: var(--ana-color-action-primary-default);
+  --main-text: var(--ana-color-action-primary-text);
+  --shade: rgb(13 13 16 / 0.22);
+  --depth: 22%;
+  --rim-strength: 0.75;
+  --frost-amount: 62%;
+  --a: color-mix(in oklab, var(--ana-color-selected-default) 34%, transparent);
+  --b: color-mix(in oklab, var(--ana-color-feedback-positive-text) 22%, transparent);
+  --c: color-mix(in oklab, var(--ana-color-text-critical) 20%, transparent);
+  min-height: 100vh;
+  background: var(--ana-color-surface-subtle);
+  color: var(--ana-color-text-default);
+}
+.gloss:not([data-look='off']) {
+  background:
+    radial-gradient(60vmax 44vmax at 84% 4%, var(--a), transparent 70%),
+    radial-gradient(52vmax 40vmax at 6% 46%, var(--b), transparent 70%),
+    radial-gradient(56vmax 40vmax at 72% 96%, var(--c), transparent 70%),
+    var(--ana-color-surface-subtle);
+}
+.gloss[data-colour='accent'] {
+  --main: var(--ana-color-selected-default);
+  --main-text: var(--ana-color-selected-mark);
+}
+[data-mode='dark'] .gloss {
+  --shade: rgb(0 0 0 / 0.6);
+  /* Less, because the letters on a button are dark here. */
+  --depth: 4%;
+  --rim-strength: 0.14;
+  --frost-amount: 52%;
+}
+.gloss ana-app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.gloss main {
+  display: grid;
+  gap: var(--ana-space-12);
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: var(--ana-space-12) var(--ana-space-4);
+}
+.gloss .start {
+  display: grid;
+  justify-items: center;
+  gap: var(--ana-space-4);
+  max-width: 560px;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+.gloss .start p {
+  margin: 0;
+}
+.gloss .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ana-space-3);
+}
+.gloss .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--ana-space-6);
+}
+.gloss .fields {
+  display: grid;
+  gap: var(--ana-space-4);
+}

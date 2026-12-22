@@ -10,6 +10,7 @@ setCustomElementsManifest(manifest);
 export default {
   tags: ['autodocs'],
   parameters: {
+    layout: 'centered',
     backgrounds: { disable: true },
     viewport: {
       options: {

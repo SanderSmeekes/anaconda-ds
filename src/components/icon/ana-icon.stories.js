@@ -6,7 +6,7 @@ export default {
   title: 'Components/Icon',
   component: 'ana-icon',
   tags: ['draft'],
-  args: { name: 'notifications', size: 'md', label: '' },
+  args: { icon: 'notifications', size: 'md', label: '' },
   argTypes: {
     icon: { control: 'select', options: Object.keys(icons) },
     size: { control: 'inline-radio', options: ['sm', 'md'] },

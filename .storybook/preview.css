@@ -4,3 +4,20 @@ body,
   color: var(--ana-color-text-default);
   font-family: var(--ana-font-family-body);
 }
+
+/* Every example is in the middle. Storybook makes a centred example as small as it can,
+   so something with a maximum width, or with columns, gets the width it asks for. */
+.sb-main-centered #storybook-root,
+.docs-story > :has(.sb-story) {
+  width: 100%;
+}
+.sb-main-centered #root-inner,
+.sb-story #root-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+#root-inner > :is([style*='max-width'], [style*='grid-template'], .ana-prose, ana-app-header, :has(> ana-app-header)) {
+  box-sizing: border-box;
+  width: 100%;
+}

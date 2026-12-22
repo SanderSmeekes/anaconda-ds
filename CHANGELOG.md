@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.53.0
+
+*22 December 2026*
+
+- The examples of components and blocks are in the middle, on their own page and in the docs.
+- Everything is in Figma now: the look, the accordion, tabs, stepper, search and media, and the templates Stories, Article and Search results.
+- The first example of `ana-icon` was empty, and shows an icon again.
+- New experiment: Gloss.
+
 ## 0.52.0
 
 *22 December 2026*

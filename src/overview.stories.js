@@ -5,6 +5,7 @@ import { logo } from './blocks/images/commonroom.js';
 export default {
   title: 'About/Overview',
   tags: ['!autodocs'],
+  parameters: { layout: 'padded' },
 };
 
 const row = 'display: flex; flex-wrap: wrap; gap: var(--ana-space-3); align-items: center';

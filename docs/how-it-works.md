@@ -35,6 +35,13 @@ A block MUST show a real situation, with content that only fits there (decision 
 | Chooses as many things as they want from a list | A few times `ana-checkbox` |
 | Chooses one thing from 2 to 6 options | `ana-radio-group` |
 
+## Slider or text field?
+
+| Someone chooses | Use |
+| --- | --- |
+| A number that has to be about right, like a limit | `ana-slider` |
+| A number that has to be exact, like an amount to pay | `ana-text-field` |
+
 ## Link or button?
 
 | It | Use |
@@ -79,6 +86,22 @@ A block MUST show a real situation, with content that only fits there (decision 
 | Want to see fewer things in a list, with one or more choices | `ana-filter` |
 | Look at one of a few views, and each one is something else | `ana-tabs` |
 | Choose something that you save or send | `ana-checkbox` |
+
+## Chip, badge or filter?
+
+| It is | Use |
+| --- | --- |
+| Something that someone chose, and can take out again | `ana-chip` |
+| A short status that nobody can press | `ana-badge` |
+| A choice to see fewer things in a list | `ana-filter` |
+
+## Skeleton, loading or meter?
+
+| Someone needs to know | Use |
+| --- | --- |
+| That a list is on its way | `ana-skeleton`, in the place of the list |
+| That their action is running | `loading` on the button |
+| How big a part is of a whole | `ana-meter`. Never for loading |
 
 ## Tabs, accordion, stepper, timeline or links?
 

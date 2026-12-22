@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.65.0
+
+*22 December 2026*
+
+- New template: Money, an app for your own money and for bills you share. You split a bill in three steps, manage your cards, and read your notifications in a drawer.
+- New component: `ana-meter`, a bar that shows how big a part is of a whole. Decision 57.
+- New component: `ana-slider`, to choose a number that has to be about right, like a limit. Decision 58.
+- New component: `ana-chip`, something you chose with a cross to take it out. Decision 59.
+- New component: `ana-skeleton`, grey shapes in the place of a list that is on its way. Decision 60.
+- `ana-accordion-item` has the slots `start` and `end`, for an icon, an amount or a badge.
+- New icons: `bank`, `bills`, `card`, `entertainment`, `food`, `security` and `travel`.
+
 ## 0.64.0
 
 *22 December 2026*

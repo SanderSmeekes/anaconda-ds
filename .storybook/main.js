@@ -14,7 +14,7 @@ export default {
         'Blocks',
         ['Commerce', 'Content', 'People', 'Settings', 'Projects', 'Feedback'],
         'Templates',
-        ['Account', 'Checkout', 'Content', 'Projects'],
+        ['Account', 'Checkout', 'Content', 'Money', 'Projects'],
         'Experiments',
       ],
     },

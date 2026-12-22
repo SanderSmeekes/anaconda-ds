@@ -2,6 +2,34 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 60. A skeleton stands still
+
+*22 December 2026*
+
+`ana-skeleton` has the height of the list that is on its way, so the page does not jump. Most skeletons have a light that moves over them for a second or more. Our rule is that nothing takes longer than 300ms, and only a spinner may go on. So the shapes stand still. A screen reader hears what is loading, in words.
+
+## 59. A chip is something you chose, and it asks nothing
+
+*22 December 2026*
+
+`ana-chip` has a name and a cross. An option of `ana-filter` looks almost the same, but it stays in its place when you turn it off. A chip goes away. You can choose the same thing again right away, so it does not ask first. Its event is `close`, because that is a name the browser already has.
+
+## 58. A slider shows its number in words
+
+*22 December 2026*
+
+`ana-slider` is the `range` input of the browser, so all keys already work. The number next to the label is `end`, the same name as the price on an `ana-radio`. The page writes it, because only the page knows if 1500 is money, metres or minutes. A screen reader says the same words.
+
+Your finger is not exact, so a slider is only for a number that has to be about right. An amount to pay is something you type.
+
+## 57. A meter has one colour
+
+*22 December 2026*
+
+`ana-meter` shows how big a part is of a whole. All bars have the colour of what is chosen, `color.selected.default`. The name and the amount are always there, so nobody needs a colour to know which bar is which. We have no colours for kinds of things, like food or travel. If we want those, that is a new choice for every theme.
+
+It is not a progress bar. For something that is loading, it does not say how long it takes.
+
 ## 56. A filter is a group of checkboxes that look like buttons
 
 *22 December 2026*

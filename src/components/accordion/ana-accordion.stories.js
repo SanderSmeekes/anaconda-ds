@@ -77,3 +77,24 @@ export const InACard = {
     </ana-card>
   `,
 };
+
+/** With something before the title and at the end of the row, so people know enough without opening it. */
+export const StartAndEnd = {
+  name: 'Start and end',
+  render: () => html`
+    <ana-accordion style="max-width: 480px">
+      <ana-accordion-item help="Today, 10:42">
+        <ana-icon slot="start" icon="food"></ana-icon>
+        <h3 slot="heading">Bakery The Mill</h3>
+        <span slot="end">€8.40</span>
+        <p>Paid with your physical card.</p>
+      </ana-accordion-item>
+      <ana-accordion-item help="Yesterday, 18:05">
+        <ana-avatar slot="start" label="Noor Visser" aria-hidden="true"></ana-avatar>
+        <h3 slot="heading">Noor Visser</h3>
+        <ana-badge slot="end" tone="info">Pending</ana-badge>
+        <p>For the train to Utrecht.</p>
+      </ana-accordion-item>
+    </ana-accordion>
+  `,
+};

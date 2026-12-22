@@ -155,6 +155,39 @@ const tests = {
     await press('Enter');
     expect('Enter opens the link', (await count('click x')) === 1);
   },
+  'ana-chip': async () => {
+    await show('<ana-chip id="x" label="Noor Visser"></ana-chip>');
+    await page.evaluate(() => document.getElementById('x').addEventListener('close', () => window.events.push('close x')));
+    await canTabThrough('x');
+    await press('Enter');
+    expect('Enter takes it out', (await count('close x')) === 1);
+    await press('Space');
+    expect('Space takes it out', (await count('close x')) === 2);
+  },
+  'ana-slider': async () => {
+    await show('<ana-slider id="x" label="Limit" min="0" max="500" step="10" value="200"></ana-slider>');
+    await canTabThrough('x');
+    const value = () => get('x', 'value');
+    await press('ArrowRight');
+    expect('Arrow right is one step more', (await value()) === 210);
+    await press('ArrowUp');
+    expect('Arrow up is one step more', (await value()) === 220);
+    await press('ArrowLeft');
+    await press('ArrowDown');
+    expect('Arrow left and arrow down are one step less', (await value()) === 200);
+    expect('it reports each change', (await count('change x')) === 4);
+    await press('PageUp');
+    expect('Page up is a bigger step', (await value()) > 210);
+    await press('PageDown');
+    expect('Page down goes back', (await value()) === 200);
+    await press('End');
+    expect('End goes to the highest number', (await value()) === 500);
+    await press('Home');
+    expect('Home goes to the lowest number', (await value()) === 0);
+
+    await show('<ana-slider label="Limit" disabled></ana-slider>');
+    await isSkipped();
+  },
   'ana-filter': async () => {
     await show('<ana-filter id="x" label="Topics"><ana-filter-option label="Design" value="a"></ana-filter-option><ana-filter-option label="People" value="b"></ana-filter-option></ana-filter>');
     const label = () => page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.value ?? document.getElementById('x').shadowRoot.activeElement?.localName);
@@ -603,6 +636,8 @@ const notControls = {
   'ana-card': '<ana-card><p>Text</p></ana-card>',
   'ana-stepper': '<ana-stepper label="Order" current="2"><ana-step label="One"></ana-step><ana-step label="Two"></ana-step></ana-stepper>',
   'ana-search-result': '<ana-search-result label="One"></ana-search-result>',
+  'ana-meter': '<ana-meter label="Food" end="€10" percent="40"></ana-meter>',
+  'ana-skeleton': '<ana-skeleton label="Loading"></ana-skeleton>',
   'ana-step': '<ana-step label="One"></ana-step>',
 };
 for (const [name, html] of Object.entries(notControls)) {

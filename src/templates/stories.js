@@ -11,7 +11,7 @@ import start from '../components/media/ticket.jpg';
 import './stories.css';
 
 // On the overview the titles come right after the title of the page. Below a story there is one more title above them.
-const card = ({ id, image, title, text, when }, isMain) => html`
+export const card = ({ id, image, title, text, when }, isMain) => html`
   <ana-card>
     <img slot="media" src=${image} alt="" />
     ${isMain
@@ -22,7 +22,7 @@ const card = ({ id, image, title, text, when }, isMain) => html`
   </ana-card>
 `;
 
-const topics = ['Design', 'People', 'Technology'];
+export const topics = ['Design', 'People', 'Technology'];
 
 const signUp = async (event) => {
   event.preventDefault();

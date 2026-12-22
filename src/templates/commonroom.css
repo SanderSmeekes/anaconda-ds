@@ -142,6 +142,19 @@ html:has(.commonroom, .stories) {
   width: 100%;
 }
 
+.commonroom .step {
+  display: grid;
+  gap: var(--ana-space-4);
+}
+/* The way to the other page, below the card. */
+.commonroom .other {
+  text-align: center;
+}
+/* The link to the page with all notifications, below the last ones in the drawer. */
+:is(.commonroom, .stories) .all {
+  margin: var(--ana-space-4) 0 0;
+}
+
 /* People and roles: who it is, in the first cell of a row */
 .commonroom .person {
   display: flex;

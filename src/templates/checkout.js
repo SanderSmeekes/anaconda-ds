@@ -8,7 +8,7 @@ import mail from '../blocks/images/mail.svg';
 import museum from '../blocks/images/museum.svg';
 import palette from '../blocks/images/palette.svg';
 import plant from '../blocks/images/plant.svg';
-import { accountMenu, follow, goTo, setCart } from './commonroom.js';
+import { accountMenu, follow, goTo, me, myName, setCart } from './commonroom.js';
 import './checkout.css';
 
 // The whole way from the cart to the thank you page. There is no server, so everything lives in one object, `order`,
@@ -68,10 +68,13 @@ export const newOrder = (start) => ({
   ...(start === 'guest' && { who: 'guest', email: 'robin@example.com', typed: { first: 'Robin', last: 'de Vries', street: 'Lime Street', number: '12', postcode: '1234 AB', city: 'Amsterdam', phone: '' } }),
 });
 
-// The order of Mia in the prototype. It starts empty, and after paying there is a new one.
+// The order of who is logged in. It starts empty, and after paying there is a new one. Someone with a new account has no address yet.
 let kept = null;
-export const currentOrder = () => (kept ??= { ...newOrder('account'), lines: {} });
-setCart(() => (kept ? countOf(kept) : 0));
+export const currentOrder = () => {
+  if (kept?.owner !== me) kept = { ...newOrder(me.isNew ? '' : 'account'), lines: {}, owner: me, ...(me.isNew && { who: 'new', name: myName(), email: me.email }) };
+  return kept;
+};
+setCart(() => (kept?.owner === me ? countOf(kept) : 0));
 
 export const money = (cents) => (cents ? `€${(cents / 100).toFixed(2)}` : 'Free');
 const lines = (order) => Object.entries(order.lines).map(([id, count]) => ({ id, count, ...products[id] }));

@@ -2,7 +2,7 @@ import { html } from 'lit';
 import { goTo, page, pageFor, projects } from './commonroom.js';
 import { createProject, currentProject, statusOf } from './project.js';
 
-const openForm = ({ currentTarget }) => (currentTarget.closest('main').querySelector('ana-modal').open = true);
+export const openForm = ({ currentTarget }) => (currentTarget.closest('main').querySelector('ana-modal').open = true);
 const create = async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -11,6 +11,18 @@ const create = async (event) => {
   form.reset();
   goTo(form, await pageFor(id), `#${id}`);
 };
+
+/** The form to make a project, in a modal. It is on every page that has the button for it. */
+export const newProjectForm = html`
+  <ana-modal heading="New project">
+    <form id="new-project" @submit=${create}>
+      <ana-text-field label="Name" name="title" required></ana-text-field>
+      <ana-text-field label="Goes online" name="date" type="date" min="2026-12-22" help="You can change this later." required></ana-text-field>
+      <ana-text-area label="What is it for?" name="about" optional></ana-text-area>
+      <div><ana-button type="submit">Create project</ana-button></div>
+    </form>
+  </ana-modal>
+`;
 
 const toReview = ({ items, published }) => (published ? 0 : items.filter(({ approved }) => !approved).length);
 
@@ -47,14 +59,7 @@ export const projectsPage = () => {
           `;
         })}
       </div>
-      <ana-modal heading="New project">
-        <form id="new-project" @submit=${create}>
-          <ana-text-field label="Name" name="title" required></ana-text-field>
-          <ana-text-field label="Goes online" name="date" type="date" min="2026-12-22" help="You can change this later." required></ana-text-field>
-          <ana-text-area label="What is it for?" name="about" optional></ana-text-area>
-          <div><ana-button type="submit">Create project</ana-button></div>
-        </form>
-      </ana-modal>
+      ${newProjectForm}
     `,
     '',
     'projects',

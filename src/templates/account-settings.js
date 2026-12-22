@@ -1,6 +1,6 @@
 import { html, nothing } from 'lit';
 import { cancelPage } from './cancel-subscription.js';
-import { currentPhoto, goTo, page, setPhoto } from './commonroom.js';
+import { goTo, me, myName, page, setPhoto } from './commonroom.js';
 
 const parts = (root) =>
   Object.fromEntries([...root.querySelectorAll('[data-part]')].map((element) => [element.dataset.part, element]));
@@ -8,16 +8,20 @@ const parts = (root) =>
 // There is no server, so saving only waits a moment.
 async function save(event) {
   event.preventDefault();
-  const { submit, photo, avatar } = parts(event.currentTarget);
+  const { submit, photo, avatar, first, last, email } = parts(event.currentTarget);
   if (submit.loading) return;
 
   submit.loading = true;
   await new Promise((resolve) => setTimeout(resolve, 1000));
   Object.assign(submit, { loading: false, done: true });
   if (photo.files.length) setPhoto(submit, avatar.src);
+  Object.assign(me, { first: first.value, last: last.value, email: email.value });
+  // The name is on the avatar, here and in the header, and in the menu.
+  avatar.label = myName();
+  const menu = submit.closest('.commonroom').querySelector('ana-menu');
+  Object.assign(menu, { label: `Your account, ${myName()}`, heading: myName(), help: me.email });
+  menu.querySelector('ana-avatar').label = myName();
 }
-
-const profile = { first: 'Mia', last: 'Chen', email: 'mia.chen@example.com' };
 
 // You see the new photo right away here. In the header it changes when you save.
 function showPhoto({ currentTarget }) {
@@ -26,12 +30,12 @@ function showPhoto({ currentTarget }) {
 
 function cancel(event) {
   const fields = parts(event.currentTarget.closest('form'));
-  for (const [name, value] of Object.entries(profile)) {
-    fields[name].value = value;
+  for (const name of ['first', 'last', 'email']) {
+    fields[name].value = me[name];
     fields[name].error = '';
   }
   Object.assign(fields.photo, { files: [], error: '' });
-  fields.avatar.src = currentPhoto();
+  fields.avatar.src = me.photo;
 }
 
 const settings = [
@@ -86,20 +90,20 @@ export const accountSettings = (plan = 'pro') => {
             <h2 slot="heading">Profile</h2>
             <form @submit=${save}>
               <ana-list-item>
-                <ana-avatar slot="start" data-part="avatar" size="lg" label="Mia Chen" src=${currentPhoto()} aria-hidden="true"></ana-avatar>
+                <ana-avatar slot="start" data-part="avatar" size="lg" label=${myName()} src=${me.photo} aria-hidden="true"></ana-avatar>
                 <ana-file-upload data-part="photo" variant="button" label="Change photo" help="JPG or PNG, up to 5 MB." accept="image/jpeg, image/png" max-size="5" name="photo" @change=${showPhoto}></ana-file-upload>
               </ana-list-item>
               <hr class="ana-divider" />
               <div class="names">
-                <ana-text-field data-part="first" label="First name" name="first" .value=${profile.first} autocomplete="given-name" required></ana-text-field>
-                <ana-text-field data-part="last" label="Last name" name="last" .value=${profile.last} autocomplete="family-name" required></ana-text-field>
+                <ana-text-field data-part="first" label="First name" name="first" .value=${me.first} autocomplete="given-name" required></ana-text-field>
+                <ana-text-field data-part="last" label="Last name" name="last" .value=${me.last} autocomplete="family-name" required></ana-text-field>
               </div>
               <ana-text-field
                 data-part="email"
                 label="Email address"
                 name="email"
                 type="email"
-                .value=${profile.email}
+                .value=${me.email}
                 autocomplete="email"
                 help="Used for sign-in and account messages."
                 required

@@ -6,10 +6,10 @@ All templates as one site, to try with people. Every page is made with the same 
 
 ## Good to know
 
-- You can log in with any email address and any password. You are always Mia Chen.
+- You can log in with any email address and any password. You are Mia Chen then. If you make a new account, you are yourself, and your pages start empty.
 - It remembers what you do, until you load the page again. Load it again before the next person starts.
 - The back button of the browser works.
-- To start on another page, put its name at the end of the address: `#stories`, `#projects`, `#website`, `#shop`, `#cart`, `#people` or `#settings`.
+- To start on another page, put its name at the end of the address: `#stories`, `#projects`, `#website`, `#shop`, `#cart`, `#people`, `#notifications`, `#settings` or `#sign-up`.
 - To see another theme, add `&globals=theme:fern` or `&globals=mode:dark` to the address, before the `#`.
 
 ## Tasks you can give someone
@@ -23,6 +23,8 @@ Read the task out loud, and then only watch. Do not name a button or a page.
 | "You approved a page by mistake. Take it back." | Do people see the toast in time? What do they do if it is gone? |
 | "You want to read something about people or technology." | Do people see that more than one filter can be on? |
 | "Buy a print and two sets of postcards, and send them to your work." | Where do people slow down between the cart and the payment? |
+| "You are new here. Make an account, and start your first project." | Which questions do people skip? Do they know what to do on the first page? |
+| "What did your team do last week?" | Do people find the page with all notifications? |
 | "In the middle of paying, you want one set less." | Do people find Change, and do they get back to where they were? |
 
 ## After every task

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.76.0
+
+*22 December 2026, 20:43*
+
+- New templates: make an account, three short questions, and the first page of someone new. Decision 80.
+- New templates: all notifications, and "Forgot your password?".
+- In the prototype you can make your own account. Your name and photo are then in the header, in projects and in comments.
+- A new name in the account settings also changes in the header.
+- When a page in the prototype opens, the title in a card gets the focus too.
+- Two experiments: hold to confirm, and a link with a line like a string.
+
 ## 0.75.0
 
 *22 December 2026, 20:28*

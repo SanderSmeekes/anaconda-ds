@@ -2,6 +2,24 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 80. The first time, notifications, and small movements
+
+*22 December 2026*
+
+This answers issues [33](https://github.com/SanderSmeekes/anaconda-ds/issues/33) and [35](https://github.com/SanderSmeekes/anaconda-ds/issues/35).
+
+**The first time** is an account with only an email address and a password, and then three short questions on their own page. The name is needed. The other two you can skip, and each says what it is for. The first page is almost empty, so it says what you can do, and it uses the topics you chose.
+
+**Forgot your password** never says if an address has an account. If it did, anyone could find out who is a member.
+
+**Notifications** has what is new in its own card at the top. New is a badge and not only bold text, because not everyone sees the difference.
+
+**Hold to confirm** stays an experiment. A modal can say what you lose, and a button cannot. Hiss or Kiss also says that a modal MUST ask first.
+
+**The plucked underline** stays an experiment too. It is nice for one large link, and too much for a text.
+
+**Not now:** drag to select, drag to change the order, a handle to make something larger, a tooltip on a slider and a tick rail. No page asks for them, and everything with dragging also needs a way without it.
+
 ## 79. A carousel, something from another site, and a date
 
 *22 December 2026*

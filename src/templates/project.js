@@ -1,6 +1,6 @@
 import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import { page, projects } from './commonroom.js';
+import { myName, page, projects } from './commonroom.js';
 import blocks from '../blocks/images/blocks.svg';
 import boat from '../blocks/images/boat.svg';
 import letters from '../blocks/images/letters.svg';
@@ -52,7 +52,7 @@ const work = {
 export const createProject = ({ title, date, about }) => {
   const day = new Date(`${date}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
   const id = `project-${projects.length + 1}`;
-  projects.unshift({ id, image: placeholder, title, tone: 'neutral', status: 'Draft', text: `Goes online on ${day}`, who: ['Mia Chen'], when: 'Changed just now' });
+  projects.unshift({ id, image: placeholder, title, tone: 'neutral', status: 'Draft', text: `Goes online on ${day}`, who: [myName()], when: 'Changed just now' });
   work[id] = { about, date: day, started: 'Today', items: [], history: [{ time: 'Just now', text: 'You started the project' }] };
   kept.set(id, { ...newProject(id), comments: [], own: true });
   return id;
@@ -129,7 +129,7 @@ export const projectPage = (project = newProject()) => {
       id: `photo-${project.items.length + index}`,
       image: URL.createObjectURL(file),
       name: file.name.replace(/\.\w+$/, ''),
-      who: 'Mia Chen',
+      who: myName(),
       when: 'Just now',
     }));
     const root = update(currentTarget, {
@@ -145,7 +145,7 @@ export const projectPage = (project = newProject()) => {
     const form = event.currentTarget;
     const text = new FormData(form).get('comment').trim();
     form.reset();
-    update(form, { comments: [...project.comments, { who: 'Mia Chen', when: 'Just now', text }] });
+    update(form, { comments: [...project.comments, { who: myName(), when: 'Just now', text }] });
     form.querySelector('ana-text-area').focus();
   };
 

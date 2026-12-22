@@ -186,6 +186,9 @@ html:has(.commonroom, .stories) {
 .commonroom .review {
   margin-block-end: var(--ana-space-4);
 }
+.commonroom .review[hidden] {
+  display: none;
+}
 @media (min-width: 600px) {
   .commonroom .items {
     grid-template-columns: repeat(3, minmax(0, 1fr));

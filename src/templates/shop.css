@@ -55,8 +55,33 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ana-space-8);
 }
-.commonroom .product > .picture {
+.commonroom .product ana-carousel {
+  min-width: 0;
+}
+.commonroom .product ana-carousel .picture {
+  overflow: hidden;
   border-radius: var(--ana-radius-lg);
+}
+/* So close that you see the lines. */
+.commonroom .picture[data-view='close'] img {
+  scale: 2.4;
+}
+.commonroom .picture[data-view='close']::before {
+  display: none;
+}
+.commonroom .picture[data-view='close'][data-kind] img {
+  translate: 6% 12%;
+}
+/* On a wall or a table at home, where it is smaller than you think. */
+.commonroom .picture[data-view='home'] {
+  background: linear-gradient(var(--ana-color-feedback-warning-background) 78%, var(--ana-color-border-default) 78%);
+}
+.commonroom .picture[data-view='home'][data-kind] img {
+  scale: 0.6;
+  translate: 0 -12%;
+}
+.commonroom .picture[data-view='home']::before {
+  display: none;
 }
 .commonroom .product .buy {
   display: grid;

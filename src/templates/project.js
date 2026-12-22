@@ -6,6 +6,7 @@ import boat from '../blocks/images/boat.svg';
 import letters from '../blocks/images/letters.svg';
 import mail from '../blocks/images/mail.svg';
 import museum from '../blocks/images/museum.svg';
+import placeholder from '../blocks/images/placeholder.svg';
 import plant from '../blocks/images/plant.svg';
 
 // What has to be looked at in each project, and what happened before.
@@ -47,6 +48,16 @@ const work = {
   },
 };
 
+/** Makes a project and puts it in the list, so you can also find it. It is empty, and it is only yours. */
+export const createProject = ({ title, date, about }) => {
+  const day = new Date(`${date}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+  const id = `project-${projects.length + 1}`;
+  projects.unshift({ id, image: placeholder, title, tone: 'neutral', status: 'Draft', text: `Goes online on ${day}`, who: ['Mia Chen'], when: 'Changed just now' });
+  work[id] = { about, date: day, started: 'Today', items: [], history: [{ time: 'Just now', text: 'You started the project' }] };
+  kept.set(id, { ...newProject(id), comments: [], own: true });
+  return id;
+};
+
 const newProject = (id = 'website') => {
   const project = projects.find((one) => one.id === id);
   return {
@@ -71,7 +82,7 @@ export const currentProject = (id) => {
 /** The colour and the word for how far it is. A project that is a draft or already online keeps its own word. */
 export const statusOf = ({ published, items, tone, status }) => {
   if (published) return ['positive', 'Published'];
-  return items.every(({ approved }) => approved) ? ['positive', 'Ready'] : [tone, status];
+  return items.length && items.every(({ approved }) => approved) ? ['positive', 'Ready'] : [tone, status];
 };
 
 /** One project: what someone has to do comes first, and what happened is next to it. */
@@ -112,6 +123,23 @@ export const projectPage = (project = newProject()) => {
     root.querySelector('ana-toast').open = true;
     root.querySelector('h1').focus();
   };
+  // The name of a file is the first name of the photo.
+  const add = ({ currentTarget }) => {
+    const items = currentTarget.files.map((file, index) => ({
+      id: `photo-${project.items.length + index}`,
+      image: URL.createObjectURL(file),
+      name: file.name.replace(/\.\w+$/, ''),
+      who: 'Mia Chen',
+      when: 'Just now',
+    }));
+    const root = update(currentTarget, {
+      items: [...project.items, ...items],
+      image: items[0].image,
+      history: happened(items.length === 1 ? `You added ${items[0].name}` : `You added ${items.length} photos`),
+    });
+    currentTarget.files = []; // They are above now, so they do not need to be in this list too.
+    root.querySelector('#review').focus();
+  };
   const post = (event) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -132,16 +160,16 @@ export const projectPage = (project = newProject()) => {
           <h1 class="ana-text-3xl-semibold" tabindex="-1">${project.title}</h1>
           <ana-badge tone=${tone}>${status}</ana-badge>
         </div>
-        ${left.length || project.published ? nothing : html`<ana-button data-part="publish" @click=${publish}>Publish</ana-button>`}
+        ${left.length || project.published || !project.items.length ? nothing : html`<ana-button data-part="publish" @click=${publish}>Publish</ana-button>`}
       </div>
-      <p class="ana-text-md-regular muted">${project.about}</p>
+      ${project.about ? html`<p class="ana-text-md-regular muted">${project.about}</p>` : nothing}
     </div>
 
     <div class="project">
       <div class="part">
-        <section class="review" aria-labelledby="review">
+        <section class="review" aria-labelledby="review" ?hidden=${!project.items.length}>
           <div class="title-row">
-            <h2 class="ana-text-2xl-semibold" id="review">${left.length ? `${left.length} to review` : 'All reviewed'}</h2>
+            <h2 class="ana-text-2xl-semibold" id="review" tabindex="-1">${left.length ? `${left.length} to review` : 'All reviewed'}</h2>
             <p class="ana-text-sm-regular muted">${project.items.length - left.length} of ${project.items.length} approved</p>
           </div>
           <div class="items">
@@ -161,9 +189,18 @@ export const projectPage = (project = newProject()) => {
             )}
           </div>
         </section>
+        ${project.own
+          ? html`
+              <ana-card>
+                <h2 slot="heading">${project.items.length ? 'Add more photos' : 'Start with a few photos'}</h2>
+                <p>Everyone in the project can look at them, and say what they think.</p>
+                <ana-file-upload label="Photos" help="JPG or PNG, up to 5 MB each." accept="image/jpeg, image/png" max-size="5" multiple @change=${add}></ana-file-upload>
+              </ana-card>
+            `
+          : nothing}
 
         <ana-card>
-          <h2 slot="heading">${project.comments.length} comments</h2>
+          <h2 slot="heading">${project.comments.length || 'No'} ${project.comments.length === 1 ? 'comment' : 'comments'}${project.comments.length ? '' : ' yet'}</h2>
           <ana-list>
             ${project.comments.map(
               ({ who, when, text }) => html`

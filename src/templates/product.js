@@ -33,7 +33,9 @@ export const productPage = (order, id, { count = 1, added = '' } = {}) => {
         <ana-breadcrumb-item label=${name}></ana-breadcrumb-item>
       </ana-breadcrumb>
       <div class="product">
-        ${picture(product)}
+        <ana-carousel label=${`Pictures of ${name}`}>
+          ${picture(product)} ${picture(product, undefined, 'close')} ${picture(product, undefined, 'home')}
+        </ana-carousel>
         <div class="buy">
           <div class="title">
             <h1 class="ana-text-3xl-semibold" tabindex="-1">${name}</h1>

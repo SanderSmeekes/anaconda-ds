@@ -6,14 +6,16 @@ export default {
   id: 'components-text-field',
   component: 'ana-text-field',
   tags: ['draft'],
-  args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', currency: 'EUR', 'min-length': 0, autocomplete: 'email', disabled: false, required: false, optional: false, name: '' },
+  args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', currency: 'EUR', 'min-length': 0, min: '', max: '', autocomplete: 'email', disabled: false, required: false, optional: false, name: '' },
   argTypes: {
-    type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password', 'amount'] },
+    type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password', 'amount', 'date'] },
     minLength: { table: { disable: true } },
     'min-length': { control: { type: 'number', min: 0 } },
+    min: { control: 'text', if: { arg: 'type', eq: 'date' } },
+    max: { control: 'text', if: { arg: 'type', eq: 'date' } },
     currency: { control: 'select', options: ['EUR', 'USD', 'GBP', 'CHF', 'JPY'], if: { arg: 'type', eq: 'amount' } },
   },
-  render: ({ label, help, error, value, type, currency, 'min-length': minLength, autocomplete, disabled, required, optional, name }) => html`
+  render: ({ label, help, error, value, type, currency, 'min-length': minLength, min, max, autocomplete, disabled, required, optional, name }) => html`
     <ana-text-field
       style="max-width: 360px"
       label=${label}
@@ -23,6 +25,8 @@ export default {
       type=${type}
       currency=${currency}
       min-length=${minLength}
+      min=${min}
+      max=${max}
       autocomplete=${autocomplete}
       ?disabled=${disabled}
       ?required=${required}
@@ -53,6 +57,8 @@ export const Checks = {
 
 /** Type 12,5 and leave the field. A comma and a dot both work, and the value is always written the same way. */
 export const Amount = { args: { label: 'Total of the bill', help: 'With the tip.', type: 'amount', autocomplete: '', value: '86.40' } };
+/** The calendar is the one of the browser, so it is in the language of the person, and it works on every phone. */
+export const Date = { args: { label: 'Goes online', help: 'You can change this later.', type: 'date', autocomplete: '', value: '2027-01-12', min: '2026-12-22' } };
 /** The sign and the decimals come from the currency. A yen has no decimals. */
 export const OtherCurrencies = {
   render: () => html`

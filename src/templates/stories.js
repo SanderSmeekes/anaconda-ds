@@ -1,6 +1,10 @@
-import { html, render } from 'lit';
+import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { follow, header, stories } from './commonroom.js';
+import blocks from '../blocks/images/blocks.svg';
+import boat from '../blocks/images/boat.svg';
+import letters from '../blocks/images/letters.svg';
+import mail from '../blocks/images/mail.svg';
 import museum from '../blocks/images/museum.svg';
 import ticket from '../components/media/ticket.mp4';
 import start from '../components/media/ticket.jpg';
@@ -34,8 +38,18 @@ const signUp = async (event) => {
   done.focus();
 };
 
-export const storiesPage = (chosen = []) => {
-  const shown = stories.filter(({ topic }) => !chosen.length || chosen.includes(topic));
+const FIRST = 4; // How many stories you see before you ask for more.
+
+export const storiesPage = (chosen = [], count = FIRST) => {
+  const all = stories.filter(({ topic }) => !chosen.length || chosen.includes(topic));
+  const shown = all.slice(0, count);
+  const left = all.length - shown.length;
+  const more = ({ currentTarget }) => {
+    const root = currentTarget.closest('.stories').parentElement;
+    render(storiesPage(chosen, count + FIRST), root);
+    // The focus goes to the first new story, so people go on where they were.
+    root.querySelectorAll('.grid .ana-link-card')[count].focus();
+  };
   const choose = ({ currentTarget }) => render(storiesPage(currentTarget.value), currentTarget.closest('.stories').parentElement);
   return html`
     <div class="stories" @click=${follow}>
@@ -46,10 +60,13 @@ export const storiesPage = (chosen = []) => {
           <ana-filter label="Topics" .value=${chosen} @change=${choose}>
             ${topics.map((topic) => html`<ana-filter-option label=${topic} value=${topic} count=${stories.filter((story) => story.topic === topic).length}></ana-filter-option>`)}
           </ana-filter>
-          <p class="ana-text-sm-regular muted" role="status">${shown.length} ${shown.length === 1 ? 'story' : 'stories'}</p>
+          <p class="ana-text-sm-regular muted" role="status">${left ? `${shown.length} of ${all.length}` : all.length} ${all.length === 1 ? 'story' : 'stories'}</p>
         </div>
         <div class="columns">
-          <div class="grid">${repeat(shown, ({ id }) => id, (story) => card(story, true))}</div>
+          <div class="list">
+            <div class="grid">${repeat(shown, ({ id }) => id, (story) => card(story, true))}</div>
+            ${left ? html`<ana-button variant="secondary" @click=${more}>Show ${Math.min(left, FIRST)} more</ana-button>` : nothing}
+          </div>
           <aside aria-label="News">
             <ana-card>
               <h2 slot="heading">Short news</h2>
@@ -117,7 +134,36 @@ const museumStory = ({ title, topic }) => ({
   `,
 });
 
-// Only one story is written. The others show their drawing and the first lines.
+const boatStory = ({ title, topic, text }) => ({
+  title,
+  topic,
+  introduction: text,
+  body: html`
+    <div class="ana-prose">
+      <p>Every summer we close the office for a week, and this time we took a boat. There was one table, so everyone worked on the same thing. There was no internet, so nobody looked at anything else.</p>
+    </div>
+    <ana-carousel label="The week in four drawings">
+      <ana-media caption="Monday. The wind was good, and nobody had internet." credit="Drawing: Sam Bakker"><img src=${boat} alt="A boat with a white sail, and a yellow sun." /></ana-media>
+      <ana-media caption="Tuesday. A letter came, by another boat." credit="Drawing: Sam Bakker"><img src=${mail} alt="A yellow envelope." /></ana-media>
+      <ana-media caption="Wednesday. We made everything from the same six blocks." credit="Drawing: Sam Bakker"><img src=${blocks} alt="Blocks in four colours on top of each other." /></ana-media>
+      <ana-media caption="Thursday. We talked about one font for four hours." credit="Drawing: Sam Bakker"><img src=${letters} alt="Large letters in three colours." /></ana-media>
+    </ana-carousel>
+    <div class="ana-prose">
+      <h2>What we missed</h2>
+      <p>The people who use what we make. By Wednesday we had three good ideas, and nobody to try them with. Next year we stop at a town every day, and ask someone on the quay.</p>
+      <h2>Where we were</h2>
+      <p>We started in Amsterdam, went past Volendam, and turned around at Enkhuizen.</p>
+    </div>
+    <ana-embed
+      label="Map of the lake where we sailed"
+      site="OpenStreetMap"
+      action="Show the map"
+      src="https://www.openstreetmap.org/export/embed.html?bbox=4.85%2C52.35%2C5.45%2C52.75&layer=mapnik"
+    ></ana-embed>
+  `,
+});
+
+// Two stories are written. The others show their drawing and the first lines.
 const otherStory = ({ image, title, text, topic }) => ({
     title,
     topic,
@@ -130,7 +176,7 @@ const otherStory = ({ image, title, text, topic }) => ({
 
 export const articlePage = (id = 'museum') => {
   const story = stories.find((one) => one.id === id);
-  const { title, topic, introduction, body } = id === 'museum' ? museumStory(story) : otherStory(story);
+  const { title, topic, introduction, body } = { museum: museumStory, boat: boatStory }[id]?.(story) ?? otherStory(story);
   const same = stories.filter((one) => one.topic === topic && one !== story);
   const more = [...same, ...stories.filter((one) => one !== story && !same.includes(one))].slice(0, 3);
   return html`

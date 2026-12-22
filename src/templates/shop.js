@@ -11,7 +11,8 @@ export const addTo = (order, id, count = 1) => {
   order.lines = { ...order.lines, [id]: Math.min((order.lines[id] ?? 0) + count, 9) };
 };
 
-export const picture = ({ kind, image }, slot) => html`<div slot=${slot} class="picture" data-kind=${kind}><img src=${image} alt="" /></div>`;
+/** `view` is how you see it: `close`, or at someone's `home`. */
+export const picture = ({ kind, image }, slot, view = '') => html`<div slot=${slot} class="picture" data-kind=${kind} data-view=${view}><img src=${image} alt="" /></div>`;
 
 /** Products next to each other. The whole card goes to the product, and the button puts one in the cart right away. */
 export const productCards = (ids, add, isMain = true) =>

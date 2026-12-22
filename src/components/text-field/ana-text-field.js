@@ -17,6 +17,7 @@ import { currencyParts, readAmount } from './amount.js';
  * @rule In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.
  * @keyboard Tab - Moves to the field. A disabled field is skipped.
  * @keyboard Enter - Sends the form that the field is in.
+ * @keyboard Arrow keys, in a date - Change the day, the month or the year. Tab moves between them. The browser does this.
  * @keyboard Tab, in a password field - Moves from the field to the button that shows the password.
  * @keyboard Enter or Space, on that button - Shows or hides the password.
  */
@@ -36,6 +37,8 @@ export class AnaTextField extends LitElement {
     type: {},
     currency: {},
     minLength: { type: Number, attribute: 'min-length' },
+    min: {},
+    max: {},
     autocomplete: {},
     disabled: { type: Boolean, reflect: true },
     required: { type: Boolean, reflect: true },
@@ -71,6 +74,10 @@ export class AnaTextField extends LitElement {
       .box:has(.sign) input {
         /* Room for the sign. A letter of a longer one, like CHF, is at most this wide. */
         padding-inline-start: calc(var(--ana-space-3) + var(--letters) * 0.75em + var(--ana-space-1));
+        font-variant-numeric: tabular-nums;
+      }
+      /* The icon of the calendar is a part of the browser. */
+      input[type='date'] {
         font-variant-numeric: tabular-nums;
       }
       /* Edge has its own button for this. */
@@ -117,6 +124,11 @@ export class AnaTextField extends LitElement {
         if (this.isAmount) return this.amount === undefined ? `Write only the amount, like ${this.parts.decimals ? '1250.50' : '1250'}.` : '';
         if (!this.value) return '';
         if (this.type === 'email' && !/^\S+@\S+\.\S+$/.test(this.value.trim())) return 'Enter a full email address, like robin@example.com.';
+        if (this.type === 'date') {
+          const day = (date) => new Date(`${date}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+          if (this.min && this.value < this.min) return `Choose ${day(this.min)} or later.`;
+          return this.max && this.value > this.max ? `Choose ${day(this.max)} or earlier.` : '';
+        }
         return this.value.length < this.minLength ? `Use at least ${this.minLength} characters.` : '';
       },
       anchor: () => this.renderRoot.querySelector('input'),
@@ -132,14 +144,18 @@ export class AnaTextField extends LitElement {
     /** Key used when the form is sent. */
     this.name = '';
     /**
-     * Kind of text. Changes the keyboard on a phone. The form stops if an `email` is not complete. A `password` gets a button to show it, and an `amount` gets the sign of the currency.
-     * @type {'text' | 'email' | 'tel' | 'url' | 'password' | 'amount'}
+     * Kind of text. Changes the keyboard on a phone. The form stops if an `email` is not complete. A `date` gets the calendar of the browser, and its value is always like "2027-01-12". A `password` gets a button to show it, and an `amount` gets the sign of the currency.
+     * @type {'text' | 'email' | 'tel' | 'url' | 'password' | 'amount' | 'date'}
      */
     this.type = 'text';
     /** Code of the currency, like "EUR", "USD" or "JPY". Decides the sign and the number of decimals. Only for the type `amount`. */
     this.currency = 'EUR';
     /** The least number of characters, like 8 for a new password. The form stops if there are fewer. Say it in `help` too. */
     this.minLength = 0;
+    /** The first date someone can choose, like "2027-01-12". Only for the type `date`. */
+    this.min = '';
+    /** The last date someone can choose. Only for the type `date`. */
+    this.max = '';
     /** What the browser may fill in, like "email" or "current-password". */
     this.autocomplete = '';
     /** Blocks typing. */
@@ -222,6 +238,8 @@ export class AnaTextField extends LitElement {
           id="input"
           type=${this.isAmount || (password && this.shown) ? 'text' : this.type}
           inputmode=${sign ? (decimals ? 'decimal' : 'numeric') : nothing}
+          min=${this.min || nothing}
+          max=${this.max || nothing}
           autocomplete=${this.autocomplete || (sign ? 'off' : nothing)}
           .value=${this.isAmount ? this.typed : this.value}
           ?disabled=${this.disabled}

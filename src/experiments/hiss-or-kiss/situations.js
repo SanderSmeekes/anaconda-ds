@@ -19,6 +19,9 @@ const fiveFields = ['Name', 'Company', 'Street and number', 'Postcode', 'City'].
 
 // Not an import, because the scripts in Node read this file too.
 const museum = new URL('../../blocks/images/museum.svg', import.meta.url).href;
+const boat = new URL('../../blocks/images/boat.svg', import.meta.url).href;
+const plant = new URL('../../blocks/images/plant.svg', import.meta.url).href;
+const letters = new URL('../../blocks/images/letters.svg', import.meta.url).href;
 
 // Parts that more than one card uses.
 const phone = (content) => html`
@@ -44,6 +47,39 @@ const paying = (back) => html`
   ${card('How do you want to pay?', html`<ana-radio-group label="Pay with" value="bank"><ana-radio value="bank" label="Bank account"></ana-radio><ana-radio value="card" label="Card"></ana-radio></ana-radio-group>`, html`<ana-button slot="actions">Go to the last step</ana-button>${back}`)}
 `;
 const bars = () => html`<div style="display: grid; gap: var(--ana-space-4)"><ana-meter label="Food" end="€62.30" percent="35"></ana-meter><ana-meter label="Travel" end="€26.70" percent="15"></ana-meter><ana-meter label="Bills" end="€89.00" percent="50"></ana-meter></div>`;
+const addresses = (chosen) =>
+  card(
+    'Where should it go?',
+    html`<ana-radio-group label="Your addresses" value=${chosen}><ana-radio value="home" label="Home" help="Lime Street 12, Amsterdam"></ana-radio><ana-radio value="work" label="Work" help="Harbour Road 80, Amsterdam"></ana-radio></ana-radio-group>`,
+    html`<ana-button slot="actions">Choose delivery</ana-button>`,
+  );
+const ordering = (below, inCard) => {
+  const button = html`<ana-button slot="actions">Go to payment</ana-button>`;
+  return html`
+    <div class="hk-moments">
+      ${card('Your email', field('Email'), below ? button : '')}
+      ${card('What you pay', html`<ana-list><ana-list-item><p>Products</p><span slot="end">€24.00</span></ana-list-item><ana-list-item><p>Total</p><span slot="end">€27.95</span></ana-list-item></ana-list>`, inCard ? button : '')}
+    </div>
+  `;
+};
+const lake = html`
+  <svg viewBox="0 0 320 180" role="img" aria-label="A map of a lake" style="display: block; border-radius: var(--ana-radius-lg); background: var(--ana-color-feedback-info-background); font: 600 9px var(--ana-font-family-body)">
+    <g fill="var(--ana-color-feedback-positive-background)" stroke="var(--ana-color-border-default)">
+      <path d="M-5-5H150L128 38 146 70 104 104 92 140 60 185H-5Z" />
+      <path d="M325-5H232L252 40 226 92 250 130 206 185H325Z" />
+    </g>
+    <path d="M96 138 134 98 160 34" fill="none" stroke="var(--ana-color-feedback-info-text)" stroke-width="2" stroke-dasharray="4 4" />
+    <g fill="var(--ana-color-text-default)">
+      <circle cx="90" cy="142" r="4" /><text text-anchor="end" x="80" y="145">Amsterdam</text>
+      <circle cx="106" cy="100" r="4" /><text text-anchor="end" x="96" y="103">Volendam</text>
+      <circle cx="140" cy="28" r="4" /><text text-anchor="end" x="130" y="31">Enkhuizen</text>
+    </g>
+  </svg>
+`;
+const boatStory = (map) => html`<p class="ana-text-md-regular">We started in Amsterdam, went past Volendam, and turned around at Enkhuizen.</p>${map}<p class="ana-text-md-regular">Next year we stop at a town every day.</p>`;
+const slides = (style) => html`
+  <ana-carousel label="The week in four drawings">${[museum, boat, plant, letters].map((address) => html`<ana-media style=${style}><img src=${address} alt="" /></ana-media>`)}</ana-carousel>
+`;
 const picture = (caption, credit) => html`
   <p class="ana-text-md-regular">We took three steps out of the form, and more people finished it.</p>
   <ana-media caption=${caption} credit=${credit}><img src=${museum} alt="A museum with a blue sky" /></ana-media>
@@ -72,6 +108,10 @@ export const topics = {
   limit: 'How to set a limit',
   parts: 'The order of bars',
   order: 'Changing the order yourself',
+  address: 'An address you used before',
+  next: 'Where the button to go on is',
+  embed: 'Something from another site',
+  slides: 'A row of pictures',
   filters: 'More filters than fit on a phone',
   optional: 'Where it says that you can skip a field',
   search: 'A search that is still empty',
@@ -83,6 +123,10 @@ export const topics = {
 
 // Where someone is, so a card is clear before you read it. Every open question has one.
 export const places = {
+  address: 'You buy something, and you were here before.',
+  next: 'You buy something. What you pay is in a card next to the form.',
+  embed: 'You read a story about a week on a boat, and there is a map in it.',
+  slides: 'You read a story with four drawings in a row.',
   chosen: 'You are in a money app, and you split the bill of a dinner.',
   filters: 'You look for a story on your phone, and there are six topics.',
   optional: 'You make an account.',
@@ -97,6 +141,8 @@ export const places = {
 
 // The open cards. A round has five cards from whole topics, so every round can become rules.
 export const rounds = [
+  ['address-first', 'next-below', 'address-choose', 'next-card', 'next-both'],
+  ['embed-ask', 'slides-part', 'embed-now', 'slides-whole', 'embed-link'],
   ['chosen-chips', 'filters-lines', 'chosen-in-list', 'filters-scroll', 'filters-button'],
   ['optional-end', 'search-recent', 'optional-help', 'search-empty', 'optional-group'],
   ['tabs-number', 'steps-press', 'tabs-plain', 'steps-button', 'tabs-empty'],
@@ -477,6 +523,56 @@ export const situations = {
     topic: 'limit',
     text: 'You move the slider, and the limit changes right away.',
     render: () => card('Limits', html`<ana-slider label="Payments each month" end="€1,500" min="100" max="5000" step="50" value="1500"></ana-slider>`),
+  },
+  'address-first': {
+    topic: 'address',
+    text: 'Your home address is already chosen. You can go on right away.',
+    render: () => addresses('home'),
+  },
+  'address-choose': {
+    topic: 'address',
+    text: 'Nothing is chosen yet. You always have to press one.',
+    render: () => addresses(''),
+  },
+  'next-below': {
+    topic: 'next',
+    text: 'The button is below the form, where you stopped typing.',
+    render: () => ordering(true, false),
+  },
+  'next-card': {
+    topic: 'next',
+    text: 'The button is in the card with what you pay.',
+    render: () => ordering(false, true),
+  },
+  'next-both': {
+    topic: 'next',
+    text: 'The same button is in both places.',
+    render: () => ordering(true, true),
+  },
+  'embed-ask': {
+    topic: 'embed',
+    text: 'You see a button first. The map only comes if you press it.',
+    render: () => boatStory(html`<ana-embed label="Map of the lake" site="OpenStreetMap" action="Show the map"></ana-embed>`),
+  },
+  'embed-now': {
+    topic: 'embed',
+    text: 'The map is there right away. The other site can see that you read this.',
+    render: () => boatStory(lake),
+  },
+  'embed-link': {
+    topic: 'embed',
+    text: 'There is only a link. The map opens in a new tab.',
+    render: () => boatStory(html`<p class="ana-text-md-regular"><a class="ana-link" href="#map">See the lake on a map</a></p>`),
+  },
+  'slides-part': {
+    topic: 'slides',
+    text: 'You see a part of the next drawing.',
+    render: () => slides(''),
+  },
+  'slides-whole': {
+    topic: 'slides',
+    text: 'You see one drawing at a time. Only the dots and the buttons say that there are more.',
+    render: () => slides('width: 100%'),
   },
   'limit-type': {
     topic: 'limit',

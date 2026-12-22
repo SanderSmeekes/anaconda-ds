@@ -1,6 +1,16 @@
 import { html } from 'lit';
-import { page, projects } from './commonroom.js';
-import { currentProject, statusOf } from './project.js';
+import { goTo, page, pageFor, projects } from './commonroom.js';
+import { createProject, currentProject, statusOf } from './project.js';
+
+const openForm = ({ currentTarget }) => (currentTarget.closest('main').querySelector('ana-modal').open = true);
+const create = async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const id = createProject(Object.fromEntries(new FormData(form)));
+  form.closest('ana-modal').open = false;
+  form.reset();
+  goTo(form, await pageFor(id), `#${id}`);
+};
 
 const toReview = ({ items, published }) => (published ? 0 : items.filter(({ approved }) => !approved).length);
 
@@ -16,7 +26,7 @@ export const projectsPage = () => {
           <h1 class="ana-text-3xl-semibold" tabindex="-1">Projects</h1>
           <p class="ana-text-md-regular muted">${waiting ? `${waiting} ${waiting === 1 ? 'thing waits' : 'things wait'} for you` : 'Nothing waits for you'}</p>
         </div>
-        <ana-button icon="add">Create project</ana-button>
+        <ana-button icon="add" @click=${openForm}>Create project</ana-button>
       </div>
       <div class="panels projects">
         ${all.map((project) => {
@@ -28,7 +38,7 @@ export const projectsPage = () => {
               <img slot="media" src=${image} alt="" />
               <h2 slot="heading"><a class="ana-link ana-link-card" href=${`#${id}`}>${title}</a></h2>
               <ana-badge slot="end" tone=${tone}>${status}</ana-badge>
-              <p>${published ? 'Online for everyone' : left ? html`<strong class="ana-text-md-semibold">${left} to review</strong> before ${date}` : `Ready for ${date}`}</p>
+              <p>${published ? 'Online for everyone' : !project.items.length ? `Empty. Goes online on ${date}` : left ? html`<strong class="ana-text-md-semibold">${left} to review</strong> before ${date}` : `Ready for ${date}`}</p>
               <div class="people">
                 ${who.map((person) => html`<ana-avatar label=${person} size="sm"></ana-avatar>`)}
                 <span class="ana-text-sm-regular muted">${who.length === 1 ? 'Only you' : `${who.length} people`}</span>
@@ -37,6 +47,14 @@ export const projectsPage = () => {
           `;
         })}
       </div>
+      <ana-modal heading="New project">
+        <form id="new-project" @submit=${create}>
+          <ana-text-field label="Name" name="title" required></ana-text-field>
+          <ana-text-field label="Goes online" name="date" type="date" min="2026-12-22" help="You can change this later." required></ana-text-field>
+          <ana-text-area label="What is it for?" name="about" optional></ana-text-area>
+          <div><ana-button type="submit">Create project</ana-button></div>
+        </form>
+      </ana-modal>
     `,
     '',
     'projects',

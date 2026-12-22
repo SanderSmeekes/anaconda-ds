@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.75.0
+
+*22 December 2026, 20:28*
+
+- New: `ana-carousel`, a row of pictures with dots that move like a worm. The page of a product uses it. Decision 79.
+- New: `ana-embed`, for a map, a video or a post from another site. It only loads after someone presses the button.
+- `ana-text-field` has the type `date`, with `min` and `max`.
+- "Create project" works. A new project starts empty, and you can drop photos in it.
+- The overview of stories has a button to show more, and the story about the boat is written.
+- An arrow in a button moves a bit to where it takes you.
+- Hiss or Kiss has two new rounds, about the checkout and about pictures.
+
 ## 0.74.0
 
 *22 December 2026, 20:21*

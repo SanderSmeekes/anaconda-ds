@@ -25,7 +25,7 @@ Ask the questions from top to bottom, and stop at the first yes.
 | Forms | Do you fill it in, and does it get saved or sent? | Checkbox, file upload, quantity, radio group, select, slider, switch, text area, text field |
 | Navigation | Does it help you find your way on the site? | App header, breadcrumb, search, stepper, tabs |
 | Data | Does it show or change a set of things or numbers? | Filter, list, meter, table, timeline |
-| Content | Is it a part of what you read or look at? | Accordion, avatar, badge, card, chip, icon, media, prose |
+| Content | Is it a part of what you read or look at? | Accordion, avatar, badge, card, carousel, chip, embed, icon, media, prose |
 | Feedback | Does the site tell you how it is going? | Banner, skeleton, spinner, toast |
 | Overlays | Does it open on top of the page? | Drawer, modal, toggletip, tooltip |
 
@@ -95,6 +95,14 @@ A block MUST show a real situation, with content that only fits there (decision 
 | Need all of it, so nothing is hidden | `ana-list`, or text on the page |
 | Need the details of one or two items from a longer list | `ana-accordion`. In a card with `variant="inline"`, straight on the page with `variant="card"` if an item has more than text |
 | Want to know one small extra thing | `ana-toggletip` |
+
+## Show more, pages or a carousel?
+
+| There is more than fits | Use |
+| --- | --- |
+| A list to look through, like stories | An `ana-button variant="secondary"` below it, like "Show 4 more". The focus goes to the first new one, and a text says how many you see of how many. No pages: nobody remembers what was on page 3 |
+| A table with hundreds of rows | A search or an `ana-filter` above it first. We do not have pages in a table |
+| A few pictures that belong together, and it is fine to miss one | `ana-carousel` |
 
 ## Filter, tabs or checkboxes?
 

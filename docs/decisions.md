@@ -2,6 +2,20 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 79. A carousel, something from another site, and a date
+
+*22 December 2026*
+
+This answers issues [28](https://github.com/SanderSmeekes/anaconda-ds/issues/28) and [37](https://github.com/SanderSmeekes/anaconda-ds/issues/37).
+
+**`ana-carousel`** has a page that needs it: the pictures of a product. Most people never go past the first slide, so it is only for things that are fine to miss. The browser does the scrolling, so swiping feels like on every other site. The blue dot is a worm: its head goes to the next dot first, and then it pulls its tail along. It follows your finger, so it also works slowly and halfway. It does not share the scrolling with the tabs, because tabs fade out at the sides and slides stop at a place.
+
+**`ana-embed`** asks before it loads something from another site. Without that, a map or a video sees everyone who only reads the text.
+
+**A date** is `type="date"` on the text field. We looked at the one of the browser first, and it is good enough: it speaks the language of the person and it works on every phone. We only add the check for the first and the last date, with our own words. Our own calendar would be a lot of work, and worse for people who use a screen reader.
+
+**Show more, and no pages.** A button below the list adds the next stories, and the focus goes to the first new one. That is not a component, because it is only a button.
+
 ## 78. The checkout gave us three things
 
 *22 December 2026*

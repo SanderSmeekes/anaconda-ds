@@ -424,6 +424,7 @@ export class AnaFileUpload extends LitElement {
     const rows = [...this.renderRoot.querySelectorAll('li')];
     for (const file of files) {
       const row = rows[this.files.indexOf(file)];
+      if (!row) continue; // A page can take the files out right away, to show them in its own way.
       const small = row.querySelector('.small').getBoundingClientRect();
       const [left, top] = [x - small.left - small.width / 2, y - small.top - small.height / 2];
       row.animate({ opacity: [0, 1] }, movement(this));

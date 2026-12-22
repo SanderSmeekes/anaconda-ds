@@ -83,7 +83,7 @@
   .stories article > * {
     grid-column: 2;
   }
-  .stories article > ana-media {
+  .stories article > :is(ana-media, ana-carousel, ana-embed) {
     grid-column: 1 / -1;
   }
 }
@@ -114,6 +114,16 @@
   .stories .columns .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* The button for more is in the middle below the stories. */
+.stories .list {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--ana-space-8);
+}
+.stories .list .grid {
+  width: 100%;
 }
 /* In a row of cards, the dates are on one line. */
 .stories .when {

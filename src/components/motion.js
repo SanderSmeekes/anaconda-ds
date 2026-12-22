@@ -7,8 +7,9 @@ export const movement = (element, bounce = false) => {
   const tokens = getComputedStyle(element);
   const time = tokens.getPropertyValue(bounce ? '--ana-motion-duration-spring' : '--ana-motion-duration-move').trim();
   return {
-    duration: parseFloat(time) * (time.endsWith('ms') ? 1 : 1000),
-    easing: tokens.getPropertyValue(bounce ? '--ana-motion-easing-spring' : '--ana-motion-easing-out'),
+    // Something that is already gone from the page has no tokens, so it does not move.
+    duration: (parseFloat(time) || 0) * (time.endsWith('ms') ? 1 : 1000),
+    easing: tokens.getPropertyValue(bounce ? '--ana-motion-easing-spring' : '--ana-motion-easing-out') || 'linear',
   };
 };
 

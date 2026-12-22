@@ -176,6 +176,43 @@ const tests = {
     await show('<ana-quantity label="How many" disabled></ana-quantity>');
     await isSkipped();
   },
+  'ana-carousel': async () => {
+    const inside = () => page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.textContent.trim());
+    const says = () => page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('.count').textContent);
+    await show(`<ana-carousel id="x" label="Row" style="display: block; width: 400px">${'<div style="height: 80px"><a href="#">Link</a></div>'.repeat(3)}</ana-carousel>`);
+    await page.waitForTimeout(100);
+    expect('it says where you are', (await says()) === '1 of 3');
+    for (let i = 0; i < 4; i++) await press('Tab');
+    expect('Tab goes past the slides to the buttons', ['Previous', 'Next'].includes(await inside()));
+    await page.evaluate(() => (document.getElementById('x').shadowRoot.querySelector('.row').scrollLeft = 0));
+    await page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('.next').focus());
+    await page.waitForTimeout(700);
+    const start = parseInt(await says());
+    await press('Enter');
+    await page.waitForTimeout(700);
+    expect('Enter goes to the next one', parseInt(await says()) === Math.min(3, start + 1));
+    while (parseInt(await says()) < 3) {
+      await press('Space');
+      await page.waitForTimeout(700);
+    }
+    expect('at the end, the focus goes to the other button', (await inside()) === 'Previous');
+    await press('Enter');
+    await page.waitForTimeout(700);
+    expect('and that one goes back', (await says()) === '2 of 3');
+    await press('Tab');
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
+  },
+  'ana-embed': async () => {
+    await show('<ana-embed id="x" label="Map" site="Maps" src="about:blank"></ana-embed>');
+    await press('Tab');
+    expect('Tab moves to the button', (await focused()) === 'x');
+    expect('nothing loads yet', await page.evaluate(() => !document.getElementById('x').shadowRoot.querySelector('iframe')));
+    await press('Enter');
+    await page.waitForTimeout(100);
+    expect('Enter shows it', await get('x', 'open'));
+    expect('the focus goes into it', await page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.localName === 'iframe'));
+  },
   'ana-app-header': async () => {
     await show('<ana-app-header brand="App" context="Settings" account="Mia Chen"></ana-app-header>');
     await isSkipped();

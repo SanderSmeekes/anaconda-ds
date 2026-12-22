@@ -221,6 +221,18 @@ export class AnaButton extends LitElement {
       button:active:not(:disabled, [aria-disabled='true']) {
         transform: scale(var(--ana-motion-scale-press));
       }
+      /* An arrow goes a bit to where the button takes you. */
+      ana-icon {
+        transition: translate var(--ana-motion-duration-move) var(--ana-motion-easing-out);
+      }
+      @media (hover: hover) {
+        button:hover:not(:disabled) ana-icon:is([icon='next'], [icon='external']) {
+          translate: 2px 0;
+        }
+        button:hover:not(:disabled) ana-icon[icon='back'] {
+          translate: -2px 0;
+        }
+      }
       :host([variant='text']) .text {
         transition: text-decoration-color var(--ana-motion-duration-move) var(--ana-motion-easing-out);
       }

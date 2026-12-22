@@ -7,7 +7,7 @@ export default {
   parameters: { layout: 'fullscreen' },
 };
 
-/** The page is `surface-subtle`, so the cards stand out. */
+/** The page is `surface-subtle`, so the cards stand out. Try it: create a project, and add a few photos. */
 export const ProjectOverview = { render: () => projectsPage() };
 
 /** One project. Try it: approve all three pages, and then publish. Every step also shows up in the timeline. */

@@ -1624,6 +1624,119 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/carousel/ana-carousel.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A row of pictures or cards that is wider than the page, for things that belong together and where it is fine to miss one.\nYou swipe or press a button, and it stops at each one. A part of the next one is always in view.",
+          "name": "AnaCarousel",
+          "slots": [
+            {
+              "description": "The slides, like an `ana-media`, an `ana-card` or a picture. A page can give them another width.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "watch",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "row",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "measure",
+              "description": "Where the row can stop. The last slides can share one place, if they fit next to each other.",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "follow",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "go",
+              "parameters": [
+                {
+                  "name": "by"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the row is, like \"The week in four drawings\". Only screen readers say it. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the row is, like \"The week in four drawings\". Only screen readers say it. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-carousel",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the controls in the slides, and then to the buttons for the previous and the next one."
+            },
+            {
+              "key": "Enter or Space",
+              "description": "On a button, goes to the previous or the next one."
+            }
+          ],
+          "rules": [
+            "It MUST NOT move by itself.",
+            "It MUST NOT hold something that everyone needs to see, because many people never go past the first one. Use a grid for that.",
+            "It SHOULD have 3 to 8 slides.",
+            "The `label` MUST say what the row is, like \"The week in four drawings\"."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaCarousel",
+          "declaration": {
+            "name": "AnaCarousel",
+            "module": "src/components/carousel/ana-carousel.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-carousel",
+          "declaration": {
+            "name": "AnaCarousel",
+            "module": "src/components/carousel/ana-carousel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/checkbox/ana-checkbox.js",
       "declarations": [
         {
@@ -2103,6 +2216,175 @@
           "declaration": {
             "name": "AnaDrawer",
             "module": "src/components/drawer/ana-drawer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/embed/ana-embed.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Something from another site, like a map, a video or a post. It only loads after someone presses the button, so the other site does not see everyone who reads the page.",
+          "name": "AnaEmbed",
+          "members": [
+            {
+              "kind": "method",
+              "name": "show",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it is, like \"Map of the harbour\". A screen reader also says it for the part that loads. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "site",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the other site, like \"OpenStreetMap\". Always needed.",
+              "default": "''",
+              "attribute": "site"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the part of the other site.",
+              "default": "''",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "action",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text on the button.",
+              "default": "'Show it'",
+              "attribute": "action"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it is there. The other site only loads if this is on.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When someone presses the button, and it starts to load. Read `open`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it is, like \"Map of the harbour\". A screen reader also says it for the part that loads. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "site",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the other site, like \"OpenStreetMap\". Always needed.",
+              "default": "''",
+              "fieldName": "site"
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the part of the other site.",
+              "default": "''",
+              "fieldName": "src"
+            },
+            {
+              "name": "action",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text on the button.",
+              "default": "'Show it'",
+              "fieldName": "action"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it is there. The other site only loads if this is on.",
+              "default": "false",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-embed",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the button. When it is open, Tab goes into the other site, and that site has its own keys."
+            },
+            {
+              "key": "Enter or Space",
+              "description": "Loads it, and the focus goes into it."
+            }
+          ],
+          "rules": [
+            "It MUST have `site`, so people know who can see them.",
+            "It MUST NOT be `open` from the start, unless someone chose that before.",
+            "The text next to it SHOULD also be clear without it. Not everyone presses the button."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaEmbed",
+          "declaration": {
+            "name": "AnaEmbed",
+            "module": "src/components/embed/ana-embed.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-embed",
+          "declaration": {
+            "name": "AnaEmbed",
+            "module": "src/components/embed/ana-embed.js"
           }
         }
       ]
@@ -6968,9 +7250,9 @@
               "name": "type",
               "privacy": "public",
               "type": {
-                "text": "'text' | 'email' | 'tel' | 'url' | 'password' | 'amount'"
+                "text": "'text' | 'email' | 'tel' | 'url' | 'password' | 'amount' | 'date'"
               },
-              "description": "Kind of text. Changes the keyboard on a phone. The form stops if an `email` is not complete. A `password` gets a button to show it, and an `amount` gets the sign of the currency.",
+              "description": "Kind of text. Changes the keyboard on a phone. The form stops if an `email` is not complete. A `date` gets the calendar of the browser, and its value is always like \"2027-01-12\". A `password` gets a button to show it, and an `amount` gets the sign of the currency.",
               "default": "'text'",
               "attribute": "type"
             },
@@ -6995,6 +7277,28 @@
               "description": "The least number of characters, like 8 for a new password. The form stops if there are fewer. Say it in `help` too.",
               "default": "0",
               "attribute": "min-length"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The first date someone can choose, like \"2027-01-12\". Only for the type `date`.",
+              "default": "''",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The last date someone can choose. Only for the type `date`.",
+              "default": "''",
+              "attribute": "max"
             },
             {
               "kind": "field",
@@ -7106,9 +7410,9 @@
             {
               "name": "type",
               "type": {
-                "text": "'text' | 'email' | 'tel' | 'url' | 'password' | 'amount'"
+                "text": "'text' | 'email' | 'tel' | 'url' | 'password' | 'amount' | 'date'"
               },
-              "description": "Kind of text. Changes the keyboard on a phone. The form stops if an `email` is not complete. A `password` gets a button to show it, and an `amount` gets the sign of the currency.",
+              "description": "Kind of text. Changes the keyboard on a phone. The form stops if an `email` is not complete. A `date` gets the calendar of the browser, and its value is always like \"2027-01-12\". A `password` gets a button to show it, and an `amount` gets the sign of the currency.",
               "default": "'text'",
               "fieldName": "type"
             },
@@ -7129,6 +7433,24 @@
               "description": "The least number of characters, like 8 for a new password. The form stops if there are fewer. Say it in `help` too.",
               "default": "0",
               "fieldName": "minLength"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "description": "The first date someone can choose, like \"2027-01-12\". Only for the type `date`.",
+              "default": "''",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "description": "The last date someone can choose. Only for the type `date`.",
+              "default": "''",
+              "fieldName": "max"
             },
             {
               "name": "autocomplete",
@@ -7181,6 +7503,10 @@
             {
               "key": "Enter",
               "description": "Sends the form that the field is in."
+            },
+            {
+              "key": "Arrow keys, in a date",
+              "description": "Change the day, the month or the year. Tab moves between them. The browser does this."
             },
             {
               "key": "Tab, in a password field",

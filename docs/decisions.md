@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 46. An option can be a card
+
+*22 December 2026*
+
+In the checkout, someone chooses an address and a way to get the order. An option there has a name, a line of help and a price, and it is the main thing on the page. So `ana-radio-group` has a second look, `variant="card"`, and `ana-radio` can have a short text at the end.
+
+- **It is not a new component.** The question, the keys and the form are the same. Only the look is different, like on `ana-accordion`.
+- **It is not an `ana-card` that you can press.** A card is a place for content, and a rule says that it is not a control.
+- **The dot stays.** Without it, you only see from a colour which one is chosen.
+
+The way to change how many you buy is made from two buttons and a number. If a second page needs it, it becomes a component.
+
 ## 45. Glass is for navigation, and Glossy has its own font
 
 *22 December 2026*

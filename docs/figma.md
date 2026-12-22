@@ -88,6 +88,7 @@ These differences between Figma and code are on purpose:
 - `state` exists only in Figma. It covers hover, focus, disabled and loading. In code, hover and focus come from the browser, and `disabled` and `loading` are properties.
 - Each icon is a component in Figma, like `ana-icon/add`. The button has an instance swap `icon`, and the text field `password icon`. An icon is one filled shape there, so it keeps its colour when you swap it and it scales well.
 - `ana-button icon-only` is one component with `ana-button` in code. There, the property `icon-only` does this.
+- `variant="card"` on `ana-radio-group`, `end` on `ana-radio` and the icon `less` are only in code for now. The folder Checkout with templates too.
 - In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
 - `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.

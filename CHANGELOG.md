@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.57.0
+
+*22 December 2026*
+
+- New templates: [Checkout](https://sandersmeekes.github.io/anaconda-ds/?path=/story/templates-checkout--cart). One flow with a cart, an account or guest, an address, the delivery, the payment and a thank you page.
+- `ana-radio-group` has a `variant="card"`, and `ana-radio` has `end`, for a short text like a price. Decision 46.
+- New icon: `less`.
+
 ## 0.56.0
 
 *22 December 2026*

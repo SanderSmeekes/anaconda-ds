@@ -1518,7 +1518,7 @@
               "name": "icon",
               "privacy": "public",
               "type": {
-                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'less' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -1553,7 +1553,7 @@
             {
               "name": "icon",
               "type": {
-                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'less' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -1956,11 +1956,11 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Chooses one option from a short list, where people see all options at once.\nUse it for 2 to 6 options.",
+          "description": "Chooses one option from a short list, where people see all options at once.\nUse it for 2 to 6 options. With `variant=\"card\"` every option is a card, for a choice with a bit more to say, like an address or a way to send something.",
           "name": "AnaRadioGroup",
           "slots": [
             {
-              "description": "Two or more `ana-radio` elements. Each one has a `label`, a `value`, and if you need them `help` and `disabled`.",
+              "description": "Two or more `ana-radio` elements. Each one has a `label`, a `value`, and if you need them `help`, `end` and `disabled`.",
               "name": ""
             }
           ],
@@ -1995,7 +1995,7 @@
               "name": "renderOption",
               "parameters": [
                 {
-                  "name": "{ label, help, value, disabled }"
+                  "name": "{ label, help, end, value, disabled }"
                 },
                 {
                   "name": "index"
@@ -2083,6 +2083,18 @@
               "default": "false",
               "attribute": "required",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'inline' | 'card'"
+              },
+              "description": "Use `card` if an option needs more than a few words, like an address with a price. The options MUST then be the main thing on the page.",
+              "default": "'inline'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "events": [
@@ -2157,6 +2169,15 @@
               "description": "Key used when the form is sent.",
               "default": "''",
               "fieldName": "name"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'inline' | 'card'"
+              },
+              "description": "Use `card` if an option needs more than a few words, like an address with a price. The options MUST then be the main thing on the page.",
+              "default": "'inline'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -2186,6 +2207,9 @@
               "key": "Enter",
               "description": "Sends the form that the group is in."
             }
+          ],
+          "rules": [
+            "The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card."
           ]
         }
       ],
@@ -2241,6 +2265,17 @@
             },
             {
               "kind": "field",
+              "name": "end",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A short text at the end of the row, like a price.",
+              "default": "''",
+              "attribute": "end"
+            },
+            {
+              "kind": "field",
               "name": "value",
               "privacy": "public",
               "type": {
@@ -2281,6 +2316,15 @@
               "description": "Extra help under the label.",
               "default": "''",
               "fieldName": "help"
+            },
+            {
+              "name": "end",
+              "type": {
+                "text": "string"
+              },
+              "description": "A short text at the end of the row, like a price.",
+              "default": "''",
+              "fieldName": "end"
             },
             {
               "name": "value",

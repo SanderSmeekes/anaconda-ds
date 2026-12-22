@@ -71,6 +71,7 @@ A block has the name of its job, like "Pricing", and not of its look, like "Thre
 | There are | Use |
 | --- | --- |
 | 2 to 6 options, and people should see them all | `ana-radio-group` |
+| 2 to 6 options that are the main thing on the page, and need a line of help or a price, like an address | `ana-radio-group` with `variant="card"` |
 | 7 or more options, like a language or a time zone | `ana-select` |
 
 ## Search or text field?

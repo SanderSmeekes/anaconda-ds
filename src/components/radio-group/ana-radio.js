@@ -10,6 +10,7 @@ export class AnaRadio extends LitElement {
   static properties = {
     label: {},
     help: {},
+    end: {},
     value: {},
     disabled: { type: Boolean, reflect: true },
   };
@@ -20,6 +21,8 @@ export class AnaRadio extends LitElement {
     this.label = '';
     /** Extra help under the label. */
     this.help = '';
+    /** A short text at the end of the row, like a price. */
+    this.end = '';
     /** What the form sends when this option is chosen. */
     this.value = '';
     /** Blocks only this option. */

@@ -20,7 +20,7 @@ Some of these choices have a longer story. Those have a number, and you find the
 | A property is for meaning or content. There is no `morph`, `animated` or `color` | The system decides the style once, so it is the same everywhere (decision 19) |
 | `variant` picks one of the looks of the same component, `tone` says what it means | They are two different questions. A button has a `variant` that asks for more or less attention, an accordion has one that fits its place, and a badge has a `tone` |
 | Options are words, like `primary`, `sm` or `start` | You can read them, and the look can change without a new name |
-| Sides are `start` and `end`, not left and right | They also work in a language that goes from right to left |
+| Sides are `start` and `end`, not left and right | They also work in a language that goes from right to left. If only a short text fits there, like the price of an `ana-radio`, `end` is a property and not a slot |
 | `name` is only for forms | One name had three meanings. A person on an avatar is its `label`, and the drawing on `ana-icon` is `icon`, like on a button (decision 30) |
 | `label` is always the name of the part, also when you cannot see it | It is the same question: what is this called? Only the place differs, on the screen or in a screen reader (decision 30) |
 | Only `sm` and `md` as sizes | Nothing needed more yet. They are the same heights in every component (decision 16) |
@@ -48,7 +48,7 @@ Look here before you add a property. These names are in two or more components.
 | `src` | Address of an image | `ana-avatar`, `ana-search-result` |
 | `href` | Where it goes | `ana-app-header`, `ana-search-result` |
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes | `ana-button`, `ana-text-field` |
-| `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button`, `ana-card` |
+| `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button`, `ana-card`, `ana-radio-group` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `required` | Someone must fill it in before the form is sent | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `size` | `sm` or `md`. The avatar also has `lg` | `ana-avatar`, `ana-button`, `ana-icon` |

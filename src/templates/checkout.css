@@ -1,0 +1,80 @@
+/* The way from the cart to the thank you page: the task on the left, and what you pay next to it. */
+.commonroom .checkout,
+.commonroom .checkout :is(.steps, .aside, .cart-line, .choice) {
+  display: grid;
+  gap: var(--ana-space-6);
+}
+.commonroom .checkout {
+  align-items: start;
+}
+.commonroom .checkout .steps {
+  min-width: 0;
+}
+.commonroom .checkout .steps form {
+  gap: var(--ana-space-6);
+}
+.commonroom .checkout ana-card form {
+  gap: var(--ana-space-4);
+}
+.commonroom .checkout .choice {
+  gap: var(--ana-space-4);
+}
+.commonroom .checkout .cart-line {
+  justify-items: start;
+  gap: var(--ana-space-1);
+}
+.commonroom .checkout .amount {
+  display: flex;
+  align-items: center;
+  gap: var(--ana-space-2);
+  margin-block-start: var(--ana-space-2);
+}
+.commonroom .checkout .number {
+  min-width: 2ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.commonroom .checkout .price {
+  font-variant-numeric: tabular-nums;
+}
+/* The place where a message comes. It is always there for a screen reader, but takes no space. */
+.commonroom .checkout .steps > [role='status']:empty {
+  position: absolute;
+}
+.commonroom .checkout .small {
+  width: 64px;
+}
+.commonroom .checkout [hidden] {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .commonroom .checkout .short-long {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--ana-space-4);
+  }
+  .commonroom .checkout .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: var(--ana-space-6);
+  }
+}
+@media (max-width: 599px) {
+  .commonroom .checkout :is(.short-long, .two) {
+    display: grid;
+    gap: var(--ana-space-4);
+  }
+}
+@media (min-width: 960px) {
+  .commonroom .checkout.with-order {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--ana-space-12);
+  }
+  /* It stays in view, so you always see what you pay. The header is above it. */
+  .commonroom .checkout .aside {
+    position: sticky;
+    top: 104px;
+  }
+}

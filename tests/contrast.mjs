@@ -20,6 +20,7 @@ const pages = {
   'templates-content--stories 900': ['ana-app-header .title', 'ana-search input'],
   'components-banner--info': ['ana-banner p'],
   'components-badge--warning': ['ana-badge'],
+  'templates-checkout--delivery': ['h1', 'ana-radio-group .text', 'ana-radio-group .message', 'ana-radio-group .end', 'ana-card p'],
   'templates-account--log-in': ['ana-card h1', 'ana-text-field label'],
 };
 

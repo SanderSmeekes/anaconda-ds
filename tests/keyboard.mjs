@@ -29,8 +29,12 @@ const count = (event) => page.evaluate((name) => window.events.filter((item) => 
 const get = (id, property) => page.evaluate(([i, p]) => document.getElementById(i)[p], [id, property]);
 const hasFocusRing = (id) =>
   page.evaluate((i) => {
-    const { outlineStyle, outlineWidth } = getComputedStyle(document.getElementById(i).shadowRoot.activeElement);
-    return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
+    // An option that is a card has the ring around the whole card, so around its label.
+    const { activeElement } = document.getElementById(i).shadowRoot;
+    return [activeElement, activeElement.closest('label')].filter(Boolean).some((element) => {
+      const { outlineStyle, outlineWidth } = getComputedStyle(element);
+      return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
+    });
   }, id);
 const isOpen = (id) =>
   page.evaluate((i) => document.getElementById(i).shadowRoot.querySelector('.tip').matches(':popover-open'), id);
@@ -157,6 +161,11 @@ const tests = {
     expect('nothing is chosen yet', (await get('x', 'value')) === '');
     await press('Space');
     expect('Space chooses the first option', (await get('x', 'value')) === 'a');
+
+    await show(`<ana-radio-group id="x" label="Pick" value="a" variant="card">${options}</ana-radio-group>`);
+    await canTabThrough('x');
+    await press('ArrowDown');
+    expect('as cards, the keys do the same', (await get('x', 'value')) === 'b');
 
     await show(`<ana-radio-group label="Pick" disabled>${options}</ana-radio-group>`);
     await isSkipped();

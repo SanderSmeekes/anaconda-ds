@@ -1,16 +1,18 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
+import { solidGlass, topLight } from '../gloss-styles.js';
 import { choiceStyles } from '../choice-styles.js';
 import { RequiredController } from '../required.js';
 import './ana-radio.js';
 
 /**
  * Chooses one option from a short list, where people see all options at once.
- * Use it for 2 to 6 options.
+ * Use it for 2 to 6 options. With `variant="card"` every option is a card, for a choice with a bit more to say, like an address or a way to send something.
  *
  * @element ana-radio-group
- * @slot - Two or more `ana-radio` elements. Each one has a `label`, a `value`, and if you need them `help` and `disabled`.
+ * @slot - Two or more `ana-radio` elements. Each one has a `label`, a `value`, and if you need them `help`, `end` and `disabled`.
  * @fires change - When someone chooses another option. Read `value`.
+ * @rule The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card.
  * @keyboard Tab - Moves to the chosen option, or to the first one if nothing is chosen. The next Tab leaves the group.
  * @keyboard Arrow down or Arrow right - Chooses the next option.
  * @keyboard Arrow up or Arrow left - Chooses the previous option.
@@ -32,6 +34,7 @@ export class AnaRadioGroup extends LitElement {
     disabled: { type: Boolean, reflect: true },
     required: { type: Boolean, reflect: true },
     name: { reflect: true },
+    variant: { reflect: true },
   };
 
   static styles = [
@@ -53,6 +56,56 @@ export class AnaRadioGroup extends LitElement {
       }
       slot {
         display: none;
+      }
+      .end {
+        grid-area: 1 / 3;
+        color: var(--ana-color-text-default);
+        font: var(--ana-font-weight-semibold) var(--ana-font-size-md) / var(--ana-font-line-height-md)
+          var(--ana-font-family-body);
+        font-variant-numeric: tabular-nums;
+      }
+      label:has(input:disabled) .end {
+        color: inherit;
+      }
+
+      /* Every option is a card that you can press everywhere. */
+      :host([variant='card']) fieldset {
+        gap: var(--ana-space-2);
+      }
+      :host([variant='card']) legend {
+        margin-block-end: var(--ana-space-2);
+      }
+      :host([variant='card']) label {
+        --ring: var(--ana-color-border-default);
+        justify-self: stretch;
+        grid-template-columns: auto 1fr auto;
+        padding: var(--ana-space-4);
+        border: var(--ana-border-width-default) solid;
+        border-radius: var(--ana-radius-tall);
+        ${solidGlass}
+        border-color: var(--ring);
+        box-shadow: ${topLight}, var(--halo, 0 0 transparent);
+      }
+      :host([variant='card']) label:hover:not(:has(input:disabled)) {
+        --ring: var(--ana-color-border-strong);
+      }
+      /* The line gets thicker to the inside, so nothing moves. */
+      :host([variant='card']) label:has(input:checked) {
+        --ring: var(--ana-color-selected-default);
+        box-shadow: inset 0 0 0 calc(var(--ana-border-width-focus) - var(--ana-border-width-default)) var(--ring), var(--halo, 0 0 transparent);
+      }
+      :host([variant='card'][error]:not([error=''])) label:not(:has(input:checked)) {
+        --ring: var(--ana-color-border-critical);
+      }
+      /* The focus is around the whole card. */
+      :host([variant='card']) input:focus-visible {
+        outline: none;
+        --halo: 0 0 transparent;
+      }
+      :host([variant='card']) label:has(input:focus-visible) {
+        outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+        outline-offset: 2px;
+        --halo: var(--glass-halo);
       }
     `,
   ];
@@ -81,6 +134,11 @@ export class AnaRadioGroup extends LitElement {
     this.name = '';
     /** Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it. */
     this.required = false;
+    /**
+     * Use `card` if an option needs more than a few words, like an address with a price. The options MUST then be the main thing on the page.
+     * @type {'inline' | 'card'}
+     */
+    this.variant = 'inline';
   }
 
   updated(changed) {
@@ -105,7 +163,7 @@ export class AnaRadioGroup extends LitElement {
   }
 
   /** @private */
-  renderOption({ label, help, value, disabled }, index) {
+  renderOption({ label, help, end, value, disabled }, index) {
     return html`
       <label>
         <span class="control">
@@ -116,11 +174,12 @@ export class AnaRadioGroup extends LitElement {
             .checked=${live(value === this.value)}
             ?disabled=${disabled}
             aria-labelledby="label-${index}"
-            aria-describedby=${help ? `help-${index}` : nothing}
+            aria-describedby=${[end && `end-${index}`, help && `help-${index}`].filter(Boolean).join(' ') || nothing}
           />
           <svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor" /></svg>
         </span>
         <span class="text" id="label-${index}">${label}</span>
+        ${end ? html`<span id="end-${index}" class="end">${end}</span>` : nothing}
         ${help ? html`<span id="help-${index}" class="message">${help}</span>` : nothing}
       </label>
     `;

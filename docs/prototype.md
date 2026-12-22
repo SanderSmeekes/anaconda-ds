@@ -19,8 +19,9 @@ Read the task out loud, and then only watch. Do not name a button or a page.
 | Task | What you learn |
 | --- | --- |
 | "The new website has pages that need your approval. Look at them, and put the website online." | Do people find the project, and do they understand why there is no Publish button at first? |
+| "Look at the page Tickets. You want the button to be larger. Tell Noor." | Do people see what changed? Do they ask for a change, or do they write a comment? |
 | "Sam should be able to change things too. Can you arrange that?" | Do people look in the menu below the avatar, and behind the three dots? |
-| "You approved a page by mistake. Take it back." | Do people see the toast in time? What do they do if it is gone? |
+| "You approved a page by mistake. Take it back." | Do people go back to the page, and do they find Take it back? |
 | "You want to read something about people or technology." | Do people see that more than one filter can be on? |
 | "Buy a print and two sets of postcards, and send them to your work." | Where do people slow down between the cart and the payment? |
 | "You are new here. Make an account, and start your first project." | Which questions do people skip? Do they know what to do on the first page? |

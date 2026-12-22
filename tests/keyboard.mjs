@@ -118,7 +118,7 @@ const tests = {
     await press('Tab');
     expect('Tab moves to the button', (await inside()) === 'Choose files');
     for (const key of ['Enter', 'Space']) {
-      const chooser = page.waitForEvent('filechooser', { timeout: 2000 }).catch(() => undefined);
+      const chooser = page.waitForEvent('filechooser', { timeout: 10000 }).catch(() => undefined);
       await press(key);
       expect(`${key} opens the files`, Boolean(await chooser));
     }

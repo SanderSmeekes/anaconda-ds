@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.77.0
+
+*22 December 2026, 21:39*
+
+- New template: review something in a project. You see the old and the new version next to each other, and you approve it or ask for a change. Decision 81.
+- In a text you see what went out and what came in.
+- The cards in a project open that page. They do not have an Approve button anymore.
+
 ## 0.76.0
 
 *22 December 2026, 20:43*

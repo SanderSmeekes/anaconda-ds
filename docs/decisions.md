@@ -2,6 +2,20 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 81. Review something, and what changed
+
+*22 December 2026*
+
+On the project page you could only approve something, and you could do it without looking at it. Now everything you review has its own page.
+
+**What changed** is the largest thing on that page. The old and the new version are next to each other, and not in tabs, because people need to compare them. In a text, what went out has a line through it and what came in is bold, so it is not only a colour. If something is new, there is nothing to compare, and the page says so.
+
+**The answer is Approve or Ask for a change.** There is no Reject, because that does not say what to do next. Asking for a change needs a text for the same reason. The answer stays on the page, with a way to take it back, so nobody has to be faster than a toast.
+
+**Something you asked to change** does not wait for you anymore, but the project cannot go online yet.
+
+Both are a part of the template for now. A block has a link to Figma, so they become blocks when we go back to Figma ([#40](https://github.com/SanderSmeekes/anaconda-ds/issues/40)).
+
 ## 80. The first time, notifications, and small movements
 
 *22 December 2026*

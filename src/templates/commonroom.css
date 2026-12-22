@@ -207,3 +207,67 @@ html:has(.commonroom, .stories) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Review: the old and the new next to each other, in the size of a small phone */
+.commonroom .compare {
+  display: grid;
+  gap: var(--ana-space-6);
+  justify-items: center;
+}
+.commonroom .compare figure {
+  display: grid;
+  gap: var(--ana-space-3);
+  width: 100%;
+  max-width: 264px;
+  margin: 0;
+}
+.commonroom .phone {
+  overflow: hidden;
+  box-sizing: border-box;
+  aspect-ratio: 3 / 4;
+  border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  border-radius: var(--ana-radius-lg);
+  background: var(--ana-color-surface-default);
+}
+.commonroom .phone > div {
+  display: grid;
+  justify-items: start;
+  gap: var(--ana-space-2);
+  padding: var(--ana-space-4);
+}
+.commonroom .phone img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--ana-radius-md);
+  object-fit: cover;
+}
+.commonroom .phone img[data-tall] {
+  aspect-ratio: 4 / 5;
+}
+.commonroom .whole {
+  width: 100%;
+  border-radius: var(--ana-radius-md);
+}
+.commonroom .changed {
+  max-width: var(--ana-size-page-text);
+}
+.commonroom .changed :is(del, ins) {
+  padding-inline: var(--ana-space-1);
+  border-radius: var(--ana-radius-sm);
+}
+.commonroom .changed del {
+  background: var(--ana-color-feedback-critical-background);
+  color: var(--ana-color-feedback-critical-text);
+}
+.commonroom .changed ins {
+  background: var(--ana-color-feedback-positive-background);
+  color: var(--ana-color-feedback-positive-text);
+  font-weight: var(--ana-font-weight-semibold);
+  text-decoration: none;
+}
+@media (min-width: 600px) {
+  .commonroom .compare {
+    grid-template-columns: repeat(2, minmax(0, 264px));
+    justify-content: center;
+  }
+}

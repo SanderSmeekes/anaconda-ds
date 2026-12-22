@@ -1,23 +1,34 @@
 # Changelog
 
-## 0.66.0
+## 0.67.0
 
 *22 December 2026*
 
 - New template: Money, an app for your own money and for bills you share. You split a bill in three steps, manage your cards, and read your notifications in a drawer.
-- New component: `ana-meter`, a bar that shows how big a part is of a whole. Decision 58.
-- New component: `ana-slider`, to choose a number that has to be about right, like a limit. Decision 59.
-- New component: `ana-chip`, something you chose with a cross to take it out. Decision 60.
-- New component: `ana-skeleton`, grey shapes in the place of a list that is on its way. Decision 61.
+- New component: `ana-meter`, a bar that shows how big a part is of a whole. Decision 59.
+- New component: `ana-slider`, to choose a number that has to be about right, like a limit. Decision 60.
+- New component: `ana-chip`, something you chose with a cross to take it out. Decision 61.
+- New component: `ana-skeleton`, grey shapes in the place of a list that is on its way. Decision 62.
 - `ana-accordion-item` has the slots `start` and `end`, for an icon, an amount or a badge.
 - Hiss or Kiss has two new rounds, about loading, choosing people, limits and the order of bars.
 - New icons: `bank`, `bills`, `card`, `entertainment`, `food`, `security` and `travel`.
+
+## 0.66.0
+
+*22 December 2026*
+
+- New component: `ana-amount-field`, for an amount of money, with the sign of the currency and the number keys on a phone. Decision 58.
 
 ## 0.65.0
 
 *22 December 2026*
 
-- New component: `ana-amount-field`, for an amount of money, with the sign of the currency and the number keys on a phone. Decision 57.
+- **Prototype:** all templates as one site that you can walk through, with tasks for a test with people. Decision 57.
+- `ana-app-header` has a slot `links` for the main parts of the site, with the new `ana-nav-item`. On a phone they are on their own row.
+- New template: Shop. You add something, and see it in the cart.
+- The project templates are called Project overview and Project detail.
+- The cart has the same background as the rest of the checkout.
+- The login card is closer to the header on a high screen, and logging in takes you to the stories.
 
 ## 0.64.0
 

@@ -1,5 +1,5 @@
 import { html } from 'lit';
-import { simpleHeader } from './commonroom.js';
+import { goTo, pageFor, simpleHeader } from './commonroom.js';
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -7,12 +7,11 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function logIn(event) {
   event.preventDefault();
   const form = event.currentTarget;
-  const { email, password, submit, done } = Object.fromEntries(
+  const { email, password, submit } = Object.fromEntries(
     [...form.querySelectorAll('[data-part]')].map((element) => [element.dataset.part, element]),
   );
   if (submit.loading) return;
 
-  done.hidden = true;
   email.error = /^\S+@\S+\.\S+$/.test(email.value) ? '' : 'Enter your full email address, like robin@example.com.';
   password.error = password.value ? '' : 'Enter your password.';
 
@@ -24,13 +23,8 @@ async function logIn(event) {
 
   submit.loading = true;
   await wait(1500);
-  submit.loading = false;
-  done.hidden = false;
-}
-
-// The message was about the last time, so it goes away when something changes.
-function hideDone(event) {
-  event.currentTarget.querySelector('[data-part="done"]').hidden = true;
+  const draw = await pageFor('stories');
+  if (submit.isConnected) goTo(form, draw, '#stories');
 }
 
 export const logInPage = ({ email = '', emailError = '', passwordError = '' } = {}) => html`
@@ -38,8 +32,8 @@ export const logInPage = ({ email = '', emailError = '', passwordError = '' } = 
     ${simpleHeader}
     <main>
       <ana-card style="width: 100%; max-width: 400px">
-        <h1 slot="heading">Log in to Commonroom</h1>
-        <form novalidate style="display: grid; gap: var(--ana-space-4)" @submit=${logIn} @input=${hideDone}>
+        <h1 slot="heading" tabindex="-1">Log in to Commonroom</h1>
+        <form novalidate style="display: grid; gap: var(--ana-space-4)" @submit=${logIn}>
           <ana-text-field
             data-part="email"
             label="Email"
@@ -61,7 +55,6 @@ export const logInPage = ({ email = '', emailError = '', passwordError = '' } = 
           <a class="ana-link ana-text-sm-semibold" href="#reset" style="justify-self: center" @click=${(event) => event.preventDefault()}
             >Forgot your password?</a
           >
-          <div role="status" style="display: contents"><ana-badge data-part="done" tone="positive" hidden>You are logged in</ana-badge></div>
         </form>
       </ana-card>
     </main>

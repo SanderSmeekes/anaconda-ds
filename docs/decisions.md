@@ -2,19 +2,19 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
-## 61. A skeleton stands still
+## 62. A skeleton stands still
 
 *22 December 2026*
 
 `ana-skeleton` has the height of the list that is on its way, so the page does not jump. Most skeletons have a light that moves over them for a second or more. Our rule is that nothing takes longer than 300ms, and only a spinner may go on. So the shapes stand still. A screen reader hears what is loading, in words.
 
-## 60. A chip is something you chose, and it asks nothing
+## 61. A chip is something you chose, and it asks nothing
 
 *22 December 2026*
 
 `ana-chip` has a name and a cross. An option of `ana-filter` looks almost the same, but it stays in its place when you turn it off. A chip goes away. You can choose the same thing again right away, so it does not ask first. Its event is `close`, because that is a name the browser already has.
 
-## 59. A slider shows its number in words
+## 60. A slider shows its number in words
 
 *22 December 2026*
 
@@ -22,7 +22,7 @@ Choices that are easy to forget, with the reason. Newest first. If you change yo
 
 Your finger is not exact, so a slider is only for a number that has to be about right. An amount to pay is something you type.
 
-## 58. A meter has one colour
+## 59. A meter has one colour
 
 *22 December 2026*
 
@@ -30,7 +30,7 @@ Your finger is not exact, so a slider is only for a number that has to be about 
 
 It is not a progress bar. For something that is loading, it does not say how long it takes.
 
-## 57. An amount field is its own component
+## 58. An amount field is its own component
 
 *22 December 2026*
 
@@ -41,6 +41,14 @@ Inside is a normal text field with the number keys of a phone, and not `type="nu
 A comma and a dot can both be the decimal sign, because the keys on a phone follow the language of the phone. "1.250" can be a lot of money or a little, so the field does not guess. It asks to write it in another way. That error shows when the form is sent, like the error of `required`.
 
 The page decides which amounts are allowed, like not more than the bill, and says so with `error`.
+
+## 57. The prototype is made of the real templates
+
+*22 December 2026*
+
+We want to test with people, so all templates now work as one site. It is not a separate copy: a link in a template has the name of a page, and the template opens that page. So the prototype never falls behind, and a story and the prototype show the same thing.
+
+For that, the header needed a way to go to the main parts of the site. On a phone, those links are on their own row and not behind a button with three lines. Three short words fit, and people use what they see. With more than five parts we have to look at this again.
 
 ## 56. A filter is a group of checkboxes that look like buttons
 

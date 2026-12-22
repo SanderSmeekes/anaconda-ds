@@ -16,8 +16,8 @@ const pages = {
   'templates-content--article-overview': ['h1', '.muted', 'ana-card p'],
   'templates-content--search-results': ['h1', 'h2', '.muted'],
   // With a number: the page is scrolled that far, so there is a drawing below the glass of the header.
-  'templates-content--article-overview 260': ['ana-app-header .title', 'ana-search input'],
-  'templates-content--article-overview 900': ['ana-app-header .title', 'ana-search input'],
+  'templates-content--article-overview 260': ['ana-app-header .title', 'ana-nav-item a', 'ana-search input'],
+  'templates-content--article-overview 900': ['ana-app-header .title', 'ana-nav-item a', 'ana-search input'],
   'components-amount-field--filled': ['ana-amount-field label', 'ana-amount-field input', 'ana-amount-field .sign', 'ana-amount-field p'],
   'components-banner--info': ['ana-banner p'],
   'components-badge--warning': ['ana-badge'],
@@ -27,10 +27,11 @@ const pages = {
   'components-slider--money': ['ana-slider label', 'ana-slider output', 'ana-slider .help'],
   'components-chip--person': ['ana-chip .label'],
   'components-filter--with-numbers': ['ana-filter label > span'],
-  'templates-projects--project': ['h1', 'ana-table thead th', '.muted'],
   'templates-money--home': ['h1', 'ana-card h2', '.muted', '.digits', 'ana-accordion-item h4', 'ana-accordion-item .help', 'ana-meter label'],
   'templates-money--split-parts': ['h1', '.muted', '.digits', 'ana-radio-group .text'],
   'templates-money--cards': ['h1', '.digits', 'ana-switch .help', 'ana-slider label', 'ana-slider output'],
+  'templates-projects--project-detail': ['h1', 'ana-table thead th', '.muted'],
+  'prototype-commonroom--prototype': ['ana-card h1', 'ana-text-field label'],
   'templates-account--log-in': ['ana-card h1', 'ana-text-field label'],
 };
 

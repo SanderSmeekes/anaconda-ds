@@ -261,6 +261,12 @@ const tests = {
     await press('Enter');
     expect('Enter opens the page', (await page.evaluate(() => location.hash)) === '#menu');
   },
+  'ana-nav-item': async () => {
+    await show('<ana-app-header brand="App"><ana-nav-item id="x" slot="links" label="Projects" href="#projects" here></ana-nav-item></ana-app-header>');
+    await canTabThrough('x');
+    await press('Enter');
+    expect('Enter opens the page', (await page.evaluate(() => location.hash)) === '#projects');
+  },
   'ana-modal': async () => dialogTest('ana-modal'),
   'ana-drawer': async () => dialogTest('ana-drawer'),
   'ana-radio-group': async () => {

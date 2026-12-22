@@ -37,7 +37,7 @@ Look here before you add a property. These names are in two or more components.
 
 | Property | What it means | Components |
 | --- | --- | --- |
-| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-amount-field`, `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-checkbox`, `ana-chip`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-meter`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-skeleton`, `ana-slider`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
+| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-amount-field`, `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-checkbox`, `ana-chip`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-meter`, `ana-nav-item`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-skeleton`, `ana-slider`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
 | `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-amount-field`, `ana-checkbox`, `ana-menu`, `ana-meter`, `ana-radio`, `ana-radio-group`, `ana-search-result`, `ana-select`, `ana-slider`, `ana-step`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `error` | What went wrong and how to fix it. Replaces the help | `ana-amount-field`, `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `end` | A short text at the end of the row, like a price | `ana-meter`, `ana-radio`, `ana-slider` |
@@ -47,7 +47,7 @@ Look here before you add a property. These names are in two or more components.
 | `name` | The key when the form is sent, and nothing else | `ana-amount-field`, `ana-checkbox`, `ana-filter`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `loading` | It is busy, so wait for the answer | `ana-button`, `ana-search` |
 | `src` | Address of an image | `ana-avatar`, `ana-search-result` |
-| `href` | Where it goes | `ana-app-header`, `ana-breadcrumb-item`, `ana-menu-item`, `ana-search-result`, `ana-timeline-item` |
+| `href` | Where it goes | `ana-app-header`, `ana-breadcrumb-item`, `ana-menu-item`, `ana-nav-item`, `ana-search-result`, `ana-timeline-item` |
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes | `ana-button`, `ana-text-field` |
 | `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button`, `ana-card`, `ana-radio-group` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
@@ -94,7 +94,7 @@ Look here before you add a property. These names are in two or more components.
 | Modal and drawer are two components | They share their code, but you choose them for another reason |
 | Tooltip and toggletip are two components | One opens on hover, the other when you press it. Only the second works on a phone |
 | Text field and text area are two components | Enter does something else, one grows and the other does not, and a `type` like `password` only fits one line (decision 21) |
-| Text field and amount field are two components | An amount has a currency, and its `value` is always written the same way. On a text field, `currency` would only count for one `type` (decision 57) |
+| Text field and amount field are two components | An amount has a currency, and its `value` is always written the same way. On a text field, `currency` would only count for one `type` (decision 58) |
 | Switch and checkbox are two components | A switch works right away, a checkbox waits until you save |
 | A button with only an icon is the same component as a button | It does the same thing, so it only needs `icon-only`. In Figma it is separate, so you see fewer variants in one place |
 | A block is never a component | It is a few components, filled in for one job. In Figma you copy it |

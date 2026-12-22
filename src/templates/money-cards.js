@@ -1,5 +1,5 @@
 import { html, nothing } from 'lit';
-import { homePage, link, say, shell, update } from './money.js';
+import { say, shell, update } from './money.js';
 import { limits, newMoney, periods, wholeMoney } from './money-data.js';
 
 const settings = {
@@ -85,13 +85,7 @@ export const cardsPage = (state = newMoney()) => {
     state,
     cardsPage,
     html`
-      <div class="title">
-        <ana-breadcrumb>
-          <ana-breadcrumb-item label="Your money" href="#home" @click=${link(state, homePage)}></ana-breadcrumb-item>
-          <ana-breadcrumb-item label="Your cards"></ana-breadcrumb-item>
-        </ana-breadcrumb>
-        <h1 class="ana-text-3xl-semibold" tabindex="-1">Your cards</h1>
-      </div>
+      <h1 class="ana-text-3xl-semibold" tabindex="-1">Your cards</h1>
       <ana-tabs label="Your cards">${Object.entries(state.cards).map(view)}</ana-tabs>
       <ana-modal data-part="reset" heading="Reset limits?">
         ${resetting

@@ -26,7 +26,7 @@ export const open = (element, state, page, text = '') => {
   const root = rootOf(element);
   Object.assign(state, { toast: { text, undo: null }, errors: {} });
   root.querySelector('.toast').open = false;
-  goTo(element, page(state));
+  goTo(element, () => page(state));
   if (text) root.querySelector('.toast').open = true;
   return root;
 };
@@ -58,13 +58,10 @@ const shell = (state, page, content) => {
 
   return html`
     <div class="commonroom money">
-      <ana-app-header brand="Kitty" href="#home" @click=${home}>
+      <ana-app-header brand="Kitty" href="#home" account=${me.name} @click=${home}>
+        <ana-nav-item slot="links" label="Money" href="#home" ?here=${page !== cardsPage} @click=${link(state, homePage)}></ana-nav-item>
+        <ana-nav-item slot="links" label="Cards" href="#cards" ?here=${page === cardsPage} @click=${link(state, cardsPage)}></ana-nav-item>
         <ana-button slot="actions" variant="ghost" size="sm" icon="notifications" @click=${openInbox}>Notifications${fresh ? ` (${fresh})` : nothing}</ana-button>
-        <ana-menu slot="account" label=${`Your account, ${me.name}`} heading=${me.name} help=${me.email}>
-          <ana-avatar slot="button" label=${me.name} size="sm"></ana-avatar>
-          <ana-menu-item label="Your money" href="#home" @click=${link(state, homePage)}></ana-menu-item>
-          <ana-menu-item label="Your cards" href="#cards" @click=${link(state, cardsPage)}></ana-menu-item>
-        </ana-menu>
       </ana-app-header>
       <main>${content}</main>
       ${inbox(state, page)}

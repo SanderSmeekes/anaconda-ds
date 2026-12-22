@@ -1,6 +1,6 @@
 import { html, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import { header, stories } from './commonroom.js';
+import { follow, header, stories } from './commonroom.js';
 import museum from '../blocks/images/museum.svg';
 import ticket from '../components/media/ticket.mp4';
 import start from '../components/media/ticket.jpg';
@@ -36,10 +36,10 @@ export const storiesPage = (chosen = []) => {
   const shown = rest.filter(({ topic }) => !chosen.length || chosen.includes(topic));
   const choose = ({ currentTarget }) => render(storiesPage(currentTarget.value), currentTarget.closest('.stories').parentElement);
   return html`
-    <div class="stories">
-      ${header()}
+    <div class="stories" @click=${follow}>
+      ${header('', 'stories')}
       <main class="overview">
-        <h1 class="ana-text-3xl-semibold">Stories</h1>
+        <h1 class="ana-text-3xl-semibold" tabindex="-1">Stories</h1>
         <div class="top">
           <ana-card variant="plain">
             <img slot="media" src=${first.image} alt="" />
@@ -82,28 +82,11 @@ export const storiesPage = (chosen = []) => {
   `;
 };
 
-export const articlePage = () => html`
-  <div class="stories article">
-    ${header()}
-    <main>
-      <article>
-        <header>
-          <ana-breadcrumb>
-            <ana-breadcrumb-item label="Stories" href="#stories"></ana-breadcrumb-item>
-            <ana-breadcrumb-item label="Design" href="#design"></ana-breadcrumb-item>
-            <ana-breadcrumb-item label="A museum ticket in two steps"></ana-breadcrumb-item>
-          </ana-breadcrumb>
-          <h1 class="ana-text-3xl-semibold">A museum ticket in two steps</h1>
-          <p class="ana-text-xl-regular muted">We took three steps out of the form, and more people finished it. The hardest part was not the design. It was asking who needed each question.</p>
-          <div class="writer">
-            <ana-avatar label="Robin de Vries" aria-hidden="true"></ana-avatar>
-            <div>
-              <p class="ana-text-sm-semibold">Robin de Vries</p>
-              <p class="ana-text-sm-regular muted">14 December 2026, 4 minutes</p>
-            </div>
-          </div>
-        </header>
-
+const museumStory = ({ title, topic }) => ({
+  title,
+  topic,
+  introduction: 'We took three steps out of the form, and more people finished it. The hardest part was not the design. It was asking who needed each question.',
+  body: html`
         <ana-media caption="The new page shows the museum first, and the ticket second." credit="Drawing: Sam Bakker">
           <img src=${museum} alt="A drawing of a museum with four pillars, and a pink sun behind it." />
         </ana-media>
@@ -136,15 +119,57 @@ export const articlePage = () => html`
           <p>Start on the wall, and not on a screen. A list with names is harder to argue with than a design. And test it early, with people who are in a hurry. They are the best critics you can find.</p>
           <p>The form is not done. Groups still have to call us, and that is the next thing we want to fix. <a class="ana-link" href="#groups">Tell us how you book for a group</a>.</p>
         </div>
+  `,
+});
+
+// Only one story is written. The others show their drawing and the first lines.
+const otherStory = ({ image, title, text, topic }) => ({
+    title,
+    topic,
+    introduction: text,
+    body: html`
+      <ana-media><img src=${image} alt="" /></ana-media>
+      <div class="ana-prose"><p>This is an example, so the rest of this story is not here. <a class="ana-link" href="#museum">A museum ticket in two steps</a> is a complete one.</p></div>
+    `,
+});
+
+export const articlePage = (id = 'museum') => {
+  const story = stories.find((one) => one.id === id);
+  const { title, topic, introduction, body } = id === 'museum' ? museumStory(story) : otherStory(story);
+  const same = stories.filter((one) => one.topic === topic && one !== story);
+  const more = [...same, ...stories.filter((one) => one !== story && !same.includes(one))].slice(0, 3);
+  return html`
+  <div class="stories article" @click=${follow}>
+    ${header('', 'stories')}
+    <main>
+      <article>
+        <header>
+          <ana-breadcrumb>
+            <ana-breadcrumb-item label="Stories" href="#stories"></ana-breadcrumb-item>
+            <ana-breadcrumb-item label=${title}></ana-breadcrumb-item>
+          </ana-breadcrumb>
+          <h1 class="ana-text-3xl-semibold" tabindex="-1">${title}</h1>
+          <p class="ana-text-xl-regular muted">${introduction}</p>
+          <div class="writer">
+            <ana-avatar label="Robin de Vries" aria-hidden="true"></ana-avatar>
+            <div>
+              <p class="ana-text-sm-semibold">Robin de Vries</p>
+              <p class="ana-text-sm-regular muted">${story.when}</p>
+            </div>
+          </div>
+        </header>
+
+        ${body}
       </article>
 
       <section class="more" aria-labelledby="more-stories">
         <div>
-          <h2 class="ana-text-2xl-semibold" id="more-stories">More about design</h2>
-          <div class="grid">${stories.filter(({ id }) => ['palette', 'letters', 'grow'].includes(id)).map(card)}</div>
+          <h2 class="ana-text-2xl-semibold" id="more-stories">More about ${topic.toLowerCase()}</h2>
+          <div class="grid">${more.map(card)}</div>
           <p class="ana-text-md-semibold"><a class="ana-link" href="#stories">All stories</a></p>
         </div>
       </section>
     </main>
   </div>
 `;
+};

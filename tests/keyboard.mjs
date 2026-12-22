@@ -106,6 +106,14 @@ const tests = {
 
     await show('<ana-app-header brand="App"><ana-button id="x" slot="actions">Log in</ana-button></ana-app-header>');
     await canTabThrough('x');
+
+    await show('<ana-app-header id="x" brand="App" href="#start"></ana-app-header>');
+    await press('Tab');
+    expect('Tab moves to the name of the app', (await focused()) === 'x');
+    await press('Enter');
+    expect('Enter opens the link', (await page.evaluate(() => location.hash)) === '#start');
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
   },
   'ana-button-group': async () => {
     await show('<ana-button-group label="G"><ana-button id="x">A</ana-button><ana-button id="y">B</ana-button></ana-button-group>');

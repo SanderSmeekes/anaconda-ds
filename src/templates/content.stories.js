@@ -1,0 +1,17 @@
+import { resultsPage } from './commonroom.js';
+import { articlePage, storiesPage } from './stories.js';
+
+export default {
+  title: 'Templates/Content',
+  tags: ['!autodocs', 'draft'],
+  parameters: { layout: 'fullscreen' },
+};
+
+/** One story stands out, short news is next to it, and the rest is below. Choose a topic to see fewer. */
+export const Stories = { render: storiesPage };
+
+/** A page to read. The text has lines of about 70 letters, and the images are wider than the text. */
+export const Article = { render: articlePage };
+
+/** Opens when someone types in the header and presses Enter. That works on every page of Commonroom. */
+export const SearchResults = { render: () => resultsPage('de') };

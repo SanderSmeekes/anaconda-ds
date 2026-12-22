@@ -5,8 +5,8 @@ export default {
   title: 'Components/Text area',
   component: 'ana-text-area',
   tags: ['draft'],
-  args: { label: 'Why are you leaving?', help: 'Optional. We read every answer.', error: '', value: '', disabled: false },
-  render: ({ label, help, error, value, disabled }) => html`
+  args: { label: 'Why are you leaving?', help: 'Optional. We read every answer.', error: '', value: '', disabled: false, required: false, name: '' },
+  render: ({ label, help, error, value, disabled, required, name }) => html`
     <ana-text-area
       style="max-width: 480px"
       label=${label}
@@ -14,6 +14,8 @@ export default {
       error=${error}
       .value=${value}
       ?disabled=${disabled}
+      ?required=${required}
+      name=${name}
     ></ana-text-area>
   `,
 };

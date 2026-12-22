@@ -26,7 +26,7 @@ Components only use Color and Structure.
 
 **A mode is light or dark.** The look stays the same, but it works in a bright or a dark place.
 
-**A theme is a different look.** There are three: Anaconda, Fern and Bubble. See them next to each other on the Themes page.
+**A theme is a different look.** There are three: Anaconda, Fern and Bubble. Change the theme in the toolbar of Storybook to see them.
 
 Both work in the same way: **the name stays, the value changes.** A button does not know which mode or theme is on, so you never change a component to add one.
 
@@ -77,7 +77,7 @@ Red, green, yellow and the blue of a message are not part of a theme. An error h
 ### Add a theme
 
 1. Copy `tokens/theme.fern.tokens.json` and change the values. Add colours to the primitives if you need new ones.
-2. Add the theme to `scripts/build-tokens.mjs`, `scripts/build-token-docs.mjs`, `src/styles.css`, `.storybook/preview.js` and the Themes page.
+2. Add the theme to `scripts/build-tokens.mjs`, `scripts/build-token-docs.mjs`, `src/styles.css` and `.storybook/preview.js`.
 3. Run `npm run check`. It tests the contrast of the new theme in light and dark.
 
 ## How to pick one

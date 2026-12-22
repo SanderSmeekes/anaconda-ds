@@ -11,7 +11,7 @@ export default {
   component: 'ana-search',
   subcomponents: { 'ana-search-result': 'ana-search-result' },
   tags: ['draft'],
-  args: { label: 'Search stories', loading: false },
+  args: { label: 'Search stories', value: '', name: '', loading: false },
 };
 
 const stories = [
@@ -36,9 +36,9 @@ const stay = (event) => event.composedPath().some(({ localName }) => localName =
 
 /** Type "s", and use the arrow keys. */
 export const Default = {
-  render: ({ label, loading }) => html`
+  render: ({ label, value, name, loading }) => html`
     <div style="max-width: 400px; min-height: 360px" @click=${stay}>
-      <ana-search label=${label} ?loading=${loading} @input=${find}></ana-search>
+      <ana-search label=${label} .value=${value} name=${name} ?loading=${loading} @input=${find}></ana-search>
     </div>
   `,
 };

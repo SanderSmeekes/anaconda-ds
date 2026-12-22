@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { html, nothing } from 'lit';
 import '../../index.js';
 import { icons } from '../icon/icons.js';
 
@@ -6,15 +6,16 @@ export default {
   title: 'Components/Button',
   component: 'ana-button',
   tags: ['draft'],
-  args: { label: 'Button', variant: 'primary', size: 'md', icon: '', iconOnly: false, disabled: false, loading: false },
+  args: { label: 'Button', variant: 'primary', size: 'md', icon: '', 'icon-only': false, disabled: false, loading: false, description: '', type: 'button' },
   argTypes: {
     label: { control: 'text', description: 'Text in the default slot.' },
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'text', 'critical'] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
+    type: { control: 'inline-radio', options: ['button', 'submit', 'reset'] },
     icon: { control: 'select', options: ['', ...Object.keys(icons)] },
   },
-  render: ({ label, variant, size, icon, iconOnly, disabled, loading }) => html`
-    <ana-button variant=${variant} size=${size} icon=${icon} ?icon-only=${iconOnly} ?disabled=${disabled} ?loading=${loading}
+  render: ({ label, variant, size, icon, 'icon-only': iconOnly, disabled, loading, description, type }) => html`
+    <ana-button variant=${variant} size=${size} icon=${icon} ?icon-only=${iconOnly} ?disabled=${disabled} ?loading=${loading} description=${description || nothing} type=${type}
       >${label}</ana-button
     >
   `,
@@ -31,8 +32,8 @@ export const WithIcon = { args: { icon: 'add', label: 'Create project' } };
 
 /** The hint shows the text that you do not see on the button. */
 export const IconOnly = {
-  args: { icon: 'edit', label: 'Edit', variant: 'ghost', iconOnly: true },
-  render: ({ label, variant, size, icon, iconOnly, disabled, loading }) => html`
+  args: { icon: 'edit', label: 'Edit', variant: 'ghost', 'icon-only': true },
+  render: ({ label, variant, size, icon, 'icon-only': iconOnly, disabled, loading }) => html`
     <ana-tooltip text=${label} placement="bottom">
       <ana-button variant=${variant} size=${size} icon=${icon} ?icon-only=${iconOnly} ?disabled=${disabled} ?loading=${loading}
         >${label}</ana-button

@@ -252,6 +252,17 @@
             },
             {
               "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where the logo and the name go, like the start page. Without it, they are only text.",
+              "default": "''",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
               "name": "context",
               "privacy": "public",
               "type": {
@@ -295,6 +306,15 @@
               "fieldName": "brand"
             },
             {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where the logo and the name go, like the start page. Without it, they are only text.",
+              "default": "''",
+              "fieldName": "href"
+            },
+            {
               "name": "context",
               "type": {
                 "text": "string"
@@ -330,8 +350,12 @@
           "customElement": true,
           "keyboard": [
             {
-              "key": "none",
-              "description": "The header is not a control, so the keyboard skips it. It only stops at the search and the button in it."
+              "key": "Tab",
+              "description": "Moves to the logo and the name if they are a link, and then to the search and the button in it. The rest is skipped."
+            },
+            {
+              "key": "Enter, on the logo and the name",
+              "description": "Opens the link."
             }
           ]
         }

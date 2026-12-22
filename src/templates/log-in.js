@@ -1,12 +1,6 @@
 import { html } from 'lit';
 import '../index.js';
 
-export default {
-  title: 'Templates/Log in',
-  tags: ['!autodocs', 'draft'],
-  parameters: { layout: 'fullscreen' },
-};
-
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // There is no server, so any email address with any password works.
@@ -39,7 +33,7 @@ function hideDone(event) {
   event.currentTarget.querySelector('[data-part="done"]').hidden = true;
 }
 
-const page = ({ email = '', emailError = '', passwordError = '' } = {}) => html`
+export const logInPage = ({ email = '', emailError = '', passwordError = '' } = {}) => html`
   <main
     style="display: grid; place-items: center; box-sizing: border-box; min-height: 100vh; padding: var(--ana-space-4); background: var(--ana-color-surface-subtle)"
   >
@@ -72,15 +66,3 @@ const page = ({ email = '', emailError = '', passwordError = '' } = {}) => html`
     </ana-card>
   </main>
 `;
-
-/** Try it: leave a field empty, or fill in both and log in. */
-export const Default = { render: () => page() };
-
-export const WithErrors = {
-  render: () =>
-    page({
-      email: 'robin@example',
-      emailError: 'Enter your full email address, like robin@example.com.',
-      passwordError: 'Enter your password.',
-    }),
-};

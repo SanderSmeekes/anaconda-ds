@@ -28,6 +28,7 @@ jobs:
       - run: npm run build-storybook
       - run: npx playwright install --with-deps chromium
       - run: npm run test:keyboard
+      - run: npm run test:controls
       - uses: actions/upload-pages-artifact@v5
         with:
           path: storybook-static

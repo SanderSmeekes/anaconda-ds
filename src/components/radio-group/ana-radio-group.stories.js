@@ -5,10 +5,10 @@ export default {
   title: 'Components/Radio group',
   component: 'ana-radio-group',
   tags: ['draft'],
-  args: { label: 'Who can see your profile?', help: '', error: '', value: 'team', disabled: false },
+  args: { label: 'Who can see your profile?', help: '', error: '', value: 'team', disabled: false, required: false, name: '' },
   argTypes: { value: { control: 'inline-radio', options: ['', 'everyone', 'team', 'nobody'] } },
-  render: ({ label, help, error, value, disabled }) => html`
-    <ana-radio-group label=${label} help=${help} error=${error} value=${value} ?disabled=${disabled}>
+  render: ({ label, help, error, value, disabled, required, name }) => html`
+    <ana-radio-group label=${label} help=${help} error=${error} value=${value} ?disabled=${disabled} ?required=${required} name=${name}>
       <ana-radio value="everyone" label="Everyone"></ana-radio>
       <ana-radio value="team" label="Only my team"></ana-radio>
       <ana-radio value="nobody" label="Nobody"></ana-radio>

@@ -1,13 +1,15 @@
-import { svg, html } from 'lit';
+import { html } from 'lit';
 
-// Commonroom does not exist, so this is a placeholder from https://logoipsum.com/license. Never use it as the logo of something real.
+// Commonroom does not exist, so this is a placeholder, made from a logo of https://logoipsum.com. Never use it as the logo of something real.
+// This version is for small sizes: the space between the petals is exactly 2 of the 20 pixels, so it stays sharp.
 // It is not a file, because then it could not take the colour of the text.
-const petals = svg`
-  <path d="M24.5 12.75C24.5 18.9632 19.4632 24 13.25 24H2V12.75C2 6.53679 7.03679 1.5 13.25 1.5C19.4632 1.5 24.5 6.53679 24.5 12.75Z"/>
-  <path d="M24.5 35.25C24.5 29.0368 29.5368 24 35.75 24H47V35.25C47 41.4632 41.9632 46.5 35.75 46.5C29.5368 46.5 24.5 41.4632 24.5 35.25Z"/>
-  <path d="M2 35.25C2 41.4632 7.03679 46.5 13.25 46.5H24.5V35.25C24.5 29.0368 19.4632 24 13.25 24C7.03679 24 2 29.0368 2 35.25Z"/>
-  <path d="M47 12.75C47 6.53679 41.9632 1.5 35.75 1.5H24.5V12.75C24.5 18.9632 29.5368 24 35.75 24C41.9632 24 47 18.9632 47 12.75Z"/>
-`;
 
 /** The logo of Commonroom, for the slot `logo` of the header. */
-export const logo = html`<svg slot="logo" viewBox="2 1.5 45 45" fill="currentColor" aria-hidden="true">${petals}</svg>`;
+export const logo = html`
+  <svg slot="logo" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path d="M9 4.5A4.5 4.5 0 0 1 4.5 9H0V4.5a4.5 4.5 0 0 1 9 0Z" />
+    <path d="M20 4.5a4.5 4.5 0 0 1-9 0V0h4.5A4.5 4.5 0 0 1 20 4.5Z" />
+    <path d="M20 15.5a4.5 4.5 0 0 1-9 0 4.5 4.5 0 0 1 4.5-4.5H20Z" />
+    <path d="M9 20H4.5a4.5 4.5 0 1 1 4.5-4.5Z" />
+  </svg>
+`;

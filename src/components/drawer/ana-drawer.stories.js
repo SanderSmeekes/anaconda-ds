@@ -1,18 +1,18 @@
 import { html } from 'lit';
 import '../../index.js';
 
-const open = ({ currentTarget: button }) => (button.nextElementSibling.open = true);
+const show = ({ currentTarget: button }) => (button.nextElementSibling.open = true);
 const close = ({ currentTarget: button }) => (button.closest('ana-drawer').open = false);
 
 export default {
   title: 'Components/Drawer',
   component: 'ana-drawer',
   tags: ['draft'],
-  args: { heading: 'Filter projects', placement: 'end' },
-  argTypes: { open: { control: false }, placement: { control: 'inline-radio', options: ['start', 'end'] } },
-  render: ({ heading, placement }) => html`
-    <ana-button variant="secondary" @click=${open}>Filter</ana-button>
-    <ana-drawer heading=${heading} placement=${placement}>
+  args: { heading: 'Filter projects', placement: 'end', open: false },
+  argTypes: { placement: { control: 'inline-radio', options: ['start', 'end'] } },
+  render: ({ heading, placement, open }) => html`
+    <ana-button variant="secondary" @click=${show}>Filter</ana-button>
+    <ana-drawer heading=${heading} placement=${placement} ?open=${open}>
       <ana-text-field label="Name"></ana-text-field>
       <ana-radio-group label="Changed" value="week">
         <ana-radio value="day" label="Today"></ana-radio>
@@ -33,9 +33,9 @@ export const Start = { args: { placement: 'start' } };
 /** Only to read something, so there are no actions. */
 export const WithoutActions = {
   args: { heading: 'Photo library' },
-  render: ({ heading, placement }) => html`
-    <ana-button variant="secondary" @click=${open}>Show details</ana-button>
-    <ana-drawer heading=${heading} placement=${placement}>
+  render: ({ heading, placement, open }) => html`
+    <ana-button variant="secondary" @click=${show}>Show details</ana-button>
+    <ana-drawer heading=${heading} placement=${placement} ?open=${open}>
       <div><ana-badge tone="positive">Published</ana-badge></div>
       <p>38 of 412 photos still need a description.</p>
       <p>Sam changed it yesterday at 16:20.</p>

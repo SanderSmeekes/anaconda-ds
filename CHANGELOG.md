@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.52.0
+
+*22 December 2026*
+
+- Templates have folders: Account, Content and Projects. Decision 40.
+- New template Search results. Type in the header of any page of Commonroom and press Enter.
+- `ana-app-header` has an `href`, so the logo and the name go to the start page.
+- Every control in Storybook works now, like `variant` on the card. The new `npm run test:controls` checks this.
+- The logo of Commonroom is sharp at a small size.
+- The token tables have columns of the same width, and show the colours.
+- The page Foundations, Themes is gone. Change the theme in the toolbar.
+
 ## 0.51.0
 
 *22 December 2026*

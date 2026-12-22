@@ -69,3 +69,24 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* All results of a search */
+.commonroom .results {
+  display: grid;
+  gap: var(--ana-space-8);
+  width: 100%;
+  max-width: 720px;
+}
+.commonroom .results :is(section, .results-title) {
+  display: grid;
+  gap: var(--ana-space-2);
+}
+.commonroom .results h1 {
+  outline: none;
+}
+.commonroom .small-image {
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--ana-radius-sm);
+  object-fit: cover;
+}

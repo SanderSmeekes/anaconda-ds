@@ -6,13 +6,15 @@ export default {
   title: 'Components/Card',
   component: 'ana-card',
   tags: ['draft'],
+  args: { variant: 'raised' },
+  argTypes: { variant: { control: 'inline-radio', options: ['raised', 'plain'] } },
 };
 
 const stay = (event) => event.preventDefault();
 
 export const Default = {
-  render: () => html`
-    <ana-card style="max-width: 400px">
+  render: ({ variant }) => html`
+    <ana-card variant=${variant} style="max-width: 400px">
       <h2 slot="heading">Weekly summary</h2>
       <p>Get one email on Monday with everything that changed in your projects.</p>
       <ana-button slot="actions">Turn on</ana-button>
@@ -22,8 +24,8 @@ export const Default = {
 };
 
 export const WithoutActions = {
-  render: () => html`
-    <ana-card style="max-width: 400px">
+  render: ({ variant }) => html`
+    <ana-card variant=${variant} style="max-width: 400px">
       <h2 slot="heading">Weekly summary</h2>
       <p>Your next email arrives on Monday.</p>
     </ana-card>
@@ -32,8 +34,8 @@ export const WithoutActions = {
 
 /** The image goes from edge to edge. */
 export const WithImage = {
-  render: () => html`
-    <ana-card style="max-width: 400px">
+  render: ({ variant }) => html`
+    <ana-card variant=${variant} style="max-width: 400px">
       <img slot="media" src=${museum} alt="" />
       <h2 slot="heading">The new museum website</h2>
       <p>Buying a ticket now takes two steps.</p>
@@ -44,8 +46,8 @@ export const WithImage = {
 
 /** Press anywhere on the card. It is one link, in the title. */
 export const WithLink = {
-  render: () => html`
-    <ana-card style="max-width: 400px">
+  render: ({ variant }) => html`
+    <ana-card variant=${variant} style="max-width: 400px">
       <img slot="media" src=${museum} alt="" />
       <h2 slot="heading"><a class="ana-link ana-link-card" href="#museum" @click=${stay}>A museum ticket in two steps</a></h2>
       <p>We took three steps out of the form, and more people finished it.</p>
@@ -55,8 +57,9 @@ export const WithLink = {
 
 /** Without a frame, for a row of things to look through. */
 export const Plain = {
-  render: () => html`
-    <ana-card variant="plain" style="max-width: 400px">
+  args: { variant: 'plain' },
+  render: ({ variant }) => html`
+    <ana-card variant=${variant} style="max-width: 400px">
       <img slot="media" src=${museum} alt="" />
       <h2 slot="heading"><a class="ana-link ana-link-card" href="#museum" @click=${stay}>A museum ticket in two steps</a></h2>
       <p>We took three steps out of the form, and more people finished it.</p>
@@ -66,8 +69,8 @@ export const Plain = {
 
 /** One badge next to the title. */
 export const WithBadge = {
-  render: () => html`
-    <ana-card style="max-width: 400px">
+  render: ({ variant }) => html`
+    <ana-card variant=${variant} style="max-width: 400px">
       <h2 slot="heading">Museum website</h2>
       <ana-badge slot="end" tone="positive">Live</ana-badge>
       <p>Buying a ticket now takes two steps.</p>
@@ -77,8 +80,8 @@ export const WithBadge = {
 
 /** Or one small button. If the title is long, the button stays on the first line. */
 export const WithButton = {
-  render: () => html`
-    <ana-card style="max-width: 400px">
+  render: ({ variant }) => html`
+    <ana-card variant=${variant} style="max-width: 400px">
       <h2 slot="heading">People who can change this project and invite others</h2>
       <ana-button slot="end" size="sm" variant="secondary">Edit</ana-button>
       <p>Robin de Vries and Sam Bakker.</p>
@@ -88,8 +91,8 @@ export const WithButton = {
 
 /** A narrow card keeps its space inside. Only on a phone it gets less. Choose Mobile in the toolbar to see it. */
 export const Narrow = {
-  render: () => html`
-    <ana-card style="max-width: 320px">
+  render: ({ variant }) => html`
+    <ana-card variant=${variant} style="max-width: 320px">
       <img slot="media" src=${museum} alt="" />
       <h2 slot="heading">Museum website</h2>
       <ana-badge slot="end" tone="positive">Live</ana-badge>

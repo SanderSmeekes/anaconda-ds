@@ -62,6 +62,7 @@ The tables in `docs/how-it-works.md` say when to use a link or a button, a list 
 - It MUST use the native element inside, like `button` or `input`.
 - The keys MUST follow the [keyboard guidelines on MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Keyboard) and the matching [ARIA pattern](https://www.w3.org/WAI/ARIA/apg/patterns/). You MUST NOT use a `tabindex` above 0.
 - Write the keys in the comment of the component, like `@keyboard Enter - Starts the action.` This becomes the Keyboard table in Storybook. If it is not a control, write `@keyboard none` with the reason.
+- The first story MUST have a control that works for every property. Put each one in `args` and use it in `render`. A property with a few options gets `inline-radio`. `npm run test:controls` checks this.
 - Add a test for those keys in `tests/keyboard.mjs`. Run `npm run build-storybook` and then `npm run test:keyboard`.
 - A rule for only one component goes in its comment, like `@rule It MUST NOT open by itself when a page loads.` This becomes the Rules list in Storybook. You MUST NOT put it in this file.
 - Every public property, slot and event MUST have a short comment.

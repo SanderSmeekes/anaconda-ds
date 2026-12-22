@@ -2,6 +2,16 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 40. Templates have folders, like the blocks
+
+*22 December 2026*
+
+Templates were grouped by the page we made first. Now you find them by what they are for: Account, Content and Projects. If a block has a folder with the same meaning, the name is the same too.
+
+All pages of the made-up app Commonroom share one header, with a search that works. Enter opens a page with all results. The logo and the name go to the start page, because people expect that. That is the new property `href` on `ana-app-header`, and without it nothing changes.
+
+The page with all themes next to each other is gone. The toolbar shows a theme on every page, so you see it on real content.
+
 ## 39. Stories have no frame, and you can press all of a card
 
 *22 December 2026*

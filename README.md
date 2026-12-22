@@ -26,6 +26,7 @@ Storybook opens at http://localhost:6006. Change the theme and the mode in the t
 | `npm run storybook` | Builds the tokens and opens Storybook. Run it again after changing a token. |
 | `npm run check` | Tests the token files, and looks for missing tokens, raw colours, loose motion values and low contrast. |
 | `npm run test:keyboard` | Presses the keys of each component in a real browser. Run `npm run build-storybook` first, and `npx playwright install chromium` once. |
+| `npm run test:controls` | Uses every control in Storybook, and looks if the component follows. It needs the same two steps first. |
 | `npm run build-storybook` | Makes a version of Storybook you can put online. |
 
 ## Use it on a page
@@ -73,5 +74,7 @@ The themes are `anaconda`, `fern` and `bubble`.
 ## Thanks
 
 The icons come from [Lucide](https://lucide.dev), which is free to use under the ISC license. [Morphicons](https://www.morphicons.com) changes one icon into another.
+
+The logo of Commonroom, the made-up app in the example pages, is changed from a placeholder by [Logoipsum](https://logoipsum.com). You can use it under [their license](https://logoipsum.com/license), but never as the logo of something real.
 
 The ideas about motion and detail come from [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practical animation tips](https://emilkowal.ski/ui/7-practical-animation-tips) by Emil Kowalski.

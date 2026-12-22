@@ -13,6 +13,7 @@ export default {
         'Blocks',
         ['Commerce', 'Content', 'People', 'Settings', 'Projects', 'Feedback'],
         'Templates',
+        ['Account', 'Content', 'Projects'],
         'Experiments',
       ],
     },

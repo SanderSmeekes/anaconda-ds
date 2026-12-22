@@ -5,9 +5,9 @@ export default {
   title: 'Components/Checkbox',
   component: 'ana-checkbox',
   tags: ['draft'],
-  args: { label: 'I agree to the terms', help: '', error: '', checked: false, disabled: false },
-  render: ({ label, help, error, checked, disabled }) => html`
-    <ana-checkbox label=${label} help=${help} error=${error} ?checked=${checked} ?disabled=${disabled}></ana-checkbox>
+  args: { label: 'I agree to the terms', help: '', error: '', checked: false, disabled: false, required: false, name: '', value: 'on' },
+  render: ({ label, help, error, checked, disabled, required, name, value }) => html`
+    <ana-checkbox label=${label} help=${help} error=${error} ?checked=${checked} ?disabled=${disabled} ?required=${required} name=${name} value=${value}></ana-checkbox>
   `,
 };
 

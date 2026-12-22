@@ -8,9 +8,10 @@ export default {
   title: 'Components/Select',
   component: 'ana-select',
   tags: ['draft'],
-  args: { label: 'Language', help: 'For the menus and emails.', error: '', value: 'English', disabled: false },
-  render: ({ label, help, error, value, disabled }) => html`
-    <ana-select style="max-width: 320px" label=${label} help=${help} error=${error} .value=${value} ?disabled=${disabled}>
+  args: { label: 'Language', help: 'For the menus and emails.', error: '', value: 'English', disabled: false, required: false, name: '' },
+  argTypes: { value: { control: 'select', options: languages } },
+  render: ({ label, help, error, value, disabled, required, name }) => html`
+    <ana-select style="max-width: 320px" label=${label} help=${help} error=${error} .value=${value} ?disabled=${disabled} ?required=${required} name=${name}>
       ${options()}
     </ana-select>
   `,

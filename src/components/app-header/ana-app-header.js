@@ -9,11 +9,13 @@ import '../avatar/ana-avatar.js';
  * @slot logo - A small logo before the name: an `svg`, or an `img` with `alt=""`. An `svg` with `fill="currentColor"` follows light and dark by itself.
  * @slot search - An `ana-search`. On a phone it is only an icon.
  * @slot actions - One button, like "Log in". Keep the label short, because it stays visible on a phone.
- * @keyboard none - The header is not a control, so the keyboard skips it. It only stops at the search and the button in it.
+ * @keyboard Tab - Moves to the logo and the name if they are a link, and then to the search and the button in it. The rest is skipped.
+ * @keyboard Enter, on the logo and the name - Opens the link.
  */
 export class AnaAppHeader extends LitElement {
   static properties = {
     brand: {},
+    href: {},
     context: {},
     account: {},
     photo: {},
@@ -45,7 +47,16 @@ export class AnaAppHeader extends LitElement {
       display: flex;
       align-items: center;
       gap: var(--ana-space-2);
+      justify-self: start;
       min-width: 0;
+      max-width: 100%;
+      border-radius: var(--ana-radius-sm);
+      color: inherit;
+      text-decoration: none;
+    }
+    .brand:focus-visible {
+      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+      outline-offset: 4px;
     }
     ::slotted([slot='logo']) {
       display: block;
@@ -152,6 +163,8 @@ export class AnaAppHeader extends LitElement {
     super();
     /** Name of the app. */
     this.brand = '';
+    /** Where the logo and the name go, like the start page. Without it, they are only text. */
+    this.href = '';
     /** Where you are, like "Settings". Leave it empty to hide it. */
     this.context = '';
     /** Full name of the person who is logged in. Without a name, there is no avatar. */
@@ -161,10 +174,11 @@ export class AnaAppHeader extends LitElement {
   }
 
   render() {
+    const name = html`<slot name="logo"></slot><span class="title">${this.brand}</span>`;
     return html`
       <header>
         <div class="content">
-          <span class="brand"><slot name="logo"></slot><span class="title">${this.brand}</span></span>
+          ${this.href ? html`<a class="brand" href=${this.href}>${name}</a>` : html`<span class="brand">${name}</span>`}
           ${this.context
             ? html`<span class="context"><span class="slash" aria-hidden="true">/</span>${this.context}</span>`
             : nothing}

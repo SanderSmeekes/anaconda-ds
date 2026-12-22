@@ -5,10 +5,10 @@ export default {
   title: 'Components/Switch',
   component: 'ana-switch',
   tags: ['draft'],
-  args: { label: 'Email updates', help: '', checked: false, disabled: false, placement: 'start' },
+  args: { label: 'Email updates', help: '', checked: false, disabled: false, placement: 'start', name: '' },
   argTypes: { placement: { control: 'inline-radio', options: ['start', 'end'] } },
-  render: ({ label, help, checked, disabled, placement }) =>
-    html`<ana-switch label=${label} help=${help} ?checked=${checked} ?disabled=${disabled} placement=${placement}></ana-switch>`,
+  render: ({ label, help, checked, disabled, placement, name }) =>
+    html`<ana-switch label=${label} help=${help} ?checked=${checked} ?disabled=${disabled} placement=${placement} name=${name}></ana-switch>`,
 };
 
 export const Off = {};

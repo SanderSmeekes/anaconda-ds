@@ -3798,6 +3798,266 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/quantity/ana-quantity.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Chooses how many of something, one at a time, like two notebooks. For a number that is not exact, like a limit, use ana-slider.",
+          "name": "AnaQuantity",
+          "members": [
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "roll",
+              "parameters": [
+                {
+                  "name": "before"
+                }
+              ],
+              "description": "The numbers roll like in an old counter: up for more, and down for less.",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "change",
+              "parameters": [
+                {
+                  "name": "by"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the number is about, like \"How many: Notebook\". Only screen readers say it. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number.",
+              "default": "1",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The lowest number.",
+              "default": "1",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The highest number.",
+              "default": "9",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "removable",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "At the lowest number, the button for one less becomes a bin. For a list where you can also take something out, like a cart.",
+              "default": "false",
+              "attribute": "removable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Height of the buttons.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks both buttons.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the number changes. Read `value`."
+            },
+            {
+              "name": "remove",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When someone presses the bin, with `removable`. The page takes the thing out."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the number is about, like \"How many: Notebook\". Only screen readers say it. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number.",
+              "default": "1",
+              "fieldName": "value"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "The lowest number.",
+              "default": "1",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "The highest number.",
+              "default": "9",
+              "fieldName": "max"
+            },
+            {
+              "name": "removable",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "At the lowest number, the button for one less becomes a bin. For a list where you can also take something out, like a cart.",
+              "default": "false",
+              "fieldName": "removable"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "description": "Height of the buttons.",
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks both buttons.",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-quantity",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to one less, and then to one more. Something disabled is skipped."
+            },
+            {
+              "key": "Enter or Space",
+              "description": "Makes the number lower or higher."
+            }
+          ],
+          "rules": [
+            "It MUST be for a small number, up to about 20. Let people type a larger one in an `ana-text-field`.",
+            "The `label` MUST say what it is about, like \"How many: Notebook\", because there can be more than one on a page.",
+            "With `removable`, the page MUST offer a way to take it back, like Undo."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaQuantity",
+          "declaration": {
+            "name": "AnaQuantity",
+            "module": "src/components/quantity/ana-quantity.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-quantity",
+          "declaration": {
+            "name": "AnaQuantity",
+            "module": "src/components/quantity/ana-quantity.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/radio-group/ana-radio-group.js",
       "declarations": [
         {
@@ -6710,7 +6970,7 @@
               "type": {
                 "text": "'text' | 'email' | 'tel' | 'url' | 'password' | 'amount'"
               },
-              "description": "Kind of text. Changes the keyboard on a phone. A `password` gets a button to show it, and an `amount` gets the sign of the currency.",
+              "description": "Kind of text. Changes the keyboard on a phone. The form stops if an `email` is not complete. A `password` gets a button to show it, and an `amount` gets the sign of the currency.",
               "default": "'text'",
               "attribute": "type"
             },
@@ -6724,6 +6984,17 @@
               "description": "Code of the currency, like \"EUR\", \"USD\" or \"JPY\". Decides the sign and the number of decimals. Only for the type `amount`.",
               "default": "'EUR'",
               "attribute": "currency"
+            },
+            {
+              "kind": "field",
+              "name": "minLength",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The least number of characters, like 8 for a new password. The form stops if there are fewer. Say it in `help` too.",
+              "default": "0",
+              "attribute": "min-length"
             },
             {
               "kind": "field",
@@ -6837,7 +7108,7 @@
               "type": {
                 "text": "'text' | 'email' | 'tel' | 'url' | 'password' | 'amount'"
               },
-              "description": "Kind of text. Changes the keyboard on a phone. A `password` gets a button to show it, and an `amount` gets the sign of the currency.",
+              "description": "Kind of text. Changes the keyboard on a phone. The form stops if an `email` is not complete. A `password` gets a button to show it, and an `amount` gets the sign of the currency.",
               "default": "'text'",
               "fieldName": "type"
             },
@@ -6849,6 +7120,15 @@
               "description": "Code of the currency, like \"EUR\", \"USD\" or \"JPY\". Decides the sign and the number of decimals. Only for the type `amount`.",
               "default": "'EUR'",
               "fieldName": "currency"
+            },
+            {
+              "name": "min-length",
+              "type": {
+                "text": "number"
+              },
+              "description": "The least number of characters, like 8 for a new password. The form stops if there are fewer. Say it in `help` too.",
+              "default": "0",
+              "fieldName": "minLength"
             },
             {
               "name": "autocomplete",
@@ -6913,6 +7193,7 @@
           ],
           "rules": [
             "It MUST NOT get a placeholder. That disappears when you type, and it looks like the field is already filled in. Use `help`.",
+            "The page MUST NOT check by itself if an email address is complete or a password is long enough. The type `email` and `min-length` do that.",
             "An amount of money MUST have the type `amount`, with the currency in `currency` and not in the label or the help.",
             "A number that is not money, like a number of people or a phone number, MUST NOT have the type `amount`.",
             "In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark."

@@ -8,17 +8,8 @@ const parts = (root) =>
 // There is no server, so saving only waits a moment.
 async function save(event) {
   event.preventDefault();
-  const { first, last, email, submit, photo, avatar } = parts(event.currentTarget);
+  const { submit, photo, avatar } = parts(event.currentTarget);
   if (submit.loading) return;
-
-  first.error = first.value.trim() ? '' : 'Enter your first name.';
-  last.error = last.value.trim() ? '' : 'Enter your last name.';
-  email.error = /^\S+@\S+\.\S+$/.test(email.value) ? '' : 'Enter your full email address, like mia@example.com.';
-  const firstError = [first, last, email].find((field) => field.error);
-  if (firstError) {
-    firstError.focus();
-    return;
-  }
 
   submit.loading = true;
   await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -93,15 +84,15 @@ export const accountSettings = (plan = 'pro') => {
         <div class="column">
           <ana-card>
             <h2 slot="heading">Profile</h2>
-            <form novalidate @submit=${save}>
+            <form @submit=${save}>
               <ana-list-item>
                 <ana-avatar slot="start" data-part="avatar" size="lg" label="Mia Chen" src=${currentPhoto()} aria-hidden="true"></ana-avatar>
                 <ana-file-upload data-part="photo" variant="button" label="Change photo" help="JPG or PNG, up to 5 MB." accept="image/jpeg, image/png" max-size="5" name="photo" @change=${showPhoto}></ana-file-upload>
               </ana-list-item>
               <hr class="ana-divider" />
               <div class="names">
-                <ana-text-field data-part="first" label="First name" name="first" .value=${profile.first} autocomplete="given-name"></ana-text-field>
-                <ana-text-field data-part="last" label="Last name" name="last" .value=${profile.last} autocomplete="family-name"></ana-text-field>
+                <ana-text-field data-part="first" label="First name" name="first" .value=${profile.first} autocomplete="given-name" required></ana-text-field>
+                <ana-text-field data-part="last" label="Last name" name="last" .value=${profile.last} autocomplete="family-name" required></ana-text-field>
               </div>
               <ana-text-field
                 data-part="email"
@@ -111,6 +102,7 @@ export const accountSettings = (plan = 'pro') => {
                 .value=${profile.email}
                 autocomplete="email"
                 help="Used for sign-in and account messages."
+                required
               ></ana-text-field>
               <ana-button-group label="Profile">
                 <ana-button data-part="submit" type="submit" done-label="Saved">Save changes</ana-button>

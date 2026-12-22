@@ -69,16 +69,6 @@
   align-items: center;
   gap: var(--ana-space-4);
 }
-.commonroom .product .amount {
-  display: flex;
-  align-items: center;
-  gap: var(--ana-space-1);
-}
-.commonroom .product .number {
-  min-width: 3ch;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
 .commonroom .also {
   display: grid;
   gap: var(--ana-space-6);

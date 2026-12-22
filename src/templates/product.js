@@ -18,7 +18,7 @@ export const productPage = (order, id, { count = 1, added = '' } = {}) => {
     render(productPage(order, id, { count, added, ...changes }), root);
     return root;
   };
-  const change = (by) => ({ currentTarget }) => update(currentTarget, { count: count + by });
+  const change = ({ currentTarget }) => update(currentTarget, { count: currentTarget.value });
   const put = (other, amount) => ({ currentTarget }) => {
     addTo(order, other, amount);
     update(currentTarget, { added: other, count: 1 }).querySelector('ana-toast').open = true;
@@ -42,11 +42,7 @@ export const productPage = (order, id, { count = 1, added = '' } = {}) => {
           <p class="ana-text-2xl-semibold">${money(price)}</p>
           <p class="ana-text-md-regular">${about}</p>
           <div class="many">
-            <div class="amount" role="group" aria-label="How many">
-              <ana-button variant="secondary" icon="less" icon-only ?disabled=${count === 1} @click=${change(-1)}>One less</ana-button>
-              <span class="number ana-text-md-semibold" role="status">${count}</span>
-              <ana-button variant="secondary" icon="add" icon-only ?disabled=${count > 8} @click=${change(1)}>One more</ana-button>
-            </div>
+            <ana-quantity label="How many" .value=${count} @change=${change}></ana-quantity>
             <ana-button @click=${put(id, count)}>Add to cart</ana-button>
           </div>
           <ana-accordion variant="inline">

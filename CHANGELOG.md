@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.74.0
+
+*22 December 2026, 20:21*
+
+- New: `ana-quantity`, for how many of something. The cart and the page of a product use it. Decision 78.
+- `ana-text-field` checks if an `email` is complete, and has `min-length` for a password. Pages do not need their own check anymore.
+- On a phone, the checkout has your order at the top, with the total always in view.
+
 ## 0.73.0
 
 *22 December 2026, 19:36*

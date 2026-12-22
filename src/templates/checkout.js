@@ -1,4 +1,5 @@
 import { html, nothing, render } from 'lit';
+import { repeat } from 'lit/directives/repeat.js';
 import '../index.js';
 import { logo } from '../blocks/images/commonroom.js';
 import boat from '../blocks/images/boat.svg';
@@ -81,9 +82,6 @@ const addressOf = ({ saved, address, typed }) =>
   saved[address] ?? { ...typed, name: `${typed.first} ${typed.last}`, street: `${typed.street} ${typed.number}` };
 // A postcode never breaks over two lines.
 const oneLine = ({ street, postcode, city }) => `${street}, ${postcode.replaceAll(' ', '\u00a0')} ${city}`;
-const passwordError = (text) => (text.length < 8 ? 'Use at least 8 characters.' : '');
-const wrongEmail = 'Enter your full email address, like robin@example.com.';
-const isEmail = (text) => /^\S+@\S+\.\S+$/.test(text);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /* The frame of every page */
@@ -133,6 +131,7 @@ const step = (order, number, title, content) =>
         <div class="wide">${stepper(number)}</div>
         <h1 class="wide ana-text-3xl-semibold" tabindex="-1">${title}</h1>
         <div class="steps">${content}</div>
+        ${orderLine(order, stepPages[number], { delivery: number > 2 })}
         ${orderCard(order, stepPages[number], { delivery: number > 2 })}
       </div>
     `,
@@ -152,8 +151,8 @@ const rows = (order, delivery) => html`
 
 /** The rows of the cart. `page` is the page they are on, so it can draw itself again. */
 const cart = (order, page, around = (list) => list) => {
-  const change = (id, by) => ({ currentTarget }) => {
-    order.lines[id] += by;
+  const change = (id) => ({ currentTarget }) => {
+    order.lines[id] = currentTarget.value;
     order.removed = null;
     redraw(currentTarget, page, order);
   };
@@ -169,7 +168,7 @@ const cart = (order, page, around = (list) => list) => {
     const { id } = order.removed;
     order.removed = null;
     const root = redraw(currentTarget, page, order);
-    setTimeout(() => root.querySelector(`[data-line="${id}"] ana-button`).focus());
+    setTimeout(() => root.querySelector(`[data-line="${id}"] ana-quantity`).focus());
   };
 
   return html`
@@ -182,7 +181,9 @@ const cart = (order, page, around = (list) => list) => {
         `
       : nothing}</div>
     ${around(html`<ana-list>
-      ${lines(order).map(
+      ${repeat(
+        lines(order),
+        ({ id }) => id,
         ({ id, name, text, count, price, image }) => html`
           <ana-list-item data-line=${id}>
             <img slot="start" class="small-image" src=${image} alt="" />
@@ -190,13 +191,7 @@ const cart = (order, page, around = (list) => list) => {
               <p class="ana-text-md-semibold">${name}</p>
               <p class="price ana-text-md-semibold">${money(price * count)}</p>
               <p class="ana-text-sm-regular muted">${text}</p>
-              <div class="amount" role="group" aria-label=${`How many: ${name}`}>
-                ${count > 1
-                  ? html`<ana-button size="sm" variant="secondary" icon="less" icon-only @click=${change(id, -1)}>One less</ana-button>`
-                  : html`<ana-button size="sm" variant="secondary" icon="delete" icon-only @click=${remove(id)}>Take it out</ana-button>`}
-                <span class="number ana-text-sm-semibold" role="status">${count}</span>
-                <ana-button size="sm" variant="secondary" icon="add" icon-only ?disabled=${count > 8} @click=${change(id, 1)}>One more</ana-button>
-              </div>
+              <ana-quantity size="sm" label=${`How many: ${name}`} .value=${count} removable @change=${change(id)} @remove=${remove(id)}></ana-quantity>
             </div>
           </ana-list-item>
         `,
@@ -205,12 +200,40 @@ const cart = (order, page, around = (list) => list) => {
   `;
 };
 
+const openCart = (order, page) => ({ currentTarget }) => {
+  order.removed = null;
+  redraw(currentTarget, page, order).querySelector('[data-part="cart"]').open = true;
+};
+
+const bought = (order, delivery) => html`
+  <ana-list>
+    ${lines(order).map(
+      ({ name, count, price, image }) => html`
+        <ana-list-item>
+          <img slot="start" class="small-image small" src=${image} alt="" />
+          <p class="ana-text-sm-semibold">${name}</p>
+          <p class="ana-text-sm-regular muted">${count} × ${money(price)}</p>
+        </ana-list-item>
+      `,
+    )}
+    ${rows(order, delivery)}
+  </ana-list>
+`;
+
+/** The same on a phone: one line at the top that opens. It stays in view, so you always see what you pay. */
+const orderLine = (order, page, { delivery }) => html`
+  <ana-accordion class="order-line" variant="card">
+    <ana-accordion-item>
+      <h2 slot="heading">Your order</h2>
+      <span slot="end" class="price ana-text-md-semibold">${money(delivery ? total(order) : subtotal(order))}</span>
+      ${bought(order, delivery)}
+      <ana-button size="sm" variant="secondary" style="justify-self: start; align-self: start" @click=${openCart(order, page)}>Change your order</ana-button>
+    </ana-accordion-item>
+  </ana-accordion>
+`;
+
 /** What you buy and what it costs, next to every step. You change it in a drawer, so you do not lose your place. */
 const orderCard = (order, page, { delivery = false } = {}) => {
-  const open = ({ currentTarget }) => {
-    order.removed = null;
-    redraw(currentTarget, page, order).querySelector('[data-part="cart"]').open = true;
-  };
   const close = ({ currentTarget }) => (currentTarget.closest('ana-drawer').open = false);
   // Nothing left to order, so there is nothing to check out.
   const closed = ({ currentTarget }) => {
@@ -218,23 +241,13 @@ const orderCard = (order, page, { delivery = false } = {}) => {
     if (!lines(order).length) goTo(currentTarget, () => cartPage(order));
   };
   return html`
-    <div class="aside">
+    <div class="aside order-card">
       <ana-card>
         <h2 slot="heading">Your order</h2>
-        ${page ? html`<ana-button slot="end" size="sm" variant="secondary" description="your order" @click=${open}>Change</ana-button>` : nothing}
-        <ana-list>
-          ${lines(order).map(
-            ({ name, count, price, image }) => html`
-              <ana-list-item>
-                <img slot="start" class="small-image small" src=${image} alt="" />
-                <p class="ana-text-sm-semibold">${name}</p>
-                <p class="ana-text-sm-regular muted">${count} × ${money(price)}</p>
-              </ana-list-item>
-            `,
-          )}
-          ${rows(order, delivery)}
-        </ana-list>
+        ${page ? html`<ana-button slot="end" size="sm" variant="secondary" description="your order" @click=${openCart(order, page)}>Change</ana-button>` : nothing}
+        ${bought(order, delivery)}
       </ana-card>
+    </div>
       ${page
         ? html`
             <ana-drawer data-part="cart" heading="Change your order" @close=${closed}>
@@ -246,7 +259,6 @@ const orderCard = (order, page, { delivery = false } = {}) => {
             </ana-drawer>
           `
         : nothing}
-    </div>
   `;
 };
 
@@ -296,8 +308,6 @@ export const contactPage = (order) => {
   const next = (event) => {
     event.preventDefault();
     const email = event.currentTarget.querySelector('[name="email"]');
-    email.error = isEmail(email.value) ? '' : wrongEmail;
-    if (email.error) return email.focus();
     Object.assign(order, { who: 'guest', email: email.value });
     goTo(event.currentTarget, () => addressPage(order));
   };
@@ -309,11 +319,7 @@ export const contactPage = (order) => {
   const enter = (as) => async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const [email, password] = ['email', 'password'].map((name) => form.querySelector(`[name="${name}"]`));
-    email.error = isEmail(email.value) ? '' : wrongEmail;
-    password.error = as === 'new' ? passwordError(password.value) : '';
-    const wrong = [email, password].find(({ error }) => error);
-    if (wrong) return wrong.focus();
+    const email = form.querySelector('[name="email"]');
     const submit = form.querySelector('[type="submit"]');
     if (submit.loading) return;
     submit.loading = true;
@@ -370,7 +376,7 @@ export const contactPage = (order) => {
             <form @submit=${enter('new')}>
               <ana-text-field label="Name" name="name" autocomplete="name" required></ana-text-field>
               <ana-text-field label="Email" name="email" type="email" autocomplete="username" required></ana-text-field>
-              <ana-text-field label="Password" name="password" type="password" autocomplete="new-password" help="At least 8 characters." required></ana-text-field>
+              <ana-text-field label="Password" name="password" type="password" autocomplete="new-password" min-length="8" help="At least 8 characters." required></ana-text-field>
               <ana-button type="submit">Sign up</ana-button>
             </form>
           </ana-tab>
@@ -534,9 +540,6 @@ export const thanksPage = (order) => {
   const makeAccount = async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const password = form.querySelector('[name="password"]');
-    password.error = passwordError(password.value);
-    if (password.error) return password.focus();
     const submit = form.querySelector('[type="submit"]');
     if (submit.loading) return;
     submit.loading = true;
@@ -566,7 +569,7 @@ export const thanksPage = (order) => {
                   <ana-card>
                   <h2 slot="heading">Faster next time?</h2>
                   <p>Add a password, and we keep your address and this order for you.</p>
-                  <ana-text-field class="short" label="Password" name="password" type="password" autocomplete="new-password" help="At least 8 characters." required></ana-text-field>
+                  <ana-text-field class="short" label="Password" name="password" type="password" autocomplete="new-password" min-length="8" help="At least 8 characters." required></ana-text-field>
                   <ana-button-group label="Account"><ana-button type="submit" variant="secondary">Make my account</ana-button></ana-button-group>
                   </ana-card>
                 </form>

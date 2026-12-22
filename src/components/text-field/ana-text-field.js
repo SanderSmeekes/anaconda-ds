@@ -11,6 +11,7 @@ import { currencyParts, readAmount } from './amount.js';
  * @fires input - On every key press. Read the new text from `value`.
  * @fires change - When the person leaves the field after changing it.
  * @rule It MUST NOT get a placeholder. That disappears when you type, and it looks like the field is already filled in. Use `help`.
+ * @rule The page MUST NOT check by itself if an email address is complete or a password is long enough. The type `email` and `min-length` do that.
  * @rule An amount of money MUST have the type `amount`, with the currency in `currency` and not in the label or the help.
  * @rule A number that is not money, like a number of people or a phone number, MUST NOT have the type `amount`.
  * @rule In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.
@@ -34,6 +35,7 @@ export class AnaTextField extends LitElement {
     name: { reflect: true },
     type: {},
     currency: {},
+    minLength: { type: Number, attribute: 'min-length' },
     autocomplete: {},
     disabled: { type: Boolean, reflect: true },
     required: { type: Boolean, reflect: true },
@@ -111,8 +113,12 @@ export class AnaTextField extends LitElement {
     this.check = new RequiredController(this, {
       missing: () => !(this.isAmount ? this.typed : this.value).trim(),
       message: 'Fill in this field.',
-      wrong: () =>
-        this.isAmount && this.amount === undefined ? `Write only the amount, like ${this.parts.decimals ? '1250.50' : '1250'}.` : '',
+      wrong: () => {
+        if (this.isAmount) return this.amount === undefined ? `Write only the amount, like ${this.parts.decimals ? '1250.50' : '1250'}.` : '';
+        if (!this.value) return '';
+        if (this.type === 'email' && !/^\S+@\S+\.\S+$/.test(this.value.trim())) return 'Enter a full email address, like robin@example.com.';
+        return this.value.length < this.minLength ? `Use at least ${this.minLength} characters.` : '';
+      },
       anchor: () => this.renderRoot.querySelector('input'),
     });
     /** Name of the field. Always needed. */
@@ -126,12 +132,14 @@ export class AnaTextField extends LitElement {
     /** Key used when the form is sent. */
     this.name = '';
     /**
-     * Kind of text. Changes the keyboard on a phone. A `password` gets a button to show it, and an `amount` gets the sign of the currency.
+     * Kind of text. Changes the keyboard on a phone. The form stops if an `email` is not complete. A `password` gets a button to show it, and an `amount` gets the sign of the currency.
      * @type {'text' | 'email' | 'tel' | 'url' | 'password' | 'amount'}
      */
     this.type = 'text';
     /** Code of the currency, like "EUR", "USD" or "JPY". Decides the sign and the number of decimals. Only for the type `amount`. */
     this.currency = 'EUR';
+    /** The least number of characters, like 8 for a new password. The form stops if there are fewer. Say it in `help` too. */
+    this.minLength = 0;
     /** What the browser may fill in, like "email" or "current-password". */
     this.autocomplete = '';
     /** Blocks typing. */

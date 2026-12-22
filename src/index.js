@@ -25,6 +25,7 @@ export * from './components/menu/ana-menu.js';
 export * from './components/menu/ana-menu-item.js';
 export * from './components/meter/ana-meter.js';
 export * from './components/modal/ana-modal.js';
+export * from './components/quantity/ana-quantity.js';
 export * from './components/radio-group/ana-radio.js';
 export * from './components/radio-group/ana-radio-group.js';
 export * from './components/search/ana-search.js';

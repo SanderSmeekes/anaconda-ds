@@ -147,6 +147,35 @@ const tests = {
     await show('<ana-file-upload label="Photos" disabled></ana-file-upload>');
     await isSkipped();
   },
+  'ana-quantity': async () => {
+    const inside = () => page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.textContent.trim());
+    await show('<form id="form"><ana-quantity id="x" label="How many" name="many" value="2" max="3"></ana-quantity></form>');
+    await press('Tab');
+    expect('Tab moves to one less', (await inside()) === 'One less');
+    await press('Enter');
+    await page.waitForTimeout(50);
+    expect('Enter makes it lower', (await get('x', 'value')) === 1);
+    expect('at the lowest number, the focus goes to one more', (await inside()) === 'One more');
+    await press('Space');
+    await press('Enter');
+    await page.waitForTimeout(50);
+    expect('Space and Enter make it higher', (await get('x', 'value')) === 3);
+    expect('at the highest number, the focus goes to one less', (await inside()) === 'One less');
+    expect('it reports each change', (await count('change x')) === 3);
+    expect('the form gets the number', (await page.evaluate(() => new FormData(document.getElementById('form')).get('many'))) === '3');
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
+
+    await show('<ana-quantity id="x" label="How many" value="1" removable></ana-quantity>');
+    await page.evaluate(() => document.getElementById('x').addEventListener('remove', () => window.events.push('remove x')));
+    await press('Tab');
+    expect('at one, there is a bin', (await inside()) === 'Take it out');
+    await press('Enter');
+    expect('the bin tells the page', (await count('remove x')) === 1 && (await get('x', 'value')) === 1);
+
+    await show('<ana-quantity label="How many" disabled></ana-quantity>');
+    await isSkipped();
+  },
   'ana-app-header': async () => {
     await show('<ana-app-header brand="App" context="Settings" account="Mia Chen"></ana-app-header>');
     await isSkipped();
@@ -442,6 +471,26 @@ const tests = {
 
     await show('<ana-text-field label="Password" type="password" disabled></ana-text-field>');
     await isSkipped();
+
+    // What a field checks by itself.
+    await show('<form id="form"><ana-text-field id="x" label="Email" type="email"></ana-text-field><ana-text-field id="y" label="Password" type="password" min-length="8"></ana-text-field></form>');
+    await press('Tab');
+    await page.keyboard.type('robin@');
+    expect('it does not complain while you type', (await get('x', 'error')) === '');
+    await press('Enter');
+    await page.waitForTimeout(50);
+    expect('half an address stops the form', (await count('submit form')) === 0 && (await get('x', 'error')).includes('full email address'));
+    await page.keyboard.type('example.com');
+    await page.waitForTimeout(50);
+    expect('the error goes away when it is right', (await get('x', 'error')) === '');
+    await press('Tab');
+    await page.keyboard.type('short');
+    await press('Enter');
+    await page.waitForTimeout(50);
+    expect('a short password stops the form', (await count('submit form')) === 0 && (await get('y', 'error')).includes('8 characters'));
+    await page.keyboard.type('enough');
+    await press('Enter');
+    expect('the form goes when both are right', (await count('submit form')) === 1);
 
     // An amount.
     const text = () => page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('input').value);

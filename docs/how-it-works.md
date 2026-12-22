@@ -22,7 +22,7 @@ Ask the questions from top to bottom, and stop at the first yes.
 | Folder | The question | Components |
 | --- | --- | --- |
 | Actions | Do you press it to do something or to go somewhere? | Button, button group, link, menu |
-| Forms | Do you fill it in, and does it get saved or sent? | Checkbox, file upload, radio group, select, slider, switch, text area, text field |
+| Forms | Do you fill it in, and does it get saved or sent? | Checkbox, file upload, quantity, radio group, select, slider, switch, text area, text field |
 | Navigation | Does it help you find your way on the site? | App header, breadcrumb, search, stepper, tabs |
 | Data | Does it show or change a set of things or numbers? | Filter, list, meter, table, timeline |
 | Content | Is it a part of what you read or look at? | Accordion, avatar, badge, card, chip, icon, media, prose |
@@ -51,11 +51,12 @@ A block MUST show a real situation, with content that only fits there (decision 
 | Chooses as many things as they want from a list | A few times `ana-checkbox` |
 | Chooses one thing from 2 to 6 options | `ana-radio-group` |
 
-## Slider or text field?
+## Slider, quantity or text field?
 
 | Someone chooses | Use |
 | --- | --- |
 | A number that has to be about right, like a limit | `ana-slider` |
+| How many of something, like two notebooks | `ana-quantity` |
 | A number that has to be exact, like an amount to pay | `ana-text-field`, with `type="amount"` if it is money |
 
 ## Link or button?

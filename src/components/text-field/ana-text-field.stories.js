@@ -6,12 +6,14 @@ export default {
   id: 'components-text-field',
   component: 'ana-text-field',
   tags: ['draft'],
-  args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', currency: 'EUR', autocomplete: 'email', disabled: false, required: false, optional: false, name: '' },
+  args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', currency: 'EUR', 'min-length': 0, autocomplete: 'email', disabled: false, required: false, optional: false, name: '' },
   argTypes: {
     type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password', 'amount'] },
+    minLength: { table: { disable: true } },
+    'min-length': { control: { type: 'number', min: 0 } },
     currency: { control: 'select', options: ['EUR', 'USD', 'GBP', 'CHF', 'JPY'], if: { arg: 'type', eq: 'amount' } },
   },
-  render: ({ label, help, error, value, type, currency, autocomplete, disabled, required, optional, name }) => html`
+  render: ({ label, help, error, value, type, currency, 'min-length': minLength, autocomplete, disabled, required, optional, name }) => html`
     <ana-text-field
       style="max-width: 360px"
       label=${label}
@@ -20,6 +22,7 @@ export default {
       .value=${value}
       type=${type}
       currency=${currency}
+      min-length=${minLength}
       autocomplete=${autocomplete}
       ?disabled=${disabled}
       ?required=${required}
@@ -37,6 +40,17 @@ export const Error = {
 
 /** Press the eye to see what you typed. */
 export const Password = { args: { label: 'Password', help: '', type: 'password', value: 'correct horse' } };
+/** Type half an address or a short password, and press Sign up. The field says what is wrong, and the error goes away when it is right. */
+export const Checks = {
+  render: () => html`
+    <form style="display: grid; gap: var(--ana-space-4); max-width: 320px" @submit=${(event) => event.preventDefault()}>
+      <ana-text-field label="Email" type="email" autocomplete="email" required></ana-text-field>
+      <ana-text-field label="Password" type="password" min-length="8" help="At least 8 characters." autocomplete="new-password" required></ana-text-field>
+      <div><ana-button type="submit">Sign up</ana-button></div>
+    </form>
+  `,
+};
+
 /** Type 12,5 and leave the field. A comma and a dot both work, and the value is always written the same way. */
 export const Amount = { args: { label: 'Total of the bill', help: 'With the tip.', type: 'amount', autocomplete: '', value: '86.40' } };
 /** The sign and the decimals come from the currency. A yen has no decimals. */

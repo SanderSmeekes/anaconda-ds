@@ -2,6 +2,20 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 78. The checkout gave us three things
+
+*22 December 2026*
+
+This answers [issue 34](https://github.com/SanderSmeekes/anaconda-ds/issues/34).
+
+**`ana-quantity`.** Decision 46 said to wait for a second page. The page of a product is that page. The number rolls like in an old counter, so you see if it went up or down.
+
+**A field checks more than if it is empty.** Five pages had their own check for an email address. Now `type="email"` and `min-length` do it, with the same words everywhere. An error only shows when the form is sent, never while someone is still typing.
+
+**Your order on a phone** is one line below the header, with the total always in view. It was below the form, so people paid without seeing what for.
+
+Two questions about the checkout are cards in Hiss or Kiss now: if an address is already chosen, and where the button to go on is.
+
 ## 77. A file goes along with the form, and the area is a mouth
 
 *22 December 2026*

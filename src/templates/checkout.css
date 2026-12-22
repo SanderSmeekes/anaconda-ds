@@ -35,20 +35,13 @@
 .commonroom .checkout .cart-line p {
   margin: 0;
 }
-.commonroom .checkout .cart-line :is(.muted, .amount) {
+.commonroom .checkout .cart-line :is(.muted, ana-quantity) {
   grid-column: 1;
 }
-.commonroom .checkout .amount {
-  display: flex;
-  align-items: center;
-  gap: var(--ana-space-1);
+.commonroom .checkout ana-quantity {
   margin-block-start: var(--ana-space-2);
 }
-.commonroom .checkout .number {
-  min-width: 3ch;
-  text-align: center;
-}
-.commonroom .checkout :is(.price, .number) {
+.commonroom .checkout .price {
   font-variant-numeric: tabular-nums;
 }
 /* A field is not wider than what you fill in. */
@@ -103,7 +96,28 @@
     grid-column: 1 / -1;
   }
 }
+/* Your order is one line at the top, below the header, until there is room for it next to the step. */
+@media (max-width: 959px) {
+  .commonroom .checkout:has(.order-line) .order-card {
+    display: none;
+  }
+  .commonroom .checkout .order-line {
+    grid-row: 2;
+  }
+  .commonroom .checkout .order-line:not(:has([open])) {
+    position: sticky;
+    z-index: 1;
+    top: 64px;
+  }
+  /* If the browser scrolls to a field, it stays below that line. */
+  .commonroom .checkout:has(.order-line) :is(ana-text-field, ana-radio-group) {
+    scroll-margin-block-start: 152px;
+  }
+}
 @media (min-width: 960px) {
+  .commonroom .checkout .order-line {
+    display: none;
+  }
   .commonroom .checkout.with-order {
     grid-template-columns: minmax(0, 1fr) 360px;
     column-gap: var(--ana-space-8);

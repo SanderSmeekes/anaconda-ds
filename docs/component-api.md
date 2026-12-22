@@ -37,14 +37,16 @@ Look here before you add a property. These names are in two or more components.
 
 | Property | What it means | Components |
 | --- | --- | --- |
-| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-checkbox`, `ana-chip`, `ana-file-upload`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-skeleton`, `ana-slider`, `ana-spinner`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
+| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-checkbox`, `ana-chip`, `ana-file-upload`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-skeleton`, `ana-slider`, `ana-spinner`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
 | `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-checkbox`, `ana-file-upload`, `ana-menu`, `ana-meter`, `ana-radio`, `ana-radio-group`, `ana-search-result`, `ana-select`, `ana-slider`, `ana-step`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `error` | What went wrong and how to fix it. Replaces the help | `ana-checkbox`, `ana-file-upload`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `end` | A short text at the end of the row, like a price | `ana-meter`, `ana-radio`, `ana-slider` |
-| `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-filter-option`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-text-area`, `ana-text-field` |
+| `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-filter-option`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-text-area`, `ana-text-field` |
 | `checked` | Whether it is on | `ana-checkbox`, `ana-switch` |
-| `disabled` | Blocks it | `ana-button`, `ana-checkbox`, `ana-file-upload`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-slider`, `ana-switch`, `ana-text-area`, `ana-text-field` |
-| `name` | The key when the form is sent, and nothing else | `ana-checkbox`, `ana-file-upload`, `ana-filter`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `disabled` | Blocks it | `ana-button`, `ana-checkbox`, `ana-file-upload`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-slider`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `name` | The key when the form is sent, and nothing else | `ana-checkbox`, `ana-file-upload`, `ana-filter`, `ana-quantity`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `min` | The lowest number | `ana-quantity`, `ana-slider` |
+| `max` | The highest number | `ana-quantity`, `ana-slider` |
 | `loading` | It is busy, so wait for the answer | `ana-button`, `ana-search` |
 | `src` | Address of an image | `ana-avatar`, `ana-search-result` |
 | `href` | Where it goes | `ana-app-header`, `ana-breadcrumb-item`, `ana-menu-item`, `ana-nav-icon`, `ana-nav-item`, `ana-search-result`, `ana-timeline-item` |
@@ -53,7 +55,7 @@ Look here before you add a property. These names are in two or more components.
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `required` | Someone must fill it in before the form is sent | `ana-checkbox`, `ana-file-upload`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `optional` | People can skip it, and it says so | `ana-file-upload`, `ana-select`, `ana-text-area`, `ana-text-field` |
-| `size` | `sm` or `md`. The avatar and the spinner also have `lg` | `ana-avatar`, `ana-button`, `ana-icon`, `ana-spinner` |
+| `size` | `sm` or `md`. The avatar and the spinner also have `lg` | `ana-avatar`, `ana-button`, `ana-icon`, `ana-quantity`, `ana-spinner` |
 | `icon` | Which icon you see | `ana-button`, `ana-icon`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-toggletip` |
 | `count` | A number that belongs to it. Leave it empty to hide it | `ana-filter-option`, `ana-nav-icon` |
 | `orientation` | Next to each other or below each other: `horizontal` or `vertical` | `ana-button-group`, `ana-stepper` |

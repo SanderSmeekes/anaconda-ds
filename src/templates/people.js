@@ -23,7 +23,6 @@ const newTeam = () => ({
 });
 
 const first = ({ name }) => name.split(' ')[0];
-const isEmail = (text) => /^\S+@\S+\.\S+$/.test(text);
 
 // The team stays the same while you walk through the prototype.
 let kept = null;
@@ -76,11 +75,7 @@ export const peoplePage = (team = newTeam()) => {
     event.preventDefault();
     const form = event.currentTarget;
     const { email, role } = Object.fromEntries(new FormData(form));
-    const error = !isEmail(email)
-      ? 'Enter a full email address, like sam@example.com.'
-      : people.some((person) => person.email === email)
-        ? 'This person is already in the team.'
-        : '';
+    const error = people.some((person) => person.email === email) ? 'This person is already in the team.' : '';
     update(form, { error });
     if (error) {
       form.querySelector('ana-text-field').focus();
@@ -161,8 +156,8 @@ export const peoplePage = (team = newTeam()) => {
     </ana-modal>
 
     <ana-modal data-part="invite" heading="Invite someone">
-      <form novalidate @submit=${invite}>
-        <ana-text-field label="Email" name="email" type="email" autocomplete="off" error=${team.error}></ana-text-field>
+      <form @submit=${invite}>
+        <ana-text-field label="Email" name="email" type="email" autocomplete="off" error=${team.error} required></ana-text-field>
         <ana-radio-group label="Role" name="role" value="viewer">
           <ana-radio value="editor" label=${roles.editor.name} help=${roles.editor.help}></ana-radio>
           <ana-radio value="viewer" label=${roles.viewer.name} help=${roles.viewer.help}></ana-radio>

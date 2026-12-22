@@ -64,7 +64,7 @@ export const storiesPage = (chosen = []) => {
             </ana-card>
             <ana-card>
               <h2 slot="heading">Every Monday in your mail</h2>
-              <form style="display: grid; gap: var(--ana-space-4)" novalidate @submit=${signUp}>
+              <form style="display: grid; gap: var(--ana-space-4)" @submit=${signUp}>
                 <ana-text-field label="Email" name="email" type="email" autocomplete="email" help="You can stop at any time." required></ana-text-field>
                 <div><ana-button type="submit" variant="secondary">Sign up</ana-button></div>
               </form>

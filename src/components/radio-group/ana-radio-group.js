@@ -2,7 +2,6 @@ import { LitElement, css, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { solidGlass, topLight } from '../gloss-styles.js';
 import { choiceStyles } from '../choice-styles.js';
-import { slideFrom } from '../motion.js';
 import { RequiredController } from '../required.js';
 import './ana-radio.js';
 
@@ -91,7 +90,7 @@ export class AnaRadioGroup extends LitElement {
       :host([variant='card']) label:hover:not(:has(input:disabled)) {
         --ring: var(--ana-color-border-strong);
       }
-      /* One line for the whole group. It lies over the edge of the option you chose, and slides to the next one. */
+      /* It lies over the edge of the option, so the line gets thicker and nothing moves. */
       :host([variant='card']) label:has(input:checked) {
         z-index: 1;
       }
@@ -161,8 +160,6 @@ export class AnaRadioGroup extends LitElement {
 
   /** @private */
   handleChange(event) {
-    const old = [...this.renderRoot.querySelectorAll('input')].find(({ value }) => value === this.value);
-    if (this.variant === 'card' && old) slideFrom(old.closest('label').getBoundingClientRect(), event.target.closest('label'));
     this.value = event.target.value;
     // The change of the input does not leave the shadow root by itself.
     this.dispatchEvent(new Event('change', { bubbles: true }));

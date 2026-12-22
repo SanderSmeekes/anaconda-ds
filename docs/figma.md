@@ -21,7 +21,7 @@ Work in this order: variables, then components, then the Overview page, then the
 | File | Collection | Modes |
 | --- | --- | --- |
 | `tokens/primitives.tokens.json` | Primitives | Value |
-| `tokens/theme.*.tokens.json` | Theme | Basic, Fern, Bubble. Glossy is the default in code, and not in Figma yet |
+| `tokens/theme.*.tokens.json` | Theme | Glossy, Basic, Fern, Bubble |
 | `tokens/structure.tokens.json` | Structure | Value |
 | `tokens/color.light.tokens.json`, `tokens/color.dark.tokens.json` | Color | Light, Dark |
 
@@ -36,7 +36,7 @@ Work in this order: variables, then components, then the Overview page, then the
 - Text in a component uses a text style. The label of `ana-button` and the initials of `ana-avatar` do not: they need the vertical trim to be in the middle, and a text style would switch that off. Connect those to the four font variables.
 - When you clone a component or a layer with the Plugin API, the copy loses its links to component properties. Link them again, and check in an instance that changing the property changes the layer.
 - Centre short text on its capitals: set the vertical trim of the text to cap height.
-- The fonts are Geist, Source Serif 4 and Nunito. Glossy uses Figtree, but only in code for now. Figma does not know the names that end in "Variable".
+- The fonts are Geist, Source Serif 4 and Nunito. Glossy uses Figtree. Figma does not know the names that end in "Variable".
 
 ## Components
 
@@ -74,13 +74,16 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-step` | `orientation`, `status` | `show help`, `show line before`, `show line after` | `label`, `help`, `number` | |
 | `ana-search` | `state` | `show focus` | `label`, `value` | |
 | `ana-search-result` | `state` | `show help`, `show image` | `label`, `help` | |
+| `ana-radio card` | `checked`, `state` | `show help`, `show end` | `label`, `help`, `end` | |
+| `ana-breadcrumb` | `width` | | `above` | `items` |
+| `ana-breadcrumb-item` | `type`, `state` | | `label` | |
 | `ana-media` | | `show caption`, `show credit` | `caption`, `credit` | |
 
 Next to every component is a native Figma spec, called `ana-button spec` for the button, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. Edit it with `figma.spec`.
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-breadcrumb` and `ana-breadcrumb-item`. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: nothing. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 
@@ -88,7 +91,9 @@ These differences between Figma and code are on purpose:
 - `state` exists only in Figma. It covers hover, focus, disabled and loading. In code, hover and focus come from the browser, and `disabled` and `loading` are properties.
 - Each icon is a component in Figma, like `ana-icon/add`. The button has an instance swap `icon`, and the text field `password icon`. An icon is one filled shape there, so it keeps its colour when you swap it and it scales well.
 - `ana-button icon-only` is one component with `ana-button` in code. There, the property `icon-only` does this.
-- `variant="card"` on `ana-radio-group`, `end` on `ana-radio` and the icon `less` are only in code for now. The folder Checkout with templates too.
+- An option with `variant="card"` on `ana-radio-group` is a separate component in Figma, `ana-radio card`. Put 8 between the options.
+- The narrow `ana-breadcrumb` is a variant in Figma. In code it goes by itself.
+- The folder Checkout with templates is only in code for now.
 - In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
 - `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.
@@ -105,7 +110,9 @@ These differences between Figma and code are on purpose:
 - In Figma, the content of the open tab is a slot of `ana-tabs`. In code it is inside `ana-tab`.
 - An inline `ana-accordion` sticks out 12 above and below in code, so the first title lines up. Figma cannot do that.
 - The credit of `ana-media` is on its own line in Figma. In code it comes right after the caption.
-- The theme Glossy and the tokens in `color.gloss` are only in code for now. Figma cannot calculate a colour from another one, so the light and the depth need their own colours there.
+- In Figma, the light of Glossy is a group of colours, `color/gloss`, with effect styles in `gloss/`. In code it is calculated from a few numbers. In the other themes these colours are see-through. If you change a number or a colour of Glossy in code, change them in Figma too.
+- Figma only counts a negative spread of a shadow if the frame clips its content. So a button clips, except with a focus ring.
+- `gloss/focus` is a bit simpler in Figma: only the glow around the ring.
 - The shadows are effect styles in Figma, `shadow/raised` and `shadow/floating`, because a variable cannot hold a shadow.
 - The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `label`, and the initials come from `label`.

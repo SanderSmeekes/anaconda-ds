@@ -2,29 +2,39 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 50. A block shows a real situation
+
+*22 December 2026*
+
+The blocks for feedback were a card with a title, a sentence and a button. They all looked the same, and you could not see where they belong. Now every block has the things around it that make it clear, like the field that was not saved, or the projects you opened last. A block for a question on its own is gone: Delete account shows the button and the modal together.
+
+If a block could be about anything, it does not help anyone. So a block MUST have content that only fits that one situation.
+
 ## 49. Glossy is the default, and the old look is Basic
 
 *22 December 2026*
 
 This replaces the part about the default in decision 41. The owner used Glossy for a while and likes it best. The first theme had the name of the whole system, and that was confusing with another default. So it is called `basic` now: the same system, without the shine.
 
-Without `data-theme`, you get Glossy. Figma does not have it yet, so there Basic is still the first one.
+Without `data-theme`, you get Glossy.
 
 ## 48. A choice slides to its new place
 
 *22 December 2026*
 
-The line below the open tab and the line around the chosen option slide to the next one. You see what changed, and where you came from. The idea is from [Microinteractions](https://microinteractions.dev/) by Juan Di Nella. We made our own, with the time and the easing of our tokens.
+The line below the open tab slides to the next one. You see what changed, and where you came from. The idea is from [Microinteractions](https://microinteractions.dev/) by Juan Di Nella. We made our own, with the time and the easing of our tokens.
 
 The mark is only decoration that moves. The choice itself changes at once, and with less motion the mark is just there.
+
+We also tried it on options that are cards, and took it out again. A line around a large card goes over the text of the other cards, and that looks strange.
 
 ## 47. A breadcrumb shows where you are, a stepper shows how far
 
 *22 December 2026*
 
-`ana-breadcrumb` is for the place in the site, like Shop, Cart and Checkout. `ana-stepper` is for the order of a task. The checkout has both, so it has a breadcrumb at the top, and a button to go back at the bottom of every step. On a phone, only the way back to the page above stays.
+`ana-breadcrumb` is for the place in the site, like Shop, Cart and Checkout. `ana-stepper` is for the order of a task. We first had both in the checkout, and that was confusing: two rows of names that both say where you are. So the cart has a breadcrumb, and the steps after it only have the stepper, with a button to go back below every step. On a phone, only the way back to the page above stays.
 
-The checkout also has fewer cards. What you do is straight on the page, and only what you pay is a card, because it stays next to you all the way.
+The cart is a list straight on the page, with one card for what you pay. The steps after it are a few small cards, one for each thing you fill in or chose. We also tried them without cards, but then the fields got very long and everything looked the same. Someone changes the order in a drawer, because it belongs to the page behind it.
 
 ## 46. An option can be a card
 

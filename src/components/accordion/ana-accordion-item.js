@@ -107,6 +107,14 @@ export class AnaAccordionItem extends LitElement {
         opacity: 1;
         transition-duration: var(--ana-motion-duration-enter);
       }
+      /* The text comes down with the panel. */
+      .content {
+        transform: translateY(calc(-1 * var(--ana-space-2)));
+        transition: transform var(--ana-motion-duration-move) var(--ana-motion-easing-out);
+      }
+      details[open] .content {
+        transform: none;
+      }
     }
   `;
 

@@ -22,9 +22,9 @@ Start with an experiment if you are not sure. Blocks and templates are examples 
 | People | Who someone is, and who works together |
 | Settings | Choices that someone makes once and changes later |
 | Projects | The things people work on |
-| Feedback | The moments that are easy to forget: nothing here yet, are you sure, something went wrong |
+| Feedback | The moments that are easy to forget: the first time, nothing found, something went wrong, and it worked |
 
-A block has the name of its job, like "Pricing", and not of its look, like "Three cards". If it fits in two folders, choose the one where someone would look first.
+A block MUST show a real situation, with content that only fits there (decision 50). A block has the name of its job, like "Pricing", and not of its look, like "Three cards". If it fits in two folders, choose the one where someone would look first.
 
 ## Switch, checkbox or radio?
 

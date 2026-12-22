@@ -25,3 +25,67 @@ export const Person = {
     </ana-card>
   `,
 };
+
+/**
+ * Everyone who works on something, with what they may do. The button says whose role it changes.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-510" target="_blank" rel="noreferrer">Open Team in Figma</a>
+ */
+export const Team = {
+  render: () => html`
+    <ana-card style="max-width: 480px">
+      <h2 slot="heading">People in this project</h2>
+      <ana-button slot="end" size="sm" variant="secondary" icon="add">Invite</ana-button>
+      <ana-list>
+        <ana-list-item>
+          <ana-avatar slot="start" label="Mia Chen" aria-hidden="true"></ana-avatar>
+          <p class="ana-text-md-semibold">Mia Chen</p>
+          <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">Owner</p>
+        </ana-list-item>
+        <ana-list-item>
+          <ana-avatar slot="start" label="Robin de Vries" aria-hidden="true"></ana-avatar>
+          <p class="ana-text-md-semibold">Robin de Vries</p>
+          <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">Can change everything</p>
+          <ana-button slot="end" size="sm" variant="ghost" description="the role of Robin de Vries">Change</ana-button>
+        </ana-list-item>
+        <ana-list-item>
+          <ana-avatar slot="start" label="Sam Bakker" aria-hidden="true"></ana-avatar>
+          <p class="ana-text-md-semibold">Sam Bakker</p>
+          <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">Can only look</p>
+          <ana-button slot="end" size="sm" variant="ghost" description="the role of Sam Bakker">Change</ana-button>
+        </ana-list-item>
+      </ana-list>
+    </ana-card>
+  `,
+};
+
+/**
+ * People who talk about one thing. The oldest is at the top, so you read it like a conversation, and you write at the end.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-615" target="_blank" rel="noreferrer">Open Comments in Figma</a>
+ */
+export const Comments = {
+  render: () => html`
+    <div style="display: grid; gap: var(--ana-space-6); max-width: 480px">
+      <h2 class="ana-text-xl-semibold">2 comments</h2>
+      <ana-list>
+        <ana-list-item style="align-items: start">
+          <ana-avatar slot="start" label="Noor Visser" aria-hidden="true"></ana-avatar>
+          <p class="ana-text-sm-semibold">Noor Visser</p>
+          <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">Today, 10:42</p>
+          <p style="margin-block-start: var(--ana-space-1)">The button on the ticket page is below the fold on a phone. Can we move it up?</p>
+        </ana-list-item>
+        <ana-list-item style="align-items: start">
+          <ana-avatar slot="start" label="Robin de Vries" aria-hidden="true"></ana-avatar>
+          <p class="ana-text-sm-semibold">Robin de Vries</p>
+          <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">Today, 11:15</p>
+          <p style="margin-block-start: var(--ana-space-1)">Done. The photo is a bit smaller now, so the button fits.</p>
+        </ana-list-item>
+      </ana-list>
+      <form style="display: grid; justify-items: start; gap: var(--ana-space-3)" onsubmit="return false">
+        <ana-text-area label="Your comment" name="comment" required style="width: 100%"></ana-text-area>
+        <ana-button type="submit">Post comment</ana-button>
+      </form>
+    </div>
+  `,
+};

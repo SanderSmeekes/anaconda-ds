@@ -20,7 +20,7 @@ Every theme has a light and a dark mode. In all of them, text has a contrast of 
 - **It is new, and small things can still change.** If something has to stay the same, use Basic.
 - **Only the header is glass.** You see it when a page moves below it. Cards are solid on purpose, because glass is for navigation and not for content.
 - **Blur costs a phone some work.** We did not test it on a slow phone yet. If someone turns off see-through parts on their device, the glass is solid.
-- **It is not in Figma yet,** although it is the default. The light and the depth are calculated from other colours, and Figma cannot do that.
+- **In Figma, the light has its own colours.** Code calculates them, and Figma cannot do that. So if you change a colour of Glossy, also change it in `theme/gloss` in Figma.
 
 What we still have to do is in [the issue about Glossy](https://github.com/SanderSmeekes/anaconda-ds/issues/31).
 

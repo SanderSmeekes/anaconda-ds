@@ -1,9 +1,10 @@
-/* The way from the cart to the thank you page: the task on the left, straight on the page, and one card with what you pay next to it. */
-.commonroom:has(.checkout) {
+/* The way from the cart to the thank you page: the task on the left, and what you pay next to it.
+   The cart is a list straight on the page. Every step after it is a few cards. */
+.commonroom:has(.checkout ana-breadcrumb) {
   background-color: var(--ana-color-surface-default);
 }
 .commonroom .checkout,
-.commonroom .checkout :is(.steps, form, .fields, .in-modal) {
+.commonroom .checkout :is(.steps, form, .fields, .in-drawer, .chosen) {
   display: grid;
   align-content: start;
   gap: var(--ana-space-6);
@@ -15,7 +16,7 @@
   position: relative;
   min-width: 0;
 }
-.commonroom .checkout :is(.fields, .in-modal, ana-tab form) {
+.commonroom .checkout :is(.fields, .in-drawer, .chosen, ana-tab form) {
   gap: var(--ana-space-4);
 }
 .commonroom .checkout ana-tab form {
@@ -53,12 +54,12 @@
 .commonroom .checkout :is(.price, .number) {
   font-variant-numeric: tabular-nums;
 }
-.commonroom .checkout .account {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ana-space-4);
+/* A field is not wider than what you fill in. */
+.commonroom .checkout .short {
+  max-width: 360px;
+}
+.commonroom .checkout ana-stepper {
+  max-width: 640px;
 }
 /* The place where a message comes. It is always there for a screen reader, but takes no space. */
 .commonroom .checkout [role='status']:empty {
@@ -66,28 +67,49 @@
 }
 
 @media (max-width: 599px) {
-  .commonroom .checkout .short-long {
+  .commonroom .checkout .fields > div {
     display: grid;
     gap: var(--ana-space-4);
+  }
+  .commonroom .checkout .fields > :is(.long-short, .short-long) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .commonroom .checkout .fields > .long-short {
+    grid-template-columns: 2fr 1fr;
   }
 }
 @media (min-width: 600px) {
   .commonroom .checkout .small-image:not(.small) {
     width: 144px;
   }
-  .commonroom .checkout .in-modal .small-image {
-    width: 96px;
+  .commonroom .checkout .in-drawer .small-image {
+    width: 72px;
   }
-  .commonroom .checkout .short-long {
+  .commonroom .checkout .fields > div {
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    align-items: start;
     gap: var(--ana-space-4);
+  }
+  .commonroom .checkout .fields > .half {
+    grid-template-columns: 1fr 1fr;
+  }
+  .commonroom .checkout .fields > .long-short {
+    grid-template-columns: 3fr 1fr;
+  }
+  .commonroom .checkout .fields > .short-long {
+    grid-template-columns: 1fr 3fr;
+  }
+  .commonroom .checkout .chosen {
+    grid-template-columns: 1fr 1fr;
+  }
+  .commonroom .checkout .chosen > :last-child {
+    grid-column: 1 / -1;
   }
 }
 @media (min-width: 960px) {
   .commonroom .checkout.with-order {
     grid-template-columns: minmax(0, 1fr) 360px;
-    column-gap: var(--ana-space-16);
+    column-gap: var(--ana-space-8);
   }
   .commonroom .checkout .wide {
     grid-column: 1 / -1;

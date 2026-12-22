@@ -1,6 +1,8 @@
 import { html } from 'lit';
 import '../index.js';
 import { blocks } from '../../.storybook/blocks.js';
+import boat from './images/boat.svg';
+import museum from './images/museum.svg';
 
 export default {
   title: 'Blocks/Commerce',
@@ -79,5 +81,55 @@ export const OrderSummary = {
         <ana-button slot="actions">Pay €4.00</ana-button>
       </ana-card>
     </div>
+  `,
+};
+
+/**
+ * What someone wants to buy. The price is for the whole row, so it always fits with the number.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-314" target="_blank" rel="noreferrer">Open Cart in Figma</a>
+ */
+export const Cart = {
+  render: () => html`
+    <ana-list style="max-width: 560px">
+      <ana-list-item>
+        <img slot="start" src=${museum} alt="" style="width: 96px; border-radius: var(--ana-radius-sm)" />
+        <p class="ana-text-md-semibold">Print: The museum</p>
+        <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">A3, on thick paper</p>
+        <div role="group" aria-label="How many: Print: The museum" style="display: flex; align-items: center; margin-block-start: var(--ana-space-2)">
+          <ana-button size="sm" variant="secondary" icon="delete" icon-only>Take it out</ana-button>
+          <span class="ana-text-sm-semibold" style="min-width: 5ch; text-align: center">1</span>
+          <ana-button size="sm" variant="secondary" icon="add" icon-only>One more</ana-button>
+        </div>
+        <span slot="end" class="ana-text-md-semibold">€24.00</span>
+      </ana-list-item>
+      <ana-list-item>
+        <img slot="start" src=${boat} alt="" style="width: 96px; border-radius: var(--ana-radius-sm)" />
+        <p class="ana-text-md-semibold">Postcards: A week on a boat</p>
+        <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">Set of 8, with envelopes</p>
+        <div role="group" aria-label="How many: Postcards: A week on a boat" style="display: flex; align-items: center; margin-block-start: var(--ana-space-2)">
+          <ana-button size="sm" variant="secondary" icon="less" icon-only>One less</ana-button>
+          <span class="ana-text-sm-semibold" style="min-width: 5ch; text-align: center">2</span>
+          <ana-button size="sm" variant="secondary" icon="add" icon-only>One more</ana-button>
+        </div>
+        <span slot="end" class="ana-text-md-semibold">€25.00</span>
+      </ana-list-item>
+    </ana-list>
+  `,
+};
+
+/**
+ * Where an order goes. The addresses someone used before are already there.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-343" target="_blank" rel="noreferrer">Open Choose an address in Figma</a>
+ */
+export const ChooseAddress = {
+  name: 'Choose an address',
+  render: () => html`
+    <ana-radio-group variant="card" label="Where should it go?" value="home" style="width: 100%; max-width: 480px">
+      <ana-radio value="home" label="Home" help="Lime Street 12, 1234 AB Amsterdam"></ana-radio>
+      <ana-radio value="work" label="Work" help="Harbour Road 80, 1234 CD Amsterdam"></ana-radio>
+      <ana-radio value="other" label="Another address" help="A friend, or somewhere new."></ana-radio>
+    </ana-radio-group>
   `,
 };

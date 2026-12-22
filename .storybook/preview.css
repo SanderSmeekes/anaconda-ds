@@ -21,3 +21,106 @@ body,
   box-sizing: border-box;
   width: 100%;
 }
+
+/* Docs pages. Only the text and the tables from Markdown: the examples and the controls look after themselves. */
+.sbdocs-content :is(p, ul, ol):not(.sb-story *, .docs-table *, .docblock-argstable *, .sb-unstyled *) {
+  max-width: 72ch;
+}
+.sbdocs-content :is(p, li):not(.sb-story *, .docs-table *, .docblock-argstable *, .sb-unstyled *) {
+  font-size: var(--ana-font-size-md);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.sbdocs-content h2:not(.sb-story *, .sb-unstyled *) {
+  margin-block: var(--ana-space-12) var(--ana-space-3);
+  padding: 0;
+  border: 0;
+}
+.sbdocs-content h3:not(.sb-story *, .sb-unstyled *) {
+  margin-block: var(--ana-space-8) var(--ana-space-2);
+}
+/* Code in a sentence: without space around it, so a comma after it stays with it. */
+.sbdocs-content :is(p, li, td, th, h2, h3) > code:not(.sb-story *) {
+  margin: 0;
+  padding: 1px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ana-color-surface-subtle);
+  color: inherit;
+  font-size: 0.875em;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+/* Tables: as wide as the page, with only a line between the rows. */
+.docs-table {
+  overflow-x: auto;
+  margin-block: var(--ana-space-4) var(--ana-space-6);
+}
+.docs-table:focus-visible {
+  outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+}
+.sbdocs .docs-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  font-size: var(--ana-font-size-sm);
+  line-height: 1.5;
+}
+.sbdocs .docs-table table tr:nth-of-type(n) {
+  border: 0;
+  border-block-end: 1px solid var(--ana-color-border-default);
+  background: none;
+}
+.sbdocs .docs-table :is(th, td) {
+  min-width: 9ch;
+  padding: var(--ana-space-2) var(--ana-space-6) var(--ana-space-2) 0;
+  border: 0;
+  background: none;
+  color: var(--ana-color-text-default);
+  text-align: start;
+  vertical-align: baseline;
+}
+.sbdocs .docs-table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+.sbdocs .docs-table th {
+  color: var(--ana-color-text-muted);
+  font-weight: var(--ana-font-weight-semibold);
+}
+/* A cell with a sentence gets room, also on a phone. */
+.sbdocs .docs-table td:not(:first-child, :has(> .docs-color)) {
+  min-width: 16ch;
+}
+.sbdocs .docs-table td:has(> .docs-color) {
+  white-space: nowrap;
+  color: var(--ana-color-text-muted);
+}
+/* The name of a token is something to copy, not a label. */
+.sbdocs .docs-table td:first-child > code:only-child {
+  padding-inline: 0;
+  background: none;
+}
+.docs-color.docs-color.docs-color {
+  padding: 0;
+  background: none;
+  color: var(--ana-color-text-default);
+}
+.docs-color span {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 6px;
+  border: 1px solid rgb(0 0 0 / 0.15);
+  border-radius: 50%;
+  vertical-align: -2px;
+}
+/* The table with controls is from Storybook. On a phone, it scrolls too. */
+@media (max-width: 599px) {
+  .sbdocs-content :has(> .docblock-argstable) {
+    overflow-x: auto;
+  }
+}

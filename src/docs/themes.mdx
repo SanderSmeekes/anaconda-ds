@@ -1,4 +1,5 @@
-import { Markdown, Meta } from '@storybook/addon-docs/blocks';
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Text } from '../../.storybook/text.jsx';
 import text from '../../docs/themes.md?raw';
 import '../index.js';
 import './themes.css';
@@ -9,7 +10,7 @@ export const parts = text.split('<!-- preview -->');
 
 export const themes = { glossy: 'Glossy', basic: 'Basic', fern: 'Fern', bubble: 'Bubble' };
 
-<Markdown>{parts[0]}</Markdown>
+<Text>{parts[0]}</Text>
 
 <div className="themes sb-unstyled">
   {Object.entries(themes).map(([theme, name]) => (
@@ -21,4 +22,4 @@ export const themes = { glossy: 'Glossy', basic: 'Basic', fern: 'Fern', bubble: 
   ))}
 </div>
 
-<Markdown>{parts[1]}</Markdown>
+<Text>{parts[1]}</Text>

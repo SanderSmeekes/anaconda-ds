@@ -27,7 +27,7 @@ const label = (name) => name.replace(/^(palette|theme)\./, '').replace('.', ' ')
 // Follows a token to its value. The tables show the theme Glossy, unless they say something else.
 const target = ({ $value }) => [...primitives, ...glossy].find(({ name }) => `{${name}}` === $value);
 const follow = (token) => (target(token) ? follow(target(token)) : token);
-const color = (token) => `${label(target(token).name)} \`${text(follow(token))}\``;
+const color = (token) => `\`${text(follow(token))}\` ${label(target(token).name)}`;
 const table = (head, rows) =>
   [head, head.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`).join('\n');
 

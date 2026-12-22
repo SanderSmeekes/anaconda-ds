@@ -25,3 +25,24 @@ export const Notifications = {
     </ana-card>
   `,
 };
+
+/**
+ * Something you cannot undo, at the end of the settings. The button only opens the question. The modal says what goes away, and its button says the verb again. Try it.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-626" target="_blank" rel="noreferrer">Open Delete account in Figma</a>
+ */
+export const DeleteAccount = {
+  name: 'Delete account',
+  render: () => html`
+    <ana-card style="max-width: 480px">
+      <h2 slot="heading">Delete your account</h2>
+      <p>Your 4 projects and 412 photos go away. Other people keep the projects they own.</p>
+      <ana-button slot="actions" variant="secondary" onclick="this.parentElement.querySelector('ana-modal').open = true">Delete account</ana-button>
+      <ana-modal heading="Delete your account?">
+        <p>You have 30 days to change your mind. After that, it is gone for good.</p>
+        <ana-button slot="actions" variant="critical" onclick="this.parentElement.open = false">Delete account</ana-button>
+        <ana-button slot="actions" variant="ghost" onclick="this.parentElement.open = false">Keep account</ana-button>
+      </ana-modal>
+    </ana-card>
+  `,
+};

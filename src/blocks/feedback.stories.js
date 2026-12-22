@@ -1,90 +1,109 @@
 import { html } from 'lit';
 import '../index.js';
 import { blocks } from '../../.storybook/blocks.js';
+import plant from './images/plant.svg';
 
 export default {
   title: 'Blocks/Feedback',
   tags: ['draft'],
-  parameters: blocks('For the moments that are easy to forget: nothing here yet, are you sure, something went wrong.'),
+  parameters: blocks('For the moments that are easy to forget: the first time, nothing found, something went wrong, and it worked.'),
 };
 
 /**
- * For a place that has no content yet. Say what will be here and how to start.
+ * The first time someone opens a page, before there is anything on it. Say what they can do here, and give one way to start.
  *
- * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=10-142" target="_blank" rel="noreferrer">Open Empty in Figma</a>
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-707" target="_blank" rel="noreferrer">Open First time in Figma</a>
  */
-export const Empty = {
+export const FirstTime = {
+  name: 'First time',
   render: () => html`
-    <ana-card style="max-width: 400px">
-      <h2 slot="heading">No projects yet</h2>
-      <p>Your projects will show up here. Start with an empty one, or ask your team to invite you.</p>
-      <ana-button slot="actions">Create project</ana-button>
-    </ana-card>
-  `,
-};
-
-/**
- * For a choice. The heading is the question and the button repeats the verb, so nobody has to guess what "Yes" does.
- *
- * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=10-118" target="_blank" rel="noreferrer">Open Confirm in Figma</a>
- */
-export const Confirm = {
-  render: () => html`
-    <ana-card style="max-width: 400px">
-      <h2 slot="heading">Archive this project?</h2>
-      <p>Nobody can change it anymore. You can restore it for 30 days.</p>
-      <ana-button slot="actions">Archive project</ana-button>
-      <ana-button slot="actions" variant="ghost">Keep project</ana-button>
-    </ana-card>
-  `,
-};
-
-/**
- * For something that did not load or save. Say what is safe, and what someone can do. Do not blame them, and do not show a code.
- *
- * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=48-178" target="_blank" rel="noreferrer">Open Problem in Figma</a>
- */
-export const Problem = {
-  render: () => html`
-    <ana-card style="max-width: 400px">
-      <h2 slot="heading">We could not load your projects</h2>
-      <p>Your work is saved. Check your connection and try again.</p>
-      <p>Still not working? <a class="ana-link" href="#contact">Tell us what happened</a>.</p>
-      <ana-button slot="actions">Try again</ana-button>
-    </ana-card>
-  `,
-};
-
-/**
- * For something that worked, on its own page or in place of the form. Say what happens next. For something small, use a banner.
- *
- * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=48-202" target="_blank" rel="noreferrer">Open Success in Figma</a>
- */
-export const Success = {
-  render: () => html`
-    <ana-card style="max-width: 400px">
-      <h2 slot="heading">Your invite is on its way</h2>
-      <p>Mia gets an email with a link. The link works for 7 days.</p>
-      <p><a class="ana-link" href="#team">Go to your team</a></p>
-      <ana-button slot="actions" variant="secondary">Invite someone else</ana-button>
-    </ana-card>
-  `,
-};
-
-/**
- * For a search or a filter without results. Repeat what someone was looking for, and help them on. `role="status"` makes a screen reader say it.
- *
- * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=48-249" target="_blank" rel="noreferrer">Open No results in Figma</a>
- */
-export const NoResults = {
-  render: () => html`
-    <div style="display: grid; gap: var(--ana-space-4); max-width: 400px">
-      <ana-text-field label="Search projects" value="webiste"></ana-text-field>
-      <ana-card role="status">
-        <h2 slot="heading">No projects called “webiste”</h2>
-        <p>Check the spelling, or use fewer words.</p>
-        <ana-button slot="actions" variant="secondary">Clear search</ana-button>
-      </ana-card>
+    <div style="display: grid; justify-items: center; gap: var(--ana-space-4); max-width: 400px; text-align: center">
+      <img src=${plant} alt="" style="width: 100%; border-radius: var(--ana-radius-lg)" />
+      <div>
+        <h2 class="ana-text-xl-semibold">Start your first project</h2>
+        <p class="ana-text-md-regular" style="color: var(--ana-color-text-muted)">Keep the files, the people and the dates in one place.</p>
+      </div>
+      <ana-button-group label="Projects">
+        <ana-button>Create project</ana-button>
+        <ana-button variant="ghost">Look at an example</ana-button>
+      </ana-button-group>
     </div>
+  `,
+};
+
+/**
+ * A search without results. Say what someone was looking for, guess what they mean, and show something they can use.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-809" target="_blank" rel="noreferrer">Open Nothing found in Figma</a>
+ */
+export const NothingFound = {
+  name: 'Nothing found',
+  render: () => html`
+    <div style="display: grid; gap: var(--ana-space-6); max-width: 480px">
+      <ana-search label="Search projects" value="webiste"></ana-search>
+      <div role="status">
+        <h2 class="ana-text-lg-semibold">Nothing for “webiste”</h2>
+        <p class="ana-text-md-regular">Did you mean <a class="ana-link" href="#website">website</a>?</p>
+      </div>
+      <div style="display: grid; gap: var(--ana-space-3)">
+        <h3 class="ana-text-sm-semibold" style="color: var(--ana-color-text-muted)">You opened these last</h3>
+        <ana-list>
+          <ana-list-item>
+            <p class="ana-text-md-semibold"><a class="ana-link" href="#photos">Photo library</a></p>
+            <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">Yesterday, 16:20</p>
+            <ana-badge slot="end" tone="positive">Published</ana-badge>
+          </ana-list-item>
+          <ana-list-item>
+            <p class="ana-text-md-semibold"><a class="ana-link" href="#newsletter">Spring newsletter</a></p>
+            <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">Thursday, 9:05</p>
+            <ana-badge slot="end">Draft</ana-badge>
+          </ana-list-item>
+        </ana-list>
+      </div>
+    </div>
+  `,
+};
+
+/**
+ * Saving did not work. The message is above the thing it is about. It first says that nothing is lost, because that is the first question.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-837" target="_blank" rel="noreferrer">Open Not saved in Figma</a>
+ */
+export const NotSaved = {
+  name: 'Not saved',
+  render: () => html`
+    <div style="display: grid; gap: var(--ana-space-4); max-width: 480px">
+      <ana-banner tone="critical" role="alert">
+        <p>Your text is still here, but we could not save it. Are you online?</p>
+        <ana-button slot="actions" variant="text" size="sm">Try again</ana-button>
+      </ana-banner>
+      <ana-text-area
+        label="Notes for the team"
+        value="The museum wants the new photos before 12 January. Sam still has to write the text for 38 of them."
+      ></ana-text-area>
+    </div>
+  `,
+};
+
+/**
+ * Something worked, and someone else has to do the next step. Say who, and how long they have.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-872" target="_blank" rel="noreferrer">Open Invite sent in Figma</a>
+ */
+export const InviteSent = {
+  name: 'Invite sent',
+  render: () => html`
+    <ana-card style="max-width: 480px">
+      <h2 slot="heading">Your invite is on its way</h2>
+      <ana-list-item>
+        <ana-avatar slot="start" label="Noor Visser" aria-hidden="true"></ana-avatar>
+        <p class="ana-text-md-semibold">Noor Visser</p>
+        <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">noor.visser@example.com</p>
+        <ana-badge slot="end" tone="info">Invited</ana-badge>
+      </ana-list-item>
+      <p>Noor gets an email with a link. It works until 29 December.</p>
+      <ana-button slot="actions" variant="secondary">Invite someone else</ana-button>
+      <ana-button slot="actions" variant="ghost">Take it back</ana-button>
+    </ana-card>
   `,
 };

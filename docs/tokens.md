@@ -42,25 +42,25 @@ This is what each theme chooses:
 
 | Token | Glossy | Basic | Fern | Bubble |
 | --- | --- | --- | --- | --- |
-| `theme.neutral.0` | mist 0 `#ffffff` | neutral 0 `#ffffff` | sand 0 `#fffdf7` | mauve 0 `#fffbfd` |
-| `theme.neutral.50` | mist 50 `#f0f2f6` | neutral 50 `#f7f7f8` | sand 50 `#f8f5ec` | mauve 50 `#fcf1f6` |
-| `theme.neutral.100` | mist 100 `#eceef2` | neutral 100 `#efeff1` | sand 100 `#efebde` | mauve 100 `#f6e5ed` |
-| `theme.neutral.200` | mist 200 `#dadee6` | neutral 200 `#e2e2e6` | sand 200 `#dfd9c7` | mauve 200 `#ebd0dd` |
-| `theme.neutral.300` | mist 300 `#c0c6d2` | neutral 300 `#c6c6cd` | sand 300 `#c8c0aa` | mauve 300 `#d3b3c3` |
-| `theme.neutral.500` | mist 500 `#7a8396` | neutral 500 `#7b7b86` | sand 500 `#857d68` | mauve 500 `#8e7080` |
-| `theme.neutral.600` | mist 600 `#3f4655` | neutral 600 `#4d4d57` | sand 600 `#524c3d` | mauve 600 `#5c4552` |
-| `theme.neutral.700` | mist 700 `#353c4c` | neutral 700 `#3f3f48` | sand 700 `#464032` | mauve 700 `#4b3542` |
-| `theme.neutral.800` | mist 800 `#2b3140` | neutral 800 `#29292f` | sand 800 `#332e23` | mauve 800 `#37262f` |
-| `theme.neutral.900` | mist 900 `#181c26` | neutral 900 `#17171b` | sand 900 `#201d15` | mauve 900 `#24181f` |
-| `theme.neutral.950` | mist 950 `#0f121a` | neutral 950 `#0d0d10` | sand 950 `#14120c` | mauve 950 `#170e13` |
-| `theme.main.300` | cobalt 300 `#b3c2ff` | neutral 200 `#e2e2e6` | forest 300 `#a3d9b8` | pink 300 `#ffb0d3` |
-| `theme.main.400` | cobalt 400 `#93a8ff` | neutral 50 `#f7f7f8` | forest 400 `#7cc39a` | pink 400 `#ff8dc0` |
-| `theme.main.600` | cobalt 600 `#1f3ee2` | neutral 900 `#17171b` | forest 600 `#1c5f3d` | pink 600 `#9c1e5e` |
-| `theme.main.700` | cobalt 700 `#1630b0` | neutral 700 `#3f3f48` | forest 700 `#164a2f` | pink 700 `#7a1749` |
-| `theme.accent.300` | cobalt 300 `#b3c2ff` | blue 300 `#9db5ff` | forest 300 `#a3d9b8` | pink 300 `#ffb0d3` |
-| `theme.accent.400` | cobalt 400 `#93a8ff` | blue 400 `#8199ff` | forest 400 `#7cc39a` | pink 400 `#ff8dc0` |
-| `theme.accent.600` | cobalt 600 `#1f3ee2` | blue 600 `#2b4dff` | forest 600 `#1c5f3d` | pink 600 `#9c1e5e` |
-| `theme.accent.700` | cobalt 700 `#1630b0` | blue 700 `#1835a0` | forest 700 `#164a2f` | pink 700 `#7a1749` |
+| `theme.neutral.0` | `#ffffff` mist 0 | `#ffffff` neutral 0 | `#fffdf7` sand 0 | `#fffbfd` mauve 0 |
+| `theme.neutral.50` | `#f0f2f6` mist 50 | `#f7f7f8` neutral 50 | `#f8f5ec` sand 50 | `#fcf1f6` mauve 50 |
+| `theme.neutral.100` | `#eceef2` mist 100 | `#efeff1` neutral 100 | `#efebde` sand 100 | `#f6e5ed` mauve 100 |
+| `theme.neutral.200` | `#dadee6` mist 200 | `#e2e2e6` neutral 200 | `#dfd9c7` sand 200 | `#ebd0dd` mauve 200 |
+| `theme.neutral.300` | `#c0c6d2` mist 300 | `#c6c6cd` neutral 300 | `#c8c0aa` sand 300 | `#d3b3c3` mauve 300 |
+| `theme.neutral.500` | `#7a8396` mist 500 | `#7b7b86` neutral 500 | `#857d68` sand 500 | `#8e7080` mauve 500 |
+| `theme.neutral.600` | `#3f4655` mist 600 | `#4d4d57` neutral 600 | `#524c3d` sand 600 | `#5c4552` mauve 600 |
+| `theme.neutral.700` | `#353c4c` mist 700 | `#3f3f48` neutral 700 | `#464032` sand 700 | `#4b3542` mauve 700 |
+| `theme.neutral.800` | `#2b3140` mist 800 | `#29292f` neutral 800 | `#332e23` sand 800 | `#37262f` mauve 800 |
+| `theme.neutral.900` | `#181c26` mist 900 | `#17171b` neutral 900 | `#201d15` sand 900 | `#24181f` mauve 900 |
+| `theme.neutral.950` | `#0f121a` mist 950 | `#0d0d10` neutral 950 | `#14120c` sand 950 | `#170e13` mauve 950 |
+| `theme.main.300` | `#b3c2ff` cobalt 300 | `#e2e2e6` neutral 200 | `#a3d9b8` forest 300 | `#ffb0d3` pink 300 |
+| `theme.main.400` | `#93a8ff` cobalt 400 | `#f7f7f8` neutral 50 | `#7cc39a` forest 400 | `#ff8dc0` pink 400 |
+| `theme.main.600` | `#1f3ee2` cobalt 600 | `#17171b` neutral 900 | `#1c5f3d` forest 600 | `#9c1e5e` pink 600 |
+| `theme.main.700` | `#1630b0` cobalt 700 | `#3f3f48` neutral 700 | `#164a2f` forest 700 | `#7a1749` pink 700 |
+| `theme.accent.300` | `#b3c2ff` cobalt 300 | `#9db5ff` blue 300 | `#a3d9b8` forest 300 | `#ffb0d3` pink 300 |
+| `theme.accent.400` | `#93a8ff` cobalt 400 | `#8199ff` blue 400 | `#7cc39a` forest 400 | `#ff8dc0` pink 400 |
+| `theme.accent.600` | `#1f3ee2` cobalt 600 | `#2b4dff` blue 600 | `#1c5f3d` forest 600 | `#9c1e5e` pink 600 |
+| `theme.accent.700` | `#1630b0` cobalt 700 | `#1835a0` blue 700 | `#164a2f` forest 700 | `#7a1749` pink 700 |
 | `theme.radius.sm` | 6px | 4px | 2px | 8px |
 | `theme.radius.md` | 12px | 8px | 2px | 999px |
 | `theme.radius.lg` | 20px | 16px | 4px | 32px |
@@ -119,48 +119,48 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 
 | Token | Light | Dark | Use it for |
 | --- | --- | --- | --- |
-| `--ana-color-surface-default` | neutral 0 `#ffffff` | neutral 950 `#0f121a` | Background of a page without cards, and of a field. |
-| `--ana-color-surface-subtle` | neutral 50 `#f0f2f6` | neutral 950 `#0f121a` | Background of a page with cards on it. |
-| `--ana-color-surface-backdrop` | neutral 950 `#0f121a` | neutral 950 `#0f121a` | The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`. |
-| `--ana-color-surface-raised` | neutral 0 `#ffffff` | neutral 900 `#181c26` | Cards that sit on top of the page. |
-| `--ana-color-surface-inverse` | neutral 900 `#181c26` | neutral 100 `#eceef2` | Small parts that must stand out from the page, like a tooltip. |
-| `--ana-color-text-default` | neutral 900 `#181c26` | neutral 50 `#f0f2f6` | Headings and body text. |
-| `--ana-color-text-muted` | neutral 600 `#3f4655` | neutral 300 `#c0c6d2` | Help text and secondary information. |
-| `--ana-color-text-critical` | red 600 `#992721` | red 300 `#ffa79f` | Error messages. |
-| `--ana-color-text-inverse` | neutral 0 `#ffffff` | neutral 900 `#181c26` | Text on an inverse surface. |
-| `--ana-color-border-default` | neutral 200 `#dadee6` | neutral 800 `#2b3140` | Decorative borders, like a card edge. |
-| `--ana-color-border-strong` | neutral 500 `#7a8396` | neutral 500 `#7a8396` | Borders that show where a control is. |
-| `--ana-color-border-focus` | accent 600 `#1f3ee2` | accent 400 `#93a8ff` | Focus ring on every interactive element. |
-| `--ana-color-border-critical` | red 600 `#992721` | red 300 `#ffa79f` | Border of a field with an error. |
-| `--ana-color-action-primary-default` | main 600 `#1f3ee2` | main 400 `#93a8ff` | Fill of the main action. |
-| `--ana-color-action-primary-hover` | main 700 `#1630b0` | main 300 `#b3c2ff` |  |
-| `--ana-color-action-primary-text` | neutral 0 `#ffffff` | neutral 950 `#0f121a` | Text and marks on a primary fill. |
-| `--ana-color-action-secondary-default` | neutral 100 `#eceef2` | neutral 800 `#2b3140` | Fill of a supporting action. |
-| `--ana-color-action-secondary-hover` | neutral 200 `#dadee6` | neutral 700 `#353c4c` |  |
-| `--ana-color-action-secondary-text` | neutral 900 `#181c26` | neutral 50 `#f0f2f6` |  |
-| `--ana-color-action-critical-default` | red 600 `#992721` | red 300 `#ffa79f` | Fill of an action that deletes something or cannot be undone. |
-| `--ana-color-action-critical-hover` | red 700 `#87221d` | red 200 `#ffc6c0` |  |
-| `--ana-color-action-critical-text` | neutral 0 `#ffffff` | neutral 950 `#0f121a` |  |
-| `--ana-color-action-disabled-default` | neutral 100 `#eceef2` | neutral 800 `#2b3140` | Fill of any disabled control. |
-| `--ana-color-action-disabled-text` | neutral 500 `#7a8396` | neutral 500 `#7a8396` |  |
-| `--ana-color-selected-default` | accent 600 `#1f3ee2` | accent 400 `#93a8ff` | What is chosen, on or done, like a switch, a tab or a step. |
-| `--ana-color-selected-mark` | neutral 0 `#ffffff` | neutral 950 `#0f121a` | A mark on that fill, like a check. Not for text. |
-| `--ana-color-feedback-neutral-background` | neutral 100 `#eceef2` | neutral 800 `#2b3140` |  |
-| `--ana-color-feedback-neutral-text` | neutral 700 `#353c4c` | neutral 200 `#dadee6` |  |
-| `--ana-color-feedback-info-background` | blue 50 `#edf2ff` | blue 900 `#172454` |  |
-| `--ana-color-feedback-info-text` | blue 700 `#1835a0` | blue 300 `#9db5ff` |  |
-| `--ana-color-feedback-positive-background` | green 50 `#e9f7f0` | green 900 `#113d2c` |  |
-| `--ana-color-feedback-positive-text` | green 700 `#145a3f` | green 300 `#7fd6ab` |  |
-| `--ana-color-feedback-warning-background` | yellow 50 `#fff5d6` | yellow 900 `#422f05` |  |
-| `--ana-color-feedback-warning-text` | yellow 700 `#664700` | yellow 300 `#f0cd6a` |  |
-| `--ana-color-feedback-critical-background` | red 50 `#fdefee` | red 900 `#571a17` |  |
-| `--ana-color-feedback-critical-text` | red 700 `#87221d` | red 300 `#ffa79f` |  |
-| `--ana-color-gloss-shine` | gloss shine.light `0.3` | gloss shine.dark `0.4` | Light on something with a colour, like the main button. Zero is flat. |
-| `--ana-color-gloss-depth` | gloss depth.light `0.16` | gloss depth.dark `0.12` | How much darker the bottom of it is. |
-| `--ana-color-gloss-glow` | gloss glow.light `0.42` | gloss glow.dark `0.42` | The shadow below it, in its own colour. |
-| `--ana-color-gloss-rim` | gloss rim.light `0.75` | gloss rim.dark `0.14` | Light along the edge of glass, like a card. |
-| `--ana-color-gloss-clear` | gloss clear.light `0.32` | gloss clear.dark `0.24` | How much you see through glass. Zero is solid. |
-| `--ana-color-gloss-backdrop` | gloss backdrop.light `0.2` | gloss backdrop.dark `0.26` | How much colour the page behind the glass has. |
+| `--ana-color-surface-default` | `#ffffff` neutral 0 | `#0f121a` neutral 950 | Background of a page without cards, and of a field. |
+| `--ana-color-surface-subtle` | `#f0f2f6` neutral 50 | `#0f121a` neutral 950 | Background of a page with cards on it. |
+| `--ana-color-surface-backdrop` | `#0f121a` neutral 950 | `#0f121a` neutral 950 | The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`. |
+| `--ana-color-surface-raised` | `#ffffff` neutral 0 | `#181c26` neutral 900 | Cards that sit on top of the page. |
+| `--ana-color-surface-inverse` | `#181c26` neutral 900 | `#eceef2` neutral 100 | Small parts that must stand out from the page, like a tooltip. |
+| `--ana-color-text-default` | `#181c26` neutral 900 | `#f0f2f6` neutral 50 | Headings and body text. |
+| `--ana-color-text-muted` | `#3f4655` neutral 600 | `#c0c6d2` neutral 300 | Help text and secondary information. |
+| `--ana-color-text-critical` | `#992721` red 600 | `#ffa79f` red 300 | Error messages. |
+| `--ana-color-text-inverse` | `#ffffff` neutral 0 | `#181c26` neutral 900 | Text on an inverse surface. |
+| `--ana-color-border-default` | `#dadee6` neutral 200 | `#2b3140` neutral 800 | Decorative borders, like a card edge. |
+| `--ana-color-border-strong` | `#7a8396` neutral 500 | `#7a8396` neutral 500 | Borders that show where a control is. |
+| `--ana-color-border-focus` | `#1f3ee2` accent 600 | `#93a8ff` accent 400 | Focus ring on every interactive element. |
+| `--ana-color-border-critical` | `#992721` red 600 | `#ffa79f` red 300 | Border of a field with an error. |
+| `--ana-color-action-primary-default` | `#1f3ee2` main 600 | `#93a8ff` main 400 | Fill of the main action. |
+| `--ana-color-action-primary-hover` | `#1630b0` main 700 | `#b3c2ff` main 300 |  |
+| `--ana-color-action-primary-text` | `#ffffff` neutral 0 | `#0f121a` neutral 950 | Text and marks on a primary fill. |
+| `--ana-color-action-secondary-default` | `#eceef2` neutral 100 | `#2b3140` neutral 800 | Fill of a supporting action. |
+| `--ana-color-action-secondary-hover` | `#dadee6` neutral 200 | `#353c4c` neutral 700 |  |
+| `--ana-color-action-secondary-text` | `#181c26` neutral 900 | `#f0f2f6` neutral 50 |  |
+| `--ana-color-action-critical-default` | `#992721` red 600 | `#ffa79f` red 300 | Fill of an action that deletes something or cannot be undone. |
+| `--ana-color-action-critical-hover` | `#87221d` red 700 | `#ffc6c0` red 200 |  |
+| `--ana-color-action-critical-text` | `#ffffff` neutral 0 | `#0f121a` neutral 950 |  |
+| `--ana-color-action-disabled-default` | `#eceef2` neutral 100 | `#2b3140` neutral 800 | Fill of any disabled control. |
+| `--ana-color-action-disabled-text` | `#7a8396` neutral 500 | `#7a8396` neutral 500 |  |
+| `--ana-color-selected-default` | `#1f3ee2` accent 600 | `#93a8ff` accent 400 | What is chosen, on or done, like a switch, a tab or a step. |
+| `--ana-color-selected-mark` | `#ffffff` neutral 0 | `#0f121a` neutral 950 | A mark on that fill, like a check. Not for text. |
+| `--ana-color-feedback-neutral-background` | `#eceef2` neutral 100 | `#2b3140` neutral 800 |  |
+| `--ana-color-feedback-neutral-text` | `#353c4c` neutral 700 | `#dadee6` neutral 200 |  |
+| `--ana-color-feedback-info-background` | `#edf2ff` blue 50 | `#172454` blue 900 |  |
+| `--ana-color-feedback-info-text` | `#1835a0` blue 700 | `#9db5ff` blue 300 |  |
+| `--ana-color-feedback-positive-background` | `#e9f7f0` green 50 | `#113d2c` green 900 |  |
+| `--ana-color-feedback-positive-text` | `#145a3f` green 700 | `#7fd6ab` green 300 |  |
+| `--ana-color-feedback-warning-background` | `#fff5d6` yellow 50 | `#422f05` yellow 900 |  |
+| `--ana-color-feedback-warning-text` | `#664700` yellow 700 | `#f0cd6a` yellow 300 |  |
+| `--ana-color-feedback-critical-background` | `#fdefee` red 50 | `#571a17` red 900 |  |
+| `--ana-color-feedback-critical-text` | `#87221d` red 700 | `#ffa79f` red 300 |  |
+| `--ana-color-gloss-shine` | `0.3` gloss shine.light | `0.4` gloss shine.dark | Light on something with a colour, like the main button. Zero is flat. |
+| `--ana-color-gloss-depth` | `0.16` gloss depth.light | `0.12` gloss depth.dark | How much darker the bottom of it is. |
+| `--ana-color-gloss-glow` | `0.42` gloss glow.light | `0.42` gloss glow.dark | The shadow below it, in its own colour. |
+| `--ana-color-gloss-rim` | `0.75` gloss rim.light | `0.14` gloss rim.dark | Light along the edge of glass, like a card. |
+| `--ana-color-gloss-clear` | `0.32` gloss clear.light | `0.24` gloss clear.dark | How much you see through glass. Zero is solid. |
+| `--ana-color-gloss-backdrop` | `0.2` gloss backdrop.light | `0.26` gloss backdrop.dark | How much colour the page behind the glass has. |
 
 <!-- end -->
 

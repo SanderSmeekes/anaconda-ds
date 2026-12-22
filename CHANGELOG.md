@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.59.0
+
+*22 December 2026*
+
+- The theme Glossy is in Figma, with all the light and the glass.
+- The docs are easier to read. Tables are as wide as the page and scroll on a phone, and text has a good length.
+- The blocks for feedback show a real situation: First time, Nothing found, Not saved and Invite sent. Decision 50.
+- New blocks: Team, Comments, Delete account, Cart and Choose an address. Project shows more.
+- Checkout: the steps are in cards again, with shorter fields, and without a breadcrumb. You change your order in a drawer.
+- The line around an option card does not slide anymore. In an accordion, the text comes down with the panel.
+
 ## 0.58.0
 
 *22 December 2026*

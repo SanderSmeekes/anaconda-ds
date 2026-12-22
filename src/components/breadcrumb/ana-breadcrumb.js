@@ -10,6 +10,7 @@ import './ana-breadcrumb-item.js';
  * @rule It MUST be above the title of the page, and there MUST NOT be more than one.
  * @rule The last item MUST be this page, without an `href`. All others MUST have one.
  * @rule It MUST NOT be for steps that have an order, like paying. Use `ana-stepper` for that.
+ * @rule It MUST NOT be on a page with an `ana-stepper`. Then there are two rows of names that both say where you are.
  * @rule It SHOULD NOT be on a page that is directly in the menu, because there is nothing above it.
  * @keyboard Tab - Moves to the next link. The page you are on is not a link, so it is skipped.
  * @keyboard Enter - Opens the link.

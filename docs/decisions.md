@@ -2,6 +2,15 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 39. Stories have no frame, and you can press all of a card
+
+*22 December 2026*
+
+Every story was a card with a border, so a page with stories looked like a page with settings. And it looked like one thing to press, but only the title was a link.
+
+- **`ana-card` has a `variant`.** `raised` is the card we had, for something to do or to change. `plain` has no frame, for things to look through. It is the same component, because the parts and their order are the same.
+- **The class `ana-link-card` makes the whole card one link.** The link in the title gets bigger, instead of a card that listens to clicks. So opening it in a new tab works, the keyboard stops once, and a screen reader reads only the title. The price: you cannot select the text of the card.
+
 ## 38. Search is a bar, not a field
 
 *22 December 2026*

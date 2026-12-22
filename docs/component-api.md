@@ -47,7 +47,7 @@ Look here before you add a property. These names are in two or more components.
 | `loading` | It is busy, so wait for the answer | `ana-button`, `ana-search` |
 | `src` | Address of an image | `ana-avatar`, `ana-search-result` |
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes | `ana-button`, `ana-text-field` |
-| `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button` |
+| `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button`, `ana-card` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `required` | Someone must fill it in before the form is sent | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `size` | `sm` or `md`. The avatar also has `lg` | `ana-avatar`, `ana-button`, `ana-icon` |

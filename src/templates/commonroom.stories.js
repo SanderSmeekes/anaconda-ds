@@ -3,6 +3,7 @@ import '../index.js';
 import './commonroom.css';
 // A drawing, so there is no photo of a real person in the repo.
 import photo from './person.svg';
+import { logo } from '../blocks/images/commonroom.js';
 
 export default {
   title: 'Templates/Commonroom',
@@ -12,7 +13,7 @@ export default {
 
 const page = (where, content) => html`
   <div class="commonroom">
-    <ana-app-header brand="Commonroom" context=${where} account="Mia Chen" photo=${photo}></ana-app-header>
+    <ana-app-header brand="Commonroom" context=${where} account="Mia Chen" photo=${photo}>${logo}</ana-app-header>
     <main>${content}</main>
   </div>
 `;

@@ -9,15 +9,23 @@ import { LitElement, css, html } from 'lit';
  * @slot heading - The title. Use a real heading element, like h2.
  * @slot end - One badge or one small button next to the title, at the end of the row.
  * @slot actions - Buttons at the bottom of the card.
+ * @rule If the whole card goes somewhere, put one link in `heading`, with the classes `ana-link` and `ana-link-card`. Then the text of the card MUST NOT have other links.
+ * @rule It SHOULD be `plain` if people look through a row of them, like stories, and `raised` if they do or change something, like a form or a price.
  * @rule An image in `media` MUST have an `alt`. If it adds nothing to the text, use `alt=""`.
  * @rule The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary.
  * @rule A card MUST NOT get a red border or background for a dangerous action. Use a `critical` button, that asks first in a modal.
  * @rule A card fills the space it gets, so its place on the page MUST have a width.
- * @keyboard none - A card is not a control, so the keyboard skips it. It only stops at the controls inside.
+ * @keyboard none - A card is not a control, so the keyboard skips it. It only stops at the controls inside. A link over the whole card is one stop.
  */
 export class AnaCard extends LitElement {
+  static properties = {
+    variant: { reflect: true },
+  };
+
   static styles = css`
     :host {
+      /* A link in the title can lie over the whole card. */
+      position: relative;
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
@@ -58,6 +66,22 @@ export class AnaCard extends LitElement {
         calc(var(--ana-radius-lg) - var(--ana-border-width-default)) 0 0;
       object-fit: cover;
     }
+    /* No frame. The image and the space around it keep it together. */
+    :host([variant='plain']) {
+      border-color: transparent;
+      border-width: 0;
+      background: none;
+      box-shadow: none;
+    }
+    :host([variant='plain']) .card {
+      --space: 0px;
+      /* The parts are closer together, because there is no frame to hold them. */
+      gap: var(--ana-space-2);
+    }
+    :host([variant='plain']) ::slotted([slot='media']) {
+      margin-block-end: var(--ana-space-2);
+      border-radius: var(--ana-radius-lg);
+    }
     .header {
       display: flex;
       align-items: start;
@@ -92,10 +116,24 @@ export class AnaCard extends LitElement {
       /* A bit more than between the parts of the content, because this is what you do after reading. */
       padding-block-start: var(--ana-space-2);
     }
+    /* These stay above a link over the whole card. */
+    slot:is([name='end'], [name='actions']) {
+      position: relative;
+      z-index: 1;
+    }
     [hidden] {
       display: none !important;
     }
   `;
+
+  constructor() {
+    super();
+    /**
+     * `raised` has a frame and lies on the page. `plain` has no frame, for a row of things to look through.
+     * @type {'raised' | 'plain'}
+     */
+    this.variant = 'raised';
+  }
 
   /** @private */
   handleSlot({ target }) {

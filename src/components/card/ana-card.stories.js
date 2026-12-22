@@ -8,6 +8,8 @@ export default {
   tags: ['draft'],
 };
 
+const stay = (event) => event.preventDefault();
+
 export const Default = {
   render: () => html`
     <ana-card style="max-width: 400px">
@@ -36,6 +38,28 @@ export const WithImage = {
       <h2 slot="heading">The new museum website</h2>
       <p>Buying a ticket now takes two steps.</p>
       <ana-button slot="actions" variant="secondary">Open project</ana-button>
+    </ana-card>
+  `,
+};
+
+/** Press anywhere on the card. It is one link, in the title. */
+export const WithLink = {
+  render: () => html`
+    <ana-card style="max-width: 400px">
+      <img slot="media" src=${museum} alt="" />
+      <h2 slot="heading"><a class="ana-link ana-link-card" href="#museum" @click=${stay}>A museum ticket in two steps</a></h2>
+      <p>We took three steps out of the form, and more people finished it.</p>
+    </ana-card>
+  `,
+};
+
+/** Without a frame, for a row of things to look through. */
+export const Plain = {
+  render: () => html`
+    <ana-card variant="plain" style="max-width: 400px">
+      <img slot="media" src=${museum} alt="" />
+      <h2 slot="heading"><a class="ana-link ana-link-card" href="#museum" @click=${stay}>A museum ticket in two steps</a></h2>
+      <p>We took three steps out of the form, and more people finished it.</p>
     </ana-card>
   `,
 };

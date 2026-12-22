@@ -220,6 +220,24 @@ const tests = {
     await press('Enter');
     expect('then the form is sent', (await count('submit form')) === 1);
   },
+  'ana-link-card': async () => {
+    await show('<ana-card style="width: 300px"><h2 slot="heading"><a class="ana-link ana-link-card" id="x" href="#x">Title</a></h2><p id="text">Text</p><ana-button slot="actions" id="y">Save</ana-button></ana-card>');
+    await press('Tab');
+    expect('Tab moves to the link', (await focused()) === 'x');
+    expect('the ring is around the whole card', await page.evaluate(() => getComputedStyle(document.getElementById('x'), '::after').outlineStyle === 'solid'));
+    await press('Tab');
+    expect('the next Tab goes to the button', (await focused()) === 'y');
+    await press('Tab');
+    expect('Tab leaves the card', (await focused()) === 'after');
+    const middle = await page.evaluate(() => {
+      const { x, y, width, height } = document.getElementById('text').getBoundingClientRect();
+      return [x + width / 2, y + height / 2];
+    });
+    await page.mouse.click(...middle);
+    expect('you can press all of the card', (await count('click x')) === 1);
+    await page.click('#y');
+    expect('a button on the card still works', (await count('click y')) === 1 && (await count('click x')) === 1);
+  },
   'ana-search': async () => {
     const results = '<ana-search-result label="One" href="#one"></ana-search-result><ana-search-result label="Two" href="#two"></ana-search-result>';
     await show(`<form id="form"><ana-search id="x" label="Search" name="q" style="width: 300px">${results}</ana-search></form>`);
@@ -429,7 +447,7 @@ await page.evaluate(() => {
 
 let failed = false;
 // Tests for what more components share, after the tests of each component.
-const shared = ['required'];
+const shared = ['required', 'ana-link-card'];
 for (const { tagName } of [...components, ...shared.map((tagName) => ({ tagName }))]) {
   problems.length = 0;
   if (tests[tagName]) await tests[tagName]();

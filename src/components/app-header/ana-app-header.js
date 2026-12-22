@@ -6,6 +6,7 @@ import '../avatar/ana-avatar.js';
  * It changes with the space it gets, so give it the full width of the page.
  *
  * @element ana-app-header
+ * @slot logo - A small logo before the name: an `svg`, or an `img` with `alt=""`. An `svg` with `fill="currentColor"` follows light and dark by itself.
  * @slot search - An `ana-search`. On a phone it is only an icon.
  * @slot actions - One button, like "Log in". Keep the label short, because it stays visible on a phone.
  * @keyboard none - The header is not a control, so the keyboard skips it. It only stops at the search and the button in it.
@@ -41,6 +42,18 @@ export class AnaAppHeader extends LitElement {
       margin-inline: auto;
     }
     .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--ana-space-2);
+      min-width: 0;
+    }
+    ::slotted([slot='logo']) {
+      display: block;
+      flex: none;
+      width: auto;
+      height: var(--ana-size-icon-md);
+    }
+    .title {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -117,7 +130,7 @@ export class AnaAppHeader extends LitElement {
         gap: var(--ana-space-4);
         min-height: 72px;
       }
-      .brand {
+      .title {
         font-size: var(--ana-font-size-xl);
         letter-spacing: var(--ana-font-letter-spacing-xl);
         line-height: var(--ana-font-line-height-xl);
@@ -151,7 +164,7 @@ export class AnaAppHeader extends LitElement {
     return html`
       <header>
         <div class="content">
-          <span class="brand">${this.brand}</span>
+          <span class="brand"><slot name="logo"></slot><span class="title">${this.brand}</span></span>
           ${this.context
             ? html`<span class="context"><span class="slash" aria-hidden="true">/</span>${this.context}</span>`
             : nothing}

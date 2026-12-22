@@ -10,6 +10,7 @@ import blocks from '../blocks/images/blocks.svg';
 import mail from '../blocks/images/mail.svg';
 import ticket from '../components/media/ticket.mp4';
 import start from '../components/media/ticket.jpg';
+import { logo } from '../blocks/images/commonroom.js';
 
 export default {
   title: 'Templates/Stories',
@@ -28,9 +29,9 @@ const stories = [
 ];
 
 const card = ({ id, image, title, text, when }) => html`
-  <ana-card>
+  <ana-card variant="plain">
     <img slot="media" src=${image} alt="" />
-    <h3 slot="heading"><a class="ana-link" href=${`#${id}`}>${title}</a></h3>
+    <h3 slot="heading"><a class="ana-link ana-link-card" href=${`#${id}`}>${title}</a></h3>
     <p>${text}</p>
     <p class="ana-text-sm-regular muted">${when}</p>
   </ana-card>
@@ -54,6 +55,7 @@ const find = ({ currentTarget: search }) => {
 
 const header = html`
   <ana-app-header brand="Commonroom" context="Stories">
+    ${logo}
     <ana-search slot="search" label="Search stories" @input=${find}></ana-search>
   </ana-app-header>
 `;
@@ -86,14 +88,12 @@ export const Overview = {
         <main class="overview">
           <h1 class="ana-text-3xl-semibold">Stories</h1>
           <div class="top">
-            <section class="featured" aria-labelledby="first-story">
-              <ana-media><img src=${first.image} alt="" /></ana-media>
-              <div>
-                <h2 class="ana-text-3xl-semibold" id="first-story"><a class="ana-link" href="#museum">${first.title}</a></h2>
-                <p class="ana-text-lg-regular">${first.text}</p>
-                <p class="ana-text-sm-regular muted">${first.when}</p>
-              </div>
-            </section>
+            <ana-card variant="plain">
+              <img slot="media" src=${first.image} alt="" />
+              <h2 slot="heading" class="ana-text-3xl-semibold"><a class="ana-link ana-link-card" href="#museum">${first.title}</a></h2>
+              <p class="ana-text-lg-regular">${first.text}</p>
+              <p class="ana-text-sm-regular muted">${first.when}</p>
+            </ana-card>
             <ana-card class="short-news">
               <h2 slot="heading">Short news</h2>
               <ana-list>

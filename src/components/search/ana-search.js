@@ -104,6 +104,8 @@ export class AnaSearch extends LitElement {
       right: 0;
       z-index: 1;
       width: var(--room);
+      /* The text comes in from the side. Without this, it makes the page wider for a moment. */
+      overflow: clip;
       /* Behind the bar is the name of the site. */
       box-shadow: 0 0 0 var(--ana-space-2) var(--ana-color-surface-raised);
     }
@@ -266,10 +268,11 @@ export class AnaSearch extends LitElement {
         transition-duration: var(--ana-motion-duration-exit);
         clip-path: inset(0 0 0 calc(100% - var(--height)) round var(--ana-radius-full));
       }
-      :host([data-small]) .glass {
-        transition: transform var(--ana-motion-duration-spring) var(--ana-motion-easing-spring);
+      /* The icon and the text travel with the start of the bar. */
+      :host([data-small]) .bar > :is(.glass, input) {
+        transition: transform var(--ana-motion-duration-spring) var(--ana-motion-easing-out);
       }
-      :host([data-small]) .bar[inert] .glass {
+      :host([data-small]) .bar[inert] > :is(.glass, input) {
         transform: translateX(calc(var(--room) - var(--height)));
         transition-duration: var(--ana-motion-duration-exit);
       }
@@ -422,7 +425,7 @@ export class AnaSearch extends LitElement {
     this.opened = true;
     // At once, because a phone only shows its keyboard right after the press.
     this.performUpdate();
-    this.input.focus();
+    this.input.focus({ preventScroll: true });
   }
 
   /** @private */

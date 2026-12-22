@@ -226,6 +226,10 @@
           "name": "AnaAppHeader",
           "slots": [
             {
+              "description": "A small logo before the name: an `svg`, or an `img` with `alt=\"\"`. An `svg` with `fill=\"currentColor\"` follows light and dark by itself.",
+              "name": "logo"
+            },
+            {
               "description": "An `ana-search`. On a phone it is only an icon.",
               "name": "search"
             },
@@ -1009,6 +1013,29 @@
                 }
               ],
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'raised' | 'plain'"
+              },
+              "description": "`raised` has a frame and lies on the page. `plain` has no frame, for a row of things to look through.",
+              "default": "'raised'",
+              "attribute": "variant",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'raised' | 'plain'"
+              },
+              "description": "`raised` has a frame and lies on the page. `plain` has no frame, for a row of things to look through.",
+              "default": "'raised'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -1020,10 +1047,12 @@
           "keyboard": [
             {
               "key": "none",
-              "description": "A card is not a control, so the keyboard skips it. It only stops at the controls inside."
+              "description": "A card is not a control, so the keyboard skips it. It only stops at the controls inside. A link over the whole card is one stop."
             }
           ],
           "rules": [
+            "If the whole card goes somewhere, put one link in `heading`, with the classes `ana-link` and `ana-link-card`. Then the text of the card MUST NOT have other links.",
+            "It SHOULD be `plain` if people look through a row of them, like stories, and `raised` if they do or change something, like a form or a price.",
             "An image in `media` MUST have an `alt`. If it adds nothing to the text, use `alt=\"\"`.",
             "The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary.",
             "A card MUST NOT get a red border or background for a dangerous action. Use a `critical` button, that asks first in a modal.",

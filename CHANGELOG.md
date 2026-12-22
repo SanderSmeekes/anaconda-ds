@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.51.0
+
+*22 December 2026*
+
+- `ana-card` has a `variant`. Use `plain` for a card without a frame, like a story. Decision 39.
+- New class `ana-link-card`, for the link in the title of a card. You can then press the whole card.
+- `ana-app-header` has a slot `logo`. The example pages have a placeholder logo from [Logoipsum](https://logoipsum.com/).
+- The story cards in the blocks and in the template Stories have no frame.
+- On a phone, the icon and the text of the search move together when it opens.
+
 ## 0.50.0
 
 *22 December 2026*

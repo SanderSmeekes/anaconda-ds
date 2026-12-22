@@ -2,7 +2,7 @@
 .stories {
   --side: var(--ana-space-4);
   min-height: 100vh;
-  background: var(--ana-color-surface-subtle);
+  background: var(--ana-color-surface-default);
   color: var(--ana-color-text-default);
 }
 .stories .muted {
@@ -22,30 +22,23 @@
   padding: var(--ana-space-6) var(--side) var(--ana-space-12);
 }
 .stories .top,
-.stories .featured,
 .stories .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ana-space-4);
 }
+/* These have no frame, so they need more space between them. */
+.stories .grid {
+  row-gap: var(--ana-space-8);
+}
 .stories .top {
   gap: var(--ana-space-8);
-}
-.stories .featured {
-  align-content: start;
-}
-.stories .featured > div {
-  display: grid;
-  gap: var(--ana-space-2);
 }
 .stories .short-news {
   align-self: start;
 }
 
 /* One story */
-.stories.article {
-  background: var(--ana-color-surface-default);
-}
 .stories article {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -64,11 +57,12 @@
   margin-block-start: var(--ana-space-2);
 }
 .stories .more {
-  padding: var(--ana-space-8) var(--side) var(--ana-space-12);
-  background: var(--ana-color-surface-subtle);
+  padding-inline: var(--side);
 }
 .stories .more > div {
   display: grid;
+  padding-block: var(--ana-space-8) var(--ana-space-12);
+  border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
   gap: var(--ana-space-6);
   max-width: 1120px;
   margin-inline: auto;
@@ -80,7 +74,7 @@
   }
   .stories .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--ana-space-6);
+    gap: var(--ana-space-12) var(--ana-space-6);
   }
   .stories .overview,
   .stories article {

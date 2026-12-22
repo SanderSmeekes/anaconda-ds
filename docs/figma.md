@@ -89,6 +89,7 @@ These differences between Figma and code are on purpose:
 - `width` on `ana-card` exists only in Figma. Use `narrow` only on a phone. In code this goes by itself. The blocks Pricing and Articles and the desktop template Projects still use `narrow` in Figma, and have to change. Cards in one row MUST have the same `width`.
 - In the block Person, the avatar is next to the heading in code. In Figma it is in the content, because the heading is a text property.
 - `show actions`, `show end` and `show media` on `ana-card` exist only in Figma. In code, those parts disappear when they are empty.
+- The `variant` of `ana-card` and the slot `logo` of `ana-app-header` exist only in code for now.
 - The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `label`, and the initials come from `label`.
 - `label` on `ana-button-group` exists only in code, for screen readers.

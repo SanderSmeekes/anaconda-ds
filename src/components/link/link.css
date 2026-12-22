@@ -13,3 +13,28 @@
   outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
   outline-offset: 2px;
 }
+
+/* On the link in the title of an ana-card. The link lies over the whole card, so you can press all of it.
+   It is still one normal link, so people can open it in a new tab. */
+.ana-link-card {
+  text-decoration-line: none;
+}
+.ana-link-card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ana-radius-lg);
+  content: '';
+}
+.ana-link-card:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+}
+.ana-link-card:focus-visible {
+  outline: none;
+}
+.ana-link-card:focus-visible::after {
+  outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+  outline-offset: 4px;
+}
+ana-card:not([variant='plain']):has(.ana-link-card:hover) {
+  border-color: var(--ana-color-border-strong);
+}

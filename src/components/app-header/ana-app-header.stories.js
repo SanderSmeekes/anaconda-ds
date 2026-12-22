@@ -1,5 +1,6 @@
 import { html, nothing } from 'lit';
 import '../../index.js';
+import { logo } from '../../blocks/images/commonroom.js';
 
 export default {
   title: 'Components/App header',
@@ -10,6 +11,7 @@ export default {
   argTypes: { action: { control: 'text', description: 'Label of the button in the slot `actions`.' } },
   render: ({ brand, context, account, photo, action }) => html`
     <ana-app-header brand=${brand} context=${context} account=${account} photo=${photo}>
+      ${logo}
       ${action ? html`<ana-button slot="actions">${action}</ana-button>` : nothing}
     </ana-app-header>
   `,

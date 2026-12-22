@@ -4,6 +4,7 @@ import museum from '../../blocks/images/museum.svg';
 import palette from '../../blocks/images/palette.svg';
 import plant from '../../blocks/images/plant.svg';
 import letters from '../../blocks/images/letters.svg';
+import { logo } from '../../blocks/images/commonroom.js';
 
 export default {
   title: 'Components/Search',
@@ -66,6 +67,7 @@ export const InAHeader = {
   render: ({ label }) => html`
     <div style="min-height: 400px" @click=${stay}>
       <ana-app-header brand="Commonroom" context="Stories" account="Mia Chen">
+        ${logo}
         <ana-search slot="search" label=${label} @input=${find}></ana-search>
       </ana-app-header>
     </div>

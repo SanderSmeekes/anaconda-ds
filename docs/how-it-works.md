@@ -42,6 +42,13 @@ A block has the name of its job, like "Pricing", and not of its look, like "Thre
 | Goes to another page or place | `<a class="ana-link" href="…">` |
 | Does something | `ana-button`. In a message, with `variant="text"` |
 
+## Raised or plain card?
+
+| The card | Use |
+| --- | --- |
+| Holds something to do or to change, like a form, a price or a setting | `ana-card` |
+| Is one of a row to look through, like stories | `ana-card variant="plain"`, with `ana-link-card` on the link in the title |
+
 ## List, accordion or toggletip?
 
 | People | Use |

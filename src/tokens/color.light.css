@@ -15,6 +15,12 @@
   --ana-color-feedback-warning-text: var(--ana-palette-yellow-700);
   --ana-color-feedback-critical-background: var(--ana-palette-red-50);
   --ana-color-feedback-critical-text: var(--ana-palette-red-700);
+  --ana-color-gloss-shine: var(--ana-theme-gloss-shine-light); /** Light on something with a colour, like the main button. Zero is flat. */
+  --ana-color-gloss-depth: var(--ana-theme-gloss-depth-light); /** How much darker the bottom of it is. */
+  --ana-color-gloss-glow: var(--ana-theme-gloss-glow-light); /** The shadow below it, in its own colour. */
+  --ana-color-gloss-rim: var(--ana-theme-gloss-rim-light); /** Light along the edge of glass, like a card. */
+  --ana-color-gloss-clear: var(--ana-theme-gloss-clear-light); /** How much you see through glass. Zero is solid. */
+  --ana-color-gloss-backdrop: var(--ana-theme-gloss-backdrop-light); /** How much colour the page behind the glass has. */
   --ana-color-surface-default: var(--ana-theme-neutral-0); /** Background of a page without cards, and of a field. */
   --ana-color-surface-subtle: var(--ana-theme-neutral-50); /** Background of a page with cards on it. */
   --ana-color-surface-backdrop: var(--ana-theme-neutral-950); /** The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`. */

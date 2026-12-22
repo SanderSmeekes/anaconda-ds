@@ -1,0 +1,67 @@
+{
+  "theme": {
+    "neutral": {
+      "$type": "color",
+      "0": { "$value": "{palette.mist.0}" },
+      "50": { "$value": "{palette.mist.50}" },
+      "100": { "$value": "{palette.mist.100}" },
+      "200": { "$value": "{palette.mist.200}" },
+      "300": { "$value": "{palette.mist.300}" },
+      "500": { "$value": "{palette.mist.500}" },
+      "600": { "$value": "{palette.mist.600}" },
+      "700": { "$value": "{palette.mist.700}" },
+      "800": { "$value": "{palette.mist.800}" },
+      "900": { "$value": "{palette.mist.900}" },
+      "950": { "$value": "{palette.mist.950}" }
+    },
+    "main": {
+      "$type": "color",
+      "300": { "$value": "{palette.cobalt.300}" },
+      "400": { "$value": "{palette.cobalt.400}" },
+      "600": { "$value": "{palette.cobalt.600}" },
+      "700": { "$value": "{palette.cobalt.700}" }
+    },
+    "accent": {
+      "$type": "color",
+      "300": { "$value": "{palette.cobalt.300}" },
+      "400": { "$value": "{palette.cobalt.400}" },
+      "600": { "$value": "{palette.cobalt.600}" },
+      "700": { "$value": "{palette.cobalt.700}" }
+    },
+    "radius": {
+      "$type": "dimension",
+      "sm": {
+        "$value": { "value": 6, "unit": "px" }
+      },
+      "md": {
+        "$value": { "value": 12, "unit": "px" }
+      },
+      "lg": {
+        "$value": { "value": 20, "unit": "px" }
+      },
+      "tall": {
+        "$value": { "value": 12, "unit": "px" }
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "body": {
+        "$value": ["Geist Variable", "Geist", "system-ui", "sans-serif"],
+        "$description": "In Figma, use the font named Geist."
+      }
+    },
+    "press": {
+      "$type": "number",
+      "scale": { "$value": 0.97 }
+    },
+    "gloss": {
+      "$type": "number",
+      "shine": { "light": { "$value": 0.3 }, "dark": { "$value": 0.4 } },
+      "depth": { "light": { "$value": 0.16 }, "dark": { "$value": 0.12 } },
+      "glow": { "light": { "$value": 0.42 }, "dark": { "$value": 0.42 } },
+      "rim": { "light": { "$value": 0.75 }, "dark": { "$value": 0.14 } },
+      "clear": { "light": { "$value": 0.38 }, "dark": { "$value": 0.44 } },
+      "backdrop": { "light": { "$value": 0.2 }, "dark": { "$value": 0.26 } }
+    }
+  }
+}

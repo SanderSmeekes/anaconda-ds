@@ -1,3 +1,4 @@
+import { glass } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../avatar/ana-avatar.js';
 
@@ -29,7 +30,7 @@ export class AnaAppHeader extends LitElement {
     header {
       padding-inline: var(--ana-space-4);
       border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
-      background: var(--ana-color-surface-raised);
+      ${glass}
       color: var(--ana-color-text-default);
       font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
         var(--ana-font-family-body);

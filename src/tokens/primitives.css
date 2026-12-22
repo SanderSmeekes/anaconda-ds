@@ -64,4 +64,19 @@
   --ana-palette-pink-400: #ff8dc0;
   --ana-palette-pink-600: #9c1e5e;
   --ana-palette-pink-700: #7a1749;
+  --ana-palette-mist-0: #ffffff;
+  --ana-palette-mist-50: #f6f7f9;
+  --ana-palette-mist-100: #eceef2;
+  --ana-palette-mist-200: #dadee6;
+  --ana-palette-mist-300: #c0c6d2;
+  --ana-palette-mist-500: #7a8396;
+  --ana-palette-mist-600: #3f4655;
+  --ana-palette-mist-700: #353c4c;
+  --ana-palette-mist-800: #2b3140;
+  --ana-palette-mist-900: #181c26;
+  --ana-palette-mist-950: #0f121a;
+  --ana-palette-cobalt-300: #b3c2ff;
+  --ana-palette-cobalt-400: #93a8ff;
+  --ana-palette-cobalt-600: #1f3ee2;
+  --ana-palette-cobalt-700: #1630b0;
 }

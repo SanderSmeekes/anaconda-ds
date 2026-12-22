@@ -2,6 +2,29 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 42. Cancelling is a part of the settings
+
+*22 December 2026*
+
+The page to cancel a subscription stood on its own, without a header. Now the account settings have a card Your plan, and cancelling is one page deeper, with a link back above the title. After cancelling or taking the offer, someone goes back to the settings, and the card shows what changed. So there is no separate page to say that it worked.
+
+"Cancel subscription" is a ghost button in the settings, because there it only opens a page. It is a critical button on the page itself, because there it really ends something.
+
+## 41. Glossy is a theme, and gloss is a few numbers
+
+*22 December 2026*
+
+An experiment with glass and shine worked well, so it is a theme now. Anaconda stays the default until we have used Glossy for a while.
+
+- **Every theme has the same gloss tokens:** `shine`, `depth`, `glow`, `rim`, `clear` and `backdrop`. In the other themes they are all zero, and zero is flat. So a component does not know that Glossy exists, and a new theme can also shine a little.
+- **The light and the shadow are calculated** from the colour that a part already has, in `src/components/gloss-styles.js`. So there are no extra colours to choose.
+- **Glass needs something behind it.** The class `ana-backdrop` gives a page some colour. In the other themes it does nothing.
+- **Something that floats over text is not see-through,** like the results of a search or a modal. The text behind it would make it hard to read.
+- **The contrast is measured on real pixels,** with `npm run test:contrast`. The colours in the tokens do not tell the whole story if there is light on top. The minimum is still 7.
+- **The blur is not a token.** It costs a phone some work, also with a blur of zero, so only Glossy has it. If someone turns off see-through parts on their device, the glass is solid.
+
+The wet look, like old Mac buttons, is left out. The shine was right behind the letters, so the contrast was too low.
+
 ## 40. Templates have folders, like the blocks
 
 *22 December 2026*

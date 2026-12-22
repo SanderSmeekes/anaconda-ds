@@ -66,6 +66,15 @@
         "background": { "$value": "{palette.red.900}" },
         "text": { "$value": "{palette.red.300}" }
       }
+    },
+    "gloss": {
+      "$type": "number",
+      "shine": { "$value": "{theme.gloss.shine.dark}" },
+      "depth": { "$value": "{theme.gloss.depth.dark}" },
+      "glow": { "$value": "{theme.gloss.glow.dark}" },
+      "rim": { "$value": "{theme.gloss.rim.dark}" },
+      "clear": { "$value": "{theme.gloss.clear.dark}" },
+      "backdrop": { "$value": "{theme.gloss.backdrop.dark}" }
     }
   }
 }

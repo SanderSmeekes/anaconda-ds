@@ -9,6 +9,18 @@
   --ana-theme-radius-tall: 2px;
   --ana-theme-font-body: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif; /** In Figma, use the font named Source Serif 4. */
   --ana-theme-press-scale: 0.98;
+  --ana-theme-gloss-shine-light: 0;
+  --ana-theme-gloss-shine-dark: 0;
+  --ana-theme-gloss-depth-light: 0;
+  --ana-theme-gloss-depth-dark: 0;
+  --ana-theme-gloss-glow-light: 0;
+  --ana-theme-gloss-glow-dark: 0;
+  --ana-theme-gloss-rim-light: 0;
+  --ana-theme-gloss-rim-dark: 0;
+  --ana-theme-gloss-clear-light: 0;
+  --ana-theme-gloss-clear-dark: 0;
+  --ana-theme-gloss-backdrop-light: 0;
+  --ana-theme-gloss-backdrop-dark: 0;
   --ana-theme-neutral-0: var(--ana-palette-sand-0);
   --ana-theme-neutral-50: var(--ana-palette-sand-50);
   --ana-theme-neutral-100: var(--ana-palette-sand-100);

@@ -69,6 +69,15 @@
         "background": { "$value": "{palette.red.50}" },
         "text": { "$value": "{palette.red.700}" }
       }
+    },
+    "gloss": {
+      "$type": "number",
+      "shine": { "$value": "{theme.gloss.shine.light}", "$description": "Light on something with a colour, like the main button. Zero is flat." },
+      "depth": { "$value": "{theme.gloss.depth.light}", "$description": "How much darker the bottom of it is." },
+      "glow": { "$value": "{theme.gloss.glow.light}", "$description": "The shadow below it, in its own colour." },
+      "rim": { "$value": "{theme.gloss.rim.light}", "$description": "Light along the edge of glass, like a card." },
+      "clear": { "$value": "{theme.gloss.clear.light}", "$description": "How much you see through glass. Zero is solid." },
+      "backdrop": { "$value": "{theme.gloss.backdrop.light}", "$description": "How much colour the page behind the glass has." }
     }
   }
 }

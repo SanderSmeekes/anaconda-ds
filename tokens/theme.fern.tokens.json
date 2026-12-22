@@ -53,6 +53,15 @@
     "press": {
       "$type": "number",
       "scale": { "$value": 0.98 }
+    },
+    "gloss": {
+      "$type": "number",
+      "shine": { "light": { "$value": 0 }, "dark": { "$value": 0 } },
+      "depth": { "light": { "$value": 0 }, "dark": { "$value": 0 } },
+      "glow": { "light": { "$value": 0 }, "dark": { "$value": 0 } },
+      "rim": { "light": { "$value": 0 }, "dark": { "$value": 0 } },
+      "clear": { "light": { "$value": 0 }, "dark": { "$value": 0 } },
+      "backdrop": { "light": { "$value": 0 }, "dark": { "$value": 0 } }
     }
   }
 }

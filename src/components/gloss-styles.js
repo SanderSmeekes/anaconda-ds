@@ -1,0 +1,58 @@
+import { css } from 'lit';
+
+// The look of glass, made with the tokens in `color.gloss`. In a theme without gloss they are all zero.
+// Then every part here is see-through, and you see the normal colour below it.
+
+const light = (part) => css`color-mix(in srgb, white calc(${part} * var(--ana-color-gloss-shine)), transparent)`;
+const edge = css`color-mix(in srgb, white calc(100% * var(--ana-color-gloss-rim)), transparent)`;
+const shade = css`color-mix(in srgb, black calc(100% * var(--ana-color-gloss-depth)), transparent)`;
+
+/** For something with a colour, like the main button. Set `--fill` to that colour. */
+export const shine = css`
+  background:
+    radial-gradient(90% 70% at 50% 118%, ${light(css`100%`)}, transparent) border-box,
+    linear-gradient(transparent, ${shade}) border-box,
+    var(--fill);
+  box-shadow:
+    inset 0 1px 1px ${light(css`180%`)},
+    inset 0 -1px 3px ${light(css`100%`)},
+    0 10px 20px -8px color-mix(in srgb, var(--fill) calc(100% * var(--ana-color-gloss-glow)), transparent);
+`;
+
+/** For a surface that lies on the page, like a card. */
+export const glass = css`
+  border-color: color-mix(in srgb, white calc(100% * var(--ana-color-gloss-rim)), var(--ana-color-border-default));
+  background: color-mix(in srgb, transparent calc(100% * var(--ana-color-gloss-clear)), var(--ana-color-surface-raised));
+  backdrop-filter: var(--glass-filter);
+`;
+
+/** For a surface that floats over text, like the results of a search. You do not see through it, so the text stays easy to read. */
+export const solidGlass = css`
+  border-color: color-mix(in srgb, white calc(100% * var(--ana-color-gloss-rim)), var(--ana-color-border-default));
+  background: var(--ana-color-surface-raised);
+`;
+
+/** The light along the top of that surface. Put it before the shadow of the surface. */
+export const topLight = css`inset 0 1px 0 ${edge}`;
+
+/** For a small light surface that you press, like the secondary button. Set `--fill` to its colour. */
+export const frost = css`
+  background: color-mix(
+    in srgb,
+    transparent calc(100% * var(--ana-color-gloss-clear)),
+    color-mix(in srgb, white calc(100% * var(--ana-color-gloss-rim)), var(--fill))
+  );
+  box-shadow:
+    inset 0 0 0 1px ${edge},
+    0 1px 2px ${shade},
+    0 6px 14px -8px ${shade};
+`;
+
+/** For something you type in. It lies a bit deeper than the surface around it. Set `--fill` to its colour. */
+export const well = css`
+  background: color-mix(in srgb, transparent calc(100% * var(--ana-color-gloss-clear)), var(--fill));
+  box-shadow: inset 0 2px 4px -1px ${shade};
+`;
+
+/** A soft shadow below a small part, like the thumb of a switch. */
+export const lift = css`0 1px 3px ${shade}`;

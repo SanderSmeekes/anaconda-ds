@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.54.0
+
+*22 December 2026*
+
+- New theme Glossy, with glass, light and a soft shadow in the colour of a button. Choose it in the toolbar. Decision 41.
+- New tokens `color.gloss`, and the class `ana-backdrop` for the background of a page.
+- New `npm run test:contrast`. It measures the contrast of text on the real pixels, in every theme and mode.
+- Cancelling a subscription is a part of the account settings, with a new card Your plan. Decision 42.
+- The log in page has the header of Commonroom.
+- The experiment Gloss is gone, because it is a theme now.
+
 ## 0.53.0
 
 *22 December 2026*

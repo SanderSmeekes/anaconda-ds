@@ -1,3 +1,4 @@
+import { solidGlass } from '../gloss-styles.js';
 import { LitElement, css, html } from 'lit';
 import '../button/ana-button.js';
 import { DialogController, dialogStyles } from '../dialog.js';
@@ -30,7 +31,8 @@ export class AnaModal extends LitElement {
         width: min(440px, calc(100vw - 2 * var(--ana-space-4)));
         max-height: calc(100dvh - 2 * var(--ana-space-4));
         margin: auto;
-        border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+        border: var(--ana-border-width-default) solid;
+        ${solidGlass}
         border-radius: var(--ana-radius-lg);
       }
       @media (prefers-reduced-motion: no-preference) {

@@ -7,6 +7,7 @@ const builds = [
   { file: 'theme.anaconda.css', selector: ':root, [data-theme="anaconda"]', from: 'theme.anaconda' },
   { file: 'theme.fern.css', selector: '[data-theme="fern"]', from: 'theme.fern' },
   { file: 'theme.bubble.css', selector: '[data-theme="bubble"]', from: 'theme.bubble' },
+  { file: 'theme.glossy.css', selector: '[data-theme="glossy"]', from: 'theme.glossy' },
   // These point to the theme, so they are set again on every element that changes the theme.
   { file: 'structure.css', selector: ':root, [data-theme]', from: 'structure' },
   { file: 'color.light.css', selector: ':root, [data-theme], [data-mode="light"]', from: 'color.light' },

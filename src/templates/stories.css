@@ -2,7 +2,7 @@
 .stories {
   --side: var(--ana-space-4);
   min-height: 100vh;
-  background: var(--ana-color-surface-default);
+  background-color: var(--ana-color-surface-default);
   color: var(--ana-color-text-default);
 }
 .stories .muted {

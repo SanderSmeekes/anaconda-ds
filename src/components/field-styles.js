@@ -1,3 +1,4 @@
+import { well } from './gloss-styles.js';
 import { css } from 'lit';
 
 // What ana-text-field, ana-text-area and ana-select share: the label, the edge of the field and the text below it.
@@ -21,7 +22,8 @@ export const fieldStyles = css`
     padding: 0 var(--ana-space-3);
     border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
     border-radius: var(--ana-radius-md);
-    background: var(--ana-color-surface-default);
+    --fill: var(--ana-color-surface-default);
+    ${well}
     color: inherit;
     font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)
       var(--ana-font-family-body);
@@ -36,6 +38,7 @@ export const fieldStyles = css`
   :is(input, textarea, select):disabled {
     border-color: var(--ana-color-border-default);
     background: var(--ana-color-action-disabled-default);
+    box-shadow: none;
     color: var(--ana-color-action-disabled-text);
     cursor: not-allowed;
   }

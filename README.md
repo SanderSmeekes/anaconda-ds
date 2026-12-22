@@ -2,7 +2,7 @@
 
 <img src="public/snake.webp" alt="The logo of Anaconda: a snake with a green eye and its mouth wide open, in front of a pink circle" width="360" height="303" />
 
-A small web components library to practise with design systems, AI and Figma. It has 24 components, a few example pages, and 3 themes that each work in light and dark.
+A small web components library to practise with design systems, AI and Figma. It has 24 components, a few example pages, and 4 themes that each work in light and dark.
 
 This is a practice project, so things will change and break.
 
@@ -27,6 +27,7 @@ Storybook opens at http://localhost:6006. Change the theme and the mode in the t
 | `npm run check` | Tests the token files, and looks for missing tokens, raw colours, loose motion values and low contrast. |
 | `npm run test:keyboard` | Presses the keys of each component in a real browser. Run `npm run build-storybook` first, and `npx playwright install chromium` once. |
 | `npm run test:controls` | Uses every control in Storybook, and looks if the component follows. It needs the same two steps first. |
+| `npm run test:contrast` | Measures the contrast of text on the real pixels, in every theme and mode. It needs the same two steps first. |
 | `npm run build-storybook` | Makes a version of Storybook you can put online. |
 
 ## Use it on a page
@@ -46,7 +47,9 @@ Set the theme and the mode on the page, or on a part of it. On a part, always se
 <html data-theme="fern" data-mode="dark">
 ```
 
-The themes are `anaconda`, `fern` and `bubble`.
+The themes are `anaconda`, `fern`, `bubble` and `glossy`.
+
+Put the class `ana-backdrop` on the background of a page. In Glossy it gives the page some colour, so the glass has something to show. In the other themes it does nothing.
 
 ## What is where
 

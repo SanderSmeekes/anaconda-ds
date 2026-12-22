@@ -1,5 +1,5 @@
 import { html } from 'lit';
-import '../index.js';
+import { simpleHeader } from './commonroom.js';
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -34,35 +34,36 @@ function hideDone(event) {
 }
 
 export const logInPage = ({ email = '', emailError = '', passwordError = '' } = {}) => html`
-  <main
-    style="display: grid; place-items: center; box-sizing: border-box; min-height: 100vh; padding: var(--ana-space-4); background: var(--ana-color-surface-subtle)"
-  >
-    <ana-card style="width: 100%; max-width: 400px">
-      <h1 slot="heading">Log in to Anaconda</h1>
-      <form novalidate style="display: grid; gap: var(--ana-space-4)" @submit=${logIn} @input=${hideDone}>
-        <ana-text-field
-          data-part="email"
-          label="Email"
-          name="email"
-          type="email"
-          autocomplete="username"
-          .value=${email}
-          error=${emailError}
-        ></ana-text-field>
-        <ana-text-field
-          data-part="password"
-          label="Password"
-          name="password"
-          type="password"
-          autocomplete="current-password"
-          error=${passwordError}
-        ></ana-text-field>
-        <ana-button data-part="submit" type="submit">Log in</ana-button>
-        <a class="ana-link ana-text-sm-semibold" href="#reset" style="justify-self: center" @click=${(event) => event.preventDefault()}
-          >Forgot your password?</a
-        >
-        <div role="status" style="display: contents"><ana-badge data-part="done" tone="positive" hidden>You are logged in</ana-badge></div>
-      </form>
-    </ana-card>
-  </main>
+  <div class="commonroom log-in ana-backdrop">
+    ${simpleHeader}
+    <main>
+      <ana-card style="width: 100%; max-width: 400px">
+        <h1 slot="heading">Log in to Commonroom</h1>
+        <form novalidate style="display: grid; gap: var(--ana-space-4)" @submit=${logIn} @input=${hideDone}>
+          <ana-text-field
+            data-part="email"
+            label="Email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            .value=${email}
+            error=${emailError}
+          ></ana-text-field>
+          <ana-text-field
+            data-part="password"
+            label="Password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            error=${passwordError}
+          ></ana-text-field>
+          <ana-button data-part="submit" type="submit">Log in</ana-button>
+          <a class="ana-link ana-text-sm-semibold" href="#reset" style="justify-self: center" @click=${(event) => event.preventDefault()}
+            >Forgot your password?</a
+          >
+          <div role="status" style="display: contents"><ana-badge data-part="done" tone="positive" hidden>You are logged in</ana-badge></div>
+        </form>
+      </ana-card>
+    </main>
+  </div>
 `;

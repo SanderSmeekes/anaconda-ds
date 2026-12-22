@@ -1,3 +1,4 @@
+import { solidGlass, topLight, well } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../icon/ana-icon.js';
 import './ana-search-result.js';
@@ -92,7 +93,8 @@ export class AnaSearch extends LitElement {
       width: 100%;
       height: var(--height);
       border-radius: var(--ana-radius-full);
-      background: var(--ana-color-action-secondary-default);
+      --fill: var(--ana-color-action-secondary-default);
+      ${well}
     }
     .bar:has(input:focus-visible) {
       outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
@@ -104,6 +106,7 @@ export class AnaSearch extends LitElement {
       right: 0;
       z-index: 1;
       width: var(--room);
+      background: var(--fill);
       /* The text comes in from the side. Without this, it makes the page wider for a moment. */
       overflow: clip;
       /* Behind the bar is the name of the site. */
@@ -163,9 +166,11 @@ export class AnaSearch extends LitElement {
       padding: 0;
       border: var(--ana-border-width-default) solid var(--ana-color-border-default);
       border-radius: var(--ana-radius-lg);
-      background: var(--ana-color-surface-raised);
+      ${solidGlass}
       color: inherit;
-      box-shadow: var(--ana-shadow-floating);
+      box-shadow:
+        ${topLight},
+        var(--ana-shadow-floating);
       overscroll-behavior: contain;
     }
     .inner {

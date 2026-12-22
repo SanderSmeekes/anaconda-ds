@@ -5,11 +5,13 @@
 @import './tokens/theme.anaconda.css';
 @import './tokens/theme.fern.css';
 @import './tokens/theme.bubble.css';
+@import './tokens/theme.glossy.css';
 @import './tokens/structure.css';
 @import './tokens/color.light.css';
 @import './tokens/color.dark.css';
 @import './tokens/text.css';
 @import './typography.css';
+@import './gloss.css';
 @import './components/link/link.css';
 @import './components/list/divider.css';
 @import './components/prose/prose.css';

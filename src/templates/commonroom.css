@@ -2,7 +2,7 @@
 .commonroom {
   --side: var(--ana-space-4);
   min-height: 100vh;
-  background: var(--ana-color-surface-subtle);
+  background-color: var(--ana-color-surface-subtle);
   color: var(--ana-color-text-default);
 }
 .commonroom main {
@@ -26,6 +26,24 @@
 .commonroom .panels {
   display: grid;
   gap: var(--ana-space-4);
+}
+.commonroom .column,
+.commonroom .plan,
+.commonroom .title {
+  display: grid;
+  align-content: start;
+}
+.commonroom .column {
+  gap: inherit;
+}
+.commonroom .title {
+  gap: var(--ana-space-2);
+}
+.commonroom .back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--ana-space-1);
 }
 .commonroom .names {
   display: grid;
@@ -70,6 +88,11 @@
   }
 }
 
+/* The title gets the focus when a new page opens, so a screen reader reads it. It is not a control, so it has no ring. */
+.commonroom h1 {
+  outline: none;
+}
+
 /* All results of a search */
 .commonroom .results {
   display: grid;
@@ -81,12 +104,35 @@
   display: grid;
   gap: var(--ana-space-2);
 }
-.commonroom .results h1 {
-  outline: none;
-}
 .commonroom .small-image {
   width: 96px;
   aspect-ratio: 16 / 9;
   border-radius: var(--ana-radius-sm);
   object-fit: cover;
+}
+
+/* One task on its own page, like cancelling. The lines are not longer than you can read. */
+.commonroom .task,
+.commonroom .task form {
+  display: grid;
+  gap: var(--ana-space-6);
+}
+.commonroom .task {
+  width: 100%;
+  max-width: 640px;
+}
+.commonroom .task [hidden] {
+  display: none;
+}
+
+/* Log in: one card in the middle of what is left below the header */
+.commonroom.log-in {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.commonroom.log-in main {
+  place-content: center;
+  place-items: center;
+  grid-template-columns: minmax(0, 400px);
+  width: 100%;
 }

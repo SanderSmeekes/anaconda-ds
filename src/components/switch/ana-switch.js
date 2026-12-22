@@ -1,3 +1,4 @@
+import { lift, shine, well } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 
 /**
@@ -68,7 +69,8 @@ export class AnaSwitch extends LitElement {
       padding: 3px;
       border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
       border-radius: var(--ana-radius-full);
-      background: var(--ana-color-surface-default);
+      --fill: var(--ana-color-surface-default);
+      ${well}
     }
     /* For a list of settings, so all switches are below each other on the right. */
     :host([placement='end']) {
@@ -91,10 +93,12 @@ export class AnaSwitch extends LitElement {
       height: 16px;
       border-radius: var(--ana-radius-full);
       background: var(--ana-color-border-strong);
+      box-shadow: ${lift};
     }
     :host([checked]) .track {
       border-color: var(--ana-color-selected-default);
-      background: var(--ana-color-selected-default);
+      --fill: var(--ana-color-selected-default);
+      ${shine}
     }
     :host([checked]) .thumb {
       background: var(--ana-color-selected-mark);
@@ -107,6 +111,7 @@ export class AnaSwitch extends LitElement {
     :host([disabled]) .track {
       border-color: var(--ana-color-border-default);
       background: var(--ana-color-action-disabled-default);
+      box-shadow: none;
     }
     :host([disabled]) .thumb {
       background: var(--ana-color-action-disabled-text);

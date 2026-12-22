@@ -1,3 +1,4 @@
+import { shine, well } from './gloss-styles.js';
 import { css } from 'lit';
 
 // The look that ana-checkbox and ana-radio-group share.
@@ -36,7 +37,8 @@ export const choiceStyles = css`
     height: 100%;
     margin: 0;
     border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
-    background: var(--ana-color-surface-default);
+    --fill: var(--ana-color-surface-default);
+    ${well}
     cursor: inherit;
   }
   input:focus-visible {
@@ -45,7 +47,8 @@ export const choiceStyles = css`
   }
   input:checked {
     border-color: var(--ana-color-selected-default);
-    background: var(--ana-color-selected-default);
+    --fill: var(--ana-color-selected-default);
+    ${shine}
   }
   .mark {
     position: absolute;
@@ -77,6 +80,7 @@ export const choiceStyles = css`
   input:disabled {
     border-color: var(--ana-color-border-default);
     background: var(--ana-color-action-disabled-default);
+    box-shadow: none;
   }
   input:disabled + .mark {
     color: var(--ana-color-action-disabled-text);

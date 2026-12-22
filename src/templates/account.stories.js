@@ -20,8 +20,11 @@ export const LogInWithErrors = {
     }),
 };
 
-/** Only the profile has a save button, because a switch works right away. */
-export const AccountSettings = { render: accountSettings };
+/** Only the profile has a save button, because a switch works right away. Try it: cancel the subscription in Your plan. */
+export const AccountSettings = { render: () => accountSettings() };
 
-/** Try it: take the offer, or change the choices and cancel. Reload the story to start again. */
-export const CancelSubscription = { render: cancelPage };
+/** One page deeper than the settings. Try it: take the offer or cancel, and see what changes in Your plan. */
+export const CancelSubscription = { render: () => cancelPage(accountSettings) };
+
+/** This is what someone sees after cancelling. They can still change their mind. */
+export const AccountSettingsCancelled = { render: () => accountSettings('cancelled') };

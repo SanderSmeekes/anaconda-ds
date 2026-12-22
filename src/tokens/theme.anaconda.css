@@ -9,6 +9,18 @@
   --ana-theme-radius-tall: 8px;
   --ana-theme-font-body: 'Geist Variable', Geist, system-ui, sans-serif; /** In Figma, use the font named Geist. */
   --ana-theme-press-scale: 0.97;
+  --ana-theme-gloss-shine-light: 0;
+  --ana-theme-gloss-shine-dark: 0;
+  --ana-theme-gloss-depth-light: 0;
+  --ana-theme-gloss-depth-dark: 0;
+  --ana-theme-gloss-glow-light: 0;
+  --ana-theme-gloss-glow-dark: 0;
+  --ana-theme-gloss-rim-light: 0;
+  --ana-theme-gloss-rim-dark: 0;
+  --ana-theme-gloss-clear-light: 0;
+  --ana-theme-gloss-clear-dark: 0;
+  --ana-theme-gloss-backdrop-light: 0;
+  --ana-theme-gloss-backdrop-dark: 0;
   --ana-theme-neutral-0: var(--ana-palette-neutral-0);
   --ana-theme-neutral-50: var(--ana-palette-neutral-50);
   --ana-theme-neutral-100: var(--ana-palette-neutral-100);

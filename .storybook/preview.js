@@ -33,6 +33,7 @@ export default {
           { value: 'anaconda', title: 'Anaconda' },
           { value: 'fern', title: 'Fern' },
           { value: 'bubble', title: 'Bubble' },
+          { value: 'glossy', title: 'Glossy' },
         ],
         dynamicTitle: true,
       },

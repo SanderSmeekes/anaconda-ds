@@ -1,3 +1,4 @@
+import { frost, shine } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../icon/ana-icon.js';
 
@@ -55,7 +56,8 @@ export class AnaButton extends LitElement {
       padding: 0 var(--ana-space-3);
       border: 0;
       border-radius: var(--ana-radius-md);
-      background: var(--ana-color-action-primary-default);
+      --fill: var(--ana-color-action-primary-default);
+      ${shine}
       color: var(--ana-color-action-primary-text);
       font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
         var(--ana-font-family-body);
@@ -71,7 +73,7 @@ export class AnaButton extends LitElement {
       }
     }
     button:hover {
-      background: var(--ana-color-action-primary-hover);
+      --fill: var(--ana-color-action-primary-hover);
     }
     button:focus-visible {
       outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
@@ -135,21 +137,25 @@ export class AnaButton extends LitElement {
     }
 
     :host([variant='secondary']) button {
-      background: var(--ana-color-action-secondary-default);
+      --fill: var(--ana-color-action-secondary-default);
+      ${frost}
       color: var(--ana-color-action-secondary-text);
     }
     :host([variant='secondary']) button:hover {
-      background: var(--ana-color-action-secondary-hover);
+      --fill: var(--ana-color-action-secondary-hover);
     }
 
     :host([variant='critical']) button {
-      background: var(--ana-color-action-critical-default);
+      --fill: var(--ana-color-action-critical-default);
       color: var(--ana-color-action-critical-text);
     }
     :host([variant='critical']) button:hover {
-      background: var(--ana-color-action-critical-hover);
+      --fill: var(--ana-color-action-critical-hover);
     }
 
+    :host(:is([variant='ghost'], [variant='text'])) button {
+      box-shadow: none;
+    }
     :host([variant='ghost']) button {
       background: transparent;
       color: var(--ana-color-text-default);
@@ -186,6 +192,7 @@ export class AnaButton extends LitElement {
 
     :host([disabled]) button:disabled {
       background: var(--ana-color-action-disabled-default);
+      box-shadow: none;
       color: var(--ana-color-action-disabled-text);
       cursor: not-allowed;
     }

@@ -104,6 +104,7 @@ These differences between Figma and code are on purpose:
 - In Figma, the content of the open tab is a slot of `ana-tabs`. In code it is inside `ana-tab`.
 - An inline `ana-accordion` sticks out 12 above and below in code, so the first title lines up. Figma cannot do that.
 - The credit of `ana-media` is on its own line in Figma. In code it comes right after the caption.
+- The theme Glossy and the tokens in `color.gloss` are only in code for now. Figma cannot calculate a colour from another one, so the light and the depth need their own colours there.
 - The shadows are effect styles in Figma, `shadow/raised` and `shadow/floating`, because a variable cannot hold a shadow.
 - The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `label`, and the initials come from `label`.

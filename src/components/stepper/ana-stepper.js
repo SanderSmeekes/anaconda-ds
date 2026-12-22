@@ -1,3 +1,4 @@
+import { shine } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../icon/ana-icon.js';
 import './ana-step.js';
@@ -93,7 +94,8 @@ export class AnaStepper extends LitElement {
       color: var(--ana-color-text-default);
     }
     .done .mark {
-      background: var(--color);
+      --fill: var(--color);
+      ${shine}
       color: var(--ana-color-selected-mark);
     }
     .now {

@@ -1,3 +1,4 @@
+import { glass, topLight } from '../gloss-styles.js';
 import { LitElement, css, html } from 'lit';
 import './ana-accordion-item.js';
 
@@ -55,8 +56,10 @@ export class AnaAccordion extends LitElement {
       --item-ring: calc(-1 * var(--ana-space-1) - var(--ana-border-width-focus));
       border: var(--ana-border-width-default) solid var(--ana-color-border-default);
       border-radius: var(--ana-radius-lg);
-      background: var(--ana-color-surface-raised);
-      box-shadow: var(--ana-shadow-raised);
+      ${glass}
+      box-shadow:
+        ${topLight},
+        var(--ana-shadow-raised);
     }
     /* The same as ana-card: less space inside on a phone. */
     @media (max-width: 599px) {

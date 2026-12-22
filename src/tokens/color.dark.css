@@ -15,6 +15,12 @@
   --ana-color-feedback-warning-text: var(--ana-palette-yellow-300);
   --ana-color-feedback-critical-background: var(--ana-palette-red-900);
   --ana-color-feedback-critical-text: var(--ana-palette-red-300);
+  --ana-color-gloss-shine: var(--ana-theme-gloss-shine-dark);
+  --ana-color-gloss-depth: var(--ana-theme-gloss-depth-dark);
+  --ana-color-gloss-glow: var(--ana-theme-gloss-glow-dark);
+  --ana-color-gloss-rim: var(--ana-theme-gloss-rim-dark);
+  --ana-color-gloss-clear: var(--ana-theme-gloss-clear-dark);
+  --ana-color-gloss-backdrop: var(--ana-theme-gloss-backdrop-dark);
   --ana-color-surface-default: var(--ana-theme-neutral-950);
   --ana-color-surface-subtle: var(--ana-theme-neutral-950);
   --ana-color-surface-backdrop: var(--ana-theme-neutral-950);

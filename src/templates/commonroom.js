@@ -63,16 +63,19 @@ const suggest = ({ currentTarget: search }) => {
   );
 };
 
-// A real site opens another page. Here, the results take the place of the page you are on.
-const showAll = (event) => {
-  event.preventDefault();
-  // The form is in the page, and the page is in the part that Storybook fills.
-  const root = event.currentTarget.parentElement.parentElement;
-  const asked = new FormData(event.currentTarget).get('q').trim();
-  if (!asked) return;
-  render(resultsPage(asked), root);
+/** A real site opens another page. Here, the new page takes the place of the one you are on. */
+export const goTo = (element, content) => {
+  // The part that Storybook fills is around the page.
+  const root = element.closest('.commonroom, .stories').parentElement;
+  render(content, root);
   root.querySelector('h1').focus();
   scrollTo(0, 0);
+};
+
+const showAll = (event) => {
+  event.preventDefault();
+  const asked = new FormData(event.currentTarget).get('q').trim();
+  if (asked) goTo(event.currentTarget, resultsPage(asked));
 };
 
 /** Enter sends the form, so the page with all results opens. The form is empty, because the search is in the header. */
@@ -84,8 +87,11 @@ export const header = (where, asked = '') => html`
   </ana-app-header>
 `;
 
+/** The header for someone who is not logged in yet. */
+export const simpleHeader = html`<ana-app-header brand="Commonroom" href="#start">${logo}</ana-app-header>`;
+
 export const page = (where, content, asked) => html`
-  <div class="commonroom">
+  <div class="commonroom ana-backdrop">
     ${header(where, asked)}
     <main>${content}</main>
   </div>

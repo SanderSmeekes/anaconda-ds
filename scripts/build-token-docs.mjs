@@ -14,7 +14,7 @@ const primitives = read('primitives');
 const structure = read('structure');
 const light = read('color.light');
 const dark = read('color.dark');
-const themes = ['anaconda', 'fern', 'bubble'].map((name) => [name, read(`theme.${name}`)]);
+const themes = ['anaconda', 'fern', 'bubble', 'glossy'].map((name) => [name, read(`theme.${name}`)]);
 const [, anaconda] = themes[0];
 
 const shadow = ({ color, offsetX, offsetY, blur, spread }) =>
@@ -44,7 +44,7 @@ const tables = {
     ),
   theme: () =>
     table(
-      ['Token', 'Anaconda', 'Fern', 'Bubble'],
+      ['Token', 'Anaconda', 'Fern', 'Bubble', 'Glossy'],
       anaconda.map((token) => [
         `\`${token.name}\``,
         ...themes.map(([, tokens]) => {

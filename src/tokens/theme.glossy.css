@@ -1,0 +1,43 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+[data-theme="glossy"] {
+  --ana-theme-radius-sm: 6px;
+  --ana-theme-radius-md: 12px;
+  --ana-theme-radius-lg: 20px;
+  --ana-theme-radius-tall: 12px;
+  --ana-theme-font-body: 'Geist Variable', Geist, system-ui, sans-serif; /** In Figma, use the font named Geist. */
+  --ana-theme-press-scale: 0.97;
+  --ana-theme-gloss-shine-light: 0.3;
+  --ana-theme-gloss-shine-dark: 0.4;
+  --ana-theme-gloss-depth-light: 0.16;
+  --ana-theme-gloss-depth-dark: 0.12;
+  --ana-theme-gloss-glow-light: 0.42;
+  --ana-theme-gloss-glow-dark: 0.42;
+  --ana-theme-gloss-rim-light: 0.75;
+  --ana-theme-gloss-rim-dark: 0.14;
+  --ana-theme-gloss-clear-light: 0.38;
+  --ana-theme-gloss-clear-dark: 0.44;
+  --ana-theme-gloss-backdrop-light: 0.2;
+  --ana-theme-gloss-backdrop-dark: 0.26;
+  --ana-theme-neutral-0: var(--ana-palette-mist-0);
+  --ana-theme-neutral-50: var(--ana-palette-mist-50);
+  --ana-theme-neutral-100: var(--ana-palette-mist-100);
+  --ana-theme-neutral-200: var(--ana-palette-mist-200);
+  --ana-theme-neutral-300: var(--ana-palette-mist-300);
+  --ana-theme-neutral-500: var(--ana-palette-mist-500);
+  --ana-theme-neutral-600: var(--ana-palette-mist-600);
+  --ana-theme-neutral-700: var(--ana-palette-mist-700);
+  --ana-theme-neutral-800: var(--ana-palette-mist-800);
+  --ana-theme-neutral-900: var(--ana-palette-mist-900);
+  --ana-theme-neutral-950: var(--ana-palette-mist-950);
+  --ana-theme-main-300: var(--ana-palette-cobalt-300);
+  --ana-theme-main-400: var(--ana-palette-cobalt-400);
+  --ana-theme-main-600: var(--ana-palette-cobalt-600);
+  --ana-theme-main-700: var(--ana-palette-cobalt-700);
+  --ana-theme-accent-300: var(--ana-palette-cobalt-300);
+  --ana-theme-accent-400: var(--ana-palette-cobalt-400);
+  --ana-theme-accent-600: var(--ana-palette-cobalt-600);
+  --ana-theme-accent-700: var(--ana-palette-cobalt-700);
+}

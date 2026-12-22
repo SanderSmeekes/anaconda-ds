@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.72.0
+
+*22 December 2026, 19:14*
+
+- A limit is a slider that counts right away, and bars below each other keep their order. Both are rules from Hiss or Kiss, and the money app follows them. Decision 76.
+- Every card of Hiss or Kiss says where you are and what you want.
+
 ## 0.71.0
 
 *22 December 2026, 19:05*

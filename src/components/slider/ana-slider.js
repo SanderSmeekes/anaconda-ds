@@ -9,6 +9,7 @@ import { lift, shine, well } from '../gloss-styles.js';
  * @element ana-slider
  * @fires input - While someone moves it. Read `value`.
  * @fires change - When someone lets go, or after a key. Read `value`.
+ * @rule A limit that people set for themselves SHOULD be a slider, and it MUST count right away, without a button to save it.
  * @rule It MUST NOT be for a number that has to be exact, like an amount to pay. Let people type that.
  * @rule If the number is more than a number, like money or a time, it MUST have `end`, and the page MUST change it on every `input`.
  * @rule Close to the slider, people MUST be able to read what the number means. That is the `label`, and `end` if it has a unit.

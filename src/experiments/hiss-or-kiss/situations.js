@@ -43,6 +43,7 @@ const paying = (back) => html`
   <ana-stepper label="Your order" current="3">${['You', 'Delivery', 'Payment', 'Check'].map((name) => html`<ana-step label=${name}></ana-step>`)}</ana-stepper>
   ${card('How do you want to pay?', html`<ana-radio-group label="Pay with" value="bank"><ana-radio value="bank" label="Bank account"></ana-radio><ana-radio value="card" label="Card"></ana-radio></ana-radio-group>`, html`<ana-button slot="actions">Go to the last step</ana-button>${back}`)}
 `;
+const bars = () => html`<div style="display: grid; gap: var(--ana-space-4)"><ana-meter label="Food" end="€62.30" percent="35"></ana-meter><ana-meter label="Travel" end="€26.70" percent="15"></ana-meter><ana-meter label="Bills" end="€89.00" percent="50"></ana-meter></div>`;
 const picture = (caption, credit) => html`
   <p class="ana-text-md-regular">We took three steps out of the form, and more people finished it.</p>
   <ana-media caption=${caption} credit=${credit}><img src=${museum} alt="A museum with a blue sky" /></ana-media>
@@ -70,6 +71,7 @@ export const topics = {
   chosen: 'What you chose from a list',
   limit: 'How to set a limit',
   parts: 'The order of bars',
+  order: 'Changing the order yourself',
   filters: 'More filters than fit on a phone',
   optional: 'Where it says that you can skip a field',
   search: 'A search that is still empty',
@@ -79,13 +81,27 @@ export const topics = {
   answers: 'Questions that open',
 };
 
+// Where someone is, so a card is clear before you read it. Every open question has one.
+export const places = {
+  chosen: 'You are in a money app, and you split the bill of a dinner.',
+  filters: 'You look for a story on your phone, and there are six topics.',
+  optional: 'You make an account.',
+  search: 'You press the search at the top of the site. You did not type anything yet.',
+  tabs: 'You check the pages of a new website, before it goes online.',
+  steps: 'You buy something, and you want to change how it gets to you.',
+  caption: 'You read an article with pictures.',
+  answers: 'You read the questions on the page with prices.',
+  limit: 'You are in a money app, and you say how much your card can pay each month.',
+  order: 'You see what you spent this month. The bars are always in the same order.',
+};
+
 // The open cards. A round has five cards from whole topics, so every round can become rules.
 export const rounds = [
   ['chosen-chips', 'filters-lines', 'chosen-in-list', 'filters-scroll', 'filters-button'],
   ['optional-end', 'search-recent', 'optional-help', 'search-empty', 'optional-group'],
   ['tabs-number', 'steps-press', 'tabs-plain', 'steps-button', 'tabs-empty'],
   ['caption-always', 'answers-first-open', 'caption-maker', 'answers-closed', 'caption-none'],
-  ['limit-slider', 'parts-biggest', 'limit-type', 'parts-fixed', 'limit-options'],
+  ['order-none', 'limit-type', 'order-choice', 'limit-options', 'order-menu'],
 ];
 
 export const situations = {
@@ -464,17 +480,38 @@ export const situations = {
   },
   'limit-type': {
     topic: 'limit',
-    text: 'You type the limit, and press Save.',
-    render: () => card('Limits', html`<ana-text-field type="amount" label="Payments each month" value="1500"></ana-text-field>`, html`<ana-button slot="actions">Save</ana-button>`),
+    text: 'You type an amount. It only counts after you press Save.',
+    render: () => {
+      const limit = (value, actions) => card('Limit', html`<ana-text-field type="amount" label="Payments each month" value=${value}></ana-text-field>`, actions);
+      return moments(
+        ['You type 2000', limit('2000', html`<ana-button slot="actions">Save</ana-button>`)],
+        ['You press Save, and now it counts', limit('2000', html`<ana-button slot="actions" icon="check">Saved</ana-button>`)],
+      );
+    },
   },
   'limit-options': {
     topic: 'limit',
-    text: 'You choose one of four limits.',
+    text: 'There are four amounts, and you choose one. Another amount is not possible.',
     render: () =>
       card(
-        'Limits',
+        'Limit',
         html`<ana-radio-group label="Payments each month" value="1500">${['500', '1500', '3000', '5000'].map((amount) => html`<ana-radio value=${amount} label=${`€${amount}`}></ana-radio>`)}</ana-radio-group>`,
       ),
+  },
+  'order-none': {
+    topic: 'order',
+    text: 'You cannot change the order.',
+    render: () => card('Spending', bars()),
+  },
+  'order-choice': {
+    topic: 'order',
+    text: 'Two words above the bars change the order. You see both all the time.',
+    render: () => card('Spending', html`<ana-tabs label="Order"><ana-tab label="Always the same">${bars()}</ana-tab><ana-tab label="Biggest first">${bars()}</ana-tab></ana-tabs>`),
+  },
+  'order-menu': {
+    topic: 'order',
+    text: 'The order is behind the three dots. You only see it after you press them.',
+    render: () => card('Spending', bars(), html`<ana-button slot="end" variant="ghost" size="sm" icon="more" icon-only>Change the order</ana-button>`),
   },
   'parts-biggest': {
     topic: 'parts',

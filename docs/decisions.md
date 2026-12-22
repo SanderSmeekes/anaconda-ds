@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 76. Bars keep their order, and a limit is a slider
+
+*22 December 2026*
+
+From [Hiss or Kiss](https://github.com/SanderSmeekes/anaconda-ds/issues/45). Bars that change places every month are hard to compare with last month, so the order stays the same. Biggest first can be right if people choose it themselves. How they choose that is in three new cards.
+
+A limit for yourself is a slider, and it counts right away. The two other ways, typing it or choosing from four amounts, were not clear on the cards, so those are open again. Every card now says where someone is.
+
 ## 75. The width of a page is a token, and the grid is not
 
 *22 December 2026*

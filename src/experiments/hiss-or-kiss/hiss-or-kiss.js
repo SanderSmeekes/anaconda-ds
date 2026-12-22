@@ -2,7 +2,7 @@ import { LitElement, html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { version } from '../../../package.json';
 import { dates, rules, settled } from './settled.js';
-import { rounds, situations, topics } from './situations.js';
+import { places, rounds, situations, topics } from './situations.js';
 
 const names = { hiss: 'Hiss', kiss: 'Kiss', depends: 'It depends' };
 const tones = { hiss: 'critical', kiss: 'positive', depends: 'warning' };
@@ -427,7 +427,7 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
             >
               <iframe src=${this.frame(id)} title=${situations[id].text} tabindex="-1" inert></iframe>
               <div class="hk-text">
-                <p class="ana-text-sm-regular hk-muted">${topics[situations[id].topic]}</p>
+                <p class="ana-text-sm-regular hk-muted">${places[situations[id].topic] ?? topics[situations[id].topic]}</p>
                 <p class="ana-text-md-semibold">${situations[id].text}</p>
               </div>
               ${Object.entries(names).map(([answer, name]) => html`<span class="hk-stamp ana-text-2xl-semibold" data-for=${answer} aria-hidden="true">${name}</span>`)}

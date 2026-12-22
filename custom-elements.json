@@ -3216,6 +3216,7 @@
             "It MUST NOT show that something is loading. Use `loading` on a button, or `ana-skeleton`.",
             "It SHOULD have a text in `end`, because people cannot read a number from a bar.",
             "Meters below each other MUST be parts of the same whole, so people can compare the bars.",
+            "Meters below each other MUST keep the same order, also if the numbers change. A choice above them MAY let people change the order.",
             "All bars MUST have the same colour. The name tells them apart, and an `icon` MAY help."
           ]
         }
@@ -4821,6 +4822,7 @@
             }
           ],
           "rules": [
+            "A limit that people set for themselves SHOULD be a slider, and it MUST count right away, without a button to save it.",
             "It MUST NOT be for a number that has to be exact, like an amount to pay. Let people type that.",
             "If the number is more than a number, like money or a time, it MUST have `end`, and the page MUST change it on every `input`.",
             "Close to the slider, people MUST be able to read what the number means. That is the `label`, and `end` if it has a unit.",

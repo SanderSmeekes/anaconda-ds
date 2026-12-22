@@ -280,7 +280,7 @@ const spendingCard = ({ transactions }) => {
       <h2 slot="heading">Spending</h2>
       <ana-tabs label="Spending in a period">
         ${Object.values(periods).map((period) => {
-          const parts = Object.entries(categories).map(([id, name]) => ({ id, name, amount: spent(period, id) })).sort((a, b) => b.amount - a.amount);
+          const parts = Object.entries(categories).map(([id, name]) => ({ id, name, amount: spent(period, id) }));
           const total = parts.reduce((sum, { amount }) => sum + amount, 0);
           return html`
             <ana-tab label=${period.label}>

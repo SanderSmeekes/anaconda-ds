@@ -24,6 +24,7 @@ A game to find the rules we do not have yet. You see a situation with real compo
 
 - A card MUST show one question, and the text MUST NOT say what is right.
 - A topic MUST have two or three cards that are almost the same. Where the answers differ, that is the rule.
+- A topic MUST say in `places` where someone is and what they want. If something changes when you press it, show both moments with `moments`.
 - A round MUST have five cards, from whole topics. Do not put two cards of the same topic next to each other.
 - A card that could go against a rule MUST say so with `rule` and `against`. The game shows it after the swipe, never before.
 - A card MUST NOT be about contrast, the keyboard or screen readers. Those are not a matter of taste.

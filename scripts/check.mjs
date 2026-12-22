@@ -17,7 +17,7 @@
 // 15. The page Component API lists the right components for every property that is shared.
 import { globSync, readFileSync } from 'node:fs';
 import { rules as gameRules, settled } from '../src/experiments/hiss-or-kiss/settled.js';
-import { rounds, situations, topics } from '../src/experiments/hiss-or-kiss/situations.js';
+import { places, rounds, situations, topics } from '../src/experiments/hiss-or-kiss/situations.js';
 import { checkTokenFormat } from './token-format.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
@@ -159,6 +159,7 @@ const allRules = manifest.modules.flatMap(({ declarations }) => declarations.fla
 for (const [topic, rule] of Object.entries(gameRules)) {
   if (!allRules.includes(rule)) errors.push(`Hiss or Kiss: the rule about ${topic} in settled.js is not the same as in the component or CLAUDE.md`);
 }
+for (const id of rounds.flat()) if (!places[situations[id]?.topic]) errors.push(`Hiss or Kiss: say in places where someone is for ${id}`);
 for (const id of [...rounds.flat(), ...Object.keys(settled)]) if (!situations[id]) errors.push(`Hiss or Kiss: there is no card called ${id}`);
 
 const used = {};

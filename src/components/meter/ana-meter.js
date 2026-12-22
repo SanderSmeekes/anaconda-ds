@@ -9,6 +9,7 @@ import '../icon/ana-icon.js';
  * @rule It MUST NOT show that something is loading. Use `loading` on a button, or `ana-skeleton`.
  * @rule It SHOULD have a text in `end`, because people cannot read a number from a bar.
  * @rule Meters below each other MUST be parts of the same whole, so people can compare the bars.
+ * @rule Meters below each other MUST keep the same order, also if the numbers change. A choice above them MAY let people change the order.
  * @rule All bars MUST have the same colour. The name tells them apart, and an `icon` MAY help.
  * @keyboard none - It only shows something, so the keyboard skips it. To choose an amount, use `ana-slider`.
  */

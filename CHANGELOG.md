@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.54.1
+
+*22 December 2026*
+
+- Figma has the pages Log in and Cancel subscription, and the card Your plan in the account settings.
+- The docs of the button show `icon-only` once.
+
 ## 0.54.0
 
 *22 December 2026*

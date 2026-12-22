@@ -8,6 +8,8 @@ export default {
   tags: ['draft'],
   args: { label: 'Button', variant: 'primary', size: 'md', icon: '', 'icon-only': false, disabled: false, loading: false, description: '', type: 'button' },
   argTypes: {
+    // The same as `icon-only`, so it does not need its own row.
+    iconOnly: { table: { disable: true } },
     label: { control: 'text', description: 'Text in the default slot.' },
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'text', 'critical'] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },

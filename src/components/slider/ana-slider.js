@@ -42,7 +42,6 @@ export class AnaSlider extends LitElement {
 
   static styles = css`
     :host {
-      --thumb: 24px;
       display: grid;
       grid-template-columns: 1fr auto;
       column-gap: var(--ana-space-3);
@@ -59,6 +58,11 @@ export class AnaSlider extends LitElement {
       font-variant-numeric: tabular-nums;
     }
     .control {
+      /* The same track and round part as in ana-switch. */
+      --track: 24px;
+      --thumb: 16px;
+      --space: calc((var(--track) - var(--thumb)) / 2);
+      --from-start: calc((100% - var(--track)) * var(--part));
       position: relative;
       display: grid;
       grid-column: 1 / -1;
@@ -67,48 +71,41 @@ export class AnaSlider extends LitElement {
     }
     .track,
     .fill {
-      height: var(--ana-space-2);
+      box-sizing: border-box;
+      height: var(--track);
       border-radius: var(--ana-radius-full);
     }
-    /* The same line as in ana-meter. The thumb is what you can see and take. */
     .track {
-      --fill: var(--ana-color-feedback-neutral-background);
+      border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
+      --fill: var(--ana-color-surface-default);
       ${well}
+    }
+    .control:has(:focus-visible) .track {
+      ${focusRing}
     }
     .fill {
       position: absolute;
       inset-inline-start: 0;
-      /* Ends in the middle of the thumb, because the thumb never leaves the track. */
-      width: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--part));
+      /* Goes around the thumb, also at the lowest number. */
+      width: calc(var(--track) + var(--from-start));
       --fill: var(--ana-color-selected-default);
       ${shine}
     }
     /* The thumb is drawn too, because a browser does not let its own thumb slide to a new place. */
     .thumb {
       position: absolute;
-      inset-inline-start: calc((100% - var(--thumb)) * var(--part));
-      box-sizing: border-box;
+      inset-inline-start: calc(var(--space) + var(--from-start));
       width: var(--thumb);
       height: var(--thumb);
-      border: var(--ana-border-width-focus) solid var(--ana-color-selected-default);
       border-radius: var(--ana-radius-full);
-      background: var(--ana-color-surface-raised);
-      box-shadow:
-        ${lift},
-        0 0 0 var(--around, 0px) color-mix(in srgb, var(--ana-color-selected-default) 20%, transparent),
-        var(--halo, 0 0 transparent);
+      background: var(--ana-color-selected-mark);
+      box-shadow: ${lift};
     }
-    /* A soft edge shows that you can take it, and that you have it. */
-    .control:hover .thumb {
-      --around: var(--ana-space-1);
+    /* It gets a bit bigger while you have it. */
+    :host(:not([disabled])) .control:active {
+      --thumb: 20px;
     }
-    .control:active .thumb {
-      --around: var(--ana-space-2);
-    }
-    input:focus-visible ~ .thumb {
-      ${focusRing}
-    }
-    /* The input lies over all of it, and you do not see it. It does the work. */
+    /* The input lies over all of it, so you can take it everywhere. You do not see it. */
     input {
       position: absolute;
       inset: 0;
@@ -121,16 +118,16 @@ export class AnaSlider extends LitElement {
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
-    /* As big as the drawn one, so it is right below your finger. */
+    /* As wide as the end of the track, so it is right below your finger. */
     input::-webkit-slider-thumb {
       appearance: none;
-      width: var(--thumb);
-      height: var(--thumb);
+      width: var(--track);
+      height: var(--track);
     }
     input::-moz-range-thumb {
       box-sizing: border-box;
-      width: var(--thumb);
-      height: var(--thumb);
+      width: var(--track);
+      height: var(--track);
     }
     .help {
       grid-column: 1 / -1;
@@ -143,17 +140,16 @@ export class AnaSlider extends LitElement {
       color: var(--ana-color-action-disabled-text);
     }
     :host([disabled]) .track {
+      border-color: var(--ana-color-border-default);
       background: var(--ana-color-action-disabled-default);
       box-shadow: none;
     }
     :host([disabled]) .fill {
-      background: var(--ana-color-action-disabled-text);
+      background: var(--ana-color-border-default);
       box-shadow: none;
     }
     :host([disabled]) .thumb {
-      --around: 0px;
-      border-color: var(--ana-color-action-disabled-text);
-      background: var(--ana-color-action-disabled-default);
+      background: var(--ana-color-action-disabled-text);
       box-shadow: none;
     }
     :host([disabled]) input {
@@ -163,12 +159,12 @@ export class AnaSlider extends LitElement {
       /* It slides to where you press. While you drag it, it stays with your finger. */
       .thumb,
       .fill {
-        transition-property: inset-inline-start, width, box-shadow;
+        transition-property: inset-inline-start, width, height;
         transition-duration: var(--ana-motion-duration-move);
         transition-timing-function: var(--ana-motion-easing-out);
       }
       .dragging :is(.thumb, .fill) {
-        transition-property: box-shadow;
+        transition-property: none;
       }
     }
   `;
@@ -240,6 +236,7 @@ export class AnaSlider extends LitElement {
       <div class="control ${this.dragging ? 'dragging' : ''}" style="--part: ${part}">
         <div class="track"></div>
         <div class="fill"></div>
+        <div class="thumb"></div>
         <input
           id="input"
           type="range"
@@ -256,7 +253,6 @@ export class AnaSlider extends LitElement {
           @pointerup=${() => (this.dragging = false)}
           @pointercancel=${() => (this.dragging = false)}
         />
-        <div class="thumb"></div>
       </div>
       ${this.help ? html`<span class="help" id="help">${this.help}</span>` : nothing}
     `;

@@ -23,7 +23,8 @@ These are the folders in Storybook. In the code, every component has its own fol
 | Forms | Fill in, choose or search | Amount field, checkbox, chip, filter, radio group, search, select, slider, switch, text area, text field |
 | Navigation | Go somewhere, or see where they are | App header, breadcrumb, stepper, tabs |
 | Content | Look at it and read it | Accordion, avatar, badge, card, icon, list, media, meter, prose, table, timeline |
-| Messages | Hear what happened or what is coming | Banner, skeleton, toast |
+| Loading | Wait for something | Skeleton, spinner |
+| Messages | Read what happened, or what they need to know | Banner, toast |
 | Layers | Open it on top of the page | Drawer, modal, toggletip, tooltip |
 
 ## Which folder is a block in?
@@ -108,11 +109,12 @@ A block MUST show a real situation, with content that only fits there (decision 
 | A short status that nobody can press | `ana-badge` |
 | A choice to see fewer things in a list | `ana-filter` |
 
-## Skeleton, loading or meter?
+## Skeleton, spinner, loading or meter?
 
 | Someone needs to know | Use |
 | --- | --- |
 | That a list, a text or a card is on its way | `ana-skeleton`, in the place of it, with the same `variant` |
+| That something without a known shape is on its way, like a file that opens | `ana-spinner` |
 | That their action is running | `loading` on the button |
 | How big a part is of a whole | `ana-meter`. Never for loading |
 

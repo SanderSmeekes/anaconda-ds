@@ -2,11 +2,23 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 71. There is a spinner, for a wait without a shape
+
+*22 December 2026*
+
+The ring in a busy button is a component now too: `ana-spinner`. A skeleton is still the first choice, because it keeps the place of what is coming. A spinner is for when nobody knows what that looks like, like a file that opens. Both draw the ring with the same code.
+
+## 70. A slider looks like a long switch
+
+*22 December 2026*
+
+The first two sliders had a thin line and a ball, like in every other library. A switch and a slider do the same thing: you move a round part to say how much. So they look the same: the same track, the same light and the same round part. You can take it everywhere, also on the round part itself.
+
 ## 69. Components have folders in Storybook
 
 *22 December 2026*
 
-37 names in one row is too long to look through. There are six folders now, and each one is about what people do with the component: Actions, Forms, Navigation, Content, Messages and Layers. The names in the folders stay in the order of the alphabet. The address of every page is still the same, so old links work. In the code there are no folders for this, because an import should not change if we change our mind.
+37 names in one row is too long to look through. There are seven folders now, and each one is about what people do with the component: Actions, Forms, Navigation, Content, Loading, Messages and Layers. A skeleton was in Messages first, but it does not say anything. It keeps a place. The names in the folders stay in the order of the alphabet. The address of every page is still the same, so old links work. In the code there are no folders for this, because an import should not change if we change our mind.
 
 ## 68. A skeleton has a light, and it looks like what is coming
 

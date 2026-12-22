@@ -1,6 +1,7 @@
 import { frost, pressed, shine } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import { focusRing } from '../focus-styles.js';
+import { ring, turn } from '../spinner-styles.js';
 import '../icon/ana-icon.js';
 
 // Safari on iPhone only shows the pressed state when something listens for touches.
@@ -111,14 +112,8 @@ export class AnaButton extends LitElement {
       white-space: nowrap;
     }
     .spinner::before {
-      content: '';
-      display: block;
-      box-sizing: border-box;
-      width: 1.25em;
-      height: 1.25em;
-      border: 2px solid;
-      border-block-start-color: transparent;
-      border-radius: var(--ana-radius-full);
+      --ring: 1.25em;
+      ${ring}
     }
     :host(:not([loading])) .spinner,
     :host([loading]) .label {
@@ -128,7 +123,7 @@ export class AnaButton extends LitElement {
       cursor: progress;
     }
     :host([loading]) .spinner::before {
-      animation: spin var(--ana-motion-duration-spin) linear infinite;
+      ${turn}
     }
     @keyframes spin {
       to {

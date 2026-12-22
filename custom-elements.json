@@ -5064,6 +5064,119 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/spinner/ana-spinner.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A ring that turns while people wait, for something that has no shape yet, like a file that opens or a payment that is checked.\nKnow what is coming? Then `ana-skeleton` is better, because the page does not jump.",
+          "name": "AnaSpinner",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What is busy, like \"Opening your file\". A screen reader always says it. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "showLabel",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the label too. Next to the ring, or below it if the size is `lg`.",
+              "default": "false",
+              "attribute": "show-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "How big the ring is. Use `lg` in the middle of an empty page or card.",
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What is busy, like \"Opening your file\". A screen reader always says it. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "show-label",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows the label too. Next to the ring, or below it if the size is `lg`.",
+              "default": "false",
+              "fieldName": "showLabel"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "description": "How big the ring is. Use `lg` in the middle of an empty page or card.",
+              "default": "'md'",
+              "fieldName": "size"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-spinner",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "There is nothing to press, so the keyboard skips it."
+            }
+          ],
+          "rules": [
+            "It MUST only be there while something is busy. Take it away when it is ready or when it went wrong, and say which of the two.",
+            "There MUST be only one on a page. More of them at the same time do not say more.",
+            "It MUST NOT be next to a button that someone pressed. Use `loading` on the button.",
+            "If it takes less than a second, you SHOULD show nothing. If it takes more than a few seconds, it SHOULD have `show-label`."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaSpinner",
+          "declaration": {
+            "name": "AnaSpinner",
+            "module": "src/components/spinner/ana-spinner.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-spinner",
+          "declaration": {
+            "name": "AnaSpinner",
+            "module": "src/components/spinner/ana-spinner.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/stepper/ana-step.js",
       "declarations": [
         {

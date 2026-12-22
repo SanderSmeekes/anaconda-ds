@@ -32,6 +32,7 @@ export * from './components/search/ana-search-result.js';
 export * from './components/select/ana-select.js';
 export * from './components/skeleton/ana-skeleton.js';
 export * from './components/slider/ana-slider.js';
+export * from './components/spinner/ana-spinner.js';
 export * from './components/stepper/ana-step.js';
 export * from './components/stepper/ana-stepper.js';
 export * from './components/switch/ana-switch.js';

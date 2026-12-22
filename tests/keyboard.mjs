@@ -29,9 +29,9 @@ const count = (event) => page.evaluate((name) => window.events.filter((item) => 
 const get = (id, property) => page.evaluate(([i, p]) => document.getElementById(i)[p], [id, property]);
 const hasFocusRing = (id) =>
   page.evaluate((i) => {
-    // An option that is a card has the ring around the whole card, so around its label. A slider has it around its thumb.
+    // An option that is a card has the ring around the whole card, so around its label. A slider has it around its track.
     const { activeElement } = document.getElementById(i).shadowRoot;
-    return [activeElement, activeElement.closest('label'), activeElement.parentElement?.querySelector(':scope > .thumb')].filter(Boolean).some((element) => {
+    return [activeElement, activeElement.closest('label'), activeElement.parentElement?.querySelector(':scope > .track')].filter(Boolean).some((element) => {
       const { outlineStyle, outlineWidth } = getComputedStyle(element);
       return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
     });
@@ -184,6 +184,23 @@ const tests = {
     expect('End goes to the highest number', (await value()) === 500);
     await press('Home');
     expect('Home goes to the lowest number', (await value()) === 0);
+
+    // Not the keyboard, but it was broken once: take the round part itself, and move it.
+    const middle = () =>
+      page.evaluate(() => {
+        const box = document.getElementById('x').shadowRoot.querySelector('.thumb').getBoundingClientRect();
+        return [box.x + box.width / 2, box.y + box.height / 2];
+      });
+    await show('<ana-slider id="x" label="Limit" value="50"></ana-slider>');
+    const [x, y] = await middle();
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 60, y, { steps: 4 });
+    const moved = await value();
+    await page.waitForTimeout(400);
+    expect('you can take the round part and move it', moved > 50);
+    expect('it stays below the mouse', Math.abs((await middle())[0] - x - 60) < 8);
+    await page.mouse.up();
 
     await show('<form id="form"><ana-slider id="x" label="Limit" value="30"></ana-slider></form>');
     await press('Tab');
@@ -732,6 +749,7 @@ const notControls = {
   'ana-search-result': '<ana-search-result label="One"></ana-search-result>',
   'ana-meter': '<ana-meter label="Food" end="€10" percent="40"></ana-meter>',
   'ana-skeleton': '<ana-skeleton label="Loading"></ana-skeleton>',
+  'ana-spinner': '<ana-spinner label="Loading"></ana-spinner>',
   'ana-step': '<ana-step label="One"></ana-step>',
 };
 for (const [name, html] of Object.entries(notControls)) {

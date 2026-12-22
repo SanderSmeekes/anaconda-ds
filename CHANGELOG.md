@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.70.0
+
+*22 December 2026*
+
+- Fixed: you could not take the round part of `ana-slider` and move it. Pressing on the line did work.
+- `ana-slider` looks like a long `ana-switch`. Decision 70.
+- New: `ana-spinner`, for a wait without a shape. The button uses the same ring. Decision 71.
+- `ana-skeleton` and `ana-spinner` are in their own folder in Storybook: Loading.
+
 ## 0.69.0
 
 *22 December 2026*

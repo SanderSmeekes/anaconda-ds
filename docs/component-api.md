@@ -37,7 +37,7 @@ Look here before you add a property. These names are in two or more components.
 
 | Property | What it means | Components |
 | --- | --- | --- |
-| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-amount-field`, `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-checkbox`, `ana-chip`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-skeleton`, `ana-slider`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
+| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-amount-field`, `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-checkbox`, `ana-chip`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-skeleton`, `ana-slider`, `ana-spinner`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
 | `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-amount-field`, `ana-checkbox`, `ana-menu`, `ana-meter`, `ana-radio`, `ana-radio-group`, `ana-search-result`, `ana-select`, `ana-slider`, `ana-step`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `error` | What went wrong and how to fix it. Replaces the help | `ana-amount-field`, `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `end` | A short text at the end of the row, like a price | `ana-meter`, `ana-radio`, `ana-slider` |
@@ -52,7 +52,7 @@ Look here before you add a property. These names are in two or more components.
 | `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button`, `ana-card`, `ana-radio-group`, `ana-skeleton` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `required` | Someone must fill it in before the form is sent | `ana-amount-field`, `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
-| `size` | `sm` or `md`. The avatar also has `lg` | `ana-avatar`, `ana-button`, `ana-icon` |
+| `size` | `sm` or `md`. The avatar and the spinner also have `lg` | `ana-avatar`, `ana-button`, `ana-icon`, `ana-spinner` |
 | `icon` | Which icon you see | `ana-button`, `ana-icon`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-toggletip` |
 | `count` | A number that belongs to it. Leave it empty to hide it | `ana-filter-option`, `ana-nav-icon` |
 | `orientation` | Next to each other or below each other: `horizontal` or `vertical` | `ana-button-group`, `ana-stepper` |

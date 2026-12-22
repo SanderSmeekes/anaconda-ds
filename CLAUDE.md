@@ -40,7 +40,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 
 ## Choosing
 
-The tables in `docs/how-it-works.md` say when to use a link or a button, a list or an accordion, a switch, a checkbox or a radio, a radio group or a select, a text field or a text area, help text, a tooltip or a toggletip, and a modal, a drawer or a page.
+The tables in `docs/how-it-works.md` say when to use a link or a button, a list or an accordion, tabs or something else, a switch, a checkbox or a radio, a radio group or a select, a text field or a text area, help text, a tooltip or a toggletip, and a modal, a drawer or a page.
 
 ## Making a page
 
@@ -98,7 +98,7 @@ Based on [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practica
 - Use `--ana-motion-easing-out`, not the easings that CSS has. Never use an ease-in. Only a spinner is `linear`.
 - Leaving is faster than appearing: `--ana-motion-duration-exit` and `--ana-motion-duration-enter`. Nothing takes longer than 300ms.
 - Only the first tooltip waits. If one is open, the next one opens at once and without movement.
-- An icon that shows a state changes with the state, like `show` and `hide`. Only change `icon`. `ana-icon` does the movement for the pairs in `icons.js`, with `--ana-motion-duration-move` and `--ana-motion-easing-out`. Never add your own animation to an icon. Only the icon `open` may turn around, when it opens something in the same place, like in `ana-accordion`.
+- An icon that shows a state changes with the state, like `show` and `hide`. Only change `icon`. `ana-icon` does the movement for the pairs in `icons.js`, with `--ana-motion-duration-move` and `--ana-motion-easing-out`. Never add your own animation to an icon.
 - Only add a pair if the two icons look alike. Try it first in the story Experiments/Morphing icons.
 - When one part replaces another in the same place, add `--ana-motion-blur-swap`. Try the easing and the duration first.
 - Every action gives an answer. If it takes time, use `loading` on the button.

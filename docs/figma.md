@@ -71,7 +71,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-accordion`, `ana-accordion-item`. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: `ana-accordion`, `ana-accordion-item`, `ana-tab`, `ana-tabs`. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 

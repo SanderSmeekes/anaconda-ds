@@ -50,6 +50,15 @@ A block has the name of its job, like "Pricing", and not of its look, like "Thre
 | Need the details of one or two items from a longer list | `ana-accordion`. In a card with `variant="inline"`, straight on the page with `variant="card"` if an item has more than text |
 | Want to know one small extra thing | `ana-toggletip` |
 
+## Tabs, accordion, stepper or links?
+
+| People | Use |
+| --- | --- |
+| Look at one of a few views of the same thing, and rarely need two at once | `ana-tabs` |
+| Read a few titles and open one or more | `ana-accordion` |
+| Go through steps with an order | Separate pages, or one page that changes. There is no stepper yet |
+| Go to another page | Links |
+
 ## Radio group or select?
 
 | There are | Use |

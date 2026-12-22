@@ -37,7 +37,7 @@ Look here before you add a property. These names are in two or more components.
 
 | Property | What it means | Components |
 | --- | --- | --- |
-| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-button-group`, `ana-checkbox`, `ana-icon`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field`, `ana-toggletip` |
+| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-button-group`, `ana-checkbox`, `ana-icon`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-tab`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-toggletip` |
 | `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `error` | What went wrong and how to fix it. Replaces the help | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
@@ -52,7 +52,7 @@ Look here before you add a property. These names are in two or more components.
 | `icon` | Which icon you see | `ana-button`, `ana-icon`, `ana-toggletip` |
 | `placement` | The side where something is or opens | `ana-drawer`, `ana-switch`, `ana-toggletip`, `ana-tooltip` |
 | `heading` | The title | `ana-drawer`, `ana-modal` |
-| `open` | Whether it is open | `ana-accordion-item`, `ana-drawer`, `ana-modal` |
+| `open` | Whether it is open | `ana-accordion-item`, `ana-drawer`, `ana-modal`, `ana-tab` |
 
 ## Slots
 

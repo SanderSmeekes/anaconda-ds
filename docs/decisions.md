@@ -2,6 +2,16 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 33. Tabs that do not fit scroll, with a fade and a button
+
+*22 December 2026*
+
+On a phone, many tabs do not fit. The row then scrolls sideways. Where there is more, it fades out softly and has an arrow that brings the next tabs into view, like the row on [apple.com/mac](https://www.apple.com/mac/). A menu with the rest hides them, and a select looks like something else than on a large screen.
+
+The button is only for a mouse or a finger. The arrow keys open the next tab and bring it into view, so the keyboard and a screen reader do not need it.
+
+An arrow key opens a tab at once, because the content is already on the page.
+
 ## 32. One accordion with two looks
 
 *22 December 2026*
@@ -12,7 +22,7 @@ More than one item can be open. Closing the first when you open the second makes
 
 Inside is the HTML element `details`. The browser does the keyboard, and tells a screen reader if it is open.
 
-The title is a slot, like on a card, so the page chooses the level of the heading.
+The title is a slot, like on a card, so the page chooses the level of the heading. The arrow is a pair of icons that change into each other, `open` and `collapse`, like the other morphing icons.
 
 ## 31. One place next to the title of a card, and less space on a phone
 

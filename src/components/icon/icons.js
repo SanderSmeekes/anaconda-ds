@@ -4,6 +4,9 @@ import {
   Bell,
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
   ExternalLink,
   Eye,
   EyeOff,
@@ -20,13 +23,16 @@ import {
 
 export const icons = {
   add: Plus,
+  back: ChevronLeft,
   check: Check,
   close: X,
+  collapse: ChevronUp,
   delete: Trash2,
   edit: Pencil,
   external: ExternalLink,
   hide: EyeOff,
   info: Info,
+  next: ChevronRight,
   notifications: Bell,
   open: ChevronDown,
   search: Search,
@@ -42,4 +48,5 @@ export const icons = {
 export const pairs = [
   ['show', 'hide'],
   ['add', 'close'],
+  ['open', 'collapse'],
 ];

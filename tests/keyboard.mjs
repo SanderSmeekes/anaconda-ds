@@ -239,6 +239,40 @@ const tests = {
     await show(`<ana-select label="Pick" disabled>${list}</ana-select>`);
     await isSkipped();
   },
+  'ana-tabs': async () => {
+    await show(`<ana-tabs id="x" label="Views"><ana-tab id="a" label="One"><a href="#" id="link">Read</a></ana-tab>
+      <ana-tab id="b" label="Two"><p>Text</p></ana-tab><ana-tab id="c" label="Three"><p>Text</p></ana-tab></ana-tabs>`);
+    const open = async (id) => (await page.waitForTimeout(30), page.evaluate(() => [...document.querySelectorAll('ana-tab[open]')].map((tab) => tab.id).join())).then((now) => now === id);
+    expect('the first tab is open', await open('a'));
+    await press('Tab');
+    expect('Tab moves to the open tab', (await focused()) === 'x');
+    expect('it shows a focus ring', await hasFocusRing('x'));
+    await press('Tab');
+    expect('Tab goes to the link in the view', (await focused()) === 'link');
+    await press('Shift+Tab');
+    await press('ArrowRight');
+    expect('Arrow right opens the next tab', await open('b'));
+    expect('it fires change', (await count('change x')) === 1);
+    await press('End');
+    expect('End opens the last tab', await open('c'));
+    await press('ArrowRight');
+    expect('after the last tab comes the first', await open('a'));
+    await press('ArrowLeft');
+    expect('before the first tab comes the last', await open('c'));
+    await press('Home');
+    expect('Home opens the first tab', await open('a'));
+    await press('End');
+    await press('Tab');
+    expect('Tab leaves the row, past the other tabs', (await focused()) === 'after');
+  },
+  'ana-tab': async () => {
+    await show('<ana-tabs id="x" label="Views"><ana-tab label="One"><a href="#" id="link">Read</a></ana-tab><ana-tab label="Two"><a href="#">No</a></ana-tab></ana-tabs>');
+    await press('Tab');
+    await press('Tab');
+    expect('Tab goes to the link in the open view', (await focused()) === 'link');
+    await press('Tab');
+    expect('Tab skips the views that are closed', (await focused()) === 'after');
+  },
   'ana-text-area': async () => {
     await show('<form id="form"><ana-text-area id="x" label="Why"></ana-text-area></form>');
     await canTabThrough('x');

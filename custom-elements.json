@@ -1476,7 +1476,7 @@
               "name": "icon",
               "privacy": "public",
               "type": {
-                "text": "'add' | 'check' | 'close' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -1511,7 +1511,7 @@
             {
               "name": "icon",
               "type": {
-                "text": "'add' | 'check' | 'close' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -2634,6 +2634,308 @@
           "declaration": {
             "name": "AnaSwitch",
             "module": "src/components/switch/ana-switch.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tabs/ana-tab.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One view in `ana-tabs`. The `label` is what you see in the row, and the content is what you see when it is open.",
+          "name": "AnaTab",
+          "slots": [
+            {
+              "description": "The content of this view.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the view, in the row of tabs.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether you see this view. Opening one closes the others.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "role",
+              "type": {
+                "text": "string"
+              },
+              "default": "'tabpanel'"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the view, in the row of tabs.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether you see this view. Opening one closes the others.",
+              "default": "false",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-tab",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Goes to the controls in the open view. The keys for the row are on `ana-tabs`."
+            }
+          ],
+          "rules": [
+            "The `label` MUST be one or two words, or a short date."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaTab",
+          "declaration": {
+            "name": "AnaTab",
+            "module": "src/components/tabs/ana-tab.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-tab",
+          "declaration": {
+            "name": "AnaTab",
+            "module": "src/components/tabs/ana-tab.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/tabs/ana-tabs.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows one of a few views of the same thing, without going to another page.\nIf the tabs do not fit, the row scrolls. It fades out where there is more, and a button brings the next tabs into view.",
+          "name": "AnaTabs",
+          "slots": [
+            {
+              "description": "The views. Each one is an `ana-tab`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tabs",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "row",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "tabChanged",
+              "parameters": [
+                {
+                  "name": "tab"
+                },
+                {
+                  "name": "changed"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "look",
+              "description": "Looks if there are more tabs on one of the sides.",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "bringIntoView",
+              "parameters": [
+                {
+                  "name": "behavior"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "choose",
+              "parameters": [
+                {
+                  "name": "tab"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleKey",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "scroll",
+              "parameters": [
+                {
+                  "name": "direction"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the tabs are about, like \"Bills per year\". Only screen readers say it.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "before",
+              "privacy": "public",
+              "attribute": "before",
+              "ignore": true,
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "after",
+              "privacy": "public",
+              "attribute": "after",
+              "ignore": true,
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When someone opens another tab. Read `open` on the tabs."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the tabs are about, like \"Bills per year\". Only screen readers say it.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "before",
+              "fieldName": "before"
+            },
+            {
+              "name": "after",
+              "fieldName": "after"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-tabs",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the open tab. The next Tab goes to the controls in the view."
+            },
+            {
+              "key": "Arrow left or Arrow right",
+              "description": "Opens the previous or the next tab. After the last one comes the first."
+            },
+            {
+              "key": "Home or End",
+              "description": "Opens the first or the last tab."
+            }
+          ],
+          "rules": [
+            "The views MUST be about the same thing, like one year each. To go to another page, use links.",
+            "It MUST NOT be for steps that have an order, or for views that people need to compare.",
+            "It MUST have a `label`, because screen readers read it before the tabs."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaTabs",
+          "declaration": {
+            "name": "AnaTabs",
+            "module": "src/components/tabs/ana-tabs.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-tabs",
+          "declaration": {
+            "name": "AnaTabs",
+            "module": "src/components/tabs/ana-tabs.js"
           }
         }
       ]

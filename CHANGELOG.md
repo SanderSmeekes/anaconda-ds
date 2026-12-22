@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.46.0
+
+*22 December 2026*
+
+- New components `ana-tabs` and `ana-tab`. If the tabs do not fit, the row fades out and gets a button to scroll. They are only in code for now, and a first proposal. Decision 33.
+- New icons `back`, `next` and `collapse`. They are only in code for now.
+- The arrow of `ana-accordion` is a morphing icon now, `open` and `collapse`.
+- "How it works" explains when to use tabs.
+
 ## 0.45.0
 
 *22 December 2026*

@@ -76,9 +76,6 @@ export class AnaAccordionItem extends LitElement {
       background: var(--ana-color-action-secondary-default);
       color: var(--ana-color-action-secondary-text);
     }
-    [open] ana-icon {
-      transform: rotate(180deg);
-    }
     .content {
       display: flex;
       flex-direction: column;
@@ -92,9 +89,6 @@ export class AnaAccordionItem extends LitElement {
     @media (prefers-reduced-motion: no-preference) {
       :host {
         interpolate-size: allow-keywords;
-      }
-      ana-icon {
-        transition: transform var(--ana-motion-duration-move) var(--ana-motion-easing-out);
       }
       details::details-content {
         block-size: 0;
@@ -145,7 +139,7 @@ export class AnaAccordionItem extends LitElement {
             <slot name="heading"></slot>
             ${this.help ? html`<p class="help">${this.help}</p>` : nothing}
           </div>
-          <span class="icon"><ana-icon icon="open"></ana-icon></span>
+          <span class="icon"><ana-icon icon=${this.open ? 'collapse' : 'open'}></ana-icon></span>
         </summary>
         <div class="content"><slot></slot></div>
       </details>

@@ -51,6 +51,7 @@ export const AllComponents = {
           value="robin@example"
           error="Add the last part of the address, like .com."
         ></ana-text-field>
+        <ana-amount-field label="Total of the bill" value="86.40"></ana-amount-field>
         <ana-text-area label="About this project"></ana-text-area>
         <ana-select label="Language"><option>English</option><option>Nederlands</option></ana-select>
       </div>

@@ -20,7 +20,7 @@ Some of these choices have a longer story. Those have a number, and you find the
 | A property is for meaning or content. There is no `morph`, `animated` or `color` | The system decides the style once, so it is the same everywhere (decision 19) |
 | `variant` picks one of the looks of the same component, `tone` says what it means | They are two different questions. A button has a `variant` that asks for more or less attention, an accordion has one that fits its place, and a badge has a `tone` |
 | Options are words, like `primary`, `sm` or `start` | You can read them, and the look can change without a new name |
-| Sides are `start` and `end`, not left and right | They also work in a language that goes from right to left. If only a short text fits there, like the price of an `ana-radio`, `end` is a property and not a slot |
+| Sides are `start` and `end`, not left and right | They also work in a language that goes from right to left. If only a short text fits there, like the price of an `ana-radio` or the amount of an `ana-meter`, `end` is a property and not a slot |
 | `name` is only for forms | One name had three meanings. A person on an avatar is its `label`, and the drawing on `ana-icon` is `icon`, like on a button (decision 30) |
 | `label` is always the name of the part, also when you cannot see it | It is the same question: what is this called? Only the place differs, on the screen or in a screen reader (decision 30) |
 | Only `sm` and `md` as sizes | Nothing needed more yet. They are the same heights in every component (decision 16) |
@@ -37,13 +37,14 @@ Look here before you add a property. These names are in two or more components.
 
 | Property | What it means | Components |
 | --- | --- | --- |
-| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-amount-field`, `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-checkbox`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-nav-item`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
-| `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-amount-field`, `ana-checkbox`, `ana-menu`, `ana-radio`, `ana-radio-group`, `ana-search-result`, `ana-select`, `ana-step`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-amount-field`, `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-checkbox`, `ana-chip`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-meter`, `ana-nav-item`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-skeleton`, `ana-slider`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
+| `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-amount-field`, `ana-checkbox`, `ana-menu`, `ana-meter`, `ana-radio`, `ana-radio-group`, `ana-search-result`, `ana-select`, `ana-slider`, `ana-step`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `error` | What went wrong and how to fix it. Replaces the help | `ana-amount-field`, `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
-| `value` | What someone typed or chose, or what the form sends | `ana-amount-field`, `ana-checkbox`, `ana-filter-option`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-text-area`, `ana-text-field` |
+| `end` | A short text at the end of the row, like a price | `ana-meter`, `ana-radio`, `ana-slider` |
+| `value` | What someone typed or chose, or what the form sends | `ana-amount-field`, `ana-checkbox`, `ana-filter-option`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-text-area`, `ana-text-field` |
 | `checked` | Whether it is on | `ana-checkbox`, `ana-switch` |
-| `disabled` | Blocks it | `ana-amount-field`, `ana-button`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
-| `name` | The key when the form is sent, and nothing else | `ana-amount-field`, `ana-checkbox`, `ana-filter`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `disabled` | Blocks it | `ana-amount-field`, `ana-button`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-slider`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `name` | The key when the form is sent, and nothing else | `ana-amount-field`, `ana-checkbox`, `ana-filter`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `loading` | It is busy, so wait for the answer | `ana-button`, `ana-search` |
 | `src` | Address of an image | `ana-avatar`, `ana-search-result` |
 | `href` | Where it goes | `ana-app-header`, `ana-breadcrumb-item`, `ana-menu-item`, `ana-nav-item`, `ana-search-result`, `ana-timeline-item` |
@@ -52,7 +53,7 @@ Look here before you add a property. These names are in two or more components.
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `required` | Someone must fill it in before the form is sent | `ana-amount-field`, `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `size` | `sm` or `md`. The avatar also has `lg` | `ana-avatar`, `ana-button`, `ana-icon` |
-| `icon` | Which icon you see | `ana-button`, `ana-icon`, `ana-menu-item`, `ana-toggletip` |
+| `icon` | Which icon you see | `ana-button`, `ana-icon`, `ana-menu-item`, `ana-meter`, `ana-toggletip` |
 | `orientation` | Next to each other or below each other: `horizontal` or `vertical` | `ana-button-group`, `ana-stepper` |
 | `placement` | The side where something is or opens | `ana-drawer`, `ana-menu`, `ana-switch`, `ana-toggletip`, `ana-tooltip` |
 | `heading` | The title | `ana-drawer`, `ana-menu`, `ana-modal`, `ana-timeline-item` |

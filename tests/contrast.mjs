@@ -23,7 +23,13 @@ const pages = {
   'components-badge--warning': ['ana-badge'],
   'templates-checkout--delivery': ['h1', 'ana-radio-group .text', 'ana-radio-group .message', 'ana-radio-group .end', 'ana-card p'],
   'templates-account--people-and-roles': ['h1', 'ana-table thead th', 'ana-table td', '.muted'],
+  'components-meter--with-help': ['ana-meter label', 'ana-meter .end', 'ana-meter .help'],
+  'components-slider--money': ['ana-slider label', 'ana-slider output', 'ana-slider .help'],
+  'components-chip--person': ['ana-chip .label'],
   'components-filter--with-numbers': ['ana-filter label > span'],
+  'templates-money--home': ['h1', 'ana-card h2', '.muted', '.digits', 'ana-accordion-item h4', 'ana-accordion-item .help', 'ana-meter label'],
+  'templates-money--split-parts': ['h1', '.muted', '.digits', 'ana-radio-group .text'],
+  'templates-money--cards': ['h1', '.digits', 'ana-switch .help', 'ana-slider label', 'ana-slider output'],
   'templates-projects--project-detail': ['h1', 'ana-table thead th', '.muted'],
   'prototype-commonroom--prototype': ['ana-card h1', 'ana-text-field label'],
   'templates-account--log-in': ['ana-card h1', 'ana-text-field label'],
@@ -38,6 +44,8 @@ const hide = ([selectors, scrolled]) => {
   const found = [];
   const look = (root) => {
     for (const element of root.querySelectorAll('*')) {
+      // Text in an accordion that is closed has a place on the page, but nobody sees it.
+      if (!element.checkVisibility()) continue;
       const host = root.host?.localName;
       const hit = selectors.some((selector) => {
         const [first, rest] = selector.split(/ (.*)/);

@@ -53,6 +53,12 @@ export const AllComponents = {
         ></ana-text-field>
         <ana-amount-field label="Total of the bill" value="86.40"></ana-amount-field>
         <ana-text-area label="About this project"></ana-text-area>
+        <ana-slider label="Photos on a page" value="24"></ana-slider>
+        <ana-meter label="Storage" end="6 of 10 GB" percent="60"></ana-meter>
+        <div style=${row}>
+          <ana-chip label="Amsterdam"></ana-chip>
+          <ana-chip label="Sam Bakker"><ana-avatar slot="start" size="sm" label="Sam Bakker" aria-hidden="true"></ana-avatar></ana-chip>
+        </div>
         <ana-select label="Language"><option>English</option><option>Nederlands</option></ana-select>
       </div>
       <div style=${column}>

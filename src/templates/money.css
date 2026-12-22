@@ -1,0 +1,61 @@
+/* Kitty: your balance and what happened, and next to it what you spent. The frame of the page is in commonroom.css, and the steps are in checkout.css. */
+.commonroom.money :is(h1, h2, p):focus {
+  outline: none;
+}
+.money :is(.home, .part, .parts, .day) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ana-space-4);
+}
+.money .home {
+  gap: var(--ana-space-6);
+}
+.money .part {
+  gap: inherit;
+}
+.money .day:not(:last-child) {
+  margin-block-end: var(--ana-space-4);
+}
+.money p {
+  margin: 0;
+}
+.money :is(.digits, .fact) {
+  font-variant-numeric: tabular-nums;
+}
+/* An icon takes the same place as an avatar, so the text of all rows starts on one line. */
+.money .mark {
+  display: grid;
+  place-items: center;
+  width: var(--ana-size-control-md);
+}
+/* The amount, with the status below it. */
+.money .result {
+  display: grid;
+  justify-items: end;
+  gap: var(--ana-space-1);
+}
+/* A long fact goes over more lines, and leaves room for its name. */
+.money .fact {
+  max-width: 220px;
+  text-align: end;
+}
+.money .below {
+  margin-block-start: var(--ana-space-1);
+}
+.money .chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ana-space-2);
+}
+
+@media (min-width: 960px) {
+  .money .home {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: auto 1fr;
+  }
+  .money .side {
+    grid-area: 1 / 2 / span 2;
+  }
+}

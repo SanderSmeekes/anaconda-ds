@@ -16,6 +16,8 @@ export * from './components/modal/ana-modal.js';
 export * from './components/radio-group/ana-radio.js';
 export * from './components/radio-group/ana-radio-group.js';
 export * from './components/select/ana-select.js';
+export * from './components/stepper/ana-step.js';
+export * from './components/stepper/ana-stepper.js';
 export * from './components/switch/ana-switch.js';
 export * from './components/tabs/ana-tab.js';
 export * from './components/tabs/ana-tabs.js';

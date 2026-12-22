@@ -2438,6 +2438,219 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/stepper/ana-step.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One step in an `ana-stepper`. The stepper draws it, and knows if it is done.",
+          "name": "AnaStep",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the step.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "One short line below the name. You only see it when the stepper is vertical.",
+              "default": "''",
+              "attribute": "help"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the step.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "One short line below the name. You only see it when the stepper is vertical.",
+              "default": "''",
+              "fieldName": "help"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-step",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "A step only shows where you are, so the keyboard skips it."
+            }
+          ],
+          "rules": [
+            "The `label` MUST say what someone does in this step, in one to three words."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaStep",
+          "declaration": {
+            "name": "AnaStep",
+            "module": "src/components/stepper/ana-step.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-step",
+          "declaration": {
+            "name": "AnaStep",
+            "module": "src/components/stepper/ana-step.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/stepper/ana-stepper.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows where someone is in a task with a few steps, what is done and what is still to come.\nOn a narrow screen, a horizontal one becomes a short line like \"Step 2 of 3\".",
+          "name": "AnaStepper",
+          "slots": [
+            {
+              "description": "The steps. Each one is an `ana-step`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "steps",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the steps are for, like \"Your order\". Only screen readers say it.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number of the step someone is in now. The steps before it are done. With one more than the number of steps, all of them are done.",
+              "default": "1",
+              "attribute": "current",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Next to each other, or below each other with room for `help`.",
+              "default": "'horizontal'",
+              "attribute": "orientation",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the steps are for, like \"Your order\". Only screen readers say it.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number of the step someone is in now. The steps before it are done. With one more than the number of steps, all of them are done.",
+              "default": "1",
+              "fieldName": "current"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "'horizontal' | 'vertical'"
+              },
+              "description": "Next to each other, or below each other with room for `help`.",
+              "default": "'horizontal'",
+              "fieldName": "orientation"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-stepper",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "It only shows where you are, so the keyboard skips it."
+            }
+          ],
+          "rules": [
+            "It MUST be for steps in one order. For things that happened, like news, use another way to show it.",
+            "It SHOULD have three to six steps. With two, a title like \"Step 1 of 2\" is enough.",
+            "The page MUST have its own buttons to go on and back. You cannot press a step.",
+            "When someone goes to the next step, the focus MUST go to the title of that step."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaStepper",
+          "declaration": {
+            "name": "AnaStepper",
+            "module": "src/components/stepper/ana-stepper.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-stepper",
+          "declaration": {
+            "name": "AnaStepper",
+            "module": "src/components/stepper/ana-stepper.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/switch/ana-switch.js",
       "declarations": [
         {

@@ -56,7 +56,7 @@ A block has the name of its job, like "Pricing", and not of its look, like "Thre
 | --- | --- |
 | Look at one of a few views of the same thing, and rarely need two at once | `ana-tabs` |
 | Read a few titles and open one or more | `ana-accordion` |
-| Go through steps with an order | Separate pages, or one page that changes. There is no stepper yet |
+| Go through three to six steps with an order | `ana-stepper` above the step, with your own buttons to go on and back |
 | Go to another page | Links |
 
 ## Radio group or select?

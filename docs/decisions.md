@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 34. A stepper only shows where you are
+
+*22 December 2026*
+
+`ana-stepper` shows three states, and each one has its own shape, icon and text: done is a filled circle with a check mark, now is a thick circle with bold text, and still to come is a thin circle with muted text. So nobody has to see the colour.
+
+Vertical is the same component with `orientation`, because it answers the same question. It has room for a line of help.
+
+Under 480 pixels, a horizontal one becomes "Step 2 of 4" with the name of the step. The other names do not fit there, and people mostly want to know how much is left.
+
+You cannot press a step. Going back can lose what someone filled in, so the page decides that with its own buttons.
+
 ## 33. Tabs that do not fit scroll, with a fade and a button
 
 *22 December 2026*

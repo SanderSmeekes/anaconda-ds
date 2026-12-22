@@ -348,6 +348,8 @@ const notControls = {
   'ana-banner': '<ana-banner tone="info"><p>Text</p></ana-banner>',
   'ana-icon': '<ana-icon icon="info"></ana-icon>',
   'ana-card': '<ana-card><p>Text</p></ana-card>',
+  'ana-stepper': '<ana-stepper label="Order" current="2"><ana-step label="One"></ana-step><ana-step label="Two"></ana-step></ana-stepper>',
+  'ana-step': '<ana-step label="One"></ana-step>',
 };
 for (const [name, html] of Object.entries(notControls)) {
   tests[name] = async () => {

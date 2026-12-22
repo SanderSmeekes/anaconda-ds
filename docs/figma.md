@@ -44,7 +44,7 @@ Use the code names for components and properties, so both sides can be compared.
 
 | Component | Variant properties | Boolean | Text | Slots |
 | --- | --- | --- | --- | --- |
-| `ana-app-header` | `breakpoint` | `show logo`, `show search`, `show context`, `show action`, `show account` | `brand`, `context`, `account` | |
+| `ana-app-header` | `breakpoint` | `show logo`, `show search`, `show context`, `show action`, `show account` | `brand`, `context` | |
 | `ana-button` | `variant` (also `text`), `size`, `state` | `show icon` | `label` | |
 | `ana-button icon-only` | `variant`, `size`, `state` | | | |
 | `ana-checkbox` | `checked`, `state` | `show help` | `label`, `help`, `error` | |

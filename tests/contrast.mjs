@@ -18,6 +18,7 @@ const pages = {
   // With a number: the page is scrolled that far, so there is a drawing below the glass of the header.
   'templates-content--article-overview 260': ['ana-app-header .title', 'ana-search input'],
   'templates-content--article-overview 900': ['ana-app-header .title', 'ana-search input'],
+  'components-amount-field--filled': ['ana-amount-field label', 'ana-amount-field input', 'ana-amount-field .sign', 'ana-amount-field p'],
   'components-banner--info': ['ana-banner p'],
   'components-badge--warning': ['ana-badge'],
   'templates-checkout--delivery': ['h1', 'ana-radio-group .text', 'ana-radio-group .message', 'ana-radio-group .end', 'ana-card p'],

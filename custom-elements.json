@@ -236,6 +236,286 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/amount-field/ana-amount-field.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lets someone type an amount of money, like their part of a bill. For other text, use ana-text-field.",
+          "name": "AnaAmountField",
+          "members": [
+            {
+              "kind": "field",
+              "name": "parts",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "amount",
+              "description": "What is in the field as an amount, or undefined if it is not an amount.",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleInput",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "tidy",
+              "description": "Writes the amount in full. Text that is not an amount stays, so people can fix it.",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleKeydown",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the field. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the field.",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text.",
+              "default": "''",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The amount, always with a dot, like \"12.50\". It is empty if someone typed something that is not an amount.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "currency",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Code of the currency, like \"EUR\", \"USD\" or \"JPY\". Decides the sign and the number of decimals.",
+              "default": "'EUR'",
+              "attribute": "currency"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the person leaves the field after changing it. The amount is complete then, like \"12.50\"."
+            },
+            {
+              "description": "On every key press. Read the new amount from `value`.",
+              "name": "input"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the field. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the field.",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text.",
+              "default": "''",
+              "fieldName": "error"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The amount, always with a dot, like \"12.50\". It is empty if someone typed something that is not an amount.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "currency",
+              "type": {
+                "text": "string"
+              },
+              "description": "Code of the currency, like \"EUR\", \"USD\" or \"JPY\". Decides the sign and the number of decimals.",
+              "default": "'EUR'",
+              "fieldName": "currency"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "fieldName": "required"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-amount-field",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the field. A disabled field is skipped."
+            },
+            {
+              "key": "Enter",
+              "description": "Sends the form that the field is in."
+            }
+          ],
+          "rules": [
+            "It MUST only be used for money. A number of people or a phone number is not an amount.",
+            "The currency MUST be in `currency`, and MUST NOT be in the label or the help.",
+            "It MUST NOT get a placeholder, like \"0.00\". It looks like the field is already filled in. Use `help`."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaAmountField",
+          "declaration": {
+            "name": "AnaAmountField",
+            "module": "src/components/amount-field/ana-amount-field.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-amount-field",
+          "declaration": {
+            "name": "AnaAmountField",
+            "module": "src/components/amount-field/ana-amount-field.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/app-header/ana-app-header.js",
       "declarations": [
         {

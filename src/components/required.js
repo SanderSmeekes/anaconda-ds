@@ -4,29 +4,29 @@ export class RequiredController {
    * @param host The component.
    * @param missing Says if nothing is filled in or chosen.
    * @param message What the error says.
+   * @param wrong Gives an error if something is filled in that the field cannot use. This also counts without `required`.
    * @param anchor The control inside that the browser points to.
    */
-  constructor(host, { missing, message, anchor }) {
-    Object.assign(this, { host, missing, message, anchor });
+  constructor(host, { missing, message, wrong = () => '', anchor }) {
+    Object.assign(this, { host, missing, message, wrong, anchor });
     host.addController(this);
     host.addEventListener('invalid', this.handleInvalid);
   }
 
   hostUpdated() {
     const { host } = this;
-    const empty = host.required && !host.disabled && this.missing();
-    host.internals.setValidity(empty ? { valueMissing: true } : {}, empty ? this.message : '', empty ? this.anchor() : undefined);
-    // Filled in now, so the error goes away. An error that the page set itself stays.
-    if (!empty && this.shown && host.error === this.shown) {
-      this.shown = '';
-      host.error = '';
-    }
+    const wrong = host.disabled ? '' : this.wrong();
+    const empty = !wrong && host.required && !host.disabled && this.missing();
+    this.problem = wrong || (empty ? this.message : '');
+    host.internals.setValidity(wrong ? { badInput: true } : empty ? { valueMissing: true } : {}, this.problem, this.problem ? this.anchor() : undefined);
+    // Filled in now, so the error goes away, or it says what is wrong now. An error that the page set itself stays.
+    if (this.shown && this.problem !== this.shown && host.error === this.shown) host.error = this.shown = this.problem;
   }
 
   handleInvalid = (event) => {
     const { host } = this;
     event.preventDefault();
-    if (!host.error) host.error = this.shown = this.message;
+    if (!host.error) host.error = this.shown = this.problem;
     // Only the first field that is wrong gets the focus.
     const first = [...(host.internals.form?.elements ?? [])].find((element) => element.matches(':invalid'));
     if (first === host) host.focus();

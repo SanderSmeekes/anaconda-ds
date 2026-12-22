@@ -2,7 +2,7 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Layers/Tooltip',
+  title: 'Components/Overlays/Tooltip',
   id: 'components-tooltip',
   component: 'ana-tooltip',
   tags: ['draft'],

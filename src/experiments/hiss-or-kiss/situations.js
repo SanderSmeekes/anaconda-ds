@@ -323,7 +323,7 @@ export const situations = {
   'limit-type': {
     topic: 'limit',
     text: 'You type the limit, and press Save.',
-    render: () => card('Limits', html`<ana-amount-field label="Payments each month" value="1500"></ana-amount-field>`, html`<ana-button slot="actions">Save</ana-button>`),
+    render: () => card('Limits', html`<ana-text-field type="amount" label="Payments each month" value="1500"></ana-text-field>`, html`<ana-button slot="actions">Save</ana-button>`),
   },
   'limit-options': {
     topic: 'limit',

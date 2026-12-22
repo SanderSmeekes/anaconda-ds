@@ -33,9 +33,13 @@ for (const { tagName, attributes = [] } of components) {
   const start = source.match(/\n  args: \{(.*)\},?\n/)?.[1] ?? '';
   for (const [, name] of start.matchAll(/(?:^|, | )'?([\w-]+)'?: /g))
     if (!attributes.some((attribute) => attribute.name === name) && !source.includes(`${name}: { control: 'text', description:`)) missing.push(`${name} does not exist`);
+  // Some controls only show for one kind, and Storybook drops them for the others. So choose that kind first.
+  const onlyFor = Object.fromEntries([...source.matchAll(/(\w+): \{.*if: \{ arg: '(\w+)', eq: '(\w+)' \}/g)].map(([, name, arg, eq]) => [name, { [arg]: eq }]));
   for (const { name, fieldName, type } of attributes) {
     const field = fieldName ?? name;
     const read = () => page.evaluate(([tag, key]) => document.querySelector(tag)[key], [tagName, field]);
+    if (onlyFor[name])
+      await page.evaluate(([storyId, updatedArgs]) => window.__STORYBOOK_ADDONS_CHANNEL__.emit('updateStoryArgs', { storyId, updatedArgs }), [story.id, onlyFor[name]]);
     const now = await read();
     // A select only takes a value that is in its list.
     const options = field === 'value' && (await page.evaluate((tag) => [...document.querySelectorAll(`${tag} > option`)].map((option) => option.value), tagName));

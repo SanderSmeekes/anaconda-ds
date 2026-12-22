@@ -179,7 +179,7 @@ const moveDrawer = (state) => {
     const from = kind === 'send' ? everyday : kind === 'add' && who === 'savings' ? savings : null;
     const error = !amount ? 'Fill in more than €0.00.' : from && amount > from.balance ? `There is ${money(from.balance)} in ${from.name}. Choose a lower amount.` : '';
     update(form, state, homePage, { errors: { amount: error } });
-    if (error) return form.querySelector('ana-amount-field').focus();
+    if (error) return form.querySelector('ana-text-field[type="amount"]').focus();
 
     const button = form.querySelector('[type="submit"]');
     if (button.loading) return;
@@ -213,7 +213,7 @@ const moveDrawer = (state) => {
   return html`
     <ana-drawer data-part="move" heading=${move.title}>
       <form @submit=${submit}>
-        <ana-amount-field label="Amount" name="amount" error=${state.errors.amount ?? ''} help=${state.moving === 'send' ? `You have ${money(everyday.balance)} in Everyday.` : ''} required></ana-amount-field>
+        <ana-text-field type="amount" label="Amount" name="amount" error=${state.errors.amount ?? ''} help=${state.moving === 'send' ? `You have ${money(everyday.balance)} in Everyday.` : ''} required></ana-text-field>
         <ana-radio-group label=${move.who} name="who" required>
           ${state.moving === 'add'
             ? html`

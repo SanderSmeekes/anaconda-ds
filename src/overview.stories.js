@@ -51,7 +51,7 @@ export const AllComponents = {
           value="robin@example"
           error="Add the last part of the address, like .com."
         ></ana-text-field>
-        <ana-amount-field label="Total of the bill" value="86.40"></ana-amount-field>
+        <ana-text-field type="amount" label="Total of the bill" value="86.40"></ana-text-field>
         <ana-text-area label="About this project"></ana-text-area>
         <ana-slider label="Photos on a page" value="24"></ana-slider>
         <ana-meter label="Storage" end="6 of 10 GB" percent="60"></ana-meter>

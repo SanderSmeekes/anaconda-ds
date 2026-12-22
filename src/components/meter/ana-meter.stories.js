@@ -3,7 +3,7 @@ import '../../index.js';
 import { icons } from '../icon/icons.js';
 
 export default {
-  title: 'Components/Content/Meter',
+  title: 'Components/Data/Meter',
   id: 'components-meter',
   component: 'ana-meter',
   tags: ['draft'],

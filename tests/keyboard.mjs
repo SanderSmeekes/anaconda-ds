@@ -399,10 +399,10 @@ const tests = {
 
     await show('<ana-text-field label="Password" type="password" disabled></ana-text-field>');
     await isSkipped();
-  },
-  'ana-amount-field': async () => {
+
+    // An amount.
     const text = () => page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('input').value);
-    await show('<form id="form"><ana-amount-field id="x" label="Total" name="total"></ana-amount-field></form>');
+    await show('<form id="form"><ana-text-field type="amount" id="x" label="Total" name="total"></ana-text-field></form>');
     await canTabThrough('x');
     await page.keyboard.type('12,5');
     expect('the value is an amount while you type', (await get('x', 'value')) === '12.50');
@@ -417,14 +417,14 @@ const tests = {
 
     const amounts = { 5: '5.00', '.5': '0.50', '007': '7.00', '€ 1.250,00': '1250.00', '1,250.5': '1250.50', '1.250.000': '1250000.00' };
     for (const [typed, value] of Object.entries(amounts)) {
-      await show('<ana-amount-field id="x" label="Total"></ana-amount-field>');
+      await show('<ana-text-field type="amount" id="x" label="Total"></ana-text-field>');
       await press('Tab');
       await page.keyboard.type(typed);
       expect(`${typed} is ${value}`, (await get('x', 'value')) === value);
     }
     // Not an amount, or it can mean two things.
     for (const typed of ['ten', '-5', '1.250', '1,2,3', '12.345', '.', '€']) {
-      await show('<form id="form"><ana-amount-field id="x" label="Total"></ana-amount-field></form>');
+      await show('<form id="form"><ana-text-field type="amount" id="x" label="Total"></ana-text-field></form>');
       await press('Tab');
       await page.keyboard.type(typed);
       await press('Enter');
@@ -436,12 +436,12 @@ const tests = {
     await page.waitForTimeout(50);
     expect('the error goes away when it is empty', (await get('x', 'error')) === '');
 
-    await show('<ana-amount-field id="x" label="Total" currency="JPY"></ana-amount-field>');
+    await show('<ana-text-field type="amount" id="x" label="Total" currency="JPY"></ana-text-field>');
     await press('Tab');
     await page.keyboard.type('3,200');
     expect('a currency without decimals works', (await get('x', 'value')) === '3200');
 
-    await show('<form id="form"><ana-amount-field id="x" label="Total" value="8"></ana-amount-field></form>');
+    await show('<form id="form"><ana-text-field type="amount" id="x" label="Total" value="8"></ana-text-field></form>');
     expect('a value from the page is written in full', (await text()) === '8.00');
     await press('Tab');
     await page.keyboard.type('ten');
@@ -449,7 +449,7 @@ const tests = {
     await page.waitForTimeout(50);
     expect('a reset gives the first amount back', (await text()) === '8.00' && (await get('x', 'value')) === '8');
 
-    await show('<ana-amount-field label="Total" disabled></ana-amount-field>');
+    await show('<ana-text-field type="amount" label="Total" disabled></ana-text-field>');
     await isSkipped();
   },
   required: async () => {

@@ -3,7 +3,7 @@ import '../../index.js';
 import image from '../../blocks/images/placeholder.svg';
 
 export default {
-  title: 'Components/Loading/Skeleton',
+  title: 'Components/Feedback/Skeleton',
   id: 'components-skeleton',
   component: 'ana-skeleton',
   tags: ['draft'],

@@ -2,7 +2,7 @@ import { well } from './gloss-styles.js';
 import { css } from 'lit';
 import { focusRing } from './focus-styles.js';
 
-// What ana-text-field, ana-amount-field, ana-text-area and ana-select share: the label, the edge of the field and the text below it.
+// What ana-text-field, ana-text-area and ana-select share: the label, the edge of the field and the text below it.
 export const fieldStyles = css`
   :host {
     display: grid;

@@ -4,7 +4,7 @@ import image from '../../blocks/images/placeholder.svg';
 import { logo } from '../../blocks/images/commonroom.js';
 
 export default {
-  title: 'Components/Forms/Search',
+  title: 'Components/Navigation/Search',
   id: 'components-search',
   component: 'ana-search',
   subcomponents: { 'ana-search-result': 'ana-search-result' },

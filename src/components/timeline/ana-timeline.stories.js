@@ -4,7 +4,7 @@ import '../../index.js';
 const stay = (event) => event.preventDefault();
 
 export default {
-  title: 'Components/Content/Timeline',
+  title: 'Components/Data/Timeline',
   id: 'components-timeline',
   component: 'ana-timeline',
   subcomponents: { 'ana-timeline-item': 'ana-timeline-item' },

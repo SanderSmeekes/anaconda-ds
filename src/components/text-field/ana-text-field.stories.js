@@ -6,11 +6,12 @@ export default {
   id: 'components-text-field',
   component: 'ana-text-field',
   tags: ['draft'],
-  args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', autocomplete: 'email', disabled: false, required: false, name: '' },
+  args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', currency: 'EUR', autocomplete: 'email', disabled: false, required: false, name: '' },
   argTypes: {
-    type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password'] },
+    type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password', 'amount'] },
+    currency: { control: 'select', options: ['EUR', 'USD', 'GBP', 'CHF', 'JPY'], if: { arg: 'type', eq: 'amount' } },
   },
-  render: ({ label, help, error, value, type, autocomplete, disabled, required, name }) => html`
+  render: ({ label, help, error, value, type, currency, autocomplete, disabled, required, name }) => html`
     <ana-text-field
       style="max-width: 360px"
       label=${label}
@@ -18,6 +19,7 @@ export default {
       error=${error}
       .value=${value}
       type=${type}
+      currency=${currency}
       autocomplete=${autocomplete}
       ?disabled=${disabled}
       ?required=${required}
@@ -34,6 +36,18 @@ export const Error = {
 
 /** Press the eye to see what you typed. */
 export const Password = { args: { label: 'Password', help: '', type: 'password', value: 'correct horse' } };
+/** Type 12,5 and leave the field. A comma and a dot both work, and the value is always written the same way. */
+export const Amount = { args: { label: 'Total of the bill', help: 'With the tip.', type: 'amount', autocomplete: '', value: '86.40' } };
+/** The sign and the decimals come from the currency. A yen has no decimals. */
+export const OtherCurrencies = {
+  render: () => html`
+    <div style="display: grid; gap: var(--ana-space-4); max-width: 360px">
+      <ana-text-field type="amount" label="Dinner in Boston" currency="USD" value="64.00"></ana-text-field>
+      <ana-text-field type="amount" label="Train to Zurich" currency="CHF" value="51.50"></ana-text-field>
+      <ana-text-field type="amount" label="Lunch in Kyoto" currency="JPY" value="3200"></ana-text-field>
+    </div>
+  `,
+};
 /** Press Save without filling it in. The form stops, and the error shows below the field. */
 export const Required = {
   render: () => html`

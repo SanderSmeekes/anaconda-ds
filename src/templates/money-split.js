@@ -66,7 +66,7 @@ export const billPage = (state) => {
     const form = event.currentTarget;
     if (!cents(split.amount)) {
       update(form, state, billPage, { errors: { amount: 'Fill in more than €0.00.' } });
-      return form.querySelector('ana-amount-field').focus();
+      return form.querySelector('ana-text-field[type="amount"]').focus();
     }
     open(form, state, peoplePage);
   };
@@ -94,7 +94,7 @@ export const billPage = (state) => {
     html`
       <form @submit=${next}>
         <ana-card>
-          <ana-amount-field class="short" label="Total of the bill" name="amount" .value=${split.amount} error=${state.errors.amount ?? ''} required @input=${type('amount')}></ana-amount-field>
+          <ana-text-field type="amount" class="short" label="Total of the bill" name="amount" .value=${split.amount} error=${state.errors.amount ?? ''} required @input=${type('amount')}></ana-text-field>
           <ana-text-field class="short" label="What was it for?" name="title" help="Everyone sees this." .value=${split.title} required @input=${type('title')}></ana-text-field>
         </ana-card>
         <ana-card>
@@ -281,7 +281,7 @@ export const partsPage = (state) => {
         ${mode === 'equal'
           ? html`<p class="ana-text-md-semibold">${label}</p><span slot="end" class="digits">${money(amounts[index])}</span>`
           : mode === 'exact'
-            ? html`<ana-amount-field class="short" data-person=${id} label=${label} name=${id} .value=${more.value} error=${more.error} @input=${type(id)}></ana-amount-field>`
+            ? html`<ana-text-field type="amount" class="short" data-person=${id} label=${label} name=${id} .value=${more.value} error=${more.error} @input=${type(id)}></ana-text-field>`
             : html`<ana-text-field class="short" data-person=${id} label=${`${label}, in %`} name=${id} .value=${more.value} error=${more.error} help=${money(amounts[index])} @input=${type(id)}></ana-text-field>`}
       </ana-list-item>
     `;

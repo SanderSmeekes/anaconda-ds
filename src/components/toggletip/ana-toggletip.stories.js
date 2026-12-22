@@ -4,7 +4,7 @@ import '../../index.js';
 const room = 'display: flex; align-items: center; gap: var(--ana-space-1); padding: 120px var(--ana-space-8)';
 
 export default {
-  title: 'Components/Layers/Toggletip',
+  title: 'Components/Overlays/Toggletip',
   id: 'components-toggletip',
   component: 'ana-toggletip',
   tags: ['draft'],

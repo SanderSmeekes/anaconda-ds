@@ -2,7 +2,7 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Messages/Banner',
+  title: 'Components/Feedback/Banner',
   id: 'components-banner',
   component: 'ana-banner',
   tags: ['draft'],

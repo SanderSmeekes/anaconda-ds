@@ -17,15 +17,17 @@ Start with an experiment if you are not sure. Blocks and templates are examples 
 
 These are the folders in Storybook. In the code, every component has its own folder in `src/components`, so an address or an import never changes if a component moves.
 
-| Folder | What people do with it | Components |
+Ask the questions from top to bottom, and stop at the first yes.
+
+| Folder | The question | Components |
 | --- | --- | --- |
-| Actions | Press it, and something happens | Button, button group, link, menu |
-| Forms | Fill in, choose or search | Amount field, checkbox, chip, filter, radio group, search, select, slider, switch, text area, text field |
-| Navigation | Go somewhere, or see where they are | App header, breadcrumb, stepper, tabs |
-| Content | Look at it and read it | Accordion, avatar, badge, card, icon, list, media, meter, prose, table, timeline |
-| Loading | Wait for something | Skeleton, spinner |
-| Messages | Read what happened, or what they need to know | Banner, toast |
-| Layers | Open it on top of the page | Drawer, modal, toggletip, tooltip |
+| Actions | Do you press it to do something or to go somewhere? | Button, button group, link, menu |
+| Forms | Do you fill it in, and does it get saved or sent? | Checkbox, radio group, select, slider, switch, text area, text field |
+| Navigation | Does it help you find your way on the site? | App header, breadcrumb, search, stepper, tabs |
+| Data | Does it show or change a set of things or numbers? | Filter, list, meter, table, timeline |
+| Content | Is it a part of what you read or look at? | Accordion, avatar, badge, card, chip, icon, media, prose |
+| Feedback | Does the site tell you how it is going? | Banner, skeleton, spinner, toast |
+| Overlays | Does it open on top of the page? | Drawer, modal, toggletip, tooltip |
 
 ## Which folder is a block in?
 
@@ -49,12 +51,12 @@ A block MUST show a real situation, with content that only fits there (decision 
 | Chooses as many things as they want from a list | A few times `ana-checkbox` |
 | Chooses one thing from 2 to 6 options | `ana-radio-group` |
 
-## Slider or amount field?
+## Slider or text field?
 
 | Someone chooses | Use |
 | --- | --- |
 | A number that has to be about right, like a limit | `ana-slider` |
-| A number that has to be exact, like an amount to pay | `ana-amount-field`, or `ana-text-field` if it is not money |
+| A number that has to be exact, like an amount to pay | `ana-text-field`, with `type="amount"` if it is money |
 
 ## Link or button?
 
@@ -154,13 +156,6 @@ A block MUST show a real situation, with content that only fits there (decision 
 | --- | --- |
 | Look for something on the site, and go to it | `ana-search`, in the slot `search` of `ana-app-header` or at the top of a page |
 | Fill in a word that you save or send with other fields | `ana-text-field` |
-
-## Text field or amount field?
-
-| Someone types | Use |
-| --- | --- |
-| An amount of money, like the total of a bill | `ana-amount-field` |
-| Any other number, like a postcode or a phone number | `ana-text-field` |
 
 ## Text field or text area?
 

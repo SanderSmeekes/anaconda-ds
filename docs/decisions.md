@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 72. An amount is a type of the text field
+
+*22 December 2026*
+
+This replaces decision 58. An amount had its own component, but for people it is the same field: one line, with the same label, help and error. Someone who looks for a field should find one, not two. `password` also is a `type` with a small extra part. There is a small price: `type` can now be something that HTML does not have, and `currency` only counts for an amount. One component less is worth that.
+
+How it reads an amount is the same as before, and that part of decision 58 still counts. The text area stays its own component (decision 21): Enter does something else there, and it grows.
+
 ## 71. There is a spinner, for a wait without a shape
 
 *22 December 2026*
@@ -18,7 +26,11 @@ The first two sliders had a thin line and a ball, like in every other library. A
 
 *22 December 2026*
 
-37 names in one row is too long to look through. There are seven folders now, and each one is about what people do with the component: Actions, Forms, Navigation, Content, Loading, Messages and Layers. A skeleton was in Messages first, but it does not say anything. It keeps a place. The names in the folders stay in the order of the alphabet. The address of every page is still the same, so old links work. In the code there are no folders for this, because an import should not change if we change our mind.
+37 names in one row is too long to look through. There are seven folders: Actions, Forms, Navigation, Data, Content, Feedback and Overlays. Every folder has one question, and the first yes decides. The questions are in [How it works](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/how-it-works.md).
+
+The first try had "Messages" with a skeleton in it, that says nothing, and "Forms" with a filter in it, that nobody sends. So now Forms is only for what gets saved or sent. A filter is with the table and the list that it changes, a search is with what helps you find your way, and a chip is with the badge. The names are the ones that most systems use, so people already know them.
+
+The address of every page stays the same if a component moves, so old links work. In the code there are no folders for this, because an import should not change if we change our mind.
 
 ## 68. A skeleton has a light, and it looks like what is coming
 

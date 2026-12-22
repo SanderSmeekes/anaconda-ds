@@ -4,7 +4,7 @@ import '../../index.js';
 const show = ({ currentTarget }) => (currentTarget.parentElement.querySelector('ana-toast').open = true);
 
 export default {
-  title: 'Components/Messages/Toast',
+  title: 'Components/Feedback/Toast',
   id: 'components-toast',
   component: 'ana-toast',
   tags: ['draft'],

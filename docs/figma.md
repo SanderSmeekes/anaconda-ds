@@ -92,7 +92,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-amount-field`, `ana-chip`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-skeleton`, `ana-slider`, `ana-spinner`. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: `ana-chip`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-skeleton`, `ana-slider`, `ana-spinner`. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 
@@ -112,6 +112,7 @@ These differences between Figma and code are on purpose:
 - `ana-filter` looks different in code: a first option "All", no icons, and a dark option if it is on. `show all` in Figma was the button that this replaces.
 - In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
 - `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.
+- The type `amount` of `ana-text-field`, with the sign of the currency, is only in code for now.
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.
 - `label` on the button and badge is the default slot in code. The default text of the button in Figma is "Button".
 - A field has no placeholder, on purpose. It disappears when you type, and people think that the field is already filled in. Use `help`. The type `password` exists only in code. In Figma, type dots in `value`.

@@ -1,6 +1,5 @@
 export * from './components/accordion/ana-accordion.js';
 export * from './components/accordion/ana-accordion-item.js';
-export * from './components/amount-field/ana-amount-field.js';
 export * from './components/app-header/ana-app-header.js';
 export * from './components/app-header/ana-nav-icon.js';
 export * from './components/app-header/ana-nav-item.js';

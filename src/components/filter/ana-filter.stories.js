@@ -2,7 +2,7 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Forms/Filter',
+  title: 'Components/Data/Filter',
   id: 'components-filter',
   component: 'ana-filter',
   subcomponents: { 'ana-filter-option': 'ana-filter-option' },

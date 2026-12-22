@@ -7,7 +7,8 @@
 - Fixed: you could not take the round part of `ana-slider` and move it. Pressing on the line did work.
 - `ana-slider` looks like a long `ana-switch`. Decision 70.
 - New: `ana-spinner`, for a wait without a shape. The button uses the same ring. Decision 71.
-- `ana-skeleton` and `ana-spinner` are in their own folder in Storybook: Loading.
+- `ana-amount-field` is gone. Use `ana-text-field` with `type="amount"` and `currency`. Decision 72.
+- The folders in Storybook are better: Actions, Forms, Navigation, Data, Content, Feedback and Overlays. Every folder has one question that decides what is in it. Decision 69.
 
 ## 0.69.0
 

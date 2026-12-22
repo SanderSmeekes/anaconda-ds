@@ -5,6 +5,7 @@
 *22 December 2026*
 
 - New components `ana-stepper` and `ana-step`, for a task with a few steps. Horizontal or vertical, and on a phone it becomes a short line. They are only in code for now. Decision 34.
+- New experiment "Anaconda looks": the theme as it is now, next to three other looks. Nothing in the theme changed.
 
 ## 0.46.0
 

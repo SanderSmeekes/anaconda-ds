@@ -1,0 +1,129 @@
+/* Four looks for the theme Anaconda, to compare. Nothing here is in the system.
+   The colours replace theme tokens, so a look that wins can move to tokens/theme.anaconda.tokens.json. */
+.look {
+  --page: var(--ana-color-surface-subtle);
+  container-type: inline-size;
+  background: var(--page);
+  color: var(--ana-color-text-default);
+  font-family: var(--ana-font-family-body);
+}
+.look .page {
+  display: grid;
+  gap: var(--ana-space-6);
+  padding: var(--ana-space-8) var(--ana-space-6);
+}
+.look .two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ana-space-4);
+}
+@container (min-width: 640px) {
+  .look .two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.look .title {
+  display: grid;
+  gap: var(--ana-space-1);
+}
+.look .fields {
+  display: grid;
+  gap: var(--ana-space-4);
+}
+.look .muted {
+  color: var(--ana-color-text-muted);
+}
+
+/* The details that every new look shares. */
+.look.fine {
+  --edge: color-mix(in srgb, var(--ana-color-text-default) 9%, transparent);
+  --ana-font-weight-semibold: 560;
+  --ana-font-size-3xl: 36px;
+  --ana-font-line-height-3xl: 40px;
+  --ana-color-border-default: var(--edge);
+}
+/* Big text closer together, small text a little more open. */
+.look.fine .big {
+  letter-spacing: -0.035em;
+}
+.look.fine h2,
+.look.fine h3 {
+  letter-spacing: -0.018em;
+}
+.look.fine ana-badge,
+.look.fine .ana-text-sm-regular {
+  letter-spacing: 0.005em;
+}
+/* Two soft shadows and no hard line, so a card lies on the page. */
+.look.fine ana-card,
+.look.fine ana-accordion-item {
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 1px 2px color-mix(in srgb, var(--ana-theme-neutral-950) 5%, transparent),
+    0 8px 24px -12px color-mix(in srgb, var(--ana-theme-neutral-950) 12%, transparent);
+}
+.look.fine ana-card,
+.look.fine ana-accordion-item {
+  border-color: transparent;
+}
+
+/* 1. The same blue, only better details. */
+.look.refined[data-mode='light'] {
+  --ana-theme-accent-600: #1d43e0;
+  --ana-theme-accent-700: #1734b3;
+}
+
+/* 2. Ink: black for the main action, blue only for what is chosen. */
+.look.ink {
+  --ana-theme-neutral-50: #f7f7f8;
+  --ana-theme-neutral-100: #efeff1;
+  --ana-theme-neutral-200: #e0e0e4;
+  --ana-theme-neutral-500: #7f7f8a;
+  --ana-theme-neutral-600: #51515b;
+  --ana-theme-neutral-800: #29292f;
+  --ana-theme-neutral-900: #17171b;
+  --ana-theme-neutral-950: #0d0d10;
+  --ana-theme-accent-600: #2b4dff;
+  --ana-theme-accent-700: #1f3bd6;
+  --ana-theme-accent-400: #8199ff;
+}
+
+/* 3. The eye: from the logo. Black and white like the engraving, and the green of the eye for what is chosen. */
+.look.eye {
+  --ana-theme-neutral-50: #f5f5f3;
+  --ana-theme-neutral-100: #ebebe8;
+  --ana-theme-neutral-200: #dcdcd8;
+  --ana-theme-neutral-500: #7e7e79;
+  --ana-theme-neutral-600: #4f4f4b;
+  --ana-theme-neutral-800: #282826;
+  --ana-theme-neutral-900: #151514;
+  --ana-theme-neutral-950: #0b0b0a;
+  --ana-theme-accent-600: #00853e;
+  --ana-theme-accent-700: #006b32;
+  --ana-theme-accent-400: #2fd673;
+  --ana-theme-accent-300: #7be8a6;
+}
+
+/* In 2 and 3, the main button is ink. In dark mode it is paper. */
+.look:is(.ink, .eye) ana-button:not([variant]),
+.look:is(.ink, .eye) ana-button[variant='primary'] {
+  --ana-color-action-primary-default: var(--ana-theme-neutral-900);
+  --ana-color-action-primary-hover: var(--ana-theme-neutral-700);
+}
+.look:is(.ink, .eye)[data-mode='dark'] ana-button:not([variant]),
+.look:is(.ink, .eye)[data-mode='dark'] ana-button[variant='primary'] {
+  --ana-color-action-primary-default: var(--ana-theme-neutral-50);
+  --ana-color-action-primary-hover: var(--ana-theme-neutral-200);
+}
+
+.looks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 640px), 1fr));
+}
+.looks > section {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.looks > section > p {
+  padding: var(--ana-space-3) var(--ana-space-6);
+}

@@ -79,6 +79,9 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-breadcrumb-item` | `type`, `state` | | `label` | |
 | `ana-menu` | `open` | `show heading`, `show help` | `heading`, `help` | `rows` |
 | `ana-menu-item` | `state` | `show icon`, `show line` | `label` | |
+| `ana-table` | `width` | | | `rows` |
+| `ana-table-sort` | `direction`, `state` | | `label` | |
+| `ana-toast` | | `show action` | `message` | |
 | `ana-timeline` | | | | `items` |
 | `ana-timeline-item` | `state` | `show line` | `time`, `heading` | |
 | `ana-media` | | `show caption`, `show credit` | `caption`, `credit` | |
@@ -87,7 +90,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-table`, `ana-table-sort` and `ana-toast`. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: nothing. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 
@@ -101,6 +104,8 @@ These differences between Figma and code are on purpose:
 - The glow of Glossy has a lower number in Figma than in code, 0.24 and not 0.42. Figma draws a stronger shadow, so this looks the same.
 - The line below the heading of `ana-timeline-item` when you point at it is only in code. In Figma, `hover` only changes the dot, because the text of all states is one property.
 - The text below the heading of `ana-timeline-item` is only in code for now. `show line` is only in Figma. In code, the last item has no line by itself.
+- In code, you put a normal HTML `table` in `ana-table`. Figma has no table, so there it is made of `ana-table row` and `ana-table cell`, and on a phone of `ana-table block` and `ana-table fact`.
+- `ana-toast` has one button in Figma, `show action`. In code that is the slot `actions`.
 - The folder Checkout with templates is only in code for now.
 - In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
 - `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.

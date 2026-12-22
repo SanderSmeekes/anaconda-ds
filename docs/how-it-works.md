@@ -49,6 +49,21 @@ A block MUST show a real situation, with content that only fits there (decision 
 | Holds something to do or to change, like a form, a price or a setting | `ana-card` |
 | Is one of a row to look through, like stories | `ana-card variant="plain"`, with `ana-link-card` on the link in the title |
 
+## List or table?
+
+| People | Use |
+| --- | --- |
+| See a few things of the same kind, each with a line of text and one button | `ana-list` |
+| Compare or look up the same facts about each thing, like a role, a date or a price | `ana-table` |
+
+## Toast, banner or error?
+
+| Someone needs to know | Use |
+| --- | --- |
+| That something small worked, and they can go on | `ana-toast` |
+| Something about the whole page, and it stays true | `ana-banner` |
+| What went wrong in a field | `error` on that field |
+
 ## List, accordion or toggletip?
 
 | People | Use |

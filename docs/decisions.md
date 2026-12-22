@@ -2,6 +2,24 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 55. A table is a normal table, and a row is a block on a phone
+
+*22 December 2026*
+
+You put a normal HTML `table` in `ana-table`. The browser and screen readers already know what that is, and AI writes it without mistakes. The component adds the look, the names of the columns on a phone, and the place to scroll.
+
+Without room for columns, every row is a small block with the name of the column in front of each fact. Scrolling sideways hides half of the facts, and nobody sees that there is more. For numbers that people compare from row to row, a block does not work, so there is `narrow="scroll"`.
+
+The page sorts the rows and not the component, because only the page knows if "Yesterday" comes before "17 December".
+
+## 54. A toast only says that something worked
+
+*22 December 2026*
+
+A toast goes away by itself, so it is only for good news. An error has to stay until someone solved it, so it is a banner or a text at the field. "Undo" in a toast is nice to have: it makes a question like "Are you sure?" unnecessary for something small. But someone can miss it, so there is always another way.
+
+It stays for 6 seconds, or 10 with a button. It waits while you point at it or while you are in it. The focus does not move to it, because that takes you away from what you were doing. A screen reader reads the text.
+
 ## 53. A timeline only shows what happened
 
 *22 December 2026*

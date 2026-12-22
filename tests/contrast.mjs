@@ -21,6 +21,7 @@ const pages = {
   'components-banner--info': ['ana-banner p'],
   'components-badge--warning': ['ana-badge'],
   'templates-checkout--delivery': ['h1', 'ana-radio-group .text', 'ana-radio-group .message', 'ana-radio-group .end', 'ana-card p'],
+  'templates-account--people-and-roles': ['h1', 'ana-table thead th', 'ana-table td', '.muted'],
   'templates-account--log-in': ['ana-card h1', 'ana-text-field label'],
 };
 

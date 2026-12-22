@@ -1,6 +1,7 @@
 import { accountSettings } from './account-settings.js';
 import { cancelPage } from './cancel-subscription.js';
 import { logInPage } from './log-in.js';
+import { peoplePage } from './people.js';
 
 export default {
   title: 'Templates/Account',
@@ -28,3 +29,6 @@ export const CancelSubscription = { render: () => cancelPage(accountSettings) };
 
 /** This is what someone sees after cancelling. They can still change their mind. */
 export const AccountSettingsCancelled = { render: () => accountSettings('cancelled') };
+
+/** A table with a menu in every row. Try it: change a role, take someone out or invite someone, and undo it in the message at the bottom. */
+export const PeopleAndRoles = { render: () => peoplePage() };

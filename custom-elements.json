@@ -1705,7 +1705,7 @@
               "name": "icon",
               "privacy": "public",
               "type": {
-                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'sort' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -1740,7 +1740,7 @@
             {
               "name": "icon",
               "type": {
-                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'sort' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -3981,6 +3981,246 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/table/ana-table-sort.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The title of a column that you can sort by. Put it in a `th` of an `ana-table`. The page sorts the rows.",
+          "name": "AnaTableSort",
+          "members": [
+            {
+              "kind": "method",
+              "name": "handleClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the column.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "direction",
+              "privacy": "public",
+              "type": {
+                "text": "'none' | 'ascending' | 'descending'"
+              },
+              "description": "The order the rows have now. The title gets the same value in `aria-sort`, so a screen reader says it.",
+              "default": "'none'",
+              "attribute": "direction",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When someone chooses another order. Read `direction`, and sort the rows."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the column.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "direction",
+              "type": {
+                "text": "'none' | 'ascending' | 'descending'"
+              },
+              "description": "The order the rows have now. The title gets the same value in `aria-sort`, so a screen reader says it.",
+              "default": "'none'",
+              "fieldName": "direction"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-table-sort",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to it."
+            },
+            {
+              "key": "Enter or Space",
+              "description": "Sorts by this column. Again turns the order around."
+            }
+          ],
+          "rules": [
+            "Only a column that people want to sort by SHOULD have it, like a name, a date or a price."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaTableSort",
+          "declaration": {
+            "name": "AnaTableSort",
+            "module": "src/components/table/ana-table-sort.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-table-sort",
+          "declaration": {
+            "name": "AnaTableSort",
+            "module": "src/components/table/ana-table-sort.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/table/ana-table.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Rows with the same facts about each thing, so people can compare them. Put a normal `table` in it.\nOn a phone, every row becomes a small block.",
+          "name": "AnaTable",
+          "slots": [
+            {
+              "description": "One `table`, with a `thead` and a `tbody`. The first cell of a row is a `th` with `scope=\"row\"`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "measure",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "prepare",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleChange",
+              "parameters": [
+                {
+                  "name": "{ target }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What is in the table, like \"People in this team\". Always needed, because screen readers read it.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "narrow",
+              "privacy": "public",
+              "type": {
+                "text": "'stack' | 'scroll'"
+              },
+              "description": "What happens if there is no room, like on a phone. `stack` makes a block of every row. `scroll` keeps the columns, for numbers that people compare.",
+              "default": "'stack'",
+              "attribute": "narrow",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "default": "new MutationObserver(() => this.prepare())"
+            },
+            {
+              "kind": "field",
+              "name": "sizes",
+              "default": "new ResizeObserver(() => this.measure())"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What is in the table, like \"People in this team\". Always needed, because screen readers read it.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "narrow",
+              "type": {
+                "text": "'stack' | 'scroll'"
+              },
+              "description": "What happens if there is no room, like on a phone. `stack` makes a block of every row. `scroll` keeps the columns, for numbers that people compare.",
+              "default": "'stack'",
+              "fieldName": "narrow"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-table",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the titles you can sort by, and to the buttons in the rows. If the table is wider than its place, Tab also stops at the table."
+            },
+            {
+              "key": "Arrow left or Arrow right",
+              "description": "Scrolls a table that is wider than its place."
+            }
+          ],
+          "rules": [
+            "It MUST be for facts that people compare or look up. For a few people or settings with one button each, use `ana-list`.",
+            "The first cell of every row MUST say what the row is about.",
+            "A cell with a number MUST have the class `ana-table-number`. The cell with the buttons MUST be the last one, with `ana-table-actions`.",
+            "It SHOULD have at most one button and one `ana-menu` in a row.",
+            "It SHOULD have 3 to 6 columns. Leave out what nobody asks for."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaTable",
+          "declaration": {
+            "name": "AnaTable",
+            "module": "src/components/table/ana-table.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-table",
+          "declaration": {
+            "name": "AnaTable",
+            "module": "src/components/table/ana-table.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/tabs/ana-tab.js",
       "declarations": [
         {
@@ -4967,6 +5207,136 @@
           "declaration": {
             "name": "AnaTimeline",
             "module": "src/components/timeline/ana-timeline.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/toast/ana-toast.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A short message at the bottom of the screen that something worked, like \"Saved\". It goes away by itself.\nPut one on the page, change the text, and set `open`.",
+          "name": "AnaToast",
+          "slots": [
+            {
+              "description": "The message, in one short sentence.",
+              "name": ""
+            },
+            {
+              "description": "At most one button, like \"Undo\", with `variant=\"text\"` and `size=\"sm\"`.",
+              "name": "actions"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "toast",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "close",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "start",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleKeydown",
+              "parameters": [
+                {
+                  "name": "{ key }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether you see it. It goes back to false by itself after a few seconds.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "texts",
+              "default": "new MutationObserver(() => this.open && this.start())"
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When it closes, in any way. `open` is false then."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether you see it. It goes back to false by itself after a few seconds.",
+              "default": "false",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-toast",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the button and the cross in it. While you are there, it stays open."
+            },
+            {
+              "key": "Enter or Space, on the cross",
+              "description": "Closes it."
+            },
+            {
+              "key": "Escape",
+              "description": "Closes it if you are in it. Focus goes back to where you were."
+            }
+          ],
+          "rules": [
+            "It MUST only say that something worked. Something that went wrong needs an `ana-banner` or an error on the field, because that has to stay.",
+            "It MUST NOT be the only way to do something. Someone can miss it, so \"Undo\" also has to be possible in another way.",
+            "There MUST be one on a page. A new message takes the place of the old one.",
+            "The message SHOULD say what changed, like \"Sam can now change everything\", and not only \"Success\"."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaToast",
+          "declaration": {
+            "name": "AnaToast",
+            "module": "src/components/toast/ana-toast.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-toast",
+          "declaration": {
+            "name": "AnaToast",
+            "module": "src/components/toast/ana-toast.js"
           }
         }
       ]

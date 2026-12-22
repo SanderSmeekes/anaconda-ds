@@ -140,3 +140,15 @@ html:has(.commonroom, .stories) {
   grid-template-columns: minmax(0, 400px);
   width: 100%;
 }
+
+/* People and roles: who it is, in the first cell of a row */
+.commonroom .person {
+  display: flex;
+  align-items: center;
+  gap: var(--ana-space-3);
+  min-width: 0;
+}
+.commonroom .person > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

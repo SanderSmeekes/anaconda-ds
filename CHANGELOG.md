@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.63.0
+
+*22 December 2026*
+
+- New component: `ana-toast`, a short message that something worked, with room for "Undo". Decision 54.
+- New component: `ana-table`, with `ana-table-sort` for a column you can sort by. On a phone, every row is a small block. Decision 55.
+- New template: People and roles. It uses the table, the menu, the modal and the toast.
+- New icon: `sort`.
+
 ## 0.62.0
 
 *22 December 2026*

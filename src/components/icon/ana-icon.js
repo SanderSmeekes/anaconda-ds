@@ -60,7 +60,7 @@ export class AnaIcon extends LitElement {
     this.svg = draw('svg', { viewBox: '0 0 24 24' });
     /**
      * Which icon. Choose it by what it means, not by how it looks.
-     * @type {'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'}
+     * @type {'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'sort' | 'user' | 'warning'}
      */
     this.icon = '';
     /**

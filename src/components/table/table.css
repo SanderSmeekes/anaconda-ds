@@ -1,0 +1,137 @@
+/* The parts of a normal table in an ana-table. They are outside the component, so the browser and a form keep working as always. */
+ana-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+ana-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+ana-table :is(th, td) {
+  padding: var(--ana-space-3);
+  border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  font-weight: inherit;
+  text-align: start;
+  vertical-align: middle;
+}
+/* The text lines up with the title above the table. */
+ana-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+ana-table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+ana-table tbody tr:last-child > * {
+  border-block-end: 0;
+}
+ana-table tbody tr:last-child > :is(th, td) {
+  padding-block-end: 0;
+}
+ana-table thead th {
+  padding-block: 0 var(--ana-space-2);
+  color: var(--ana-color-text-muted);
+  font-size: var(--ana-font-size-sm);
+  font-weight: var(--ana-font-weight-semibold);
+  line-height: var(--ana-font-line-height-sm);
+  white-space: nowrap;
+}
+/* Numbers line up on the right, so you can compare them. */
+ana-table .ana-table-number {
+  text-align: end;
+}
+/* The buttons for one row. */
+ana-table .ana-table-actions {
+  width: 1px;
+  text-align: end;
+  white-space: nowrap;
+}
+/* The name of a column that you do not need to see. Screen readers say it. */
+ana-table .ana-table-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* No room for columns: every row becomes a small block. The first cell is the title, and the others get the name of their column. */
+@container ana-table (max-width: 559px) {
+  ana-table:not([narrow='scroll']) :is(table, tbody) {
+    display: block;
+  }
+  ana-table:not([narrow='scroll']) thead {
+    display: none;
+  }
+  /* You can still sort. */
+  ana-table:not([narrow='scroll']) thead:has(ana-table-sort) {
+    display: block;
+    padding-block-end: var(--ana-space-3);
+    border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  }
+  ana-table:not([narrow='scroll']) thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ana-space-1) var(--ana-space-4);
+    color: var(--ana-color-text-muted);
+    font-size: var(--ana-font-size-sm);
+    line-height: var(--ana-font-line-height-sm);
+  }
+  ana-table:not([narrow='scroll']) thead tr::before {
+    content: attr(data-label);
+  }
+  ana-table:not([narrow='scroll']) thead th {
+    display: none;
+    padding: 0;
+    border: 0;
+  }
+  ana-table:not([narrow='scroll']) thead th:has(ana-table-sort) {
+    display: block;
+  }
+  ana-table:not([narrow='scroll']) tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--ana-space-1) var(--ana-space-4);
+    padding-block: var(--ana-space-4);
+    border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  }
+  ana-table:not([narrow='scroll']) tbody tr:last-child {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+  ana-table:not([narrow='scroll']) tbody :is(th, td) {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: var(--ana-space-4);
+    padding: 0;
+    border: 0;
+    text-align: end;
+  }
+  ana-table:not([narrow='scroll']) tbody td::before {
+    content: attr(data-label);
+    color: var(--ana-color-text-muted);
+    text-align: start;
+  }
+  ana-table:not([narrow='scroll']) tbody tr > :first-child {
+    grid-column: 1;
+    margin-block-end: var(--ana-space-1);
+    text-align: start;
+  }
+  ana-table:not([narrow='scroll']) tbody tr > :first-child::before {
+    content: none;
+  }
+  ana-table:not([narrow='scroll']) tbody .ana-table-actions {
+    grid-row: 1;
+    grid-column: 2;
+    align-items: center;
+    width: auto;
+  }
+  ana-table:not([narrow='scroll']) tbody .ana-table-actions::before {
+    content: none;
+  }
+}

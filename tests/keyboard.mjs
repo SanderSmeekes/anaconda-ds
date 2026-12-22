@@ -483,6 +483,59 @@ const tests = {
     await press('Enter');
     expect('Enter opens the link', (await page.evaluate(() => location.hash)) === '#news');
   },
+  'ana-table': async () => {
+    const rows = '<thead><tr><th scope="col"><ana-table-sort id="s" label="Name"></ana-table-sort></th><th scope="col">Role</th></tr></thead><tbody><tr><th scope="row">Mia</th><td><ana-button id="b">Change</ana-button></td></tr></tbody>';
+    await show(`<ana-table id="x" label="People"><table>${rows}</table></ana-table>`);
+    await press('Tab');
+    expect('Tab moves to a title you can sort by', (await focused()) === 's');
+    await press('Tab');
+    expect('Tab moves to the button in a row', (await focused()) === 'b');
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
+
+    await show('<ana-table id="x" label="Numbers" narrow="scroll" style="width: 200px"><table style="width: 900px"><thead><tr><th>Page</th><th>May</th></tr></thead><tbody><tr><th>Shop</th><td>12</td></tr></tbody></table></ana-table>');
+    await press('Tab');
+    expect('Tab stops at a table that is too wide', (await focused()) === 'x');
+    expect('it shows a focus ring', await hasFocusRing('x'));
+    await press('ArrowRight');
+    await page.waitForTimeout(300);
+    expect('Arrow right scrolls it', await page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('.scroll').scrollLeft > 0));
+  },
+  'ana-table-sort': async () => {
+    await show('<ana-table label="People"><table><thead><tr><th scope="col"><ana-table-sort id="x" label="Name"></ana-table-sort></th><th scope="col"><ana-table-sort id="y" label="Date" direction="ascending"></ana-table-sort></th></tr></thead><tbody><tr><th scope="row">Mia</th><td>Today</td></tr></tbody></table></ana-table>');
+    await press('Tab');
+    expect('Tab moves to it', (await focused()) === 'x');
+    expect('it shows a focus ring', await hasFocusRing('x'));
+    await press('Enter');
+    expect('Enter sorts', (await get('x', 'direction')) === 'ascending');
+    expect('the other column is not sorted anymore', (await get('y', 'direction')) === 'none');
+    await press('Space');
+    expect('Space turns the order around', (await get('x', 'direction')) === 'descending');
+  },
+  'ana-toast': async () => {
+    await show('<ana-button id="opener">Save</ana-button><ana-toast id="x">Saved. <ana-button id="undo" slot="actions" variant="text" size="sm">Undo</ana-button></ana-toast>');
+    await press('Tab');
+    await page.evaluate(() => (document.getElementById('x').open = true));
+    await page.waitForTimeout(50);
+    expect('focus stays where it was', (await focused()) === 'opener');
+    expect('a screen reader hears it', (await page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('[role=status]').textContent)) === 'Saved.');
+    await press('Tab');
+    expect('Tab moves to the button in it', (await focused()) === 'undo');
+    await press('Tab');
+    expect('Tab moves to the cross', (await focused()) === 'x');
+    expect('the cross shows a focus ring', await hasFocusRing('x'));
+    await press('Escape');
+    await page.waitForTimeout(50);
+    expect('Escape closes it', !(await get('x', 'open')));
+    expect('focus goes back', (await focused()) === 'opener');
+    await page.evaluate(() => (document.getElementById('x').open = true));
+    await page.waitForTimeout(50);
+    await press('Tab');
+    await press('Tab');
+    await press('Enter');
+    await page.waitForTimeout(50);
+    expect('Enter on the cross closes it', !(await get('x', 'open')));
+  },
   'ana-toggletip': async () => {
     await show('<ana-toggletip id="x" label="About storage">Photos count. <a href="#" id="link">Read more</a></ana-toggletip>');
     await canTabThrough('x');

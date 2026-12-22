@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
+  ChevronsUpDown,
   Ellipsis,
   ExternalLink,
   Eye,
@@ -44,6 +45,7 @@ export const icons = {
   search: Search,
   settings: Settings,
   show: Eye,
+  sort: ChevronsUpDown,
   user: User,
   warning: TriangleAlert,
 };

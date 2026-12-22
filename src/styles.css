@@ -16,6 +16,7 @@
 @import './components/link/link.css';
 @import './components/list/divider.css';
 @import './components/prose/prose.css';
+@import './components/table/table.css';
 
 /* Browser parts, like scrollbars, follow the mode too. */
 :root,

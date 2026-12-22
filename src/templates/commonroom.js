@@ -1,4 +1,4 @@
-import { html, render } from 'lit';
+import { html, nothing, render } from 'lit';
 import '../index.js';
 import { logo } from '../blocks/images/commonroom.js';
 import museum from '../blocks/images/museum.svg';
@@ -81,16 +81,23 @@ const toSettings = async (event) => {
   const { accountSettings } = await import('./account-settings.js');
   goTo(element, accountSettings());
 };
+const toPeople = async (event) => {
+  event.preventDefault();
+  const element = event.currentTarget;
+  const { peoplePage } = await import('./people.js');
+  goTo(element, peoplePage());
+};
 const logOut = async ({ currentTarget: element }) => {
   const { logInPage } = await import('./log-in.js');
   goTo(element, logInPage());
 };
 
 /** The menu below the avatar in the header, for someone who is logged in. */
-export const accountMenu = (name, email) => html`
+export const accountMenu = (name, email, team = false) => html`
   <ana-menu slot="account" label=${`Your account, ${name}`} heading=${name} help=${email}>
     <ana-avatar slot="button" label=${name} size="sm"></ana-avatar>
     <ana-menu-item label="Account settings" icon="settings" href="#settings" @click=${toSettings}></ana-menu-item>
+    ${team ? html`<ana-menu-item label="People and roles" icon="user" href="#people" @click=${toPeople}></ana-menu-item>` : nothing}
     <ana-menu-item label="Log out" icon="leave" separate @click=${logOut}></ana-menu-item>
   </ana-menu>
 `;
@@ -101,7 +108,7 @@ export const header = (asked = '') => html`
   <ana-app-header brand="Commonroom" href="#start">
     ${logo}
     <ana-search slot="search" label="Search" name="q" form="find" .value=${asked} @input=${suggest}></ana-search>
-    ${accountMenu('Mia Chen', 'mia.chen@example.com')}
+    ${accountMenu('Mia Chen', 'mia.chen@example.com', true)}
   </ana-app-header>
 `;
 

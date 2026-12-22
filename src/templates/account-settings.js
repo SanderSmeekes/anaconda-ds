@@ -1,6 +1,6 @@
 import { html, nothing } from 'lit';
 import { cancelPage } from './cancel-subscription.js';
-import { goTo, page } from './commonroom.js';
+import { currentPhoto, goTo, page, setPhoto } from './commonroom.js';
 
 const parts = (root) =>
   Object.fromEntries([...root.querySelectorAll('[data-part]')].map((element) => [element.dataset.part, element]));
@@ -8,7 +8,7 @@ const parts = (root) =>
 // There is no server, so saving only waits a moment.
 async function save(event) {
   event.preventDefault();
-  const { first, last, email, submit } = parts(event.currentTarget);
+  const { first, last, email, submit, photo, avatar } = parts(event.currentTarget);
   if (submit.loading) return;
 
   first.error = first.value.trim() ? '' : 'Enter your first name.';
@@ -23,9 +23,15 @@ async function save(event) {
   submit.loading = true;
   await new Promise((resolve) => setTimeout(resolve, 1000));
   Object.assign(submit, { loading: false, done: true });
+  if (photo.files.length) setPhoto(submit, avatar.src);
 }
 
 const profile = { first: 'Mia', last: 'Chen', email: 'mia.chen@example.com' };
+
+// You see the new photo right away here. In the header it changes when you save.
+function showPhoto({ currentTarget }) {
+  parts(currentTarget.closest('form')).avatar.src = URL.createObjectURL(currentTarget.files[0]);
+}
 
 function cancel(event) {
   const fields = parts(event.currentTarget.closest('form'));
@@ -33,6 +39,8 @@ function cancel(event) {
     fields[name].value = value;
     fields[name].error = '';
   }
+  Object.assign(fields.photo, { files: [], error: '' });
+  fields.avatar.src = currentPhoto();
 }
 
 const settings = [
@@ -85,14 +93,12 @@ export const accountSettings = (plan = 'pro') => {
         <div class="column">
           <ana-card>
             <h2 slot="heading">Profile</h2>
-            <ana-list-item>
-              <ana-avatar slot="start" label="Mia Chen" aria-hidden="true"></ana-avatar>
-              <p class="ana-text-sm-semibold">Profile photo</p>
-              <p class="ana-text-xs-regular muted">JPG or PNG, up to 5 MB.</p>
-              <ana-button slot="end" variant="secondary" size="sm">Change photo</ana-button>
-            </ana-list-item>
-            <hr class="ana-divider" />
             <form novalidate @submit=${save}>
+              <ana-list-item>
+                <ana-avatar slot="start" data-part="avatar" size="lg" label="Mia Chen" src=${currentPhoto()} aria-hidden="true"></ana-avatar>
+                <ana-file-upload data-part="photo" variant="button" label="Change photo" help="JPG or PNG, up to 5 MB." accept="image/jpeg, image/png" max-size="5" name="photo" @change=${showPhoto}></ana-file-upload>
+              </ana-list-item>
+              <hr class="ana-divider" />
               <div class="names">
                 <ana-text-field data-part="first" label="First name" name="first" .value=${profile.first} autocomplete="given-name"></ana-text-field>
                 <ana-text-field data-part="last" label="Last name" name="last" .value=${profile.last} autocomplete="family-name"></ana-text-field>

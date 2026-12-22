@@ -14,6 +14,7 @@ export * from './components/card/ana-card.js';
 export * from './components/checkbox/ana-checkbox.js';
 export * from './components/chip/ana-chip.js';
 export * from './components/drawer/ana-drawer.js';
+export * from './components/file-upload/ana-file-upload.js';
 export * from './components/filter/ana-filter.js';
 export * from './components/filter/ana-filter-option.js';
 export * from './components/icon/ana-icon.js';

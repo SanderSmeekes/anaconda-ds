@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.73.0
+
+*22 December 2026, 19:36*
+
+- New: `ana-file-upload`, to add photos and documents to a form. It opens for a file, swallows it, and gives back a file it cannot use. Decision 77.
+- "Change photo" in the account settings works. After Save, the photo is in the header too.
+- A new photo in `ana-avatar` grows out of the middle of the old one.
+- New icon: `file`.
+
 ## 0.72.0
 
 *22 December 2026, 19:14*

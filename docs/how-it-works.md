@@ -22,7 +22,7 @@ Ask the questions from top to bottom, and stop at the first yes.
 | Folder | The question | Components |
 | --- | --- | --- |
 | Actions | Do you press it to do something or to go somewhere? | Button, button group, link, menu |
-| Forms | Do you fill it in, and does it get saved or sent? | Checkbox, radio group, select, slider, switch, text area, text field |
+| Forms | Do you fill it in, and does it get saved or sent? | Checkbox, file upload, radio group, select, slider, switch, text area, text field |
 | Navigation | Does it help you find your way on the site? | App header, breadcrumb, search, stepper, tabs |
 | Data | Does it show or change a set of things or numbers? | Filter, list, meter, table, timeline |
 | Content | Is it a part of what you read or look at? | Accordion, avatar, badge, card, chip, icon, media, prose |
@@ -156,6 +156,13 @@ A block MUST show a real situation, with content that only fits there (decision 
 | --- | --- |
 | Look for something on the site, and go to it | `ana-search`, in the slot `search` of `ana-app-header` or at the top of a page |
 | Fill in a word that you save or send with other fields | `ana-text-field` |
+
+## Which file upload?
+
+| Someone adds | Use |
+| --- | --- |
+| Photos or documents that go along with a form | `ana-file-upload`, with an area to drop them |
+| One photo that the page shows itself, like a profile photo | `ana-file-upload` with `variant="button"`, next to the photo |
 
 ## Text field or text area?
 

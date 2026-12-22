@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 77. A file goes along with the form, and the area is a mouth
+
+*22 December 2026*
+
+`ana-file-upload` is a field like the others: it keeps the files, and the form sends them. So it has no progress of its own. The button of the form already says that it is busy, with `loading`. If a page ever has to send large videos right away, we can look at progress again.
+
+There are two looks. `area` has a place to drop a file. `button` is for a page that shows the file itself, because an area next to a small profile photo is too much. On a phone there is never an area, because nobody drops a file there.
+
+It moves in its own way, and that way comes from the name of the system. The area opens when you hold a file above it, closes around it and lets it go down to its row. A file that it cannot use comes back out, and the error says why. A light follows the file, so you know that the page sees it. Every movement answers something that a person does, and takes at most 300ms. A new photo in `ana-avatar` grows out of the middle of the old one, like an eye that opens.
+
+A file that you drop next to the area does nothing. Without that, the browser opens the file and leaves the page, and everything in the form is gone.
+
 ## 76. Bars keep their order, and a limit is a slider
 
 *22 December 2026*

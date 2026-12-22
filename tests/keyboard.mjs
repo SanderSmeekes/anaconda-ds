@@ -104,6 +104,49 @@ const tests = {
     await show('<ana-button disabled>Save</ana-button>');
     await isSkipped();
   },
+  'ana-file-upload': async () => {
+    const add = (files) =>
+      page.evaluate((list) => {
+        const data = new DataTransfer();
+        for (const [name, type, size] of list) data.items.add(new File([new Uint8Array(size)], name, { type }));
+        const area = document.getElementById('x').shadowRoot.querySelector('.area');
+        area.dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true, composed: true }));
+      }, files);
+    const names = () => page.evaluate(() => document.getElementById('x').files.map(({ name }) => name).join());
+    const inside = () => page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.textContent.trim());
+    await show('<form id="form"><ana-file-upload id="x" label="Photos" name="photos" accept="image/png" max-size="1" multiple required></ana-file-upload></form>');
+    await press('Tab');
+    expect('Tab moves to the button', (await inside()) === 'Choose files');
+    for (const key of ['Enter', 'Space']) {
+      const chooser = page.waitForEvent('filechooser', { timeout: 2000 }).catch(() => undefined);
+      await press(key);
+      expect(`${key} opens the files`, Boolean(await chooser));
+    }
+    await page.evaluate(() => document.getElementById('form').requestSubmit());
+    await page.waitForTimeout(50);
+    expect('an empty one that is required stops the form', (await count('submit form')) === 0 && (await get('x', 'error')) === 'Choose a file.');
+    await add([['a.png', 'image/png', 10], ['b.pdf', 'application/pdf', 10], ['c.png', 'image/png', 2000000], ['d.png', 'image/png', 10]]);
+    await page.waitForTimeout(400);
+    expect('only the files that fit are in it', (await names()) === 'a.png,d.png');
+    const error = await get('x', 'error');
+    expect('the error names every wrong file', error.includes('b.pdf') && error.includes('PNG') && error.includes('c.png') && error.includes('1 MB'));
+    expect('the form gets the files', (await page.evaluate(() => new FormData(document.getElementById('form')).getAll('photos').length)) === 2);
+    await press('Tab');
+    expect('Tab moves to the button to take out a file', (await inside()) === 'Take out a.png');
+    await press('Enter');
+    await page.waitForTimeout(400);
+    expect('Enter takes it out', (await names()) === 'd.png');
+    expect('the focus goes to the next file', (await inside()) === 'Take out d.png');
+    await press('Space');
+    await page.waitForTimeout(400);
+    expect('Space takes it out too', (await names()) === '');
+    expect('without files, the focus goes back to the start', (await inside()) === 'Choose files');
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
+
+    await show('<ana-file-upload label="Photos" disabled></ana-file-upload>');
+    await isSkipped();
+  },
   'ana-app-header': async () => {
     await show('<ana-app-header brand="App" context="Settings" account="Mia Chen"></ana-app-header>');
     await isSkipped();

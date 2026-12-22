@@ -1,5 +1,6 @@
 import { tint } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
+import { lessMotion, movement } from '../motion.js';
 
 /**
  * Shows who someone is, with a photo or with their initials. Without a `label`, you see a drawing of a person.
@@ -15,6 +16,8 @@ export class AnaAvatar extends LitElement {
     size: { reflect: true },
     /** @ignore */
     failed: { state: true },
+    /** @ignore */
+    old: { state: true },
   };
 
   static styles = css`
@@ -53,13 +56,16 @@ export class AnaAvatar extends LitElement {
       width: 60%;
       fill: currentColor;
     }
+    .avatar > :not(.edge) {
+      grid-area: 1 / 1;
+    }
     img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
     /* A thin edge, so a light photo does not melt into the page. */
-    img + .edge {
+    .edge {
       position: absolute;
       inset: 0;
       border: var(--ana-border-width-default) solid var(--ana-color-border-default);
@@ -80,10 +86,23 @@ export class AnaAvatar extends LitElement {
     this.size = 'md';
     /** @ignore */
     this.failed = false;
+    /** @ignore */
+    this.old = undefined;
   }
 
   willUpdate(changed) {
-    if (changed.has('src')) this.failed = false;
+    if (!changed.has('src')) return;
+    // The old photo stays until the new one is over it.
+    if (this.hasUpdated && !lessMotion.matches) this.old = this.failed ? '' : (changed.get('src') ?? '');
+    this.failed = false;
+  }
+
+  /** A new photo grows out of the middle of the old one, like an eye that opens.
+   * @private */
+  async handleLoad({ target }) {
+    if (this.old === undefined) return;
+    await target.animate({ clipPath: ['circle(15%)', 'circle(71%)'] }, { ...movement(this), duration: movement(this, true).duration }).finished.catch(() => {});
+    this.old = undefined;
   }
 
   /** @private */
@@ -103,8 +122,10 @@ export class AnaAvatar extends LitElement {
         aria-label=${named ? this.label : nothing}
         aria-hidden=${named ? nothing : 'true'}
       >
+        ${photo && this.old ? html`<img src=${this.old} alt="" />` : nothing}
+        ${photo && this.old === '' && named ? html`<span class="initials">${this.initials}</span>` : nothing}
         ${photo
-          ? html`<img src=${this.src} alt="" @error=${() => (this.failed = true)} /><span class="edge"></span>`
+          ? html`<img src=${this.src} alt="" @load=${this.handleLoad} @error=${() => (this.failed = true)} /><span class="edge"></span>`
           : named
             ? html`<span class="initials">${this.initials}</span>`
             : html`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 20a8 6 0 0 1 16 0z" /></svg>`}

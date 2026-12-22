@@ -671,6 +671,17 @@
           "name": "AnaAvatar",
           "members": [
             {
+              "kind": "method",
+              "name": "handleLoad",
+              "parameters": [
+                {
+                  "name": "{ target }"
+                }
+              ],
+              "description": "A new photo grows out of the middle of the old one, like an eye that opens.",
+              "privacy": "private"
+            },
+            {
               "kind": "field",
               "name": "initials",
               "privacy": "private",
@@ -2098,6 +2109,436 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/file-upload/ana-file-upload.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lets someone add a photo or a document. On a computer they can also drop it. It goes along with the form, like every other field.",
+          "name": "AnaFileUpload",
+          "members": [
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleWindow",
+              "description": "Next to the area, a browser would open the file and leave the page. Then everything in the form is gone.",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleOver",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "follow",
+              "parameters": [
+                {
+                  "name": "{ clientX, clientY, currentTarget }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleDrop",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "choose",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleChosen",
+              "parameters": [
+                {
+                  "name": "{ target }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "add",
+              "parameters": [
+                {
+                  "name": "files"
+                },
+                {
+                  "name": "from"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "remove",
+              "parameters": [
+                {
+                  "name": "file"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "start",
+              "parameters": [
+                {
+                  "name": "from"
+                }
+              ],
+              "description": "Where the file comes from: the place where someone let it go, or the middle of the area.",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "swallow",
+              "parameters": [
+                {
+                  "name": "files"
+                },
+                {
+                  "name": "from"
+                }
+              ],
+              "description": "The area closes around the file, and the file goes down to its row.",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "spit",
+              "parameters": [
+                {
+                  "name": "file"
+                },
+                {
+                  "name": "from"
+                }
+              ],
+              "description": "The area gives back a file that it cannot use.",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "pictureOf",
+              "parameters": [
+                {
+                  "name": "file"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the field. In the variant `button`, this is the text on the button. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone can add, like \"JPG or PNG, up to 5 MB\".",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text. It fills this in by itself for a file that does not fit.",
+              "default": "''",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'area' | 'button'"
+              },
+              "description": "`area` has a place to drop a file, and shows the files below it. `button` is only a button, for a page that shows the file itself.",
+              "default": "'area'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "accept",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Which files are right, the same as in HTML, like \"image/png, image/jpeg\" or \".pdf\".",
+              "default": "''",
+              "attribute": "accept"
+            },
+            {
+              "kind": "field",
+              "name": "maxSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The biggest file someone can add, in MB. With 0, every size is right.",
+              "default": "0",
+              "attribute": "max-size"
+            },
+            {
+              "kind": "field",
+              "name": "multiple",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone can add more than one file.",
+              "default": "false",
+              "attribute": "multiple",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the field.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must add a file before the form is sent. If there is none, the form stops and shows an error below it.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "optional",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Says \"Optional\" above the field, for a field that people can skip.",
+              "default": "false",
+              "attribute": "optional",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "files",
+              "privacy": "public",
+              "type": {
+                "text": "File[]"
+              },
+              "description": "The files that someone added.",
+              "default": "[]"
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When a file is added or taken out. Read `files`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the field. In the variant `button`, this is the text on the button. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone can add, like \"JPG or PNG, up to 5 MB\".",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text. It fills this in by itself for a file that does not fit.",
+              "default": "''",
+              "fieldName": "error"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'area' | 'button'"
+              },
+              "description": "`area` has a place to drop a file, and shows the files below it. `button` is only a button, for a page that shows the file itself.",
+              "default": "'area'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "accept",
+              "type": {
+                "text": "string"
+              },
+              "description": "Which files are right, the same as in HTML, like \"image/png, image/jpeg\" or \".pdf\".",
+              "default": "''",
+              "fieldName": "accept"
+            },
+            {
+              "name": "max-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "The biggest file someone can add, in MB. With 0, every size is right.",
+              "default": "0",
+              "fieldName": "maxSize"
+            },
+            {
+              "name": "multiple",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone can add more than one file.",
+              "default": "false",
+              "fieldName": "multiple"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the field.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must add a file before the form is sent. If there is none, the form stops and shows an error below it.",
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Says \"Optional\" above the field, for a field that people can skip.",
+              "default": "false",
+              "fieldName": "optional"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-file-upload",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the button, and then to the button to take out each file. Something disabled is skipped."
+            },
+            {
+              "key": "Enter or Space",
+              "description": "Opens the files of the computer, or takes out the file."
+            }
+          ],
+          "rules": [
+            "It MUST say in `help` what someone can add, like \"JPG or PNG, up to 5 MB\".",
+            "It MUST have `accept` and `max-size` if not every file is right, so people hear it right away and not after they send the form.",
+            "It MUST be the variant `button` if the page shows the file itself, like a new profile photo.",
+            "It MUST NOT send the file by itself. While the form is on its way, use `loading` on the button of the form.",
+            "In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaFileUpload",
+          "declaration": {
+            "name": "AnaFileUpload",
+            "module": "src/components/file-upload/ana-file-upload.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-file-upload",
+          "declaration": {
+            "name": "AnaFileUpload",
+            "module": "src/components/file-upload/ana-file-upload.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/filter/ana-filter-option.js",
       "declarations": [
         {
@@ -2400,7 +2841,7 @@
               "name": "icon",
               "privacy": "public",
               "type": {
-                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'settings' | 'show' | 'sort' | 'travel' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'settings' | 'show' | 'sort' | 'travel' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -2435,7 +2876,7 @@
             {
               "name": "icon",
               "type": {
-                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'settings' | 'show' | 'sort' | 'travel' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'settings' | 'show' | 'sort' | 'travel' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",

@@ -212,9 +212,17 @@ let inCart = () => 0;
 export const setCart = (count) => (inCart = count);
 
 /** The menu below the avatar in the header, for someone who is logged in. */
+// The photo that someone chose in the account settings, until the page loads again.
+let photo = '';
+export const currentPhoto = () => photo;
+export const setPhoto = (element, address) => {
+  photo = address;
+  element.closest('.commonroom').querySelector('ana-menu ana-avatar').src = address;
+};
+
 export const accountMenu = (name, email, team = false) => html`
   <ana-menu slot="account" label=${`Your account, ${name}`} heading=${name} help=${email}>
-    <ana-avatar slot="button" label=${name} size="sm"></ana-avatar>
+    <ana-avatar slot="button" label=${name} src=${photo} size="sm"></ana-avatar>
     <ana-menu-item label="Account settings" icon="settings" href="#settings"></ana-menu-item>
     ${team ? html`<ana-menu-item label="People and roles" icon="user" href="#people"></ana-menu-item>` : nothing}
     <ana-menu-item label="Log out" icon="leave" separate @click=${logOut}></ana-menu-item>

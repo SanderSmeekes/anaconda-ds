@@ -19,6 +19,7 @@ const pages = {
   'templates-content--article-overview 260': ['ana-app-header .title', 'ana-nav-item .text'],
   'templates-content--article-overview 900': ['ana-app-header .title', 'ana-nav-item .text'],
   'components-text-field--amount': ['ana-text-field label', 'ana-text-field input', 'ana-text-field .sign', 'ana-text-field p'],
+  'components-file-upload--with-files': ['ana-file-upload .drop', 'ana-file-upload .name', 'ana-file-upload p'],
   'components-banner--info': ['ana-banner p'],
   'components-badge--warning': ['ana-badge'],
   'templates-checkout--delivery': ['h1', 'ana-radio-group .text', 'ana-radio-group .message', 'ana-radio-group .end', 'ana-card p'],

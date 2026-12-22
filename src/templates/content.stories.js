@@ -11,7 +11,7 @@ export default {
 export const ArticleOverview = { render: () => storiesPage() };
 
 /** A page to read. The text has lines of about 70 letters, and the images are wider than the text. */
-export const Article = { render: articlePage };
+export const Article = { render: () => articlePage() };
 
 /** Opens when someone types in the header and presses Enter. That works on every page of Commonroom. */
 export const SearchResults = { render: () => resultsPage('de') };

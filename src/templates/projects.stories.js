@@ -8,7 +8,7 @@ export default {
 };
 
 /** The page is `surface-subtle`, so the cards stand out. */
-export const Projects = { render: projectsPage };
+export const ProjectOverview = { render: () => projectsPage() };
 
 /** One project. Try it: approve all three pages, and then publish. Every step also shows up in the timeline. */
-export const Project = { render: () => projectPage() };
+export const ProjectDetail = { render: () => projectPage() };

@@ -2,18 +2,24 @@ import { html, nothing, render } from 'lit';
 import '../index.js';
 import { logo } from '../blocks/images/commonroom.js';
 import boat from '../blocks/images/boat.svg';
+import letters from '../blocks/images/letters.svg';
+import mail from '../blocks/images/mail.svg';
 import museum from '../blocks/images/museum.svg';
 import palette from '../blocks/images/palette.svg';
-import { accountMenu, goTo } from './commonroom.js';
+import plant from '../blocks/images/plant.svg';
+import { accountMenu, follow, goTo } from './commonroom.js';
 import './checkout.css';
 
 // The whole way from the cart to the thank you page. There is no server, so everything lives in one object, `order`,
 // and every page is a function that draws it. That is why you can go back and still see what you filled in.
 
-const products = {
+export const products = {
   print: { name: 'Print: The museum', text: 'A3, on thick paper', price: 2400, image: museum },
   cards: { name: 'Postcards: A week on a boat', text: 'Set of 8, with envelopes', price: 1250, image: boat },
   notebook: { name: 'Notebook: Fewer colours', text: 'A5, 120 pages with dots', price: 950, image: palette },
+  plant: { name: 'Print: Grow slowly', text: 'A3, on thick paper', price: 2400, image: plant },
+  letters: { name: 'Poster: One font', text: '50 by 70 centimetres', price: 1800, image: letters },
+  mail: { name: 'Cards: You have mail', text: 'Set of 6, with envelopes', price: 1100, image: mail },
 };
 
 const methods = {
@@ -61,8 +67,13 @@ export const newOrder = (start) => ({
   ...(start === 'guest' && { who: 'guest', email: 'robin@example.com', typed: { first: 'Robin', last: 'de Vries', street: 'Lime Street', number: '12', postcode: '1234 AB', city: 'Amsterdam', phone: '' } }),
 });
 
-const money = (cents) => (cents ? `€${(cents / 100).toFixed(2)}` : 'Free');
+// The order of Mia in the prototype. It starts empty, and after paying there is a new one.
+let kept = null;
+export const currentOrder = () => (kept ??= { ...newOrder('account'), lines: {} });
+
+export const money = (cents) => (cents ? `€${(cents / 100).toFixed(2)}` : 'Free');
 const lines = (order) => Object.entries(order.lines).map(([id, count]) => ({ id, count, ...products[id] }));
+export const countOf = (order) => lines(order).reduce((sum, { count }) => sum + count, 0);
 const subtotal = (order) => lines(order).reduce((sum, { price, count }) => sum + price * count, 0);
 const total = (order) => subtotal(order) + methods[order.method].price;
 const addressOf = ({ saved, address, typed }) =>
@@ -77,8 +88,8 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 /* The frame of every page */
 
 const shell = (order, content) => html`
-  <div class="commonroom">
-    <ana-app-header brand="Commonroom" href="#start">${logo}${['member', 'new'].includes(order.who) ? accountMenu(order.name, order.email) : nothing}</ana-app-header>
+  <div class="commonroom" @click=${follow}>
+    <ana-app-header brand="Commonroom" href="#stories">${logo}${['member', 'new'].includes(order.who) ? accountMenu(order.name, order.email) : nothing}</ana-app-header>
     <main>${content}</main>
   </div>
 `;
@@ -92,10 +103,8 @@ const redraw = (element, page, order) => {
 
 const go = (page, order) => (event) => {
   event.preventDefault();
-  goTo(event.currentTarget, page(order));
+  goTo(event.currentTarget, () => page(order));
 };
-
-const stay = (event) => event.preventDefault();
 
 const stepper = (current) => html`
   <ana-stepper label="Your order" current=${current}>
@@ -205,7 +214,7 @@ const orderCard = (order, page, { delivery = false } = {}) => {
   // Nothing left to order, so there is nothing to check out.
   const closed = ({ currentTarget }) => {
     order.removed = null;
-    if (!lines(order).length) goTo(currentTarget, cartPage(order));
+    if (!lines(order).length) goTo(currentTarget, () => cartPage(order));
   };
   return html`
     <div class="aside">
@@ -244,14 +253,14 @@ const orderCard = (order, page, { delivery = false } = {}) => {
 
 export const cartPage = (order) => {
   const list = lines(order);
-  const count = list.reduce((sum, line) => sum + line.count, 0);
+  const count = countOf(order);
 
   return shell(
     order,
     html`
       <div class=${list.length ? 'checkout with-order' : 'checkout'}>
         <ana-breadcrumb class="wide">
-          <ana-breadcrumb-item label="Shop" href="#shop" @click=${stay}></ana-breadcrumb-item>
+          <ana-breadcrumb-item label="Shop" href="#shop"></ana-breadcrumb-item>
           <ana-breadcrumb-item label="Cart"></ana-breadcrumb-item>
         </ana-breadcrumb>
         <div class="title wide">
@@ -260,7 +269,7 @@ export const cartPage = (order) => {
         </div>
         <div class="steps">
           ${cart(order, cartPage)}
-          ${list.length ? nothing : html`<p class="ana-text-md-semibold"><a class="ana-link" href="#shop" @click=${stay}>Go to the shop</a></p>`}
+          ${list.length ? nothing : html`<p class="ana-text-md-semibold"><a class="ana-link" href="#shop">Go to the shop</a></p>`}
         </div>
         ${list.length
           ? html`
@@ -289,7 +298,7 @@ export const contactPage = (order) => {
     email.error = isEmail(email.value) ? '' : wrongEmail;
     if (email.error) return email.focus();
     Object.assign(order, { who: 'guest', email: email.value });
-    goTo(event.currentTarget, addressPage(order));
+    goTo(event.currentTarget, () => addressPage(order));
   };
   const open = (tab) => ({ currentTarget }) => {
     const modal = currentTarget.closest('.steps').querySelector('ana-modal');
@@ -318,7 +327,7 @@ export const contactPage = (order) => {
       Object.assign(order, { who: 'new', name, email: email.value, typed: { ...order.typed, first: name.split(' ')[0], last: name.split(' ').slice(1).join(' ') } });
     }
     modal.open = false;
-    goTo(form, addressPage(order));
+    goTo(form, () => addressPage(order));
   };
 
   return step(
@@ -492,7 +501,9 @@ export const paymentPage = (order) => {
     submit.loading = true;
     await wait(1500);
     // Someone can go back in the meantime.
-    if (submit.isConnected) goTo(form, thanksPage(order));
+    if (!submit.isConnected) return;
+    if (order === kept) kept = null;
+    goTo(form, () => thanksPage(order));
   };
 
   const amount = money(total(order));
@@ -560,7 +571,7 @@ export const thanksPage = (order) => {
                 </form>
               `
             : nothing}
-          <p class="ana-text-md-semibold"><a class="ana-link" href="#shop" @click=${stay}>Back to the shop</a></p>
+          <p class="ana-text-md-semibold"><a class="ana-link" href="#shop">Back to the shop</a></p>
         </div>
         ${orderCard(order, null, { delivery: true })}
       </div>

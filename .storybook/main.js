@@ -13,6 +13,8 @@ export default {
         'Components',
         'Blocks',
         ['Commerce', 'Content', 'People', 'Settings', 'Projects', 'Feedback'],
+        'Prototype',
+        ['Commonroom', 'Tasks for a test'],
         'Templates',
         ['Account', 'Checkout', 'Content', 'Projects'],
         'Experiments',

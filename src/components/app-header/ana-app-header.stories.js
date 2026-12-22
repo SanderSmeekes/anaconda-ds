@@ -21,6 +21,19 @@ export default {
 /** With a search. The story Search, In A Header shows it with results. */
 export const Default = {};
 
+/** The main parts of the site. On a phone they are below the name. */
+export const WithLinks = {
+  render: ({ brand, href, account }) => html`
+    <ana-app-header brand=${brand} href=${href} account=${account}>
+      ${logo}
+      <ana-nav-item slot="links" label="Stories" href="#stories"></ana-nav-item>
+      <ana-nav-item slot="links" label="Projects" href="#projects" here></ana-nav-item>
+      <ana-nav-item slot="links" label="Shop" href="#shop"></ana-nav-item>
+      <ana-search slot="search" label="Search"></ana-search>
+    </ana-app-header>
+  `,
+};
+
 /** The avatar opens a menu. This is what a real page needs. */
 export const WithMenu = {
   render: ({ brand, href, context }) => html`

@@ -16,15 +16,16 @@ const pages = {
   'templates-content--article-overview': ['h1', '.muted', 'ana-card p'],
   'templates-content--search-results': ['h1', 'h2', '.muted'],
   // With a number: the page is scrolled that far, so there is a drawing below the glass of the header.
-  'templates-content--article-overview 260': ['ana-app-header .title', 'ana-search input'],
-  'templates-content--article-overview 900': ['ana-app-header .title', 'ana-search input'],
+  'templates-content--article-overview 260': ['ana-app-header .title', 'ana-nav-item a', 'ana-search input'],
+  'templates-content--article-overview 900': ['ana-app-header .title', 'ana-nav-item a', 'ana-search input'],
   'components-amount-field--filled': ['ana-amount-field label', 'ana-amount-field input', 'ana-amount-field .sign', 'ana-amount-field p'],
   'components-banner--info': ['ana-banner p'],
   'components-badge--warning': ['ana-badge'],
   'templates-checkout--delivery': ['h1', 'ana-radio-group .text', 'ana-radio-group .message', 'ana-radio-group .end', 'ana-card p'],
   'templates-account--people-and-roles': ['h1', 'ana-table thead th', 'ana-table td', '.muted'],
   'components-filter--with-numbers': ['ana-filter label > span'],
-  'templates-projects--project': ['h1', 'ana-table thead th', '.muted'],
+  'templates-projects--project-detail': ['h1', 'ana-table thead th', '.muted'],
+  'prototype-commonroom--prototype': ['ana-card h1', 'ana-text-field label'],
   'templates-account--log-in': ['ana-card h1', 'ana-text-field label'],
 };
 

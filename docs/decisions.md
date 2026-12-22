@@ -2,7 +2,7 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
-## 57. An amount field is its own component
+## 58. An amount field is its own component
 
 *22 December 2026*
 
@@ -13,6 +13,14 @@ Inside is a normal text field with the number keys of a phone, and not `type="nu
 A comma and a dot can both be the decimal sign, because the keys on a phone follow the language of the phone. "1.250" can be a lot of money or a little, so the field does not guess. It asks to write it in another way. That error shows when the form is sent, like the error of `required`.
 
 The page decides which amounts are allowed, like not more than the bill, and says so with `error`.
+
+## 57. The prototype is made of the real templates
+
+*22 December 2026*
+
+We want to test with people, so all templates now work as one site. It is not a separate copy: a link in a template has the name of a page, and the template opens that page. So the prototype never falls behind, and a story and the prototype show the same thing.
+
+For that, the header needed a way to go to the main parts of the site. On a phone, those links are on their own row and not behind a button with three lines. Three short words fit, and people use what they see. With more than five parts we have to look at this again.
 
 ## 56. A filter is a group of checkboxes that look like buttons
 

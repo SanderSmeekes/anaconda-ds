@@ -1,6 +1,7 @@
 import { glass } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../avatar/ana-avatar.js';
+import './ana-nav-item.js';
 
 /**
  * The bar at the top of every page. It shows the name of the app, where you are, and who is logged in.
@@ -8,10 +9,11 @@ import '../avatar/ana-avatar.js';
  *
  * @element ana-app-header
  * @slot logo - A small logo before the name: an `svg`, or an `img` with `alt=""`. An `svg` with `fill="currentColor"` follows light and dark by itself.
+ * @slot links - Two to five `ana-nav-item` elements, for the main parts of the site. On a phone they are on their own row, so nobody has to look for them behind a button.
  * @slot search - An `ana-search`. On a phone it is only an icon.
  * @slot actions - One button, like "Log in". Keep the label short, because it stays visible on a phone.
  * @slot account - An `ana-menu` with an `ana-avatar`, so someone can go to their settings and log out. It replaces the avatar that you get with the property `account`.
- * @keyboard Tab - Moves to the logo and the name if they are a link, and then to the search, the button and the menu in it. The rest is skipped.
+ * @keyboard Tab - Moves to the logo and the name if they are a link, then to the main parts of the site, and then to the search, the button and the menu in it. The rest is skipped.
  * @keyboard Enter, on the logo and the name - Opens the link.
  */
 export class AnaAppHeader extends LitElement {
@@ -21,6 +23,8 @@ export class AnaAppHeader extends LitElement {
     context: {},
     account: {},
     photo: {},
+    /** @ignore */
+    hasLinks: { state: true },
   };
 
   static styles = css`
@@ -80,6 +84,22 @@ export class AnaAppHeader extends LitElement {
       padding-block-end: var(--ana-space-3);
       color: var(--ana-color-text-muted);
     }
+    nav {
+      grid-row: 3;
+      grid-column: 1 / -1;
+      overflow-x: auto;
+      /* The first name lines up with the logo, and there is room for the focus ring. */
+      margin-inline: calc(-1 * var(--ana-space-3));
+      padding: var(--ana-space-1) var(--ana-space-1) var(--ana-space-3);
+      scrollbar-width: none;
+    }
+    nav[hidden] {
+      display: none;
+    }
+    nav > div {
+      display: flex;
+      gap: var(--ana-space-1);
+    }
     .controls {
       display: flex;
       align-items: center;
@@ -112,6 +132,10 @@ export class AnaAppHeader extends LitElement {
         display: flex;
         gap: var(--ana-space-3);
         padding: 0;
+      }
+      nav {
+        margin-inline: 0;
+        padding: var(--ana-space-1);
       }
       .slash {
         display: inline;
@@ -167,6 +191,8 @@ export class AnaAppHeader extends LitElement {
     this.account = '';
     /** Address of the photo of that person. Without a photo, you see the initials. */
     this.photo = '';
+    /** @ignore */
+    this.hasLinks = false;
   }
 
   render() {
@@ -178,6 +204,11 @@ export class AnaAppHeader extends LitElement {
           ${this.context
             ? html`<span class="context"><span class="slash" aria-hidden="true">/</span>${this.context}</span>`
             : nothing}
+          <nav aria-label="Main" ?hidden=${!this.hasLinks}>
+            <div role="list">
+              <slot name="links" @slotchange=${({ target }) => (this.hasLinks = target.assignedElements().length > 0)}></slot>
+            </div>
+          </nav>
           <div class="controls">
             <slot name="search"></slot>
             <slot name="actions"></slot>

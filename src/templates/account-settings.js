@@ -79,8 +79,13 @@ const planCard = (plan) => {
 };
 
 /** `plan` is what someone has now: `pro`, `half` or `cancelled`. */
-export const accountSettings = (plan = 'pro') =>
-  page(
+// The plan of the last time you saw this page.
+let now = 'pro';
+export const currentPlan = () => now;
+
+export const accountSettings = (plan = 'pro') => {
+  now = plan;
+  return page(
     html`
       <h1 class="ana-text-3xl-semibold" tabindex="-1">Account settings</h1>
       <div class="panels">
@@ -132,3 +137,4 @@ export const accountSettings = (plan = 'pro') =>
       </div>
     `,
   );
+};

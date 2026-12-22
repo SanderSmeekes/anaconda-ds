@@ -21,7 +21,7 @@
 }
 /* So the header does not cover what gets the focus. */
 html:has(.commonroom, .stories) {
-  scroll-padding-top: 88px;
+  scroll-padding-top: 112px;
 }
 .commonroom .muted {
   color: var(--ana-color-text-muted);
@@ -135,8 +135,10 @@ html:has(.commonroom, .stories) {
   grid-template-rows: auto 1fr;
 }
 .commonroom.log-in main {
-  place-content: center;
-  place-items: center;
+  align-content: start;
+  justify-content: center;
+  /* Not in the exact middle. On a high screen, that is far away from the header. */
+  padding-block-start: clamp(var(--ana-space-6), 14vh, 160px);
   grid-template-columns: minmax(0, 400px);
   width: 100%;
 }
@@ -165,4 +167,19 @@ html:has(.commonroom, .stories) {
   .commonroom .project {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
+}
+
+/* Shop: three products next to each other */
+@media (min-width: 960px) {
+  .commonroom .shop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* A part of a text that you do not need to see. Screen readers say it. */
+.commonroom .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }

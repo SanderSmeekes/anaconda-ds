@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import { page, projects } from './commonroom.js';
-import { openProject } from './project.js';
+import { currentProject, openProject, statusOf } from './project.js';
 
 export const projectsPage = () =>
   page(
@@ -11,19 +11,25 @@ export const projectsPage = () =>
       </div>
       <div class="panels projects">
         ${projects.map(
-          ({ id, title, tone, status, text, who, when }) => html`
+          ({ id, title, text, who, when }) => {
+            const project = currentProject(id);
+            const [tone, status] = statusOf(project);
+            return html`
             <ana-card>
               <h2 slot="heading">${title}</h2>
               <ana-badge slot="end" tone=${tone}>${status}</ana-badge>
-              <p>${text}</p>
+              <p>${project.published ? 'Online for everyone' : project.items.every(({ approved }) => approved) ? 'Everything is approved' : text}</p>
               <div class="people">
                 ${who.map((person) => html`<ana-avatar label=${person} size="sm"></ana-avatar>`)}
                 <span class="ana-text-sm-regular muted">${when}</span>
               </div>
               <ana-button slot="actions" variant="secondary" @click=${openProject(id)}>Open project</ana-button>
             </ana-card>
-          `,
+          `;
+          },
         )}
       </div>
     `,
+    '',
+    'projects',
   );

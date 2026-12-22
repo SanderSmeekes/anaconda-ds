@@ -510,6 +510,10 @@
               "name": "logo"
             },
             {
+              "description": "Two to five `ana-nav-item` elements, for the main parts of the site. On a phone they are on their own row, so nobody has to look for them behind a button.",
+              "name": "links"
+            },
+            {
               "description": "An `ana-search`. On a phone it is only an icon.",
               "name": "search"
             },
@@ -635,7 +639,7 @@
           "keyboard": [
             {
               "key": "Tab",
-              "description": "Moves to the logo and the name if they are a link, and then to the search, the button and the menu in it. The rest is skipped."
+              "description": "Moves to the logo and the name if they are a link, then to the main parts of the site, and then to the search, the button and the menu in it. The rest is skipped."
             },
             {
               "key": "Enter, on the logo and the name",
@@ -659,6 +663,124 @@
           "declaration": {
             "name": "AnaAppHeader",
             "module": "src/components/app-header/ana-app-header.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/app-header/ana-nav-item.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A link to one of the main parts of the site, in the slot `links` of `ana-app-header`.",
+          "name": "AnaNavItem",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the part, like \"Projects\".",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page.",
+              "default": "''",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "here",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the page is in this part of the site.",
+              "default": "false",
+              "attribute": "here",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "role",
+              "type": {
+                "text": "string"
+              },
+              "default": "'listitem'"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the part, like \"Projects\".",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page.",
+              "default": "''",
+              "fieldName": "href"
+            },
+            {
+              "name": "here",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the page is in this part of the site.",
+              "default": "false",
+              "fieldName": "here"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-nav-item",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Enter",
+              "description": "Opens the page."
+            }
+          ],
+          "rules": [
+            "The `label` MUST be one word, or two short ones.",
+            "One item MUST have `here` if the page is in that part. A page that is in none of them, like the settings, has no item with `here`."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaNavItem",
+          "declaration": {
+            "name": "AnaNavItem",
+            "module": "src/components/app-header/ana-nav-item.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-nav-item",
+          "declaration": {
+            "name": "AnaNavItem",
+            "module": "src/components/app-header/ana-nav-item.js"
           }
         }
       ]

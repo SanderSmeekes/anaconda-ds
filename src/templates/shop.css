@@ -1,0 +1,97 @@
+/* The products are drawings, so CSS makes real things of them: a print on paper, a stack of cards and a notebook. */
+.commonroom .products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ana-space-6) var(--ana-space-4);
+}
+.commonroom .picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--ana-color-surface-raised);
+}
+.commonroom .picture img {
+  position: relative;
+  box-sizing: border-box;
+  object-fit: cover;
+  box-shadow: var(--ana-shadow-floating);
+}
+/* White paper, also in dark mode, because paper is white. */
+.commonroom .picture[data-kind='Prints'] img {
+  width: 58%;
+  aspect-ratio: 3 / 4;
+  padding: 5%;
+  background: white;
+}
+.commonroom .picture[data-kind='Cards'] img {
+  width: 66%;
+  aspect-ratio: 3 / 2;
+  border: 6px solid white;
+  rotate: 3deg;
+}
+.commonroom .picture[data-kind='Cards']::before {
+  content: '';
+  position: absolute;
+  width: 66%;
+  aspect-ratio: 3 / 2;
+  background: white;
+  box-shadow: var(--ana-shadow-floating);
+  rotate: -6deg;
+}
+.commonroom .picture[data-kind='Notebooks'] img {
+  width: 54%;
+  aspect-ratio: 3 / 4;
+  border-inline-start: 12px solid var(--ana-color-surface-inverse);
+  border-radius: 2px 10px 10px 2px;
+}
+.commonroom .products .price {
+  margin: 0;
+}
+
+/* One product */
+.commonroom .product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ana-space-8);
+}
+.commonroom .product > .picture {
+  border-radius: var(--ana-radius-lg);
+}
+.commonroom .product .buy {
+  display: grid;
+  align-content: start;
+  gap: var(--ana-space-6);
+}
+.commonroom .product .many {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ana-space-4);
+}
+.commonroom .product .amount {
+  display: flex;
+  align-items: center;
+  gap: var(--ana-space-1);
+}
+.commonroom .product .number {
+  min-width: 3ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.commonroom .also {
+  display: grid;
+  gap: var(--ana-space-6);
+  padding-block-start: var(--ana-space-8);
+  border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
+}
+@media (min-width: 768px) {
+  .commonroom .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ana-space-8) var(--ana-space-6);
+  }
+  .commonroom .product {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ana-space-12);
+  }
+}

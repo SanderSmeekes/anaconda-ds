@@ -1,4 +1,5 @@
 import { addressPage, cartPage, contactPage, deliveryPage, newOrder, paymentPage, thanksPage } from './checkout.js';
+import { productPage } from './product.js';
 import { shopPage } from './shop.js';
 
 export default {
@@ -9,6 +10,9 @@ export default {
 
 /** Not a part of the checkout itself, but the place where it starts. Try it: add something, and go to the cart. */
 export const Shop = { render: () => shopPage({ ...newOrder('account'), lines: {} }) };
+
+/** One product. Try it: change the number, and open what you want to know. */
+export const Product = { render: () => productPage({ ...newOrder('account'), lines: {} }, 'print') };
 
 /** Start here. It is one flow, so you can walk from the cart to the thank you page. Try it: take something out, and put it back. */
 export const Cart = { render: () => cartPage(newOrder()) };

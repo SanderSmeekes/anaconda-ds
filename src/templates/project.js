@@ -1,14 +1,23 @@
 import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import { goTo, page, projects } from './commonroom.js';
+import { page, projects } from './commonroom.js';
+import blocks from '../blocks/images/blocks.svg';
+import boat from '../blocks/images/boat.svg';
+import letters from '../blocks/images/letters.svg';
+import mail from '../blocks/images/mail.svg';
+import museum from '../blocks/images/museum.svg';
+import plant from '../blocks/images/plant.svg';
 
 // What has to be looked at in each project, and what happened before.
 const work = {
   website: {
+    about: 'A new site for the museum, with fewer steps to a ticket.',
+    date: '12 January',
+    started: '12 October',
     items: [
-      { id: 'tickets', name: 'Tickets', who: 'Noor Visser', when: 'Today, 10:42' },
-      { id: 'hours', name: 'Opening hours', who: 'Noor Visser', when: 'Yesterday' },
-      { id: 'shop', name: 'Museum shop', who: 'Mia Chen', when: '18 December' },
+      { id: 'tickets', image: museum, name: 'Tickets', who: 'Noor Visser', when: 'Today, 10:42' },
+      { id: 'hours', image: letters, name: 'Opening hours', who: 'Noor Visser', when: 'Yesterday' },
+      { id: 'shop', image: blocks, name: 'Museum shop', who: 'Mia Chen', when: '18 December' },
     ],
     history: [
       { time: 'Today, 10:42', text: 'Noor changed Tickets' },
@@ -17,9 +26,12 @@ const work = {
     ],
   },
   photos: {
+    about: 'All photos of the last ten years in one place, with a description for everyone.',
+    date: '1 February',
+    started: '2 November',
     items: [
-      { id: 'garden', name: 'The garden in spring', who: 'Sam Bakker', when: 'Yesterday' },
-      { id: 'opening', name: 'Opening night', who: 'Sam Bakker', when: '16 December' },
+      { id: 'garden', image: plant, name: 'The garden in spring', who: 'Sam Bakker', when: 'Yesterday' },
+      { id: 'opening', image: boat, name: 'Opening night', who: 'Sam Bakker', when: '16 December' },
     ],
     history: [
       { time: 'Yesterday', text: 'Sam added 24 photos' },
@@ -27,7 +39,10 @@ const work = {
     ],
   },
   newsletter: {
-    items: [{ id: 'text', name: 'The first text', who: 'Mia Chen', when: 'Thursday' }],
+    about: 'What we made this winter, for everyone who follows us.',
+    date: '3 March',
+    started: '17 December',
+    items: [{ id: 'text', image: mail, name: 'The first text', who: 'Mia Chen', when: 'Thursday' }],
     history: [{ time: 'Thursday', text: 'Mia wrote the first text' }],
   },
 };
@@ -119,43 +134,33 @@ export const projectPage = (project = newProject()) => {
         </div>
         ${left.length || project.published ? nothing : html`<ana-button data-part="publish" @click=${publish}>Publish</ana-button>`}
       </div>
+      <p class="ana-text-md-regular muted">${project.about}</p>
     </div>
 
     <div class="project">
       <div class="part">
-        <ana-card>
-          <h2 slot="heading">${left.length ? `${left.length} to review` : 'All reviewed'}</h2>
-          <ana-table label="What to review">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Name</th>
-                  <th scope="col">Changed by</th>
-                  <th scope="col">Changed</th>
-                  <th scope="col" class="ana-table-actions"><span class="ana-table-hidden">Review</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                ${repeat(
-                  project.items,
-                  ({ id }) => id,
-                  (item) => html`
-                    <tr>
-                      <th scope="row"><a class="ana-link" href=${`#${item.id}`}>${item.name}</a></th>
-                      <td>${item.who}</td>
-                      <td>${item.when}</td>
-                      <td class="ana-table-actions">
-                        ${item.approved
-                          ? html`<ana-badge tone="positive">Approved</ana-badge>`
-                          : html`<ana-button data-part="approve" variant="secondary" size="sm" @click=${approve(item)}>Approve<span class="ana-table-hidden"> ${item.name}</span></ana-button>`}
-                      </td>
-                    </tr>
-                  `,
-                )}
-              </tbody>
-            </table>
-          </ana-table>
-        </ana-card>
+        <section class="review" aria-labelledby="review">
+          <div class="title-row">
+            <h2 class="ana-text-2xl-semibold" id="review">${left.length ? `${left.length} to review` : 'All reviewed'}</h2>
+            <p class="ana-text-sm-regular muted">${project.items.length - left.length} of ${project.items.length} approved</p>
+          </div>
+          <div class="items">
+            ${repeat(
+              project.items,
+              ({ id }) => id,
+              (item) => html`
+                <ana-card>
+                  <img slot="media" src=${item.image} alt="" />
+                  <h3 slot="heading">${item.name}</h3>
+                  <p class="ana-text-sm-regular muted">${item.who}<br />${item.when}</p>
+                  ${item.approved
+                    ? html`<ana-badge slot="actions" tone="positive">Approved</ana-badge>`
+                    : html`<ana-button slot="actions" data-part="approve" variant="secondary" @click=${approve(item)}>Approve<span class="hidden"> ${item.name}</span></ana-button>`}
+                </ana-card>
+              `,
+            )}
+          </div>
+        </section>
 
         <ana-card>
           <h2 slot="heading">${project.comments.length} comments</h2>
@@ -180,23 +185,21 @@ export const projectPage = (project = newProject()) => {
 
       <div class="part">
         <ana-card>
+          <h2 slot="heading">About</h2>
+          <ana-list>
+            <ana-list-item><p>Goes online</p><span slot="end">${project.date}</span></ana-list-item>
+            <ana-list-item><p>Started</p><span slot="end">${project.started}</span></ana-list-item>
+            <ana-list-item>
+              <p>People</p>
+              ${project.who.map((name) => html`<ana-avatar slot="end" size="sm" label=${name}></ana-avatar>`)}
+            </ana-list-item>
+          </ana-list>
+        </ana-card>
+        <ana-card>
           <h2 slot="heading">What happened</h2>
           <ana-timeline>
             ${project.history.map(({ time, text }) => html`<ana-timeline-item time=${time} heading=${text}></ana-timeline-item>`)}
           </ana-timeline>
-        </ana-card>
-        <ana-card>
-          <h2 slot="heading">People</h2>
-          <ana-list>
-            ${project.who.map(
-              (name) => html`
-                <ana-list-item>
-                  <ana-avatar slot="start" label=${name} aria-hidden="true"></ana-avatar>
-                  <p class="ana-text-md-semibold">${name}</p>
-                </ana-list-item>
-              `,
-            )}
-          </ana-list>
         </ana-card>
       </div>
     </div>
@@ -207,6 +210,3 @@ export const projectPage = (project = newProject()) => {
     </ana-toast>
   `, '', 'projects');
 };
-
-/** The button on a card in the overview opens it. */
-export const openProject = (id) => ({ currentTarget }) => goTo(currentTarget, () => projectPage(currentProject(id)), `#${id}`);

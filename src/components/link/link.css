@@ -16,10 +16,10 @@
   box-shadow: var(--glass-halo, none);
 }
 
-/* On the link in the title of an ana-card. The link lies over the whole card, so you can press all of it.
+/* On the link in the title of an ana-card. There is no line below the title: the whole card is the link, so the picture or the edge moves. The link lies over the whole card, so you can press all of it.
    It is still one normal link, so people can open it in a new tab. */
 .ana-link-card {
-  text-decoration-color: transparent;
+  text-decoration: none;
 }
 .ana-link-card::after {
   position: absolute;
@@ -27,15 +27,15 @@
   border-radius: var(--ana-radius-lg);
   content: '';
 }
-.ana-link-card:is(:hover, :focus-visible) {
-  text-decoration-color: currentColor;
-}
 .ana-link-card:focus-visible {
   outline: none;
 }
 .ana-link-card:focus-visible::after {
   outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
   outline-offset: 4px;
+}
+ana-card:has(.ana-link-card:hover) > [slot='media'] {
+  filter: brightness(0.94);
 }
 ana-card:not([variant='plain']):has(.ana-link-card:hover) {
   border-color: var(--ana-color-border-strong);
@@ -45,6 +45,14 @@ ana-card:not([variant='plain']):has(.ana-link-card:hover) {
 @media (prefers-reduced-motion: no-preference) {
   .ana-link {
     transition: text-decoration-color var(--ana-motion-duration-move) var(--ana-motion-easing-out);
+  }
+  ana-card:has(.ana-link-card:hover) > [slot='media'] {
+    scale: 1.03;
+  }
+  ana-card:has(.ana-link-card) > [slot='media'] {
+    transition-property: scale, filter;
+    transition-duration: var(--ana-motion-duration-spring);
+    transition-timing-function: var(--ana-motion-easing-out);
   }
   ana-card:has(.ana-link-card) {
     transition: border-color var(--ana-motion-duration-move) var(--ana-motion-easing-out);

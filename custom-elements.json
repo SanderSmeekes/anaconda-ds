@@ -234,11 +234,11 @@
               "name": "links"
             },
             {
-              "description": "An `ana-search`. On a phone it is only an icon.",
+              "description": "An `ana-search`. On a large screen it is in the middle, and on a phone it is only an icon.",
               "name": "search"
             },
             {
-              "description": "One button, like \"Log in\". Keep the label short, because it stays visible on a phone.",
+              "description": "One or two `ana-nav-icon` elements, like a cart. If nobody is logged in, one button, like \"Log in\".",
               "name": "actions"
             },
             {
@@ -359,7 +359,7 @@
           "keyboard": [
             {
               "key": "Tab",
-              "description": "Moves to the logo and the name if they are a link, then to the main parts of the site, and then to the search, the button and the menu in it. The rest is skipped."
+              "description": "Moves to the logo and the name if they are a link, then to the main parts of the site, and then to the search, the icons or the button, and the menu in it. The rest is skipped."
             },
             {
               "key": "Enter, on the logo and the name",
@@ -383,6 +383,144 @@
           "declaration": {
             "name": "AnaAppHeader",
             "module": "src/components/app-header/ana-app-header.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/app-header/ana-nav-icon.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A button or a link with only an icon, in the slot `actions` of `ana-app-header`. It can have a number, like the products in a cart or the new messages.",
+          "name": "AnaNavIcon",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it is. You do not see it, but screen readers say it.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The icon. The names are on the page of `ana-icon`.",
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page. Leave it out for a button, and listen to `click`.",
+              "default": "''",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A number on the icon. With 0 or without a number, you see nothing. Above 99, it says 99+.",
+              "default": "''",
+              "attribute": "count"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it is. You do not see it, but screen readers say it.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "The icon. The names are on the page of `ana-icon`.",
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page. Leave it out for a button, and listen to `click`.",
+              "default": "''",
+              "fieldName": "href"
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "string"
+              },
+              "description": "A number on the icon. With 0 or without a number, you see nothing. Above 99, it says 99+.",
+              "default": "''",
+              "fieldName": "count"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-nav-icon",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to it."
+            },
+            {
+              "key": "Enter",
+              "description": "Opens the page or does the action."
+            },
+            {
+              "key": "Space",
+              "description": "Does the action, if it is not a link."
+            }
+          ],
+          "rules": [
+            "The `label` MUST say what it is, like \"Cart\". A screen reader reads the number after it.",
+            "The number MUST be about something that waits for this person. It MUST NOT be there to get attention.",
+            "There SHOULD be at most three in a header, with the avatar counted."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaNavIcon",
+          "declaration": {
+            "name": "AnaNavIcon",
+            "module": "src/components/app-header/ana-nav-icon.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-nav-icon",
+          "declaration": {
+            "name": "AnaNavIcon",
+            "module": "src/components/app-header/ana-nav-icon.js"
           }
         }
       ]
@@ -2077,7 +2215,7 @@
               "name": "icon",
               "privacy": "public",
               "type": {
-                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'sort' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'sort' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -2112,7 +2250,7 @@
             {
               "name": "icon",
               "type": {
-                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'sort' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'sort' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -2898,6 +3036,16 @@
             {
               "kind": "method",
               "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handlePress",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
               "privacy": "private"
             },
             {

@@ -21,7 +21,6 @@
   margin-inline: auto;
   padding: var(--ana-space-6) var(--side) var(--ana-space-12);
 }
-.stories .top,
 .stories .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -30,12 +29,6 @@
 /* These have no frame, so they need more space between them. */
 .stories .grid {
   row-gap: var(--ana-space-8);
-}
-.stories .top {
-  gap: var(--ana-space-8);
-}
-.stories .short-news {
-  align-self: start;
 }
 
 /* One story */
@@ -83,9 +76,6 @@
 }
 
 @media (min-width: 960px) {
-  .stories .top {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  }
   .stories .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -102,22 +92,30 @@
   }
 }
 
-/* The rest of the stories, with a filter above them. The number is at the end of the row if it fits. */
-.stories .more-stories {
-  display: grid;
-  gap: var(--ana-space-6);
-}
+/* The filter, with the number at the end of the row if it fits. */
 .stories .choose {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--ana-space-3) var(--ana-space-4);
 }
-.stories .choose > h2 {
-  flex-basis: 100%;
+/* The stories, and next to them what is short. */
+.stories .columns,
+.stories aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ana-space-8);
 }
-@media (min-width: 600px) {
-  .stories .choose > [role='status'] {
-    margin-inline-start: auto;
+.stories aside {
+  gap: var(--ana-space-6);
+}
+@media (min-width: 960px) {
+  .stories .columns {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .stories .columns .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

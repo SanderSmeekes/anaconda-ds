@@ -169,12 +169,6 @@ html:has(.commonroom, .stories) {
   }
 }
 
-/* Shop: three products next to each other */
-@media (min-width: 960px) {
-  .commonroom .shop {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
 /* A part of a text that you do not need to see. Screen readers say it. */
 .commonroom .hidden {
   position: absolute;
@@ -182,4 +176,19 @@ html:has(.commonroom, .stories) {
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+/* What to review in a project: a picture of everything, straight on the page */
+.commonroom .review,
+.commonroom .items {
+  display: grid;
+  gap: var(--ana-space-4);
+}
+.commonroom .review {
+  margin-block-end: var(--ana-space-4);
+}
+@media (min-width: 600px) {
+  .commonroom .items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

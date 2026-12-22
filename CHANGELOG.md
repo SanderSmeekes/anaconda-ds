@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.66.0
+
+*22 December 2026*
+
+- New component: `ana-nav-icon`, an icon in the header that can have a number. The templates use it for the cart and the notifications. New icon: `cart`. Decision 58.
+- In the header, the search is in the middle on a large screen. The part you are in has a line below it, like an open tab, and not a grey shape.
+- A card that is a link has no line below its title anymore. The picture moves a little. Decision 59.
+- Shop looks like a shop: the drawings are prints, cards and notebooks now, and every product has its own page.
+- Project overview has pictures and starts with what waits for you. Project detail shows a picture of everything you review.
+- Fixed: pressing an option of `ana-radio-group` did nothing if the first option was behind the header.
+- Article overview has no big first story anymore. The news is next to the stories.
+
 ## 0.65.0
 
 *22 December 2026*

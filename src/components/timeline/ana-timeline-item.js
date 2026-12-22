@@ -74,17 +74,11 @@ export class AnaTimelineItem extends LitElement {
     ::slotted(*) {
       margin-block: var(--ana-space-1) 0;
     }
-    /* No line below it at first. The place in the list already shows what it is, and a list full of lines is hard to read. */
+    /* No line below it. The place in the list already shows what it is, and the dot gets a colour when you point at it. */
     a {
       color: inherit;
-      text-decoration: underline;
-      text-decoration-color: transparent;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.25em;
+      text-decoration: none;
       -webkit-tap-highlight-color: transparent;
-    }
-    a:hover {
-      text-decoration-color: currentColor;
     }
     /* You can press all of the item. */
     a::after {
@@ -109,11 +103,8 @@ export class AnaTimelineItem extends LitElement {
       background: var(--ana-color-selected-default);
     }
     @media (prefers-reduced-motion: no-preference) {
-      a,
       .dot {
-        transition-property: text-decoration-color, background-color;
-        transition-duration: var(--ana-motion-duration-move);
-        transition-timing-function: var(--ana-motion-easing-out);
+        transition: background-color var(--ana-motion-duration-move) var(--ana-motion-easing-out);
       }
     }
   `;

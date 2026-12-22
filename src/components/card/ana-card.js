@@ -59,14 +59,17 @@ export class AnaCard extends LitElement {
       }
     }
     /* Fills the space inside the card, up to the border. */
-    ::slotted([slot='media']) {
-      display: block;
-      width: calc(100% + 2 * var(--space));
-      max-width: none;
-      aspect-ratio: 16 / 9;
+    .media {
+      overflow: hidden;
       margin: calc(-1 * var(--space)) calc(-1 * var(--space)) 0;
       border-radius: calc(var(--ana-radius-lg) - var(--ana-border-width-default))
         calc(var(--ana-radius-lg) - var(--ana-border-width-default)) 0 0;
+    }
+    ::slotted([slot='media']) {
+      display: block;
+      width: 100%;
+      max-width: none;
+      aspect-ratio: 16 / 9;
       object-fit: cover;
     }
     /* No frame. The image and the space around it keep it together. */
@@ -81,7 +84,7 @@ export class AnaCard extends LitElement {
       /* The parts are closer together, because there is no frame to hold them. */
       gap: var(--ana-space-2);
     }
-    :host([variant='plain']) ::slotted([slot='media']) {
+    :host([variant='plain']) .media {
       margin-block-end: var(--ana-space-2);
       border-radius: var(--ana-radius-lg);
     }
@@ -148,7 +151,9 @@ export class AnaCard extends LitElement {
   render() {
     return html`
       <div class="card">
-        <slot name="media"></slot>
+        <div class="media" hidden>
+          <slot name="media" @slotchange=${({ target }) => (target.parentElement.hidden = !target.assignedElements().length)}></slot>
+        </div>
         <div class="header" hidden>
           <slot name="heading" hidden @slotchange=${this.handleSlot}></slot>
           <slot name="end" hidden @slotchange=${this.handleSlot}></slot>

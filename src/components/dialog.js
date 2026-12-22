@@ -25,7 +25,7 @@ export const dialogStyles = css`
     background: var(--ana-color-surface-backdrop);
     opacity: var(--ana-opacity-backdrop);
   }
-  header {
+  .header {
     display: flex;
     align-items: start;
     justify-content: space-between;
@@ -41,7 +41,7 @@ export const dialogStyles = css`
     letter-spacing: var(--ana-font-letter-spacing-xl);
   }
   /* The cross lines up with the edge of the text. */
-  header ana-button {
+  .header ana-button {
     flex: none;
     margin-inline-end: calc(-1 * var(--ana-space-2));
   }

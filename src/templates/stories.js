@@ -6,10 +6,13 @@ import ticket from '../components/media/ticket.mp4';
 import start from '../components/media/ticket.jpg';
 import './stories.css';
 
-const card = ({ id, image, title, text, when }) => html`
+// On the overview the titles come right after the title of the page. Below a story there is one more title above them.
+const card = ({ id, image, title, text, when }, isMain) => html`
   <ana-card variant="plain">
     <img slot="media" src=${image} alt="" />
-    <h3 slot="heading"><a class="ana-link ana-link-card" href=${`#${id}`}>${title}</a></h3>
+    ${isMain
+      ? html`<h2 slot="heading"><a class="ana-link ana-link-card" href=${`#${id}`}>${title}</a></h2>`
+      : html`<h3 slot="heading"><a class="ana-link ana-link-card" href=${`#${id}`}>${title}</a></h3>`}
     <p>${text}</p>
     <p class="ana-text-sm-regular muted">${when}</p>
   </ana-card>
@@ -32,51 +35,43 @@ const signUp = async (event) => {
 };
 
 export const storiesPage = (chosen = []) => {
-  const [first, ...rest] = stories;
-  const shown = rest.filter(({ topic }) => !chosen.length || chosen.includes(topic));
+  const shown = stories.filter(({ topic }) => !chosen.length || chosen.includes(topic));
   const choose = ({ currentTarget }) => render(storiesPage(currentTarget.value), currentTarget.closest('.stories').parentElement);
   return html`
     <div class="stories" @click=${follow}>
       ${header('', 'stories')}
       <main class="overview">
         <h1 class="ana-text-3xl-semibold" tabindex="-1">Stories</h1>
-        <div class="top">
-          <ana-card variant="plain">
-            <img slot="media" src=${first.image} alt="" />
-            <h2 slot="heading" class="ana-text-3xl-semibold"><a class="ana-link ana-link-card" href="#museum">${first.title}</a></h2>
-            <p class="ana-text-lg-regular">${first.text}</p>
-            <p class="ana-text-sm-regular muted">${first.when}</p>
-          </ana-card>
-          <ana-card class="short-news">
-            <h2 slot="heading">Short news</h2>
-            <ana-timeline>
-              ${[
-                ['10:42', 'The spring newsletter goes out on 3 March', 'spring'],
-                ['09:15', 'The photo library now has 412 photos', 'photos'],
-                ['Yesterday', 'Two new people in the design team', 'team'],
-                ['Monday', 'We are closed from 24 December to 1 January', 'closed'],
-              ].map(([time, title, id]) => html`<ana-timeline-item time=${time} heading=${title} href=${`#${id}`}></ana-timeline-item>`)}
-            </ana-timeline>
-          </ana-card>
+        <div class="choose">
+          <ana-filter label="Topics" .value=${chosen} @change=${choose}>
+            ${topics.map((topic) => html`<ana-filter-option label=${topic} value=${topic} count=${stories.filter((story) => story.topic === topic).length}></ana-filter-option>`)}
+          </ana-filter>
+          <p class="ana-text-sm-regular muted" role="status">${shown.length} ${shown.length === 1 ? 'story' : 'stories'}</p>
         </div>
-        <section class="more-stories" aria-labelledby="more-stories">
-          <div class="choose">
-            <h2 class="ana-text-2xl-semibold" id="more-stories">More stories</h2>
-            <ana-filter label="Topics" .value=${chosen} @change=${choose}>
-              ${topics.map((topic) => html`<ana-filter-option label=${topic} value=${topic} count=${rest.filter((story) => story.topic === topic).length}></ana-filter-option>`)}
-            </ana-filter>
-            <p class="ana-text-sm-regular muted" role="status">${shown.length} ${shown.length === 1 ? 'story' : 'stories'}</p>
-          </div>
-          <div class="grid">${repeat(shown, ({ id }) => id, card)}</div>
-        </section>
-        <ana-card>
-          <h2 slot="heading">Get the best stories on Monday</h2>
-          <form style="display: grid; gap: var(--ana-space-4); max-width: 400px" novalidate @submit=${signUp}>
-            <ana-text-field label="Email" name="email" type="email" autocomplete="email" help="One email a week. You can stop at any time." required></ana-text-field>
-            <div><ana-button type="submit">Sign up</ana-button></div>
-          </form>
-          <p tabindex="-1" hidden>You are signed up. The first email comes on Monday.</p>
-        </ana-card>
+        <div class="columns">
+          <div class="grid">${repeat(shown, ({ id }) => id, (story) => card(story, true))}</div>
+          <aside aria-label="News">
+            <ana-card>
+              <h2 slot="heading">Short news</h2>
+              <ana-timeline>
+                ${[
+                  ['10:42', 'The spring newsletter goes out on 3 March', 'newsletter'],
+                  ['09:15', 'The photo library now has 412 photos', 'photos'],
+                  ['Yesterday', 'Two new people in the design team', 'people'],
+                  ['Monday', 'We are closed from 24 December to 1 January', ''],
+                ].map(([time, title, id]) => html`<ana-timeline-item time=${time} heading=${title} href=${id && `#${id}`}></ana-timeline-item>`)}
+              </ana-timeline>
+            </ana-card>
+            <ana-card>
+              <h2 slot="heading">Every Monday in your mail</h2>
+              <form style="display: grid; gap: var(--ana-space-4)" novalidate @submit=${signUp}>
+                <ana-text-field label="Email" name="email" type="email" autocomplete="email" help="You can stop at any time." required></ana-text-field>
+                <div><ana-button type="submit" variant="secondary">Sign up</ana-button></div>
+              </form>
+              <p tabindex="-1" hidden>You are signed up. The first email comes on Monday.</p>
+            </ana-card>
+          </aside>
+        </div>
       </main>
     </div>
   `;
@@ -165,7 +160,7 @@ export const articlePage = (id = 'museum') => {
       <section class="more" aria-labelledby="more-stories">
         <div>
           <h2 class="ana-text-2xl-semibold" id="more-stories">More about ${topic.toLowerCase()}</h2>
-          <div class="grid">${more.map(card)}</div>
+          <div class="grid">${more.map((one) => card(one))}</div>
           <p class="ana-text-md-semibold"><a class="ana-link" href="#stories">All stories</a></p>
         </div>
       </section>

@@ -18,7 +18,7 @@ export default {
   `,
 };
 
-/** Every item is a link. The line below the title only comes when you point at it. */
+/** Every item is a link. The dot gets a colour when you point at it. */
 export const Default = {};
 
 /** With text, and without links. The oldest is first, because it is a history. */

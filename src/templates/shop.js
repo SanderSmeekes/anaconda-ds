@@ -1,40 +1,74 @@
 import { html, render } from 'lit';
-import { countOf, money, products } from './checkout.js';
+import { repeat } from 'lit/directives/repeat.js';
+import { money, products } from './checkout.js';
 import { page } from './commonroom.js';
+import './shop.css';
+
+const kinds = [...new Set(Object.values(products).map(({ kind }) => kind))];
+
+/** Puts products in the cart. More than nine of one thing is not possible. */
+export const addTo = (order, id, count = 1) => {
+  order.lines = { ...order.lines, [id]: Math.min((order.lines[id] ?? 0) + count, 9) };
+};
+
+export const picture = ({ kind, image }, slot) => html`<div slot=${slot} class="picture" data-kind=${kind}><img src=${image} alt="" /></div>`;
+
+/** Products next to each other. The whole card goes to the product, and the button puts one in the cart right away. */
+export const productCards = (ids, add, isMain = true) =>
+  repeat(
+    ids,
+    (id) => id,
+    (id) => {
+      const { name, text, price } = products[id];
+      const link = html`<a class="ana-link ana-link-card" href=${`#product-${id}`}>${name}</a>`;
+      return html`
+        <ana-card variant="plain">
+          ${picture(products[id], 'media')}
+          ${isMain ? html`<h2 slot="heading" class="ana-text-md-semibold">${link}</h2>` : html`<h3 slot="heading" class="ana-text-md-semibold">${link}</h3>`}
+          <ana-button slot="end" size="sm" variant="secondary" icon="add" icon-only @click=${add(id)}>Add ${name} to cart</ana-button>
+          <p class="ana-text-sm-regular muted">${text}</p>
+          <p class="ana-text-md-regular">${money(price)}</p>
+        </ana-card>
+      `;
+    },
+  );
+
+export const addedToast = (id) => html`
+  <ana-toast>
+    ${id ? `${products[id].name} is in your cart.` : ''}
+    <a slot="actions" class="ana-link ana-text-sm-semibold" href="#cart">Go to cart</a>
+  </ana-toast>
+`;
 
 /** Everything you can buy. Adding something does not take you to the cart, so you can go on. */
-export const shopPage = (order, added = '') => {
-  const add = (id) => ({ currentTarget }) => {
-    order.lines = { ...order.lines, [id]: Math.min((order.lines[id] ?? 0) + 1, 9) };
-    const root = currentTarget.closest('.commonroom').parentElement;
-    render(shopPage(order, id), root);
-    root.querySelector('ana-toast').open = true;
+export const shopPage = (order, { chosen = [], added = '' } = {}) => {
+  const update = (element, changes) => {
+    const root = element.closest('.commonroom').parentElement;
+    render(shopPage(order, { chosen, added, ...changes }), root);
+    return root;
   };
-  const count = countOf(order);
+  const choose = ({ currentTarget }) => update(currentTarget, { chosen: currentTarget.value });
+  const add = (id) => ({ currentTarget }) => {
+    addTo(order, id);
+    update(currentTarget, { added: id }).querySelector('ana-toast').open = true;
+  };
+  const all = Object.keys(products);
+  const shown = all.filter((id) => !chosen.length || chosen.includes(products[id].kind));
 
   return page(
     html`
-      <div class="title-row">
+      <div class="title">
         <h1 class="ana-text-3xl-semibold" tabindex="-1">Shop</h1>
-        <a class="ana-link ana-text-md-semibold" href="#cart">Cart, ${count} ${count === 1 ? 'product' : 'products'}</a>
+        <p class="ana-text-md-regular muted">Paper things, by the people who draw for Commonroom. At your door in two days.</p>
       </div>
-      <div class="panels shop">
-        ${Object.entries(products).map(
-          ([id, { name, text, price, image }]) => html`
-            <ana-card>
-              <img slot="media" src=${image} alt="" />
-              <h2 slot="heading">${name}</h2>
-              <p class="muted">${text}</p>
-              <p class="ana-text-md-semibold">${money(price)}</p>
-              <ana-button slot="actions" variant="secondary" @click=${add(id)}>Add to cart<span class="hidden">: ${name}</span></ana-button>
-            </ana-card>
-          `,
-        )}
+      <div class="title-row">
+        <ana-filter label="Kind" .value=${chosen} @change=${choose}>
+          ${kinds.map((kind) => html`<ana-filter-option label=${kind} value=${kind} count=${all.filter((id) => products[id].kind === kind).length}></ana-filter-option>`)}
+        </ana-filter>
+        <p class="ana-text-sm-regular muted" role="status">${shown.length} ${shown.length === 1 ? 'product' : 'products'}</p>
       </div>
-      <ana-toast>
-        ${added ? `${products[added].name} is in your cart.` : ''}
-        <a slot="actions" class="ana-link ana-text-sm-semibold" href="#cart">Go to cart</a>
-      </ana-toast>
+      <div class="products">${productCards(shown, add)}</div>
+      ${addedToast(added)}
     `,
     '',
     'shop',

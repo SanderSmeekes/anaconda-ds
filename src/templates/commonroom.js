@@ -23,9 +23,9 @@ export const stories = [
 ];
 
 export const projects = [
-  { id: 'website', title: 'New website', tone: 'info', status: 'In review', text: '3 pages to review before 12 January', who: ['Noor Visser', 'Mia Chen'], when: 'Changed today, 10:42' },
-  { id: 'photos', title: 'Photo library', tone: 'positive', status: 'Published', text: '38 of 412 photos still need a description', who: ['Sam Bakker', 'Mia Chen'], when: 'Changed yesterday' },
-  { id: 'newsletter', title: 'Spring newsletter', tone: 'neutral', status: 'Draft', text: 'Goes out on 3 March', who: ['Mia Chen'], when: 'Changed on Thursday' },
+  { id: 'website', image: museum, title: 'New website', tone: 'info', status: 'In review', text: '3 pages to review before 12 January', who: ['Noor Visser', 'Mia Chen'], when: 'Changed today, 10:42' },
+  { id: 'photos', image: plant, title: 'Photo library', tone: 'positive', status: 'Published', text: '38 of 412 photos still need a description', who: ['Sam Bakker', 'Mia Chen'], when: 'Changed yesterday' },
+  { id: 'newsletter', image: mail, title: 'Spring newsletter', tone: 'neutral', status: 'Draft', text: 'Goes out on 3 March', who: ['Mia Chen'], when: 'Changed on Thursday' },
 ];
 
 const people = [
@@ -126,12 +126,50 @@ const places = {
   },
 };
 
+/* Notifications */
+
+const notifications = [
+  { id: 'website', time: 'Today, 10:42', text: 'Noor asks you to look at Tickets', isNew: true },
+  { id: 'people', time: 'Yesterday', text: 'Sam wants to change the photo library', isNew: true },
+  { id: 'boat', time: '14 December', text: 'Your story about the boat is online' },
+];
+const unread = () => notifications.filter(({ isNew }) => isNew).length;
+
+const showNotifications = (page) => {
+  page.querySelector('[data-part="bell"]').count = unread();
+  const drawer = page.querySelector('[data-part="notifications"]');
+  render(
+    html`
+      <ana-timeline>
+        ${notifications.map(
+          ({ id, time, text, isNew }) => html`
+            <ana-timeline-item time=${time} heading=${text} href=${`#${id}`}>${isNew ? html`<ana-badge tone="info">New</ana-badge>` : nothing}</ana-timeline-item>
+          `,
+        )}
+      </ana-timeline>
+    `,
+    drawer.firstElementChild,
+  );
+  return drawer;
+};
+const openNotifications = ({ currentTarget }) => (showNotifications(currentTarget.closest('.commonroom, .stories')).open = true);
+const readAll = ({ currentTarget }) => {
+  for (const one of notifications) one.isNew = false;
+  const drawer = showNotifications(currentTarget.closest('.commonroom, .stories'));
+  drawer.open = false;
+};
+
 /** The page that belongs to the name in a link. Nothing if there is no such page. */
 export const pageFor = async (name) => {
   if (Object.hasOwn(places, name)) return places[name]();
   if (stories.some(({ id }) => id === name)) {
     const { articlePage } = await import('./stories.js');
     return () => articlePage(name);
+  }
+  if (name.startsWith('product-')) {
+    const [{ productPage }, { currentOrder, products }] = await Promise.all([import('./product.js'), import('./checkout.js')]);
+    const id = name.slice('product-'.length);
+    return products[id] && (() => productPage(currentOrder(), id));
   }
   if (projects.some(({ id }) => id === name)) {
     const { currentProject, projectPage } = await import('./project.js');
@@ -149,7 +187,16 @@ export const follow = async (event) => {
   // A link to a page that we do not have stays where it is.
   event.preventDefault();
   const draw = await pageFor(address.slice(1));
-  if (draw && currentTarget.isConnected) goTo(currentTarget, draw, address);
+  if (!draw || !currentTarget.isConnected) return;
+  // A link in the drawer with notifications: that one is read now, and the drawer goes away before the new page comes.
+  const drawer = event.target.closest('ana-drawer');
+  if (drawer) {
+    const read = notifications.find(({ id }) => `#${id}` === address);
+    if (read) read.isNew = false;
+    drawer.open = false;
+    await drawer.updateComplete;
+  }
+  goTo(currentTarget, draw, address);
 };
 
 const showAll = (event) => {
@@ -159,6 +206,10 @@ const showAll = (event) => {
 };
 
 const logOut = async ({ currentTarget }) => goTo(currentTarget, await pageFor('log-in'), '#log-in');
+
+// The cart is in another file, that tells how many products are in it.
+let inCart = () => 0;
+export const setCart = (count) => (inCart = count);
 
 /** The menu below the avatar in the header, for someone who is logged in. */
 export const accountMenu = (name, email, team = false) => html`
@@ -179,8 +230,14 @@ export const header = (asked = '', part = '') => html`
     <ana-nav-item slot="links" label="Projects" href="#projects" ?here=${part === 'projects'}></ana-nav-item>
     <ana-nav-item slot="links" label="Shop" href="#shop" ?here=${part === 'shop'}></ana-nav-item>
     <ana-search slot="search" label="Search" name="q" form="find" .value=${asked} @input=${suggest}></ana-search>
+    <ana-nav-icon slot="actions" data-part="bell" label="Notifications" icon="notifications" count=${unread()} @click=${openNotifications}></ana-nav-icon>
+    <ana-nav-icon slot="actions" data-part="cart" label="Cart" icon="cart" href="#cart" count=${inCart()}></ana-nav-icon>
     ${accountMenu('Mia Chen', 'mia.chen@example.com', true)}
   </ana-app-header>
+  <ana-drawer data-part="notifications" heading="Notifications">
+    <div></div>
+    <ana-button slot="actions" variant="secondary" @click=${readAll}>Mark all as read</ana-button>
+  </ana-drawer>
 `;
 
 /** The header for someone who is not logged in yet. */

@@ -67,10 +67,10 @@ export class AnaModal extends LitElement {
         @pointerdown=${dialog.handlePointerdown}
         @click=${dialog.handleClick}
       >
-        <header>
+        <div class="header">
           <h2 id="heading">${this.heading}</h2>
           <ana-button variant="ghost" icon="close" icon-only @click=${dialog.close}>Close</ana-button>
-        </header>
+        </div>
         <div class="content"><slot></slot></div>
         <slot name="actions" hidden @slotchange=${dialog.handleActions}></slot>
       </dialog>

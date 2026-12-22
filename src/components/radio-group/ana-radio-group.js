@@ -158,6 +158,16 @@ export class AnaRadioGroup extends LitElement {
   }
 
   /** @private */
+  handlePress(event) {
+    // The browser would give the focus to the first option. If that one is behind the header, the page jumps
+    // before someone lets go, and the press lands on something else.
+    const input = event.currentTarget.querySelector('input');
+    if (event.target === input || input.disabled) return;
+    event.preventDefault();
+    input.focus({ preventScroll: true });
+  }
+
+  /** @private */
   handleChange(event) {
     this.value = event.target.value;
     // The change of the input does not leave the shadow root by itself.
@@ -172,7 +182,7 @@ export class AnaRadioGroup extends LitElement {
   /** @private */
   renderOption({ label, help, end, value, disabled }, index) {
     return html`
-      <label>
+      <label @mousedown=${this.handlePress}>
         <span class="control">
           <input
             type="radio"

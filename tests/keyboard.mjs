@@ -228,6 +228,17 @@ const tests = {
     await press('Enter');
     expect('Enter opens the page', (await page.evaluate(() => location.hash)) === '#menu');
   },
+  'ana-nav-icon': async () => {
+    await show('<ana-app-header brand="App"><ana-nav-icon id="x" slot="actions" label="Cart" icon="cart" href="#cart" count="3"></ana-nav-icon></ana-app-header>');
+    await canTabThrough('x');
+    expect('a screen reader hears the number', (await page.evaluate(() => document.getElementById('x').shadowRoot.activeElement.getAttribute('aria-label'))) === 'Cart, 3');
+    await press('Enter');
+    expect('Enter opens the page', (await page.evaluate(() => location.hash)) === '#cart');
+    await show('<ana-app-header brand="App"><ana-nav-icon id="x" slot="actions" label="Notifications" icon="notifications"></ana-nav-icon></ana-app-header>');
+    await press('Tab');
+    await press('Space');
+    expect('Space does the action', (await count('click x')) === 1);
+  },
   'ana-nav-item': async () => {
     await show('<ana-app-header brand="App"><ana-nav-item id="x" slot="links" label="Projects" href="#projects" here></ana-nav-item></ana-app-header>');
     await canTabThrough('x');
@@ -237,6 +248,19 @@ const tests = {
   'ana-modal': async () => dialogTest('ana-modal'),
   'ana-drawer': async () => dialogTest('ana-drawer'),
   'ana-radio-group': async () => {
+    // Not a key, but it went wrong before: the first option is above the screen, and someone presses the last one.
+    await show('<ana-radio-group id="x" label="Pick" value="a"><ana-radio value="a" label="A"></ana-radio><ana-radio value="b" label="B"></ana-radio><ana-radio value="c" label="C"></ana-radio></ana-radio-group><div id="space" style="height: 3000px"></div>');
+    const place = await page.evaluate(() => {
+      const last = document.getElementById('x').shadowRoot.querySelector('#label-2');
+      scrollTo(0, last.getBoundingClientRect().top - 4);
+      const { x, y } = last.getBoundingClientRect();
+      return [x + 4, y + 8];
+    });
+    await page.mouse.move(...place);
+    await page.mouse.down();
+    await page.waitForTimeout(50);
+    await page.mouse.up();
+    expect('a press chooses the option, also if the first one is not on the screen', (await get('x', 'value')) === 'c');
     const options = '<ana-radio value="a" label="A"></ana-radio><ana-radio value="b" label="B"></ana-radio><ana-radio value="c" label="C"></ana-radio>';
     await show(`<form id="form"><ana-radio-group id="x" label="Pick" value="b">${options}</ana-radio-group></form>`);
     await canTabThrough('x');

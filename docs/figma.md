@@ -92,7 +92,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-nav-item`. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: `ana-nav-icon` and `ana-nav-item`. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 
@@ -104,11 +104,10 @@ These differences between Figma and code are on purpose:
 - The narrow `ana-breadcrumb` is a variant in Figma. In code it goes by itself.
 - `open` on `ana-menu` exists only in Figma, to show the list. In code, its `placement` decides on which side the list lines up. `show line` on `ana-menu-item` is `separate` in code.
 - The glow of Glossy has a lower number in Figma than in code, 0.24 and not 0.42. Figma draws a stronger shadow, so this looks the same.
-- The line below the heading of `ana-timeline-item` when you point at it is only in code. In Figma, `hover` only changes the dot, because the text of all states is one property.
 - The text below the heading of `ana-timeline-item` is only in code for now. `show line` is only in Figma. In code, the last item has no line by itself.
 - In code, you put a normal HTML `table` in `ana-table`. Figma has no table, so there it is made of `ana-table row` and `ana-table cell`, and on a phone of `ana-table block` and `ana-table fact`.
 - `ana-toast` has one button in Figma, `show action`. In code that is the slot `actions`.
-- The templates Project detail and Shop, and the slot `links` of `ana-app-header`, are only in code for now. The cart is white in Figma, and has the same background as the other steps in code.
+- The templates Project detail, Shop and Product, and the slot `links` of `ana-app-header`, are only in code for now. The header, Article overview and Project overview look different in code (issue 40). The cart is white in Figma, and has the same background as the other steps in code.
 - `show all` on `ana-filter` exists only in Figma. In code, that button is there if an option is on.
 - In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
 - `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.

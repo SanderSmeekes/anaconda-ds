@@ -23,6 +23,8 @@ In a message they look the same, but a screen reader says which one it is. Peopl
 
 With `ana-link-card`, the link in the title lies over the whole card. You can press all of it, but it is still one normal link: one stop with the keyboard, and a screen reader only reads the title.
 
+There is no line below the title, also not when you point at it. The picture moves a little and gets darker. A card without a picture gets a stronger edge.
+
 ## Rules
 
 - It **MUST** have an `href`. Without one, the keyboard skips it.

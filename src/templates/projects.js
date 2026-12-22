@@ -1,35 +1,44 @@
 import { html } from 'lit';
 import { page, projects } from './commonroom.js';
-import { currentProject, openProject, statusOf } from './project.js';
+import { currentProject, statusOf } from './project.js';
 
-export const projectsPage = () =>
-  page(
+const toReview = ({ items, published }) => (published ? 0 : items.filter(({ approved }) => !approved).length);
+
+/** What waits for you is on the card, so you do not have to open a project to know it. The project with the most work comes first. */
+export const projectsPage = () => {
+  const all = projects.map(({ id }) => currentProject(id)).sort((a, b) => toReview(b) - toReview(a));
+  const waiting = all.reduce((sum, project) => sum + toReview(project), 0);
+
+  return page(
     html`
       <div class="title-row">
-        <h1 class="ana-text-3xl-semibold" tabindex="-1">Projects</h1>
-        <ana-button>Create project</ana-button>
+        <div class="title">
+          <h1 class="ana-text-3xl-semibold" tabindex="-1">Projects</h1>
+          <p class="ana-text-md-regular muted">${waiting ? `${waiting} ${waiting === 1 ? 'thing waits' : 'things wait'} for you` : 'Nothing waits for you'}</p>
+        </div>
+        <ana-button icon="add">Create project</ana-button>
       </div>
       <div class="panels projects">
-        ${projects.map(
-          ({ id, title, text, who, when }) => {
-            const project = currentProject(id);
-            const [tone, status] = statusOf(project);
-            return html`
+        ${all.map((project) => {
+          const { id, image, title, who, date, published } = project;
+          const [tone, status] = statusOf(project);
+          const left = toReview(project);
+          return html`
             <ana-card>
-              <h2 slot="heading">${title}</h2>
+              <img slot="media" src=${image} alt="" />
+              <h2 slot="heading"><a class="ana-link ana-link-card" href=${`#${id}`}>${title}</a></h2>
               <ana-badge slot="end" tone=${tone}>${status}</ana-badge>
-              <p>${project.published ? 'Online for everyone' : project.items.every(({ approved }) => approved) ? 'Everything is approved' : text}</p>
+              <p>${published ? 'Online for everyone' : left ? html`<strong class="ana-text-md-semibold">${left} to review</strong> before ${date}` : `Ready for ${date}`}</p>
               <div class="people">
                 ${who.map((person) => html`<ana-avatar label=${person} size="sm"></ana-avatar>`)}
-                <span class="ana-text-sm-regular muted">${when}</span>
+                <span class="ana-text-sm-regular muted">${who.length === 1 ? 'Only you' : `${who.length} people`}</span>
               </div>
-              <ana-button slot="actions" variant="secondary" @click=${openProject(id)}>Open project</ana-button>
             </ana-card>
           `;
-          },
-        )}
+        })}
       </div>
     `,
     '',
     'projects',
   );
+};

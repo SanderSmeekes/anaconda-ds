@@ -19,6 +19,7 @@ import {
   Plus,
   Search,
   Settings,
+  ShoppingBag,
   Trash2,
   TriangleAlert,
   User,
@@ -28,6 +29,7 @@ import {
 export const icons = {
   add: Plus,
   back: ChevronLeft,
+  cart: ShoppingBag,
   check: Check,
   close: X,
   collapse: ChevronUp,

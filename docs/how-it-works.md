@@ -89,6 +89,7 @@ A block MUST show a real situation, with content that only fits there (decision 
 | Go through three to six steps with an order | `ana-stepper` above the step, with your own buttons to go on and back |
 | See what happened, and when | `ana-timeline` |
 | Go to one of the main parts of the site | `ana-nav-item`, in the slot `links` of `ana-app-header` |
+| Go to their cart or new messages, and see how many there are | `ana-nav-icon`, in the slot `actions` of `ana-app-header` |
 | Go to another page | Links |
 | Want to see where a page is in the site, and go back up | `ana-breadcrumb` above the title |
 

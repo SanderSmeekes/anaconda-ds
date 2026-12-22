@@ -34,6 +34,20 @@ export const WithLinks = {
   `,
 };
 
+/** Icons with a number, for something that waits for you. */
+export const WithIcons = {
+  render: ({ brand, href, account }) => html`
+    <ana-app-header brand=${brand} href=${href} account=${account}>
+      ${logo}
+      <ana-nav-item slot="links" label="Stories" href="#stories"></ana-nav-item>
+      <ana-nav-item slot="links" label="Shop" href="#shop" here></ana-nav-item>
+      <ana-search slot="search" label="Search"></ana-search>
+      <ana-nav-icon slot="actions" label="Notifications" icon="notifications" count="2"></ana-nav-icon>
+      <ana-nav-icon slot="actions" label="Cart" icon="cart" href="#cart" count="12"></ana-nav-icon>
+    </ana-app-header>
+  `,
+};
+
 /** The avatar opens a menu. This is what a real page needs. */
 export const WithMenu = {
   render: ({ brand, href, context }) => html`

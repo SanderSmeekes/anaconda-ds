@@ -2,6 +2,20 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 59. A card that is a link has no line below its title
+
+*22 December 2026*
+
+The line below a title is for a link in a text, where you have to see which words you can press. On a card, all of it is the link, so a line below a few words says the wrong thing. Now the picture gets a bit larger and darker. A card without a picture gets a stronger edge. In a timeline, the dot gets a colour. With reduced motion, only the colours change.
+
+## 58. A number in the header is about something that waits
+
+*22 December 2026*
+
+`ana-nav-icon` can have a number, like 2 new messages or 3 products in the cart. It is a number and not only a dot, because "how many" is the first thing people want to know. It has the colour of the main button and not red, because a full cart is not a problem. A screen reader reads it after the name, so "Cart, 3".
+
+The search is in the exact middle on a large screen, with the parts of the site on the left and what is yours on the right. Every side has one kind of thing. The open part has the same line as an open tab, so there is one sign for "you are here".
+
 ## 57. The prototype is made of the real templates
 
 *22 December 2026*

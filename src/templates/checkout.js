@@ -7,19 +7,19 @@ import mail from '../blocks/images/mail.svg';
 import museum from '../blocks/images/museum.svg';
 import palette from '../blocks/images/palette.svg';
 import plant from '../blocks/images/plant.svg';
-import { accountMenu, follow, goTo } from './commonroom.js';
+import { accountMenu, follow, goTo, setCart } from './commonroom.js';
 import './checkout.css';
 
 // The whole way from the cart to the thank you page. There is no server, so everything lives in one object, `order`,
 // and every page is a function that draws it. That is why you can go back and still see what you filled in.
 
 export const products = {
-  print: { name: 'Print: The museum', text: 'A3, on thick paper', price: 2400, image: museum },
-  cards: { name: 'Postcards: A week on a boat', text: 'Set of 8, with envelopes', price: 1250, image: boat },
-  notebook: { name: 'Notebook: Fewer colours', text: 'A5, 120 pages with dots', price: 950, image: palette },
-  plant: { name: 'Print: Grow slowly', text: 'A3, on thick paper', price: 2400, image: plant },
-  letters: { name: 'Poster: One font', text: '50 by 70 centimetres', price: 1800, image: letters },
-  mail: { name: 'Cards: You have mail', text: 'Set of 6, with envelopes', price: 1100, image: mail },
+  print: { name: 'Print: The museum', text: 'A3, on thick paper', price: 2400, image: museum, kind: 'Prints', about: 'Sam drew the museum for a story about buying a ticket. The colours are a bit brighter on paper than on your screen.' },
+  cards: { name: 'Postcards: A week on a boat', text: 'Set of 8, with envelopes', price: 1250, image: boat, kind: 'Cards', about: 'A set of eight, with four drawings from the week that we worked on a boat. The back is empty, so you can write a lot.' },
+  notebook: { name: 'Notebook: Fewer colours', text: 'A5, 120 pages with dots', price: 950, image: palette, kind: 'Notebooks', about: 'For lists, drawings and things you do not want to forget. The dots are light, so you hardly see them when you write.' },
+  plant: { name: 'Print: Grow slowly', text: 'A3, on thick paper', price: 2400, image: plant, kind: 'Prints', about: 'A small reminder that good things take time. It looks best next to a real plant.' },
+  letters: { name: 'Poster: One font', text: '50 by 70 centimetres', price: 1800, image: letters, kind: 'Prints', about: 'One font, printed as large as we could. For people who see letters everywhere.' },
+  mail: { name: 'Cards: You have mail', text: 'Set of 6, with envelopes', price: 1100, image: mail, kind: 'Cards', about: 'Six cards for someone who does not expect them. Every card has a yellow envelope.' },
 };
 
 const methods = {
@@ -70,6 +70,7 @@ export const newOrder = (start) => ({
 // The order of Mia in the prototype. It starts empty, and after paying there is a new one.
 let kept = null;
 export const currentOrder = () => (kept ??= { ...newOrder('account'), lines: {} });
+setCart(() => (kept ? countOf(kept) : 0));
 
 export const money = (cents) => (cents ? `€${(cents / 100).toFixed(2)}` : 'Free');
 const lines = (order) => Object.entries(order.lines).map(([id, count]) => ({ id, count, ...products[id] }));

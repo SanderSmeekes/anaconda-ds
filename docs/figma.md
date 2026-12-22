@@ -99,6 +99,7 @@ These differences between Figma and code are on purpose:
 - The narrow `ana-breadcrumb` is a variant in Figma. In code it goes by itself.
 - `open` on `ana-menu` exists only in Figma, to show the list. In code, its `placement` decides on which side the list lines up. `show line` on `ana-menu-item` is `separate` in code.
 - The glow of Glossy has a lower number in Figma than in code, 0.24 and not 0.42. Figma draws a stronger shadow, so this looks the same.
+- The line below the heading of `ana-timeline-item` when you point at it is only in code. In Figma, `hover` only changes the dot, because the text of all states is one property.
 - The text below the heading of `ana-timeline-item` is only in code for now. `show line` is only in Figma. In code, the last item has no line by itself.
 - The folder Checkout with templates is only in code for now.
 - In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.

@@ -10,7 +10,8 @@ import '../avatar/ana-avatar.js';
  * @slot logo - A small logo before the name: an `svg`, or an `img` with `alt=""`. An `svg` with `fill="currentColor"` follows light and dark by itself.
  * @slot search - An `ana-search`. On a phone it is only an icon.
  * @slot actions - One button, like "Log in". Keep the label short, because it stays visible on a phone.
- * @keyboard Tab - Moves to the logo and the name if they are a link, and then to the search and the button in it. The rest is skipped.
+ * @slot account - An `ana-menu` with an `ana-avatar`, so someone can go to their settings and log out. It replaces the avatar that you get with the property `account`.
+ * @keyboard Tab - Moves to the logo and the name if they are a link, and then to the search, the button and the menu in it. The rest is skipped.
  * @keyboard Enter, on the logo and the name - Opens the link.
  */
 export class AnaAppHeader extends LitElement {
@@ -79,15 +80,16 @@ export class AnaAppHeader extends LitElement {
       padding-block-end: var(--ana-space-3);
       color: var(--ana-color-text-muted);
     }
-    .controls,
-    .account {
+    .controls {
       display: flex;
       align-items: center;
       gap: var(--ana-space-2);
-    }
-    .controls {
       grid-row: 1;
       grid-column: 2;
+    }
+    /* The avatar in the menu stays in line with the content of the page. */
+    ::slotted(ana-menu) {
+      margin-inline-end: calc(-1 * var(--ana-space-1));
     }
     .slash {
       display: none;
@@ -161,7 +163,7 @@ export class AnaAppHeader extends LitElement {
     this.href = '';
     /** Where you are, like "Settings". Leave it empty to hide it. */
     this.context = '';
-    /** Full name of the person who is logged in. You see the avatar, and screen readers say the name. Without a name, there is no avatar. */
+    /** Full name of the person who is logged in. You see the avatar, and screen readers say the name. Without a name, there is no avatar. For a menu with settings and a way to log out, use the slot `account`. */
     this.account = '';
     /** Address of the photo of that person. Without a photo, you see the initials. */
     this.photo = '';
@@ -179,11 +181,9 @@ export class AnaAppHeader extends LitElement {
           <div class="controls">
             <slot name="search"></slot>
             <slot name="actions"></slot>
-            ${this.account
-              ? html`<div class="account">
-                  <ana-avatar label=${this.account} src=${this.photo} size="sm"></ana-avatar>
-                </div>`
-              : nothing}
+            <slot name="account">
+              ${this.account ? html`<ana-avatar label=${this.account} src=${this.photo} size="sm"></ana-avatar>` : nothing}
+            </slot>
           </div>
         </div>
       </header>

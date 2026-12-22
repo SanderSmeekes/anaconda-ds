@@ -74,12 +74,34 @@ const showAll = (event) => {
   if (asked) goTo(event.currentTarget, resultsPage(asked));
 };
 
+// The pages use this file, so it can only get them when someone goes there.
+const toSettings = async (event) => {
+  event.preventDefault();
+  const element = event.currentTarget;
+  const { accountSettings } = await import('./account-settings.js');
+  goTo(element, accountSettings());
+};
+const logOut = async ({ currentTarget: element }) => {
+  const { logInPage } = await import('./log-in.js');
+  goTo(element, logInPage());
+};
+
+/** The menu below the avatar in the header, for someone who is logged in. */
+export const accountMenu = (name, email) => html`
+  <ana-menu slot="account" label=${`Your account, ${name}`} heading=${name} help=${email}>
+    <ana-avatar slot="button" label=${name} size="sm"></ana-avatar>
+    <ana-menu-item label="Account settings" icon="settings" href="#settings" @click=${toSettings}></ana-menu-item>
+    <ana-menu-item label="Log out" icon="leave" separate @click=${logOut}></ana-menu-item>
+  </ana-menu>
+`;
+
 /** Enter sends the form, so the page with all results opens. The form is empty, because the search is in the header. */
 export const header = (asked = '') => html`
   <form id="find" role="none" @submit=${showAll}></form>
-  <ana-app-header brand="Commonroom" href="#start" account="Mia Chen">
+  <ana-app-header brand="Commonroom" href="#start">
     ${logo}
     <ana-search slot="search" label="Search" name="q" form="find" .value=${asked} @input=${suggest}></ana-search>
+    ${accountMenu('Mia Chen', 'mia.chen@example.com')}
   </ana-app-header>
 `;
 

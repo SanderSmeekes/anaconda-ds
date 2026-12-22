@@ -16,7 +16,7 @@ export class AnaList extends LitElement {
       display: grid;
     }
     ::slotted(*) {
-      padding-block: var(--ana-space-3);
+      padding-block: var(--ana-space-4);
     }
     ::slotted(:first-child) {
       padding-block-start: 0;

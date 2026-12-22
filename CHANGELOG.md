@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.61.0
+
+*22 December 2026*
+
+- New component: `ana-menu`, a button that opens a short list of links and buttons. Decision 52.
+- `ana-app-header` has a slot `account` for it. In the templates, the avatar opens your settings and a way to log out.
+- New icons: `more` and `leave`.
+- The rows of a list have more space between them.
+- In Figma, the glow of Glossy is softer.
+
 ## 0.60.0
 
 *22 December 2026*

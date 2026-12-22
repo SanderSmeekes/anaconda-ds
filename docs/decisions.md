@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 52. The menu of an account is a list of links
+
+*22 December 2026*
+
+The avatar in the header is now a button that opens `ana-menu`. Inside is a normal list with links and buttons, and not a list with the ARIA role `menu`. That role is made for a program like a text editor: the Tab key stops working in it, and a screen reader does not say that a row is a link. Here, Tab works as people expect, and the arrow keys are an extra.
+
+The name and the email address are at the top, because two initials do not tell you which account you use. On a phone it is the same menu, because a few rows close to your thumb are easier to follow than a drawer.
+
 ## 51. The corners of a focus ring are rounder than the part inside it
 
 *22 December 2026*

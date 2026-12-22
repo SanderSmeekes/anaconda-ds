@@ -15,6 +15,8 @@ export * from './components/icon/ana-icon.js';
 export * from './components/list/ana-list.js';
 export * from './components/list/ana-list-item.js';
 export * from './components/media/ana-media.js';
+export * from './components/menu/ana-menu.js';
+export * from './components/menu/ana-menu-item.js';
 export * from './components/modal/ana-modal.js';
 export * from './components/radio-group/ana-radio.js';
 export * from './components/radio-group/ana-radio-group.js';

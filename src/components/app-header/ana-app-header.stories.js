@@ -20,6 +20,21 @@ export default {
 
 /** With a search. The story Search, In A Header shows it with results. */
 export const Default = {};
+
+/** The avatar opens a menu. This is what a real page needs. */
+export const WithMenu = {
+  render: ({ brand, href, context }) => html`
+    <ana-app-header brand=${brand} href=${href} context=${context}>
+      ${logo}
+      <ana-search slot="search" label="Search"></ana-search>
+      <ana-menu slot="account" label="Your account, Mia Chen" heading="Mia Chen" help="mia.chen@example.com" @click=${(event) => event.target.closest('ana-menu-item') && event.preventDefault()}>
+        <ana-avatar slot="button" label="Mia Chen" size="sm"></ana-avatar>
+        <ana-menu-item label="Account settings" icon="settings" href="#settings"></ana-menu-item>
+        <ana-menu-item label="Log out" icon="leave" separate></ana-menu-item>
+      </ana-menu>
+    </ana-app-header>
+  `,
+};
 export const WithAction = { args: { action: 'Invite' } };
 
 /** Nobody is logged in yet, so there is a button and no avatar. */

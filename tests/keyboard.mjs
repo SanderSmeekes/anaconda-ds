@@ -155,6 +155,54 @@ const tests = {
     await press('Enter');
     expect('Enter opens the link', (await count('click x')) === 1);
   },
+  'ana-menu': async () => {
+    const menuOpen = () => page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('.panel').matches(':popover-open'));
+    await show('<ana-menu id="x" label="Your account"><ana-menu-item id="a" label="Settings" href="#a"></ana-menu-item><ana-menu-item id="b" label="Orders" href="#b"></ana-menu-item><ana-menu-item id="c" label="Log out"></ana-menu-item></ana-menu>');
+    await canTabThrough('x');
+    await press('Enter');
+    expect('Enter opens it', await menuOpen());
+    expect('focus stays on the button', (await focused()) === 'x');
+    await press('Tab');
+    expect('Tab goes to the first row', (await focused()) === 'a');
+    await press('ArrowDown');
+    expect('Arrow down goes to the next row', (await focused()) === 'b');
+    await press('ArrowUp');
+    expect('Arrow up goes to the previous row', (await focused()) === 'a');
+    await press('End');
+    expect('End goes to the last row', (await focused()) === 'c');
+    await press('Home');
+    expect('Home goes to the first row', (await focused()) === 'a');
+    await press('Escape');
+    expect('Escape closes it', !(await menuOpen()));
+    expect('Escape brings focus back to the button', (await focused()) === 'x');
+    await press('ArrowDown');
+    expect('Arrow down opens it', await menuOpen());
+    expect('Arrow down goes to the first row', (await focused()) === 'a');
+    await press('End');
+    await press('Tab');
+    expect('Tab after the last row leaves it', (await focused()) === 'after');
+    expect('Tab after the last row closes it', !(await menuOpen()));
+    await press('Shift+Tab');
+    await press('Space');
+    expect('Space opens it', await menuOpen());
+    await press('End');
+    await press('Space');
+    expect('Space on a row does the action', (await count('click c')) === 1);
+    expect('it closes after that', !(await menuOpen()));
+    expect('focus goes back to the button', (await focused()) === 'x');
+  },
+  'ana-menu-item': async () => {
+    await show('<ana-menu id="x" label="Your account"><ana-menu-item id="a" label="Settings" href="#menu"></ana-menu-item><ana-menu-item id="b" label="Log out"></ana-menu-item></ana-menu>');
+    await press('Tab');
+    await press('ArrowUp');
+    expect('Arrow up opens it at the last row', (await focused()) === 'b');
+    expect('it shows a focus ring', await hasFocusRing('b'));
+    await press('Enter');
+    expect('Enter does the action', (await count('click b')) === 1);
+    await press('ArrowDown');
+    await press('Enter');
+    expect('Enter opens the page', (await page.evaluate(() => location.hash)) === '#menu');
+  },
   'ana-modal': async () => dialogTest('ana-modal'),
   'ana-drawer': async () => dialogTest('ana-drawer'),
   'ana-radio-group': async () => {

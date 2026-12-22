@@ -4,7 +4,7 @@ import { logo } from '../blocks/images/commonroom.js';
 import boat from '../blocks/images/boat.svg';
 import museum from '../blocks/images/museum.svg';
 import palette from '../blocks/images/palette.svg';
-import { goTo } from './commonroom.js';
+import { accountMenu, goTo } from './commonroom.js';
 import './checkout.css';
 
 // The whole way from the cart to the thank you page. There is no server, so everything lives in one object, `order`,
@@ -78,7 +78,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const shell = (order, content) => html`
   <div class="commonroom">
-    <ana-app-header brand="Commonroom" href="#start" account=${['member', 'new'].includes(order.who) ? order.name : ''}>${logo}</ana-app-header>
+    <ana-app-header brand="Commonroom" href="#start">${logo}${['member', 'new'].includes(order.who) ? accountMenu(order.name, order.email) : nothing}</ana-app-header>
     <main>${content}</main>
   </div>
 `;

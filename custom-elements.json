@@ -236,6 +236,10 @@
             {
               "description": "One button, like \"Log in\". Keep the label short, because it stays visible on a phone.",
               "name": "actions"
+            },
+            {
+              "description": "An `ana-menu` with an `ana-avatar`, so someone can go to their settings and log out. It replaces the avatar that you get with the property `account`.",
+              "name": "account"
             }
           ],
           "members": [
@@ -279,7 +283,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Full name of the person who is logged in. You see the avatar, and screen readers say the name. Without a name, there is no avatar.",
+              "description": "Full name of the person who is logged in. You see the avatar, and screen readers say the name. Without a name, there is no avatar. For a menu with settings and a way to log out, use the slot `account`.",
               "default": "''",
               "attribute": "account"
             },
@@ -328,7 +332,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Full name of the person who is logged in. You see the avatar, and screen readers say the name. Without a name, there is no avatar.",
+              "description": "Full name of the person who is logged in. You see the avatar, and screen readers say the name. Without a name, there is no avatar. For a menu with settings and a way to log out, use the slot `account`.",
               "default": "''",
               "fieldName": "account"
             },
@@ -351,7 +355,7 @@
           "keyboard": [
             {
               "key": "Tab",
-              "description": "Moves to the logo and the name if they are a link, and then to the search and the button in it. The rest is skipped."
+              "description": "Moves to the logo and the name if they are a link, and then to the search, the button and the menu in it. The rest is skipped."
             },
             {
               "key": "Enter, on the logo and the name",
@@ -1701,7 +1705,7 @@
               "name": "icon",
               "privacy": "public",
               "type": {
-                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'less' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -1736,7 +1740,7 @@
             {
               "name": "icon",
               "type": {
-                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'less' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -2014,6 +2018,377 @@
           "declaration": {
             "name": "AnaMedia",
             "module": "src/components/media/ana-media.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/menu/ana-menu-item.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One row in an `ana-menu`. With `href` it is a link to a page. Without it, it is a button, so listen to `click`.",
+          "name": "AnaMenuItem",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it does, or the name of the page.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page. Leave it out for an action, like \"Log out\".",
+              "default": "''",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A small icon before the label. The names are on the page of `ana-icon`.",
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "separate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Puts a line above it, to keep it apart from the other rows.",
+              "default": "false",
+              "attribute": "separate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "role",
+              "type": {
+                "text": "string"
+              },
+              "default": "'listitem'"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it does, or the name of the page.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page. Leave it out for an action, like \"Log out\".",
+              "default": "''",
+              "fieldName": "href"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "A small icon before the label. The names are on the page of `ana-icon`.",
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
+              "name": "separate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Puts a line above it, to keep it apart from the other rows.",
+              "default": "false",
+              "fieldName": "separate"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-menu-item",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Enter",
+              "description": "Opens the page or does the action."
+            },
+            {
+              "key": "Space",
+              "description": "Does the action, if it is not a link."
+            }
+          ],
+          "rules": [
+            "The `label` MUST say what happens or where it goes, like \"Log out\" or \"Account settings\".",
+            "Something you cannot undo MUST be the last row, with `separate`, and MUST ask first in an `ana-modal`.",
+            "Rows in one menu SHOULD all have an icon, or none of them."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaMenuItem",
+          "declaration": {
+            "name": "AnaMenuItem",
+            "module": "src/components/menu/ana-menu-item.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-menu-item",
+          "declaration": {
+            "name": "AnaMenuItem",
+            "module": "src/components/menu/ana-menu-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/menu/ana-menu.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A button that opens a short list of links and buttons. Use it for the account of someone in the header,\nor for the things you can do with one row or card. It opens on top of the page and closes when you choose something.",
+          "name": "AnaMenu",
+          "slots": [
+            {
+              "description": "The rows, each an `ana-menu-item`.",
+              "name": ""
+            },
+            {
+              "description": "What you see in the button, like an `ana-avatar`. It MUST NOT be a control itself. Without it, you see three dots.",
+              "name": "button"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "button",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "handleFocusOut",
+              "parameters": [
+                {
+                  "name": "{ relatedTarget }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleClick",
+              "parameters": [
+                {
+                  "name": "{ target }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleKeydown",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleBeforeToggle",
+              "parameters": [
+                {
+                  "name": "{ newState }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleToggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "place",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the button, like \"Your account, Mia Chen\". Always needed, because screen readers read it.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A line above the rows, like the name of the person. Leave it empty to hide it.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A second line below the heading, like an email address.",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "placement",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Side of the button that the list lines up with. It moves if there is no room.",
+              "default": "'end'",
+              "attribute": "placement",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When it opens or closes. Read `open`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the button, like \"Your account, Mia Chen\". Always needed, because screen readers read it.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "A line above the rows, like the name of the person. Leave it empty to hide it.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "A second line below the heading, like an email address.",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "placement",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "description": "Side of the button that the list lines up with. It moves if there is no room.",
+              "default": "'end'",
+              "fieldName": "placement"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-menu",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the button. If it is open, the next Tab goes to the first row. After the last row, it closes."
+            },
+            {
+              "key": "Enter or Space",
+              "description": "Opens or closes it."
+            },
+            {
+              "key": "Arrow down or Arrow up",
+              "description": "Opens it, and goes to the next or the previous row."
+            },
+            {
+              "key": "Home or End",
+              "description": "Goes to the first or the last row."
+            },
+            {
+              "key": "Escape",
+              "description": "Closes it. Focus goes back to the button."
+            }
+          ],
+          "rules": [
+            "It SHOULD have 2 to 7 rows. For more, make a page.",
+            "It MUST NOT hide the most important thing on a page. Give that its own button.",
+            "It MUST NOT be used to choose a value in a form. Use `ana-select` for that."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaMenu",
+          "declaration": {
+            "name": "AnaMenu",
+            "module": "src/components/menu/ana-menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-menu",
+          "declaration": {
+            "name": "AnaMenu",
+            "module": "src/components/menu/ana-menu.js"
           }
         }
       ]

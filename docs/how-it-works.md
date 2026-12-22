@@ -67,6 +67,15 @@ A block MUST show a real situation, with content that only fits there (decision 
 | Go to another page | Links |
 | Want to see where a page is in the site, and go back up | `ana-breadcrumb` above the title |
 
+## Menu, select or buttons?
+
+| People | Use |
+| --- | --- |
+| Go to their settings or log out, from the header | `ana-menu`, in the slot `account` of `ana-app-header` |
+| Do one of a few small things with one row or card, like rename or delete | `ana-menu` with the three dots |
+| Do the most important thing on the page | `ana-button`. Never only in a menu |
+| Choose a value that you save or send | `ana-select` |
+
 ## Radio group or select?
 
 | There are | Use |

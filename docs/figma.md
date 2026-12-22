@@ -77,6 +77,8 @@ Use the code names for components and properties, so both sides can be compared.
 | `ana-radio card` | `checked`, `state` | `show help`, `show end` | `label`, `help`, `end` | |
 | `ana-breadcrumb` | `width` | | `above` | `items` |
 | `ana-breadcrumb-item` | `type`, `state` | | `label` | |
+| `ana-menu` | `open` | `show heading`, `show help` | `heading`, `help` | `rows` |
+| `ana-menu-item` | `state` | `show icon`, `show line` | `label` | |
 | `ana-media` | | `show caption`, `show credit` | `caption`, `credit` | |
 
 Next to every component is a native Figma spec, called `ana-button spec` for the button, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. Edit it with `figma.spec`.
@@ -93,6 +95,8 @@ These differences between Figma and code are on purpose:
 - `ana-button icon-only` is one component with `ana-button` in code. There, the property `icon-only` does this.
 - An option with `variant="card"` on `ana-radio-group` is a separate component in Figma, `ana-radio card`. Put 8 between the options.
 - The narrow `ana-breadcrumb` is a variant in Figma. In code it goes by itself.
+- `open` on `ana-menu` exists only in Figma, to show the list. In code, its `placement` decides on which side the list lines up. `show line` on `ana-menu-item` is `separate` in code.
+- The glow of Glossy has a lower number in Figma than in code, 0.24 and not 0.42. Figma draws a stronger shadow, so this looks the same.
 - The folder Checkout with templates is only in code for now.
 - In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
 - `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.

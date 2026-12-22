@@ -220,6 +220,63 @@ const tests = {
     await press('Enter');
     expect('then the form is sent', (await count('submit form')) === 1);
   },
+  'ana-search': async () => {
+    const results = '<ana-search-result label="One" href="#one"></ana-search-result><ana-search-result label="Two" href="#two"></ana-search-result>';
+    await show(`<form id="form"><ana-search id="x" label="Search" name="q" style="width: 300px">${results}</ana-search></form>`);
+    const on = () => page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('[aria-selected="true"]')?.id ?? '');
+    const shows = () => page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('.panel').matches(':popover-open'));
+    await press('Tab');
+    expect('Tab moves to the field', (await focused()) === 'x');
+    await page.waitForTimeout(30);
+    expect('the results show', await shows());
+    await press('ArrowDown');
+    await press('ArrowDown');
+    await page.waitForTimeout(30);
+    expect('Arrow down goes to the next result', (await on()) === 'result-1');
+    await press('ArrowDown');
+    await page.waitForTimeout(30);
+    expect('after the last result comes the first', (await on()) === 'result-0');
+    expect('the focus stays in the field', await page.evaluate(() => document.getElementById('x').shadowRoot.activeElement.localName === 'input'));
+    await press('Enter');
+    await page.waitForTimeout(30);
+    expect('Enter opens the result', (await page.evaluate(() => location.hash)) === '#one' && (await count('submit form')) === 0);
+    await page.keyboard.type('Tw');
+    await page.waitForTimeout(30);
+    expect('typing goes on in the field', (await get('x', 'value')) === 'Tw');
+    await press('Escape');
+    await page.waitForTimeout(30);
+    expect('Escape closes the results', !(await shows()) && (await get('x', 'value')) === 'Tw');
+    await press('Enter');
+    expect('Enter without a result sends the form', (await count('submit form')) === 1);
+    await press('Tab');
+    expect('Tab goes to the button that clears it', await page.evaluate(() => document.getElementById('x').shadowRoot.activeElement.className === 'clear'));
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
+    await press('Shift+Tab');
+    await press('Shift+Tab');
+    await press('Escape');
+    await page.waitForTimeout(30);
+    await press('Escape');
+    expect('the next Escape clears the field', (await get('x', 'value')) === '');
+
+    await show(`<ana-search id="x" label="Search" style="width: 36px; margin-left: 300px">${results}</ana-search>`);
+    const inside = () => page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.localName + (document.getElementById('x').shadowRoot.activeElement?.className ?? ''));
+    await press('Tab');
+    expect('without room, Tab moves to the icon', (await inside()) === 'buttonopener');
+    await press('Enter');
+    await page.waitForTimeout(30);
+    expect('Enter opens the bar', (await inside()) === 'input');
+    await press('Escape');
+    await page.waitForTimeout(30);
+    await press('Escape');
+    await page.waitForTimeout(30);
+    expect('Escape closes the bar, and goes back to the icon', (await inside()) === 'buttonopener');
+    // The bar opens with a movement. It has to get the focus and stay open.
+    await page.waitForTimeout(300);
+    await press('Enter');
+    await page.waitForTimeout(400);
+    expect('the bar stays open', (await inside()) === 'input');
+  },
   'ana-select': async () => {
     const list = '<option value="a">A</option><option value="b">B</option><option value="c">C</option>';
     await show(`<form id="form"><ana-select id="x" label="Pick">${list}</ana-select></form>`);
@@ -350,6 +407,7 @@ const notControls = {
   'ana-media': '<ana-media caption="Text"><img src="data:," alt=""></ana-media>',
   'ana-card': '<ana-card><p>Text</p></ana-card>',
   'ana-stepper': '<ana-stepper label="Order" current="2"><ana-step label="One"></ana-step><ana-step label="Two"></ana-step></ana-stepper>',
+  'ana-search-result': '<ana-search-result label="One"></ana-search-result>',
   'ana-step': '<ana-step label="One"></ana-step>',
 };
 for (const [name, html] of Object.entries(notControls)) {

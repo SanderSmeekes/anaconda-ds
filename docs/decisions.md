@@ -2,6 +2,20 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 38. Search is a bar, not a field
+
+*22 December 2026*
+
+A search does another job than a field in a form: you use it to go somewhere, and nothing is saved. So `ana-search` looks different, with a soft fill, round ends and no line around it.
+
+- **The page finds the results.** The search listens and shows, but it does not know what a story or a person is. So it works for everything.
+- **The focus stays in the bar.** The arrow keys go through the results, and you can go on typing at any moment.
+- **The label is in the bar.** A field may not have a placeholder. Here it can, because the icon already says what the bar is for, and screen readers always get the label.
+- **On a phone it is an icon in the header.** It opens over the header, so the bar has all the room.
+- **It may bounce a little.** It is the first component with `motion.easing.spring`. It is for the bar that stretches and the results that drop out of it. All other movement keeps `motion.easing.out`. One shape slides from result to result, also with the mouse, and that is a movement and not a hover colour that fades.
+
+Muted text had to be readable on the grey fill, so the grey `600` of Fern and Bubble is a bit darker.
+
 ## 37. Less space in a card only on a phone
 
 *22 December 2026*

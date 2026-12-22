@@ -66,6 +66,13 @@ A block has the name of its job, like "Pricing", and not of its look, like "Thre
 | 2 to 6 options, and people should see them all | `ana-radio-group` |
 | 7 or more options, like a language or a time zone | `ana-select` |
 
+## Search or text field?
+
+| People | Use |
+| --- | --- |
+| Look for something on the site, and go to it | `ana-search`, in the slot `search` of `ana-app-header` or at the top of a page |
+| Fill in a word that you save or send with other fields | `ana-text-field` |
+
 ## Text field or text area?
 
 | Someone types | Use |

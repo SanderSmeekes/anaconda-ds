@@ -29,7 +29,7 @@ Some of these choices have a longer story. Those have a number, and you find the
 | The error text and the error state are one property, `error` | If `error` has text, the field is in the error state. A red field without a reason cannot happen |
 | An icon is chosen by what it means, like `delete` | The drawing can change later without changing the pages (decision 17) |
 | `placement` on a drawer only counts on a larger screen | On a phone it always comes from the bottom, so nobody has to set that by hand |
-| No placeholder on a field | It disappears when you type, and it looks like the field is already filled in. Use `help` |
+| No placeholder on a field | It disappears when you type, and it looks like the field is already filled in. Use `help`. The search is the exception: it has no text above it, so it shows its `label` in the bar (decision 38) |
 
 ## Names we use again
 
@@ -37,13 +37,15 @@ Look here before you add a property. These names are in two or more components.
 
 | Property | What it means | Components |
 | --- | --- | --- |
-| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-button-group`, `ana-checkbox`, `ana-icon`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-toggletip` |
-| `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-step`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-button-group`, `ana-checkbox`, `ana-icon`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-toggletip` |
+| `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-search-result`, `ana-select`, `ana-step`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `error` | What went wrong and how to fix it. Replaces the help | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
-| `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
+| `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `checked` | Whether it is on | `ana-checkbox`, `ana-switch` |
 | `disabled` | Blocks it | `ana-button`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
-| `name` | The key when the form is sent, and nothing else | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `name` | The key when the form is sent, and nothing else | `ana-checkbox`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `loading` | It is busy, so wait for the answer | `ana-button`, `ana-search` |
+| `src` | Address of an image | `ana-avatar`, `ana-search-result` |
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes | `ana-button`, `ana-text-field` |
 | `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |

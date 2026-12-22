@@ -49,14 +49,16 @@ export const Radius = {
     table(list(structure.radius, ['radius']), ({ css }) => html`<span class="corner" style="border-radius: var(${css})"></span>`),
 };
 
-/** One card lies on the page. In dark mode you do not see the shadow. */
+/** A card lies on the page, and the results of a search float over it. In dark mode you hardly see a shadow. */
 export const Shadow = {
   render: () =>
     html`<ul class="tokens">
-      <li>
-        <div class="sample"><span class="corner" style="border: 0; border-radius: var(--ana-radius-md); background: var(--ana-color-surface-raised); box-shadow: var(--ana-shadow-raised)"></span></div>
-        <div><code>shadow.raised</code><p>${structure.shadow.raised.$description}</p></div>
-      </li>
+      ${['raised', 'floating'].map(
+        (name) => html`<li>
+          <div class="sample"><span class="corner" style="border: 0; border-radius: var(--ana-radius-md); background: var(--ana-color-surface-raised); box-shadow: var(--ana-shadow-${name})"></span></div>
+          <div><code>shadow.${name}</code><p>${structure.shadow[name].$description}</p></div>
+        </li>`,
+      )}
     </ul>`,
 };
 

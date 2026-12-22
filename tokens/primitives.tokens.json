@@ -124,7 +124,7 @@
         "$value": { "colorSpace": "srgb", "components": [0.5216, 0.4902, 0.4078], "alpha": 1, "hex": "#857d68" }
       },
       "600": {
-        "$value": { "colorSpace": "srgb", "components": [0.3373, 0.3137, 0.251], "alpha": 1, "hex": "#565040" }
+        "$value": { "colorSpace": "srgb", "components": [0.3216, 0.298, 0.2392], "alpha": 1, "hex": "#524c3d" }
       },
       "700": {
         "$value": { "colorSpace": "srgb", "components": [0.2745, 0.251, 0.1961], "alpha": 1, "hex": "#464032" }
@@ -159,7 +159,7 @@
         "$value": { "colorSpace": "srgb", "components": [0.5569, 0.4392, 0.502], "alpha": 1, "hex": "#8e7080" }
       },
       "600": {
-        "$value": { "colorSpace": "srgb", "components": [0.3804, 0.2863, 0.3412], "alpha": 1, "hex": "#614957" }
+        "$value": { "colorSpace": "srgb", "components": [0.3608, 0.2706, 0.3216], "alpha": 1, "hex": "#5c4552" }
       },
       "700": {
         "$value": { "colorSpace": "srgb", "components": [0.2941, 0.2078, 0.2588], "alpha": 1, "hex": "#4b3542" }

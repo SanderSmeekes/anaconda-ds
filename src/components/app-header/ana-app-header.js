@@ -6,8 +6,9 @@ import '../avatar/ana-avatar.js';
  * It changes with the space it gets, so give it the full width of the page.
  *
  * @element ana-app-header
+ * @slot search - An `ana-search`. On a phone it is only an icon.
  * @slot actions - One button, like "Log in". Keep the label short, because it stays visible on a phone.
- * @keyboard none - The header is not a control, so the keyboard skips it. It only stops at the button in the actions.
+ * @keyboard none - The header is not a control, so the keyboard skips it. It only stops at the search and the button in it.
  */
 export class AnaAppHeader extends LitElement {
   static properties = {
@@ -67,6 +68,10 @@ export class AnaAppHeader extends LitElement {
     .name {
       display: none;
     }
+    /* Only room for the icon. */
+    ::slotted(ana-search) {
+      width: var(--ana-size-control-md);
+    }
 
     @container (min-width: 600px) {
       header {
@@ -89,6 +94,18 @@ export class AnaAppHeader extends LitElement {
       .controls {
         gap: var(--ana-space-3);
         margin-inline-start: auto;
+      }
+      ::slotted(ana-search) {
+        width: 200px;
+      }
+      /* It stretches when someone steps into it. */
+      ::slotted(ana-search:focus-within) {
+        width: 280px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      ::slotted(ana-search) {
+        transition: width var(--ana-motion-duration-spring) var(--ana-motion-easing-spring);
       }
     }
 
@@ -139,6 +156,7 @@ export class AnaAppHeader extends LitElement {
             ? html`<span class="context"><span class="slash" aria-hidden="true">/</span>${this.context}</span>`
             : nothing}
           <div class="controls">
+            <slot name="search"></slot>
             <slot name="actions"></slot>
             ${this.account
               ? html`<div class="account">

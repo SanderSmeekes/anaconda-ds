@@ -226,6 +226,10 @@
           "name": "AnaAppHeader",
           "slots": [
             {
+              "description": "An `ana-search`. On a phone it is only an icon.",
+              "name": "search"
+            },
+            {
               "description": "One button, like \"Log in\". Keep the label short, because it stays visible on a phone.",
               "name": "actions"
             }
@@ -323,7 +327,7 @@
           "keyboard": [
             {
               "key": "none",
-              "description": "The header is not a control, so the keyboard skips it. It only stops at the button in the actions."
+              "description": "The header is not a control, so the keyboard skips it. It only stops at the search and the button in it."
             }
           ]
         }
@@ -395,17 +399,6 @@
               "default": "'md'",
               "attribute": "size",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "failed",
-              "privacy": "public",
-              "attribute": "failed",
-              "ignore": true,
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
             }
           ],
           "attributes": [
@@ -435,10 +428,6 @@
               "description": "Size. `sm` and `md` are as high as a button of that size. `lg` is for the top of a profile page.",
               "default": "'md'",
               "fieldName": "size"
-            },
-            {
-              "name": "failed",
-              "fieldName": "failed"
             }
           ],
           "superclass": {
@@ -2294,6 +2283,394 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/search/ana-search-result.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One result in `ana-search`. The search draws it.",
+          "name": "AnaSearchResult",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The title. The letters that someone typed get bold.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "One short line below the title.",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where it goes.",
+              "default": "''",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "group",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The kind of result, like \"Stories\". You see it once, above the first result of that kind.",
+              "default": "''",
+              "attribute": "group"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of a small image. Use it for all results of a group, or for none.",
+              "default": "''",
+              "attribute": "src"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The title. The letters that someone typed get bold.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "One short line below the title.",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where it goes.",
+              "default": "''",
+              "fieldName": "href"
+            },
+            {
+              "name": "group",
+              "type": {
+                "text": "string"
+              },
+              "description": "The kind of result, like \"Stories\". You see it once, above the first result of that kind.",
+              "default": "''",
+              "fieldName": "group"
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of a small image. Use it for all results of a group, or for none.",
+              "default": "''",
+              "fieldName": "src"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-search-result",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "You go to a result with the arrow keys in the field. Those keys are on `ana-search`."
+            }
+          ],
+          "rules": [
+            "The `label` MUST be the title of what it opens, and nothing else.",
+            "Results of the same `group` MUST come after each other."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaSearchResult",
+          "declaration": {
+            "name": "AnaSearchResult",
+            "module": "src/components/search/ana-search-result.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-search-result",
+          "declaration": {
+            "name": "AnaSearchResult",
+            "module": "src/components/search/ana-search-result.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/search/ana-search.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Finds something while you type. It is for the header or the top of a page, so it does not look like a field in a form.\nThe page gives the results: listen to `input`, read `value`, and put an `ana-search-result` in it for each one.\nWithout room for a bar, like in a header on a phone, it is only an icon. Press it, and the bar opens over the header.",
+          "name": "AnaSearch",
+          "slots": [
+            {
+              "description": "The results. Each one is an `ana-search-result`. Results that are there before someone types show as soon as they step in.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "results",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "panel",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "visible",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "place",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "open",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "leave",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "type",
+              "parameters": [
+                {
+                  "name": "value"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "clear",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "fold",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleKey",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "match",
+              "parameters": [
+                {
+                  "name": "label"
+                }
+              ],
+              "description": "The letters that someone typed, in bold.",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone can find, like \"Search stories\". You see it as long as the bar is empty.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone typed.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent, like `q`.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The results are on their way. Without it, the search says too early that there is nothing.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "input",
+              "type": {
+                "text": "Event"
+              },
+              "description": "On every letter, and when someone clears it. Read `value`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone can find, like \"Search stories\". You see it as long as the bar is empty.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone typed.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent, like `q`.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The results are on their way. Without it, the search says too early that there is nothing.",
+              "default": "false",
+              "fieldName": "loading"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-search",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the field, or to the icon if there is no room. With text in it, the next Tab goes to the button that clears it."
+            },
+            {
+              "key": "Arrow down or Arrow up",
+              "description": "Goes through the results. The focus stays in the field, so you can go on typing."
+            },
+            {
+              "key": "Enter",
+              "description": "Opens the result you are on. Without one, it sends the form around it, for a page with all results."
+            },
+            {
+              "key": "Escape",
+              "description": "Closes the results. The next time it clears the field, and then it closes the bar on a phone."
+            }
+          ],
+          "rules": [
+            "It MUST NOT be a field in a form with other fields. Use `ana-text-field` for that.",
+            "The `label` MUST say what someone can find, like \"Search stories\".",
+            "It SHOULD show at most seven results. More is for a page with all results, that opens with Enter."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaSearch",
+          "declaration": {
+            "name": "AnaSearch",
+            "module": "src/components/search/ana-search.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-search",
+          "declaration": {
+            "name": "AnaSearch",
+            "module": "src/components/search/ana-search.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/select/ana-select.js",
       "declarations": [
         {
@@ -3151,28 +3528,6 @@
               "description": "What the tabs are about, like \"Bills per year\". Only screen readers say it.",
               "default": "''",
               "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "before",
-              "privacy": "public",
-              "attribute": "before",
-              "ignore": true,
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "after",
-              "privacy": "public",
-              "attribute": "after",
-              "ignore": true,
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
             }
           ],
           "events": [
@@ -3193,14 +3548,6 @@
               "description": "What the tabs are about, like \"Bills per year\". Only screen readers say it.",
               "default": "''",
               "fieldName": "label"
-            },
-            {
-              "name": "before",
-              "fieldName": "before"
-            },
-            {
-              "name": "after",
-              "fieldName": "after"
             }
           ],
           "superclass": {
@@ -3620,17 +3967,6 @@
               "default": "false",
               "attribute": "required",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "shown",
-              "privacy": "public",
-              "attribute": "shown",
-              "ignore": true,
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
             }
           ],
           "events": [
@@ -3727,10 +4063,6 @@
               "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
               "default": "false",
               "fieldName": "required"
-            },
-            {
-              "name": "shown",
-              "fieldName": "shown"
             }
           ],
           "superclass": {
@@ -3850,17 +4182,6 @@
               "default": "'top'",
               "attribute": "placement",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "open",
-              "privacy": "public",
-              "attribute": "open",
-              "ignore": true,
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
             }
           ],
           "events": [
@@ -3899,10 +4220,6 @@
               "description": "Side where the text opens. It moves to the other side if there is no room.",
               "default": "'top'",
               "fieldName": "placement"
-            },
-            {
-              "name": "open",
-              "fieldName": "open"
             }
           ],
           "superclass": {

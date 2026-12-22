@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.50.0
+
+*22 December 2026*
+
+- New components `ana-search` and `ana-search-result`, to find something while you type. They are only in code for now. Decision 38.
+- `ana-app-header` has a slot `search`. On a phone the search is an icon, and it opens over the header.
+- The template Stories has a search in the header.
+- New tokens `shadow.floating`, `motion.easing.spring` and `motion.duration.spring`.
+- Muted text is a bit darker in Fern and Bubble.
+
 ## 0.49.1
 
 *22 December 2026*

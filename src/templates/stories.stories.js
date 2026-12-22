@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { html, render } from 'lit';
 import '../index.js';
 import './stories.css';
 import museum from '../blocks/images/museum.svg';
@@ -36,6 +36,28 @@ const card = ({ id, image, title, text, when }) => html`
   </ana-card>
 `;
 
+const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+// There is no server, so it looks in the stories above.
+const find = ({ currentTarget: search }) => {
+  const typed = plain(search.value.trim());
+  const found = typed ? stories.filter(({ title }) => plain(title).includes(typed)) : [];
+  render(
+    found.map(
+      ({ id, topic, image, title }) => html`
+        <ana-search-result label=${title} help=${topic} src=${image} href=${`#${id}`}></ana-search-result>
+      `,
+    ),
+    search,
+  );
+};
+
+const header = html`
+  <ana-app-header brand="Commonroom" context="Stories">
+    <ana-search slot="search" label="Search stories" @input=${find}></ana-search>
+  </ana-app-header>
+`;
+
 const view = (label, list) => html`
   <ana-tab label=${label}><div class="grid">${list.map(card)}</div></ana-tab>
 `;
@@ -60,7 +82,7 @@ export const Overview = {
     const [first, ...rest] = stories;
     return html`
       <div class="stories">
-        <ana-app-header brand="Commonroom" context="Stories"></ana-app-header>
+        ${header}
         <main class="overview">
           <h1 class="ana-text-3xl-semibold">Stories</h1>
           <div class="top">
@@ -112,7 +134,7 @@ export const Overview = {
 export const Article = {
   render: () => html`
     <div class="stories article">
-      <ana-app-header brand="Commonroom" context="Stories"></ana-app-header>
+      ${header}
       <main>
         <article>
           <header>

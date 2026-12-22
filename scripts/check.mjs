@@ -191,6 +191,8 @@ const pairs = [
   ['text-inverse', 'surface-inverse', TEXT],
   // A ghost button gets this fill on hover.
   ['text-default', 'action-secondary-default', TEXT],
+  // The search bar has this fill, with a muted icon and a muted word in it.
+  ['text-muted', 'action-secondary-default', TEXT],
   ['action-disabled-text', 'action-disabled-default', 3],
   ...['primary', 'secondary', 'critical'].flatMap((v) => [
     [`action-${v}-text`, `action-${v}-default`, TEXT],

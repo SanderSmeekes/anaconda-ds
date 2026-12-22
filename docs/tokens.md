@@ -48,7 +48,7 @@ This is what each theme chooses:
 | `theme.neutral.200` | neutral 200 `#e2e2e6` | sand 200 `#dfd9c7` | mauve 200 `#ebd0dd` |
 | `theme.neutral.300` | neutral 300 `#c6c6cd` | sand 300 `#c8c0aa` | mauve 300 `#d3b3c3` |
 | `theme.neutral.500` | neutral 500 `#7b7b86` | sand 500 `#857d68` | mauve 500 `#8e7080` |
-| `theme.neutral.600` | neutral 600 `#4d4d57` | sand 600 `#565040` | mauve 600 `#614957` |
+| `theme.neutral.600` | neutral 600 `#4d4d57` | sand 600 `#524c3d` | mauve 600 `#5c4552` |
 | `theme.neutral.700` | neutral 700 `#3f3f48` | sand 700 `#464032` | mauve 700 `#4b3542` |
 | `theme.neutral.800` | neutral 800 `#29292f` | sand 800 `#332e23` | mauve 800 `#37262f` |
 | `theme.neutral.900` | neutral 900 `#17171b` | sand 900 `#201d15` | mauve 900 `#24181f` |
@@ -205,6 +205,7 @@ A shadow says that something lies on the page. A card has a soft one, together w
 
 | Token | Value | Use it for |
 | --- | --- | --- |
+| `--ana-shadow-floating` | 0px 2px 6px 0px #0d0d10 at 8% and 0px 20px 48px -16px #0d0d10 at 24% | Under something that floats over the page, like the results of a search. In dark mode, the line around it does the work. |
 | `--ana-shadow-raised` | 0px 1px 2px 0px #0d0d10 at 5% and 0px 8px 24px -12px #0d0d10 at 12% | Under a card, so it lies on the page. In dark mode you do not see it, and the lighter surface does the work. |
 
 <!-- end -->
@@ -279,10 +280,12 @@ Movement answers what someone does, so it is short. Read the rules in [CLAUDE.md
 | `--ana-motion-duration-enter` | 160ms | Something appears. |
 | `--ana-motion-duration-exit` | 120ms | Something leaves. Shorter than enter. |
 | `--ana-motion-duration-move` | 200ms | A part that moves from one place to another, or swaps with another part. |
+| `--ana-motion-duration-spring` | 300ms | A movement with a bounce needs a bit more time. Only together with the easing `spring`, or next to it. |
 | `--ana-motion-duration-spin` | 600ms | One turn of a spinner. A fast spinner makes waiting feel shorter. |
 | `--ana-motion-delay-open` | 500ms | Wait before the first hint opens, so it does not pop up when the pointer passes by. |
 | `--ana-motion-delay-close` | 150ms | Time to move the pointer to the hint or to the next control. |
 | `--ana-motion-easing-out` | 0.23, 1, 0.32, 1 | Starts fast and slows down. Stronger than the ease-out in CSS. For everything except a spinner. |
+| `--ana-motion-easing-spring` | 0.34, 1.45, 0.64, 1 | Goes a little too far and comes back. Only for one thing that someone opens for fun or often, like the search. |
 | `--ana-motion-scale-press` | 0.97 | Size of a small control while it is pressed. |
 | `--ana-motion-scale-enter` | 0.95 | Size at which something starts to appear. Never 0. |
 | `--ana-motion-blur-swap` | 2px | Softens the moment when one part replaces another. |
@@ -334,7 +337,7 @@ Only for other tokens. Do not use these in a component.
 | `--ana-palette-sand-200` | `#dfd9c7` |
 | `--ana-palette-sand-300` | `#c8c0aa` |
 | `--ana-palette-sand-500` | `#857d68` |
-| `--ana-palette-sand-600` | `#565040` |
+| `--ana-palette-sand-600` | `#524c3d` |
 | `--ana-palette-sand-700` | `#464032` |
 | `--ana-palette-sand-800` | `#332e23` |
 | `--ana-palette-sand-900` | `#201d15` |
@@ -345,7 +348,7 @@ Only for other tokens. Do not use these in a component.
 | `--ana-palette-mauve-200` | `#ebd0dd` |
 | `--ana-palette-mauve-300` | `#d3b3c3` |
 | `--ana-palette-mauve-500` | `#8e7080` |
-| `--ana-palette-mauve-600` | `#614957` |
+| `--ana-palette-mauve-600` | `#5c4552` |
 | `--ana-palette-mauve-700` | `#4b3542` |
 | `--ana-palette-mauve-800` | `#37262f` |
 | `--ana-palette-mauve-900` | `#24181f` |

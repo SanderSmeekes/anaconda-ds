@@ -95,7 +95,7 @@ Based on [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practica
 - A small control shrinks a little while pressed. Use `--ana-motion-scale-press`. Do not use it on a card, because a large surface moves too much.
 - Something that appears starts at `--ana-motion-scale-enter` and fades in. Never start at `scale(0)`.
 - Something that opens grows from the control that opened it. Set `transform-origin`, because the default is the centre.
-- Use `--ana-motion-easing-out`, not the easings that CSS has. Never use an ease-in. Only a spinner is `linear`.
+- Use `--ana-motion-easing-out`, not the easings that CSS has. Never use an ease-in. Only a spinner is `linear`, and only `ana-search` uses `--ana-motion-easing-spring` (decision 38).
 - Leaving is faster than appearing: `--ana-motion-duration-exit` and `--ana-motion-duration-enter`. Nothing takes longer than 300ms.
 - Only the first tooltip waits. If one is open, the next one opens at once and without movement.
 - An icon that shows a state changes with the state, like `show` and `hide`. Only change `icon`. `ana-icon` does the movement for the pairs in `icons.js`, with `--ana-motion-duration-move` and `--ana-motion-easing-out`. Never add your own animation to an icon.

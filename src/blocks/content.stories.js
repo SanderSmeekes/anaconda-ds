@@ -34,7 +34,7 @@ export const Article = {
  */
 export const Articles = {
   render: () => html`
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--ana-space-4)">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--ana-space-6)">
       <ana-card>
         <img slot="media" src=${museum} alt="" />
         <h2 slot="heading"><a class="ana-link" href="#museum">A museum ticket in two steps</a></h2>

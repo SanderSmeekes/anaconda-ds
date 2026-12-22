@@ -38,10 +38,13 @@ export class AnaCard extends LitElement {
       gap: var(--ana-space-4);
       padding: var(--space);
     }
-    /* A card under 360 pixels, like on a phone. The border of 2 pixels does not count here. */
-    @container (max-width: 357px) {
-      .card {
-        --space: var(--ana-space-4);
+    /* On a phone, a card has less space inside. On a larger screen, three cards next to each other are just as narrow,
+       but there the card needs its space. The border of 2 pixels does not count here. */
+    @media (max-width: 599px) {
+      @container (max-width: 397px) {
+        .card {
+          --space: var(--ana-space-4);
+        }
       }
     }
     /* Fills the space inside the card, up to the border. */
@@ -86,6 +89,8 @@ export class AnaCard extends LitElement {
       gap: var(--ana-space-2);
       /* In a row of cards, the buttons are on one line. */
       margin-block-start: auto;
+      /* A bit more than between the parts of the content, because this is what you do after reading. */
+      padding-block-start: var(--ana-space-2);
     }
     [hidden] {
       display: none !important;

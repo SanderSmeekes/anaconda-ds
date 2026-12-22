@@ -62,7 +62,7 @@ export const WithButton = {
   `,
 };
 
-/** Narrower than 360 pixels, the space inside gets smaller by itself. */
+/** A narrow card keeps its space inside. Only on a phone it gets less. Choose Mobile in the toolbar to see it. */
 export const Narrow = {
   render: () => html`
     <ana-card style="max-width: 320px">

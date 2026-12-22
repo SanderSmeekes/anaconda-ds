@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.49.1
+
+*22 December 2026*
+
+- A card has less space inside only on a phone, and not in a row on a large screen. Decision 37.
+- More space above the buttons of a card, between the parts of the block Pricing, and between cards in a row.
+
 ## 0.49.0
 
 *22 December 2026*

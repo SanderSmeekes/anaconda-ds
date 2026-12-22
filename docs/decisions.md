@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 37. Less space in a card only on a phone
+
+*22 December 2026*
+
+This replaces a part of decision 31. The space in a card followed only its own width. Three pricing cards next to each other on a large screen are as narrow as one card on a phone, so they got the space of a phone and looked tight.
+
+Now a card has 16 inside only if the screen is a phone **and** the card is under 400. Everywhere else it has 24. The buttons at the bottom also have a bit more space above them.
+
 ## 36. Pages to read: media and prose
 
 *22 December 2026*
@@ -70,7 +78,7 @@ The title is a slot, like on a card, so the page chooses the level of the headin
 
 `ana-card` has the slot `end`, next to the title, for one badge or one small button. More than one thing there makes the title hard to find, so the rest goes in the content or in `actions`.
 
-The space inside is 24, or 16 if the card is under 360 pixels. It follows the width of the card and not of the screen, so a card in a narrow column gets it too.
+The space inside is 24, or 16 if the card is under 360 pixels. It follows the width of the card and not of the screen, so a card in a narrow column gets it too. Decision 37 changes this.
 
 There is no red card for dangerous actions. The `critical` button and the question in a modal already say it, and a red card shouts before anyone does something.
 

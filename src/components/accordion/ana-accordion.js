@@ -58,10 +58,12 @@ export class AnaAccordion extends LitElement {
       background: var(--ana-color-surface-raised);
       box-shadow: var(--ana-shadow-raised);
     }
-    /* The same as ana-card: less space inside when it is under 360 pixels. */
-    @container (max-width: 359px) {
-      :host([variant='card']) ::slotted(*) {
-        --item-space: var(--ana-space-4);
+    /* The same as ana-card: less space inside on a phone. */
+    @media (max-width: 599px) {
+      @container (max-width: 399px) {
+        :host([variant='card']) ::slotted(*) {
+          --item-space: var(--ana-space-4);
+        }
       }
     }
   `;

@@ -86,7 +86,7 @@ These differences between Figma and code are on purpose:
 - A field has no placeholder, on purpose. It disappears when you type, and people think that the field is already filled in. Use `help`. The type `password` exists only in code. In Figma, type dots in `value`.
 - The label of a loading button has no fill in Figma. It only keeps the width of the button.
 - The heading of `ana-card` is a text property in Figma, so it is easy to change. In code it is a slot.
-- `width` on `ana-card` exists only in Figma. Use `narrow` for a card under 360 pixels. In code, the space inside follows the width by itself. Cards in one row MUST have the same `width`.
+- `width` on `ana-card` exists only in Figma. Use `narrow` only on a phone. In code this goes by itself. The blocks Pricing and Articles and the desktop template Projects still use `narrow` in Figma, and have to change. Cards in one row MUST have the same `width`.
 - In the block Person, the avatar is next to the heading in code. In Figma it is in the content, because the heading is a text property.
 - `show actions`, `show end` and `show media` on `ana-card` exist only in Figma. In code, those parts disappear when they are empty.
 - The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.

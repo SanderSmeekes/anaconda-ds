@@ -1,3 +1,5 @@
+export * from './components/accordion/ana-accordion.js';
+export * from './components/accordion/ana-accordion-item.js';
 export * from './components/app-header/ana-app-header.js';
 export * from './components/avatar/ana-avatar.js';
 export * from './components/badge/ana-badge.js';

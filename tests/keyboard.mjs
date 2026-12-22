@@ -251,6 +251,30 @@ const tests = {
     await show('<ana-text-area label="Why" disabled></ana-text-area>');
     await isSkipped();
   },
+  'ana-accordion': async () => {
+    await show(`<ana-accordion><ana-accordion-item id="x"><h3 slot="heading">One</h3><a href="#" id="link">Read</a></ana-accordion-item>
+      <ana-accordion-item id="y"><h3 slot="heading">Two</h3><p>Text</p></ana-accordion-item></ana-accordion>`);
+    await press('Tab');
+    await press('Tab');
+    expect('Tab skips what is in a closed item', (await focused()) === 'y');
+    await press('Enter');
+    await press('Shift+Tab');
+    await press('Enter');
+    expect('two items can be open at the same time', (await get('x', 'open')) && (await get('y', 'open')));
+    // The browser first has to draw the content.
+    await page.waitForTimeout(50);
+    await press('Tab');
+    expect('Tab goes to the link in an open item', (await focused()) === 'link');
+  },
+  'ana-accordion-item': async () => {
+    await show('<ana-accordion><ana-accordion-item id="x"><h3 slot="heading">One</h3><p>Text</p></ana-accordion-item></ana-accordion>');
+    await canTabThrough('x');
+    await press('Enter');
+    expect('Enter opens the item', (await get('x', 'open')) === true);
+    expect('focus stays on the title', (await focused()) === 'x');
+    await press('Space');
+    expect('Space closes the item', (await get('x', 'open')) === false);
+  },
   'ana-toggletip': async () => {
     await show('<ana-toggletip id="x" label="About storage">Photos count. <a href="#" id="link">Read more</a></ana-toggletip>');
     await canTabThrough('x');

@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 32. One accordion with two looks
+
+*22 December 2026*
+
+`ana-accordion` is `inline`, with a line between the items like `ana-list`, or `card`, where every item is a card of its own. That is a `variant` and not a second component, because it works the same and people choose it for the same reason. `inline` is the default, because it fits everywhere, also in a card.
+
+More than one item can be open. Closing the first when you open the second makes the page jump, and people cannot compare. So there is no property for it.
+
+Inside is the HTML element `details`. The browser does the keyboard, and tells a screen reader if it is open.
+
+The title is a slot, like on a card, so the page chooses the level of the heading.
+
 ## 31. One place next to the title of a card, and less space on a phone
 
 *22 December 2026*

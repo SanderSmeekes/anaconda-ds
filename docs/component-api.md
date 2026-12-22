@@ -18,7 +18,7 @@ Some of these choices have a longer story. Those have a number, and you find the
 | We decided | Why |
 | --- | --- |
 | A property is for meaning or content. There is no `morph`, `animated` or `color` | The system decides the style once, so it is the same everywhere (decision 19) |
-| `variant` says how much attention something asks for, `tone` says what it means | They are two different questions. A button has a `variant`, a badge has a `tone` |
+| `variant` picks one of the looks of the same component, `tone` says what it means | They are two different questions. A button has a `variant` that asks for more or less attention, an accordion has one that fits its place, and a badge has a `tone` |
 | Options are words, like `primary`, `sm` or `start` | You can read them, and the look can change without a new name |
 | Sides are `start` and `end`, not left and right | They also work in a language that goes from right to left |
 | `name` is only for forms | One name had three meanings. A person on an avatar is its `label`, and the drawing on `ana-icon` is `icon`, like on a button (decision 30) |
@@ -38,20 +38,21 @@ Look here before you add a property. These names are in two or more components.
 | Property | What it means | Components |
 | --- | --- | --- |
 | `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-button-group`, `ana-checkbox`, `ana-icon`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field`, `ana-toggletip` |
-| `help` | Extra help under the control. It disappears when it is empty | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `error` | What went wrong and how to fix it. Replaces the help | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `checked` | Whether it is on | `ana-checkbox`, `ana-switch` |
 | `disabled` | Blocks it | `ana-button`, `ana-checkbox`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `name` | The key when the form is sent, and nothing else | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes | `ana-button`, `ana-text-field` |
+| `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `required` | Someone must fill it in before the form is sent | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `size` | `sm` or `md`. The avatar also has `lg` | `ana-avatar`, `ana-button`, `ana-icon` |
 | `icon` | Which icon you see | `ana-button`, `ana-icon`, `ana-toggletip` |
 | `placement` | The side where something is or opens | `ana-drawer`, `ana-switch`, `ana-toggletip`, `ana-tooltip` |
 | `heading` | The title | `ana-drawer`, `ana-modal` |
-| `open` | Whether it is open | `ana-drawer`, `ana-modal` |
+| `open` | Whether it is open | `ana-accordion-item`, `ana-drawer`, `ana-modal` |
 
 ## Slots
 

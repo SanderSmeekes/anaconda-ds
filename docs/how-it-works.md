@@ -42,6 +42,14 @@ A block has the name of its job, like "Pricing", and not of its look, like "Thre
 | Goes to another page or place | `<a class="ana-link" href="…">` |
 | Does something | `ana-button`. In a message, with `variant="text"` |
 
+## List, accordion or toggletip?
+
+| People | Use |
+| --- | --- |
+| Need all of it, so nothing is hidden | `ana-list`, or text on the page |
+| Need the details of one or two items from a longer list | `ana-accordion`. In a card with `variant="inline"`, straight on the page with `variant="card"` if an item has more than text |
+| Want to know one small extra thing | `ana-toggletip` |
+
 ## Radio group or select?
 
 | There are | Use |

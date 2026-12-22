@@ -4,6 +4,220 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/components/accordion/ana-accordion-item.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One item in an `ana-accordion`: a title that is always there, and content that opens below it.",
+          "name": "AnaAccordionItem",
+          "slots": [
+            {
+              "description": "The title. Use a real heading element with the right level, like h3.",
+              "name": "heading"
+            },
+            {
+              "description": "What you see when it is open.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "handleClick",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleToggle",
+              "parameters": [
+                {
+                  "name": "{ target }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "One short line below the title, like a date. You also see it when the item is closed.",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it is open.",
+              "default": "false",
+              "attribute": "open",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When it opens or closes. Read `open`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "One short line below the title, like a date. You also see it when the item is closed.",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether it is open.",
+              "default": "false",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-accordion-item",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the title. If the item is open, the next Tab goes to the controls in it."
+            },
+            {
+              "key": "Enter or Space",
+              "description": "Opens or closes the item. Focus stays on the title."
+            }
+          ],
+          "rules": [
+            "The title MUST say what is inside, so people know it before they open it.",
+            "The title MUST NOT hold a link or a button, because the whole title is already something you press."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaAccordionItem",
+          "declaration": {
+            "name": "AnaAccordionItem",
+            "module": "src/components/accordion/ana-accordion-item.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-accordion-item",
+          "declaration": {
+            "name": "AnaAccordionItem",
+            "module": "src/components/accordion/ana-accordion-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/accordion/ana-accordion.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A list of titles that each open to show more. People see everything there is, and open only what they need.\nMore than one item can be open, so you can compare them.",
+          "name": "AnaAccordion",
+          "slots": [
+            {
+              "description": "The items. Each one is an `ana-accordion-item`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'inline' | 'card'"
+              },
+              "description": "How it looks. `inline` has a line between the items and fits in a card or in text. `card` makes every item a card of its own, straight on the page.",
+              "default": "'inline'",
+              "attribute": "variant",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'inline' | 'card'"
+              },
+              "description": "How it looks. `inline` has a line between the items and fits in a card or in text. `card` makes every item a card of its own, straight on the page.",
+              "default": "'inline'",
+              "fieldName": "variant"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-accordion",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the next title. If an item is open, it first goes to the controls in it."
+            },
+            {
+              "key": "Enter or Space",
+              "description": "Opens or closes the item."
+            }
+          ],
+          "rules": [
+            "It MUST NOT hide something everyone needs, like an error, a price or a field that someone must fill in.",
+            "It SHOULD have two items or more. For one short explanation, use `ana-toggletip`.",
+            "An accordion inside an `ana-card` MUST have the variant `inline`, so there is never a card in a card."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaAccordion",
+          "declaration": {
+            "name": "AnaAccordion",
+            "module": "src/components/accordion/ana-accordion.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-accordion",
+          "declaration": {
+            "name": "AnaAccordion",
+            "module": "src/components/accordion/ana-accordion.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/app-header/ana-app-header.js",
       "declarations": [
         {

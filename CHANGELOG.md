@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.45.0
+
+*22 December 2026*
+
+- New components `ana-accordion` and `ana-accordion-item`, for titles that open to show more. The variant is `inline` or `card`, and more than one item can be open. They are only in code for now. Decision 32.
+- "How it works" explains when to use a list, an accordion or a toggletip.
+
 ## 0.44.0
 
 *22 December 2026*

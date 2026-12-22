@@ -26,7 +26,7 @@ Your finger is not exact, so a slider is only for a number that has to be about 
 
 *22 December 2026*
 
-`ana-meter` shows how big a part is of a whole. All bars have the colour of what is chosen, `color.selected.default`. The name and the amount are always there, so nobody needs a colour to know which bar is which. We have no colours for kinds of things, like food or travel. If we want those, that is a new choice for every theme.
+`ana-meter` shows how big a part is of a whole. All bars have the colour of what is chosen, `color.selected.default`. The name, the icon and the amount tell which bar is which, so there are no colours for kinds of things, like food or travel. We compared it with other options, and this one needs no new tokens. Red stays free for going over a budget: then a warning and a text say so, and the bar keeps its colour. No page needs that yet.
 
 It is not a progress bar. For something that is loading, it does not say how long it takes.
 

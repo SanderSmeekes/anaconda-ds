@@ -53,7 +53,7 @@ Look here before you add a property. These names are in two or more components.
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `required` | Someone must fill it in before the form is sent | `ana-amount-field`, `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `size` | `sm` or `md`. The avatar also has `lg` | `ana-avatar`, `ana-button`, `ana-icon` |
-| `icon` | Which icon you see | `ana-button`, `ana-icon`, `ana-menu-item`, `ana-toggletip` |
+| `icon` | Which icon you see | `ana-button`, `ana-icon`, `ana-menu-item`, `ana-meter`, `ana-toggletip` |
 | `orientation` | Next to each other or below each other: `horizontal` or `vertical` | `ana-button-group`, `ana-stepper` |
 | `placement` | The side where something is or opens | `ana-drawer`, `ana-menu`, `ana-switch`, `ana-toggletip`, `ana-tooltip` |
 | `heading` | The title | `ana-drawer`, `ana-menu`, `ana-modal`, `ana-timeline-item` |

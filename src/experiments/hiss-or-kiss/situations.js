@@ -25,10 +25,18 @@ export const topics = {
   back: 'Do you have to ask first?',
   required: 'Which fields you must fill in',
   saved: 'How you know it worked',
+  loading: 'A list that is on its way',
+  chosen: 'What you chose from a list',
+  limit: 'How to set a limit',
+  parts: 'The order of bars',
 };
 
 // The open cards. A round has five cards from whole topics, so every round can become rules.
-export const rounds = [['required-star', 'saved-banner', 'required-optional', 'saved-button', 'required-nothing']];
+export const rounds = [
+  ['required-star', 'saved-banner', 'required-optional', 'saved-button', 'required-nothing'],
+  ['loading-shapes', 'chosen-chips', 'loading-words', 'chosen-in-list', 'loading-nothing'],
+  ['limit-slider', 'parts-biggest', 'limit-type', 'parts-fixed', 'limit-options'],
+];
 
 export const situations = {
   'delete-small-now': {
@@ -268,5 +276,72 @@ export const situations = {
         html`${field('Name', { value: 'Robin de Vries' })} ${field('Email', { value: 'robin@example.com' })}`,
         html`<ana-button slot="actions" icon="check">Saved</ana-button>`,
       ),
+  },
+  'loading-shapes': {
+    topic: 'loading',
+    text: 'The list takes two seconds. Grey shapes stand still in its place.',
+    render: () => card('Latest activity', html`<ana-skeleton label="Your activity is loading" rows="3"></ana-skeleton>`),
+  },
+  'loading-words': {
+    topic: 'loading',
+    text: 'The list takes two seconds. Until then, there is one line of text.',
+    render: () => card('Latest activity', html`<p>Your activity is loading.</p>`),
+  },
+  'loading-nothing': {
+    topic: 'loading',
+    text: 'The list takes two seconds. Until then, you only see the title.',
+    render: () => card('Latest activity'),
+  },
+  'chosen-chips': {
+    topic: 'chosen',
+    text: 'Press Add, and the person moves from the list to the top.',
+    render: () =>
+      card(
+        'Who was there?',
+        html`
+          <div style="display: flex; flex-wrap: wrap; gap: var(--ana-space-2)"><ana-chip label="Noor Visser"></ana-chip><ana-chip label="Sam Bakker"></ana-chip></div>
+          <ana-list>
+            ${['Lena Hofman', 'Robin de Vries'].map((name) => html`<ana-list-item><p>${name}</p><ana-button slot="end" size="sm" variant="secondary">Add</ana-button></ana-list-item>`)}
+          </ana-list>
+        `,
+      ),
+  },
+  'chosen-in-list': {
+    topic: 'chosen',
+    text: 'Everyone stays in the list, and you see who you chose there.',
+    render: () =>
+      card(
+        'Who was there?',
+        html`${['Lena Hofman', 'Noor Visser', 'Robin de Vries', 'Sam Bakker'].map((name, index) => html`<ana-checkbox label=${name} ?checked=${index % 2 === 1}></ana-checkbox>`)}`,
+      ),
+  },
+  'limit-slider': {
+    topic: 'limit',
+    text: 'You move the slider, and the limit changes right away.',
+    render: () => card('Limits', html`<ana-slider label="Payments each month" end="€1,500" min="100" max="5000" step="50" value="1500"></ana-slider>`),
+  },
+  'limit-type': {
+    topic: 'limit',
+    text: 'You type the limit, and press Save.',
+    render: () => card('Limits', html`<ana-amount-field label="Payments each month" value="1500"></ana-amount-field>`, html`<ana-button slot="actions">Save</ana-button>`),
+  },
+  'limit-options': {
+    topic: 'limit',
+    text: 'You choose one of four limits.',
+    render: () =>
+      card(
+        'Limits',
+        html`<ana-radio-group label="Payments each month" value="1500">${['500', '1500', '3000', '5000'].map((amount) => html`<ana-radio value=${amount} label=${`€${amount}`}></ana-radio>`)}</ana-radio-group>`,
+      ),
+  },
+  'parts-biggest': {
+    topic: 'parts',
+    text: 'The biggest part is always first, so the order is different every month.',
+    render: () => card('Spending', html`<ana-meter label="Bills" end="€89.00" percent="50"></ana-meter><ana-meter label="Food" end="€62.30" percent="35"></ana-meter><ana-meter label="Travel" end="€26.70" percent="15"></ana-meter>`),
+  },
+  'parts-fixed': {
+    topic: 'parts',
+    text: 'Every part has its own place, so the order is the same every month.',
+    render: () => card('Spending', html`<ana-meter label="Food" end="€62.30" percent="35"></ana-meter><ana-meter label="Travel" end="€26.70" percent="15"></ana-meter><ana-meter label="Bills" end="€89.00" percent="50"></ana-meter>`),
   },
 };

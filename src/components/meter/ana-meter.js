@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { shine } from '../gloss-styles.js';
+import '../icon/ana-icon.js';
 
 /**
  * Shows how big a part is of a whole, like how much of your money went to food. It has a name, a bar, and room for the number.
@@ -8,6 +9,7 @@ import { shine } from '../gloss-styles.js';
  * @rule It MUST NOT show that something is loading. Use `loading` on a button, or `ana-skeleton`.
  * @rule It SHOULD have a text in `end`, because people cannot read a number from a bar.
  * @rule Meters below each other MUST be parts of the same whole, so people can compare the bars.
+ * @rule All bars MUST have the same colour. The name tells them apart, and an `icon` MAY help.
  * @keyboard none - It only shows something, so the keyboard skips it. To choose an amount, use `ana-slider`.
  */
 export class AnaMeter extends LitElement {
@@ -15,6 +17,7 @@ export class AnaMeter extends LitElement {
     label: {},
     help: {},
     end: {},
+    icon: {},
     percent: { type: Number },
   };
 
@@ -28,8 +31,14 @@ export class AnaMeter extends LitElement {
         var(--ana-font-family-body);
     }
     label {
+      display: flex;
+      align-items: center;
+      gap: var(--ana-space-2);
       min-width: 0;
       overflow-wrap: anywhere;
+    }
+    ana-icon {
+      color: var(--ana-color-text-muted);
     }
     .end {
       font-weight: var(--ana-font-weight-semibold);
@@ -41,7 +50,7 @@ export class AnaMeter extends LitElement {
       height: var(--ana-space-2);
       overflow: hidden;
       border-radius: var(--ana-radius-full);
-      background: var(--ana-color-action-secondary-default);
+      background: var(--ana-color-feedback-neutral-background);
     }
     .fill {
       width: var(--part);
@@ -80,6 +89,8 @@ export class AnaMeter extends LitElement {
     this.help = '';
     /** A short text at the end of the row, like an amount. */
     this.end = '';
+    /** A small icon before the name, like `food`. The names are on the page of `ana-icon`. */
+    this.icon = '';
     /** How much of the bar is full, from 0 to 100. */
     this.percent = 0;
   }
@@ -87,7 +98,7 @@ export class AnaMeter extends LitElement {
   render() {
     const part = Math.min(100, Math.max(0, this.percent || 0));
     return html`
-      <label for="meter">${this.label}</label>
+      <label for="meter">${this.icon ? html`<ana-icon icon=${this.icon}></ana-icon>` : nothing}<span>${this.label}</span></label>
       ${this.end ? html`<span class="end" id="end">${this.end}</span>` : nothing}
       <div class="bar">
         <div class="fill" style="--part: ${part}%"></div>

@@ -3084,6 +3084,17 @@
             },
             {
               "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A small icon before the name, like `food`. The names are on the page of `ana-icon`.",
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
               "name": "percent",
               "privacy": "public",
               "type": {
@@ -3123,6 +3134,15 @@
               "fieldName": "end"
             },
             {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "A small icon before the name, like `food`. The names are on the page of `ana-icon`.",
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
               "name": "percent",
               "type": {
                 "text": "number"
@@ -3147,7 +3167,8 @@
           "rules": [
             "It MUST NOT show that something is loading. Use `loading` on a button, or `ana-skeleton`.",
             "It SHOULD have a text in `end`, because people cannot read a number from a bar.",
-            "Meters below each other MUST be parts of the same whole, so people can compare the bars."
+            "Meters below each other MUST be parts of the same whole, so people can compare the bars.",
+            "All bars MUST have the same colour. The name tells them apart, and an `icon` MAY help."
           ]
         }
       ],

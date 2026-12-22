@@ -10,6 +10,7 @@
 - New component: `ana-chip`, something you chose with a cross to take it out. Decision 60.
 - New component: `ana-skeleton`, grey shapes in the place of a list that is on its way. Decision 61.
 - `ana-accordion-item` has the slots `start` and `end`, for an icon, an amount or a badge.
+- Hiss or Kiss has two new rounds, about loading, choosing people, limits and the order of bars.
 - New icons: `bank`, `bills`, `card`, `entertainment`, `food`, `security` and `travel`.
 
 ## 0.65.0

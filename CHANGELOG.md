@@ -1,16 +1,36 @@
 # Changelog
 
-## 0.66.0
+## 0.68.0
 
 *22 December 2026*
 
-- New component: `ana-nav-icon`, an icon in the header that can have a number. The templates use it for the cart and the notifications. New icon: `cart`. Decision 58.
+- The money app has the bell with a number in its header too, in place of a button with text.
+- New component: `ana-nav-icon`, an icon in the header that can have a number. The templates use it for the cart and the notifications. New icon: `cart`. Decision 63.
 - In the header, the search is in the middle on a large screen. The part you are in has a line below it, like an open tab, and not a grey shape.
-- A card that is a link has no line below its title anymore. The picture moves a little. Decision 59.
+- A card that is a link has no line below its title anymore. The picture moves a little. Decision 64.
 - Shop looks like a shop: the drawings are prints, cards and notebooks now, and every product has its own page.
 - Project overview has pictures and starts with what waits for you. Project detail shows a picture of everything you review.
 - Fixed: pressing an option of `ana-radio-group` did nothing if the first option was behind the header.
 - Article overview has no big first story anymore. The news is next to the stories.
+
+## 0.67.0
+
+*22 December 2026*
+
+- New template: Money, an app for your own money and for bills you share. You split a bill in three steps, manage your cards, and read your notifications in a drawer.
+- New component: `ana-meter`, a bar that shows how big a part is of a whole. Decision 59.
+- New component: `ana-slider`, to choose a number that has to be about right, like a limit. Decision 60.
+- New component: `ana-chip`, something you chose with a cross to take it out. Decision 61.
+- New component: `ana-skeleton`, grey shapes in the place of a list that is on its way. Decision 62.
+- `ana-accordion-item` has the slots `start` and `end`, for an icon, an amount or a badge.
+- Hiss or Kiss has two new rounds, about loading, choosing people, limits and the order of bars.
+- New icons: `bank`, `bills`, `card`, `entertainment`, `food`, `security` and `travel`.
+
+## 0.66.0
+
+*22 December 2026*
+
+- New component: `ana-amount-field`, for an amount of money, with the sign of the currency and the number keys on a phone. Decision 58.
 
 ## 0.65.0
 

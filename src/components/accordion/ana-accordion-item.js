@@ -6,10 +6,12 @@ import '../icon/ana-icon.js';
  *
  * @element ana-accordion-item
  * @slot heading - The title. Use a real heading element with the right level, like h3.
+ * @slot start - Something small before the title, like an `ana-icon` or an `ana-avatar`.
+ * @slot end - A badge, a number or both, at the end of the row. You also see it when the item is closed.
  * @slot - What you see when it is open.
  * @fires toggle - When it opens or closes. Read `open`.
  * @rule The title MUST say what is inside, so people know it before they open it.
- * @rule The title MUST NOT hold a link or a button, because the whole title is already something you press.
+ * @rule The title, `start` and `end` MUST NOT hold a link or a button, because the whole title is already something you press.
  * @keyboard Tab - Moves to the title. If the item is open, the next Tab goes to the controls in it.
  * @keyboard Enter or Space - Opens or closes the item. Focus stays on the title.
  */
@@ -32,8 +34,7 @@ export class AnaAccordionItem extends LitElement {
     summary {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--ana-space-4);
+      gap: var(--ana-space-3);
       padding: var(--item-space-block) var(--item-space);
       border-radius: var(--item-radius);
       list-style: none;
@@ -48,7 +49,18 @@ export class AnaAccordionItem extends LitElement {
       outline-offset: var(--item-ring);
     }
     .text {
+      flex: 1;
       min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    slot:is([name='start'], [name='end']) {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: var(--ana-space-2);
+    }
+    slot[hidden] {
+      display: none;
     }
     ::slotted([slot='heading']) {
       margin: 0;
@@ -127,6 +139,12 @@ export class AnaAccordionItem extends LitElement {
   }
 
   /** @private */
+  handleSlot({ target }) {
+    // An empty slot would still leave a gap before or after the title.
+    target.hidden = target.assignedElements().length === 0;
+  }
+
+  /** @private */
   handleClick(event) {
     // The browser waits a moment before it says that it is open. Here, `open` is right at once.
     event.preventDefault();
@@ -144,10 +162,12 @@ export class AnaAccordionItem extends LitElement {
     return html`
       <details ?open=${this.open} @toggle=${this.handleToggle}>
         <summary @click=${this.handleClick}>
+          <slot name="start" hidden @slotchange=${this.handleSlot}></slot>
           <div class="text">
             <slot name="heading"></slot>
             ${this.help ? html`<p class="help">${this.help}</p>` : nothing}
           </div>
+          <slot name="end" hidden @slotchange=${this.handleSlot}></slot>
           <span class="icon"><ana-icon icon=${this.open ? 'collapse' : 'open'}></ana-icon></span>
         </summary>
         <div class="content"><slot></slot></div>

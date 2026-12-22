@@ -2,19 +2,59 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
-## 59. A card that is a link has no line below its title
+## 64. A card that is a link has no line below its title
 
 *22 December 2026*
 
 The line below a title is for a link in a text, where you have to see which words you can press. On a card, all of it is the link, so a line below a few words says the wrong thing. Now the picture gets a bit larger and darker. A card without a picture gets a stronger edge. In a timeline, the dot gets a colour. With reduced motion, only the colours change.
 
-## 58. A number in the header is about something that waits
+## 63. A number in the header is about something that waits
 
 *22 December 2026*
 
 `ana-nav-icon` can have a number, like 2 new messages or 3 products in the cart. It is a number and not only a dot, because "how many" is the first thing people want to know. It has the colour of the main button and not red, because a full cart is not a problem. A screen reader reads it after the name, so "Cart, 3".
 
 The search is in the exact middle on a large screen, with the parts of the site on the left and what is yours on the right. Every side has one kind of thing. The open part has the same line as an open tab, so there is one sign for "you are here".
+
+## 62. A skeleton stands still
+
+*22 December 2026*
+
+`ana-skeleton` has the height of the list that is on its way, so the page does not jump. Most skeletons have a light that moves over them for a second or more. Our rule is that nothing takes longer than 300ms, and only a spinner may go on. So the shapes stand still. A screen reader hears what is loading, in words.
+
+## 61. A chip is something you chose, and it asks nothing
+
+*22 December 2026*
+
+`ana-chip` has a name and a cross. An option of `ana-filter` looks almost the same, but it stays in its place when you turn it off. A chip goes away. You can choose the same thing again right away, so it does not ask first. Its event is `close`, because that is a name the browser already has.
+
+## 60. A slider shows its number in words
+
+*22 December 2026*
+
+`ana-slider` is the `range` input of the browser, so all keys already work. The number next to the label is `end`, the same name as the price on an `ana-radio`. The page writes it, because only the page knows if 1500 is money, metres or minutes. A screen reader says the same words.
+
+Your finger is not exact, so a slider is only for a number that has to be about right. An amount to pay is something you type.
+
+## 59. A meter has one colour
+
+*22 December 2026*
+
+`ana-meter` shows how big a part is of a whole. All bars have the colour of what is chosen, `color.selected.default`. The name, the icon and the amount tell which bar is which, so there are no colours for kinds of things, like food or travel. We compared it with other options, and this one needs no new tokens. Red stays free for going over a budget: then a warning and a text say so, and the bar keeps its colour. No page needs that yet.
+
+It is not a progress bar. For something that is loading, it does not say how long it takes.
+
+## 58. An amount field is its own component
+
+*22 December 2026*
+
+It could be a `type` on `ana-text-field`, like `password`. But `type` means the same as in HTML, and HTML has no type for money. It would also need a `currency` that does nothing for every other type. And the `value` works in another way: in a text field it is what someone typed, and in `ana-amount-field` it is always an amount like "12.50". It is the same choice as for the text area in decision 21. The look comes from `field-styles.js`, so the fields stay the same.
+
+Inside is a normal text field with the number keys of a phone, and not `type="number"`. That one changes the amount when you scroll, and it does not accept a comma in every browser.
+
+A comma and a dot can both be the decimal sign, because the keys on a phone follow the language of the phone. "1.250" can be a lot of money or a little, so the field does not guess. It asks to write it in another way. That error shows when the form is sent, like the error of `required`.
+
+The page decides which amounts are allowed, like not more than the bill, and says so with `error`.
 
 ## 57. The prototype is made of the real templates
 

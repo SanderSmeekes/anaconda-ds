@@ -16,11 +16,29 @@
               "name": "heading"
             },
             {
+              "description": "Something small before the title, like an `ana-icon` or an `ana-avatar`.",
+              "name": "start"
+            },
+            {
+              "description": "A badge, a number or both, at the end of the row. You also see it when the item is closed.",
+              "name": "end"
+            },
+            {
               "description": "What you see when it is open.",
               "name": ""
             }
           ],
           "members": [
+            {
+              "kind": "method",
+              "name": "handleSlot",
+              "parameters": [
+                {
+                  "name": "{ target }"
+                }
+              ],
+              "privacy": "private"
+            },
             {
               "kind": "method",
               "name": "handleClick",
@@ -112,7 +130,7 @@
           ],
           "rules": [
             "The title MUST say what is inside, so people know it before they open it.",
-            "The title MUST NOT hold a link or a button, because the whole title is already something you press."
+            "The title, `start` and `end` MUST NOT hold a link or a button, because the whole title is already something you press."
           ]
         }
       ],
@@ -212,6 +230,286 @@
           "declaration": {
             "name": "AnaAccordion",
             "module": "src/components/accordion/ana-accordion.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/amount-field/ana-amount-field.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Lets someone type an amount of money, like their part of a bill. For other text, use ana-text-field.",
+          "name": "AnaAmountField",
+          "members": [
+            {
+              "kind": "field",
+              "name": "parts",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "amount",
+              "description": "What is in the field as an amount, or undefined if it is not an amount.",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleInput",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "tidy",
+              "description": "Writes the amount in full. Text that is not an amount stays, so people can fix it.",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleKeydown",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the field. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the field.",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text.",
+              "default": "''",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The amount, always with a dot, like \"12.50\". It is empty if someone typed something that is not an amount.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "currency",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Code of the currency, like \"EUR\", \"USD\" or \"JPY\". Decides the sign and the number of decimals.",
+              "default": "'EUR'",
+              "attribute": "currency"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When the person leaves the field after changing it. The amount is complete then, like \"12.50\"."
+            },
+            {
+              "description": "On every key press. Read the new amount from `value`.",
+              "name": "input"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the field. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the field.",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text.",
+              "default": "''",
+              "fieldName": "error"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The amount, always with a dot, like \"12.50\". It is empty if someone typed something that is not an amount.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "currency",
+              "type": {
+                "text": "string"
+              },
+              "description": "Code of the currency, like \"EUR\", \"USD\" or \"JPY\". Decides the sign and the number of decimals.",
+              "default": "'EUR'",
+              "fieldName": "currency"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
+              "default": "false",
+              "fieldName": "required"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-amount-field",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the field. A disabled field is skipped."
+            },
+            {
+              "key": "Enter",
+              "description": "Sends the form that the field is in."
+            }
+          ],
+          "rules": [
+            "It MUST only be used for money. A number of people or a phone number is not an amount.",
+            "The currency MUST be in `currency`, and MUST NOT be in the label or the help.",
+            "It MUST NOT get a placeholder, like \"0.00\". It looks like the field is already filled in. Use `help`."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaAmountField",
+          "declaration": {
+            "name": "AnaAmountField",
+            "module": "src/components/amount-field/ana-amount-field.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-amount-field",
+          "declaration": {
+            "name": "AnaAmountField",
+            "module": "src/components/amount-field/ana-amount-field.js"
           }
         }
       ]
@@ -1804,6 +2102,105 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/chip/ana-chip.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Something that someone chose, like a person, with a cross to take it out again. The page takes it out, after `close`.",
+          "name": "AnaChip",
+          "slots": [
+            {
+              "description": "Something small before the name, like an `ana-avatar` with `size=\"sm\"`.",
+              "name": "start"
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "handleSlot",
+              "parameters": [
+                {
+                  "name": "{ target }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone chose, like the name of a person. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "close",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When someone presses the cross. Take the chip out of the page."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone chose, like the name of a person. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-chip",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the cross."
+            },
+            {
+              "key": "Enter or Space",
+              "description": "Takes it out."
+            }
+          ],
+          "rules": [
+            "It MUST be for something that someone chose. To see fewer things in a list, use `ana-filter`. For a status, use `ana-badge`.",
+            "After `close`, the page MUST move the focus to the next chip, or to the place where people choose.",
+            "It MUST be possible to choose the same thing again, so the page does not have to ask first."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaChip",
+          "declaration": {
+            "name": "AnaChip",
+            "module": "src/components/chip/ana-chip.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-chip",
+          "declaration": {
+            "name": "AnaChip",
+            "module": "src/components/chip/ana-chip.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/drawer/ana-drawer.js",
       "declarations": [
         {
@@ -2215,7 +2612,7 @@
               "name": "icon",
               "privacy": "public",
               "type": {
-                "text": "'add' | 'back' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'sort' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'settings' | 'show' | 'sort' | 'travel' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -2250,7 +2647,7 @@
             {
               "name": "icon",
               "type": {
-                "text": "'add' | 'back' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'external' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'settings' | 'show' | 'sort' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'settings' | 'show' | 'sort' | 'travel' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -2899,6 +3296,157 @@
           "declaration": {
             "name": "AnaMenu",
             "module": "src/components/menu/ana-menu.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/meter/ana-meter.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows how big a part is of a whole, like how much of your money went to food. It has a name, a bar, and room for the number.",
+          "name": "AnaMeter",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the part is, like \"Food\". Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the bar.",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "end",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A short text at the end of the row, like an amount.",
+              "default": "''",
+              "attribute": "end"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A small icon before the name, like `food`. The names are on the page of `ana-icon`.",
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "percent",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "How much of the bar is full, from 0 to 100.",
+              "default": "0",
+              "attribute": "percent"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the part is, like \"Food\". Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the bar.",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "end",
+              "type": {
+                "text": "string"
+              },
+              "description": "A short text at the end of the row, like an amount.",
+              "default": "''",
+              "fieldName": "end"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "A small icon before the name, like `food`. The names are on the page of `ana-icon`.",
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
+              "name": "percent",
+              "type": {
+                "text": "number"
+              },
+              "description": "How much of the bar is full, from 0 to 100.",
+              "default": "0",
+              "fieldName": "percent"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-meter",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "It only shows something, so the keyboard skips it. To choose an amount, use `ana-slider`."
+            }
+          ],
+          "rules": [
+            "It MUST NOT show that something is loading. Use `loading` on a button, or `ana-skeleton`.",
+            "It SHOULD have a text in `end`, because people cannot read a number from a bar.",
+            "Meters below each other MUST be parts of the same whole, so people can compare the bars.",
+            "All bars MUST have the same colour. The name tells them apart, and an `icon` MAY help."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaMeter",
+          "declaration": {
+            "name": "AnaMeter",
+            "module": "src/components/meter/ana-meter.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-meter",
+          "declaration": {
+            "name": "AnaMeter",
+            "module": "src/components/meter/ana-meter.js"
           }
         }
       ]
@@ -4080,6 +4628,377 @@
           "declaration": {
             "name": "AnaSelect",
             "module": "src/components/select/ana-select.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/skeleton/ana-skeleton.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Grey shapes in the place of a list that is on its way. The page already has the right height, so nothing jumps when the list is there.",
+          "name": "AnaSkeleton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What is on its way, like \"Your activity is loading\". You do not see it, but a screen reader says it. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "rows",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many rows you see.",
+              "default": "3",
+              "attribute": "rows"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What is on its way, like \"Your activity is loading\". You do not see it, but a screen reader says it. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "rows",
+              "type": {
+                "text": "number"
+              },
+              "description": "How many rows you see.",
+              "default": "3",
+              "fieldName": "rows"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-skeleton",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "There is nothing to press yet, so the keyboard skips it."
+            }
+          ],
+          "rules": [
+            "It MUST only be there while something loads. If there is nothing, or if it went wrong, say that in words.",
+            "It SHOULD have about as many `rows` as the list will have.",
+            "It MUST NOT be for an action of someone, like saving. Use `loading` on the button."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaSkeleton",
+          "declaration": {
+            "name": "AnaSkeleton",
+            "module": "src/components/skeleton/ana-skeleton.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-skeleton",
+          "declaration": {
+            "name": "AnaSkeleton",
+            "module": "src/components/skeleton/ana-skeleton.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/slider/ana-slider.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Chooses a number between two ends, when the exact number does not matter much, like a limit. You always see the number you chose.",
+          "name": "AnaSlider",
+          "members": [
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleInput",
+              "parameters": [
+                {
+                  "name": "{ target }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone chooses, like \"Spending each month\". Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the slider.",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "end",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The number in words, like \"€1,500\". You see it at the end of the row, and a screen reader says it. Without it, you see the number itself.",
+              "default": "''",
+              "attribute": "end"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number that is chosen.",
+              "default": "0",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The lowest number.",
+              "default": "0",
+              "attribute": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "The highest number.",
+              "default": "100",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "description": "How much the number changes at once.",
+              "default": "1",
+              "attribute": "step"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the slider.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When someone lets go, or after a key. Read `value`."
+            },
+            {
+              "description": "While someone moves it. Read `value`.",
+              "name": "input"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone chooses, like \"Spending each month\". Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the slider.",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "end",
+              "type": {
+                "text": "string"
+              },
+              "description": "The number in words, like \"€1,500\". You see it at the end of the row, and a screen reader says it. Without it, you see the number itself.",
+              "default": "''",
+              "fieldName": "end"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "number"
+              },
+              "description": "The number that is chosen.",
+              "default": "0",
+              "fieldName": "value"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "description": "The lowest number.",
+              "default": "0",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "description": "The highest number.",
+              "default": "100",
+              "fieldName": "max"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "description": "How much the number changes at once.",
+              "default": "1",
+              "fieldName": "step"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks the slider.",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-slider",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the slider. A disabled slider is skipped."
+            },
+            {
+              "key": "Arrow right or Arrow up",
+              "description": "One step more."
+            },
+            {
+              "key": "Arrow left or Arrow down",
+              "description": "One step less."
+            },
+            {
+              "key": "Page up or Page down",
+              "description": "A bigger step."
+            },
+            {
+              "key": "Home or End",
+              "description": "Goes to the lowest or the highest number."
+            }
+          ],
+          "rules": [
+            "It MUST NOT be for a number that has to be exact, like an amount to pay. Let people type that.",
+            "If the number is more than a number, like money or a time, it MUST have `end`, and the page MUST change it on every `input`.",
+            "The `step` SHOULD be big enough to get to a round number with a finger."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaSlider",
+          "declaration": {
+            "name": "AnaSlider",
+            "module": "src/components/slider/ana-slider.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-slider",
+          "declaration": {
+            "name": "AnaSlider",
+            "module": "src/components/slider/ana-slider.js"
           }
         }
       ]

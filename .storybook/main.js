@@ -16,7 +16,7 @@ export default {
         'Prototype',
         ['Commonroom', 'Tasks for a test'],
         'Templates',
-        ['Account', 'Checkout', 'Content', 'Projects'],
+        ['Account', 'Checkout', 'Content', 'Money', 'Projects'],
         'Experiments',
       ],
     },

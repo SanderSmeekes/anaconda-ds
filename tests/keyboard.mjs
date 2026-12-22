@@ -465,6 +465,24 @@ const tests = {
     await press('Space');
     expect('Space closes the item', (await get('x', 'open')) === false);
   },
+  'ana-timeline': async () => {
+    await show('<ana-timeline><ana-timeline-item id="x" time="10:42" heading="News" href="#x"></ana-timeline-item><ana-timeline-item time="09:15" heading="No link"></ana-timeline-item><ana-timeline-item id="y" time="Monday" heading="More" href="#y"></ana-timeline-item></ana-timeline>');
+    await press('Tab');
+    expect('Tab moves to the first link', (await focused()) === 'x');
+    await press('Tab');
+    expect('Tab skips an item without a link', (await focused()) === 'y');
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
+  },
+  'ana-timeline-item': async () => {
+    await show('<ana-timeline><ana-timeline-item id="x" time="10:42" heading="News" href="#news"></ana-timeline-item></ana-timeline>');
+    await press('Tab');
+    expect('Tab moves to it', (await focused()) === 'x');
+    const ring = await page.evaluate(() => getComputedStyle(document.getElementById('x').shadowRoot.activeElement, '::after').outlineStyle);
+    expect('it shows a focus ring around all of it', ring === 'solid');
+    await press('Enter');
+    expect('Enter opens the link', (await page.evaluate(() => location.hash)) === '#news');
+  },
   'ana-toggletip': async () => {
     await show('<ana-toggletip id="x" label="About storage">Photos count. <a href="#" id="link">Read more</a></ana-toggletip>');
     await canTabThrough('x');

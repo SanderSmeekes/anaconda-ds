@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 53. A timeline only shows what happened
+
+*22 December 2026*
+
+`ana-timeline` looks a bit like a vertical `ana-stepper`, but it answers another question. A stepper says where you are in a task. A timeline says what happened, and when. So it has no numbers and no check marks, and all dots are the same.
+
+An item with `href` is one link, and you can press all of it. There is no line below the title until you point at it. A list where every row is underlined is hard to read, and the place in the list already shows that you can open it. In a normal text, a link always keeps its line.
+
 ## 52. The menu of an account is a list of links
 
 *22 December 2026*

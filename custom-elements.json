@@ -4770,6 +4770,209 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/timeline/ana-timeline-item.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One moment in an `ana-timeline`: when it was, and what happened.",
+          "name": "AnaTimelineItem",
+          "slots": [
+            {
+              "description": "Optional. A short text or an image below the heading.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "time",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "When it was, like \"10:42\", \"Yesterday\" or \"2019\".",
+              "default": "''",
+              "attribute": "time"
+            },
+            {
+              "kind": "field",
+              "name": "heading",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What happened, in one line.",
+              "default": "''",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page with more. Leave it out if there is no more to read.",
+              "default": "''",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "role",
+              "type": {
+                "text": "string"
+              },
+              "default": "'listitem'"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "time",
+              "type": {
+                "text": "string"
+              },
+              "description": "When it was, like \"10:42\", \"Yesterday\" or \"2019\".",
+              "default": "''",
+              "fieldName": "time"
+            },
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "description": "What happened, in one line.",
+              "default": "''",
+              "fieldName": "heading"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page with more. Leave it out if there is no more to read.",
+              "default": "''",
+              "fieldName": "href"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-timeline-item",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the item if it has `href`. Without it, the keyboard skips it."
+            },
+            {
+              "key": "Enter",
+              "description": "Opens the link."
+            }
+          ],
+          "rules": [
+            "The `heading` MUST say what happened, so people do not have to open it to understand it.",
+            "With `href`, all of the item is one link. Then the text in it MUST NOT have another link or a button."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaTimelineItem",
+          "declaration": {
+            "name": "AnaTimelineItem",
+            "module": "src/components/timeline/ana-timeline-item.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-timeline-item",
+          "declaration": {
+            "name": "AnaTimelineItem",
+            "module": "src/components/timeline/ana-timeline-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/timeline/ana-timeline.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Things that happened one after the other, like short news or what changed in a project. A line connects them.",
+          "name": "AnaTimeline",
+          "slots": [
+            {
+              "description": "The moments, each an `ana-timeline-item`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it is about, like \"Short news\". Only screen readers say it. You do not need it if there is a heading above it.",
+              "default": "''",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What it is about, like \"Short news\". Only screen readers say it. You do not need it if there is a heading above it.",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-timeline",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "A timeline is not a control. The keyboard only stops at the links in it."
+            }
+          ],
+          "rules": [
+            "It MUST have one order: the newest first for news, or the oldest first for a history.",
+            "It MUST NOT be for steps that someone still has to do. Use `ana-stepper` for that.",
+            "It SHOULD have 3 to 8 items. For more, link to a page with all of them."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaTimeline",
+          "declaration": {
+            "name": "AnaTimeline",
+            "module": "src/components/timeline/ana-timeline.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-timeline",
+          "declaration": {
+            "name": "AnaTimeline",
+            "module": "src/components/timeline/ana-timeline.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/toggletip/ana-toggletip.js",
       "declarations": [
         {

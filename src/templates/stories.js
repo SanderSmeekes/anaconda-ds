@@ -48,21 +48,14 @@ export const storiesPage = () => {
           </ana-card>
           <ana-card class="short-news">
             <h2 slot="heading">Short news</h2>
-            <ana-list>
+            <ana-timeline>
               ${[
                 ['10:42', 'The spring newsletter goes out on 3 March', 'spring'],
                 ['09:15', 'The photo library now has 412 photos', 'photos'],
                 ['Yesterday', 'Two new people in the design team', 'team'],
                 ['Monday', 'We are closed from 24 December to 1 January', 'closed'],
-              ].map(
-                ([time, title, id]) => html`
-                  <ana-list-item>
-                    <p class="ana-text-sm-regular muted">${time}</p>
-                    <p><a class="ana-link" href=${`#${id}`}>${title}</a></p>
-                  </ana-list-item>
-                `,
-              )}
-            </ana-list>
+              ].map(([time, title, id]) => html`<ana-timeline-item time=${time} heading=${title} href=${`#${id}`}></ana-timeline-item>`)}
+            </ana-timeline>
           </ana-card>
         </div>
         <ana-tabs label="Stories per topic">

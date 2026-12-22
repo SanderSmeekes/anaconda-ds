@@ -30,5 +30,7 @@ export * from './components/tabs/ana-tab.js';
 export * from './components/tabs/ana-tabs.js';
 export * from './components/text-area/ana-text-area.js';
 export * from './components/text-field/ana-text-field.js';
+export * from './components/timeline/ana-timeline.js';
+export * from './components/timeline/ana-timeline-item.js';
 export * from './components/toggletip/ana-toggletip.js';
 export * from './components/tooltip/ana-tooltip.js';

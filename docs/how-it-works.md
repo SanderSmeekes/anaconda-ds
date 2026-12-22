@@ -57,13 +57,14 @@ A block MUST show a real situation, with content that only fits there (decision 
 | Need the details of one or two items from a longer list | `ana-accordion`. In a card with `variant="inline"`, straight on the page with `variant="card"` if an item has more than text |
 | Want to know one small extra thing | `ana-toggletip` |
 
-## Tabs, accordion, stepper or links?
+## Tabs, accordion, stepper, timeline or links?
 
 | People | Use |
 | --- | --- |
 | Look at one of a few views of the same thing, and rarely need two at once | `ana-tabs` |
 | Read a few titles and open one or more | `ana-accordion` |
 | Go through three to six steps with an order | `ana-stepper` above the step, with your own buttons to go on and back |
+| See what happened, and when | `ana-timeline` |
 | Go to another page | Links |
 | Want to see where a page is in the site, and go back up | `ana-breadcrumb` above the title |
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.62.0
+
+*22 December 2026*
+
+- New component: `ana-timeline`, for things that happened one after the other. Decision 53.
+- The page with all stories is called Article overview in the templates, and Short news is a timeline there.
+
 ## 0.61.0
 
 *22 December 2026*

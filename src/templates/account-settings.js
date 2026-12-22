@@ -8,10 +8,9 @@ const parts = (root) =>
 // There is no server, so saving only waits a moment.
 async function save(event) {
   event.preventDefault();
-  const { first, last, email, submit, saved } = parts(event.currentTarget);
+  const { first, last, email, submit } = parts(event.currentTarget);
   if (submit.loading) return;
 
-  saved.hidden = true;
   first.error = first.value.trim() ? '' : 'Enter your first name.';
   last.error = last.value.trim() ? '' : 'Enter your last name.';
   email.error = /^\S+@\S+\.\S+$/.test(email.value) ? '' : 'Enter your full email address, like mia@example.com.';
@@ -23,13 +22,7 @@ async function save(event) {
 
   submit.loading = true;
   await new Promise((resolve) => setTimeout(resolve, 1000));
-  submit.loading = false;
-  saved.hidden = false;
-}
-
-// The message was about the last time, so it goes away when something changes.
-function hideSaved(event) {
-  parts(event.currentTarget).saved.hidden = true;
+  Object.assign(submit, { loading: false, done: true });
 }
 
 const profile = { first: 'Mia', last: 'Chen', email: 'mia.chen@example.com' };
@@ -99,7 +92,7 @@ export const accountSettings = (plan = 'pro') => {
               <ana-button slot="end" variant="secondary" size="sm">Change photo</ana-button>
             </ana-list-item>
             <hr class="ana-divider" />
-            <form novalidate @submit=${save} @input=${hideSaved}>
+            <form novalidate @submit=${save}>
               <div class="names">
                 <ana-text-field data-part="first" label="First name" name="first" .value=${profile.first} autocomplete="given-name"></ana-text-field>
                 <ana-text-field data-part="last" label="Last name" name="last" .value=${profile.last} autocomplete="family-name"></ana-text-field>
@@ -113,13 +106,10 @@ export const accountSettings = (plan = 'pro') => {
                 autocomplete="email"
                 help="Used for sign-in and account messages."
               ></ana-text-field>
-              <div class="save">
-                <ana-button-group label="Profile">
-                  <ana-button data-part="submit" type="submit">Save changes</ana-button>
-                  <ana-button variant="ghost" @click=${cancel}>Cancel</ana-button>
-                </ana-button-group>
-                <div role="status"><ana-badge data-part="saved" tone="positive" hidden>Saved</ana-badge></div>
-              </div>
+              <ana-button-group label="Profile">
+                <ana-button data-part="submit" type="submit" done-label="Saved">Save changes</ana-button>
+                <ana-button variant="ghost" @click=${cancel}>Cancel</ana-button>
+              </ana-button-group>
             </form>
           </ana-card>
           ${planCard(plan)}

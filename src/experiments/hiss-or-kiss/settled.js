@@ -2,8 +2,21 @@
 // If someone answers differently later, look at the rule again.
 const issue = 'https://github.com/SanderSmeekes/anaconda-ds/issues/20';
 const issue21 = 'https://github.com/SanderSmeekes/anaconda-ds/issues/21';
+const issue43 = 'https://github.com/SanderSmeekes/anaconda-ds/issues/43';
+const issue44 = 'https://github.com/SanderSmeekes/anaconda-ds/issues/44';
+
+// When the answers of each issue came in.
+export const dates = { [issue]: '21 December 2026', [issue21]: '21 December 2026', [issue43]: '22 December 2026', [issue44]: '22 December 2026' };
 
 export const settled = {
+  'required-star': { answer: 'hiss', issue: issue43 },
+  'required-optional': { answer: 'depends', issue: issue43 },
+  'required-nothing': { answer: 'hiss', issue: issue43 },
+  'saved-banner': { answer: 'depends', issue: issue43 },
+  'saved-button': { answer: 'kiss', issue: issue43 },
+  'loading-shapes': { answer: 'kiss', issue: issue44 },
+  'loading-words': { answer: 'hiss', issue: issue44 },
+  'loading-nothing': { answer: 'hiss', issue: issue44 },
   'form-modal-three': { answer: 'kiss', issue: issue21 },
   'form-modal-four': { answer: 'hiss', issue: issue21 },
   'form-page-five': { answer: 'kiss', issue: issue21 },
@@ -29,6 +42,10 @@ export const settled = {
 // The rules that came from these cards, for each topic. The game shows them after you swipe.
 // The text is the same as in the component or in CLAUDE.md, and npm run check compares them.
 export const rules = {
+  required: 'In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.',
+  saved: 'After something is saved and people stay on the page, the button MUST say so with `done`. If something changed in another place, a message in that card MAY come with it.',
+  loading: 'A list that is on its way MUST have one. A title alone, or one line of text, looks like there is nothing.',
+  steps: 'The page MUST have its own buttons to go on and back. You cannot press a step.',
   delete: 'Deleting or ending something, like a subscription, MUST ask first in an ana-modal, also if it is something small. After that, you MAY also offer Undo.',
   form: 'A form in it SHOULD have at most three fields. A longer form goes on its own page.',
   back: 'Deleting or ending something, like a subscription, MUST ask first in an ana-modal, also if it is something small. After that, you MAY also offer Undo.',

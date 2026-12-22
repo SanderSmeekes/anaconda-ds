@@ -47,7 +47,7 @@ export class AnaAppHeader extends LitElement {
       grid-template-rows: 55px;
       align-items: center;
       column-gap: var(--ana-space-3);
-      max-width: 1120px;
+      max-width: var(--ana-size-page);
       margin-inline: auto;
     }
     /* On a phone, the name and the place are on their own rows. */

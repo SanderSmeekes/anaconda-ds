@@ -1314,6 +1314,29 @@
             },
             {
               "kind": "field",
+              "name": "done",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows `done-label` for three seconds, and then the button is as before. Turn it on when the action worked.",
+              "default": "false",
+              "attribute": "done",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "doneLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the button says when the action worked, like \"Saved\". The button already has room for it, so it never gets wider.",
+              "default": "''",
+              "attribute": "done-label"
+            },
+            {
+              "kind": "field",
               "name": "description",
               "privacy": "public",
               "type": {
@@ -1391,6 +1414,24 @@
               "fieldName": "loading"
             },
             {
+              "name": "done",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Shows `done-label` for three seconds, and then the button is as before. Turn it on when the action worked.",
+              "default": "false",
+              "fieldName": "done"
+            },
+            {
+              "name": "done-label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the button says when the action worked, like \"Saved\". The button already has room for it, so it never gets wider.",
+              "default": "''",
+              "fieldName": "doneLabel"
+            },
+            {
               "name": "description",
               "type": {
                 "text": "string"
@@ -1439,7 +1480,8 @@
             "It MUST start an action. To go to another page, use a link: `<a class=\"ana-link\" href=\"…\">`.",
             "A `text` button MUST NOT be the only button of a form or a card, because people do not see it well enough.",
             "A button with `icon-only` MUST still have a text. It SHOULD be in an ana-tooltip.",
-            "If the action takes time, the button SHOULD use `loading`."
+            "If the action takes time, the button SHOULD use `loading`.",
+            "After something is saved and people stay on the page, the button MUST say so with `done`. If something changed in another place, a message in that card MAY come with it."
           ]
         }
       ],
@@ -4253,6 +4295,18 @@
               "default": "false",
               "attribute": "required",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "optional",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Says \"Optional\" above the field, for a field that people can skip.",
+              "default": "false",
+              "attribute": "optional",
+              "reflects": true
             }
           ],
           "events": [
@@ -4327,6 +4381,15 @@
               "description": "Someone must choose an option before the form is sent. If it is empty, the form stops and shows an error below it.",
               "default": "false",
               "fieldName": "required"
+            },
+            {
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Says \"Optional\" above the field, for a field that people can skip.",
+              "default": "false",
+              "fieldName": "optional"
             }
           ],
           "superclass": {
@@ -4355,7 +4418,8 @@
           ],
           "rules": [
             "It SHOULD have 7 or more options. For fewer, use ana-radio-group, so people see all options at once.",
-            "It MUST NOT open another page or start an action when someone chooses an option."
+            "It MUST NOT open another page or start an action when someone chooses an option.",
+            "In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark."
           ]
         }
       ],
@@ -4465,6 +4529,7 @@
           ],
           "rules": [
             "It MUST only be there while something loads. If there is nothing, or if it went wrong, say that in words.",
+            "A list that is on its way MUST have one. A title alone, or one line of text, looks like there is nothing.",
             "It MUST look like what is coming. Choose the `variant`, and about as many `rows` as there will be.",
             "What the page already knows, like a title, MUST be there right away and not be a grey shape.",
             "It MUST NOT be for an action of someone, like saving. Use `loading` on the button."
@@ -5931,6 +5996,18 @@
               "default": "false",
               "attribute": "required",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "optional",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Says \"Optional\" above the field, for a field that people can skip.",
+              "default": "false",
+              "attribute": "optional",
+              "reflects": true
             }
           ],
           "events": [
@@ -6009,6 +6086,15 @@
               "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
               "default": "false",
               "fieldName": "required"
+            },
+            {
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Says \"Optional\" above the field, for a field that people can skip.",
+              "default": "false",
+              "fieldName": "optional"
             }
           ],
           "superclass": {
@@ -6029,7 +6115,8 @@
           ],
           "rules": [
             "It MUST NOT be for something short, like a name, an email or a number.",
-            "It MUST NOT get a placeholder. Use `help`."
+            "It MUST NOT get a placeholder. Use `help`.",
+            "In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark."
           ]
         }
       ],
@@ -6229,6 +6316,18 @@
               "default": "false",
               "attribute": "required",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "optional",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Says \"Optional\" above the field, for a field that people can skip.",
+              "default": "false",
+              "attribute": "optional",
+              "reflects": true
             }
           ],
           "events": [
@@ -6334,6 +6433,15 @@
               "description": "Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it.",
               "default": "false",
               "fieldName": "required"
+            },
+            {
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Says \"Optional\" above the field, for a field that people can skip.",
+              "default": "false",
+              "fieldName": "optional"
             }
           ],
           "superclass": {
@@ -6363,7 +6471,8 @@
           "rules": [
             "It MUST NOT get a placeholder. That disappears when you type, and it looks like the field is already filled in. Use `help`.",
             "An amount of money MUST have the type `amount`, with the currency in `currency` and not in the label or the help.",
-            "A number that is not money, like a number of people or a phone number, MUST NOT have the type `amount`."
+            "A number that is not money, like a number of people or a phone number, MUST NOT have the type `amount`.",
+            "In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark."
           ]
         }
       ],

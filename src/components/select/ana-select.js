@@ -1,6 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
-import { fieldStyles } from '../field-styles.js';
+import { fieldStyles, labelText } from '../field-styles.js';
 import '../icon/ana-icon.js';
 import { RequiredController } from '../required.js';
 
@@ -12,6 +12,7 @@ import { RequiredController } from '../required.js';
  * @fires change - When someone chooses another option. Read `value`.
  * @rule It SHOULD have 7 or more options. For fewer, use ana-radio-group, so people see all options at once.
  * @rule It MUST NOT open another page or start an action when someone chooses an option.
+ * @rule In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.
  * @keyboard Tab - Moves to the select. A disabled select is skipped.
  * @keyboard Space or Alt + Arrow down - Opens the list.
  * @keyboard Arrow up or Arrow down - Moves to another option. In the open list, Enter chooses it.
@@ -32,6 +33,7 @@ export class AnaSelect extends LitElement {
     name: { reflect: true },
     disabled: { type: Boolean, reflect: true },
     required: { type: Boolean, reflect: true },
+    optional: { type: Boolean, reflect: true },
   };
 
   static styles = [
@@ -90,6 +92,8 @@ export class AnaSelect extends LitElement {
     this.disabled = false;
     /** Someone must choose an option before the form is sent. If it is empty, the form stops and shows an error below it. */
     this.required = false;
+    /** Says "Optional" above the field, for a field that people can skip. */
+    this.optional = false;
   }
 
   get options() {
@@ -118,7 +122,7 @@ export class AnaSelect extends LitElement {
   render() {
     const message = this.error || this.help;
     return html`
-      <label for="select">${this.label}</label>
+      <label for="select">${labelText(this)}</label>
       <div class="box">
         <select
           id="select"

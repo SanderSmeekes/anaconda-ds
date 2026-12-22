@@ -31,7 +31,7 @@ export const logInPage = ({ email = '', emailError = '', passwordError = '' } = 
   <div class="commonroom log-in ana-backdrop">
     ${simpleHeader}
     <main>
-      <ana-card style="width: 100%; max-width: 400px">
+      <ana-card style="width: 100%; max-width: var(--ana-size-page-small)">
         <h1 slot="heading" tabindex="-1">Log in to Commonroom</h1>
         <form novalidate style="display: grid; gap: var(--ana-space-4)" @submit=${logIn}>
           <ana-text-field

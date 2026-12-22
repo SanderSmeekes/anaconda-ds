@@ -22,6 +22,7 @@ const allowPress = { handleEvent() {}, passive: true };
  * @rule A `text` button MUST NOT be the only button of a form or a card, because people do not see it well enough.
  * @rule A button with `icon-only` MUST still have a text. It SHOULD be in an ana-tooltip.
  * @rule If the action takes time, the button SHOULD use `loading`.
+ * @rule After something is saved and people stay on the page, the button MUST say so with `done`. If something changed in another place, a message in that card MAY come with it.
  * @keyboard Tab - Moves to the button. A disabled button is skipped.
  * @keyboard Enter - Starts the action.
  * @keyboard Space - Starts the action.
@@ -40,6 +41,8 @@ export class AnaButton extends LitElement {
     iconOnly: { type: Boolean, reflect: true, attribute: 'icon-only' },
     disabled: { type: Boolean, reflect: true },
     loading: { type: Boolean, reflect: true },
+    done: { type: Boolean, reflect: true },
+    doneLabel: { attribute: 'done-label' },
     description: {},
     type: {},
   };
@@ -83,10 +86,12 @@ export class AnaButton extends LitElement {
 
     /* The label keeps its place while loading, so the width does not jump. */
     .label,
+    .done,
     .spinner {
       grid-area: 1 / 1;
     }
-    .label {
+    .label,
+    .done {
       display: inline-flex;
       align-items: center;
       gap: var(--ana-space-2);
@@ -103,7 +108,8 @@ export class AnaButton extends LitElement {
     :host([icon-only][size='sm']) button {
       width: var(--ana-size-control-sm);
     }
-    :host([icon-only]) .text {
+    :host([icon-only]) .text,
+    .said {
       position: absolute;
       overflow: hidden;
       width: 1px;
@@ -116,7 +122,9 @@ export class AnaButton extends LitElement {
       ${ring}
     }
     :host(:not([loading])) .spinner,
-    :host([loading]) .label {
+    :host([loading]) :is(.label, .done),
+    :host(:not([done])) .done,
+    :host([done]) .label {
       opacity: 0;
     }
     :host([loading]) button {
@@ -217,13 +225,16 @@ export class AnaButton extends LitElement {
         transition: text-decoration-color var(--ana-motion-duration-move) var(--ana-motion-easing-out);
       }
       .label,
+      .done,
       .spinner {
         transition-property: opacity, transform, filter;
         transition-duration: var(--ana-motion-duration-move);
         transition-timing-function: var(--ana-motion-easing-out);
       }
       :host(:not([loading])) .spinner,
-      :host([loading]) .label {
+      :host([loading]) :is(.label, .done),
+      :host(:not([done])) .done,
+      :host([done]) .label {
         transform: scale(var(--ana-motion-scale-enter));
         filter: blur(var(--ana-motion-blur-swap));
       }
@@ -253,6 +264,10 @@ export class AnaButton extends LitElement {
     this.disabled = false;
     /** Shows that the action is running and ignores new clicks. The button keeps focus. */
     this.loading = false;
+    /** Shows `done-label` for three seconds, and then the button is as before. Turn it on when the action worked. */
+    this.done = false;
+    /** What the button says when the action worked, like "Saved". The button already has room for it, so it never gets wider. */
+    this.doneLabel = '';
     /** Extra text for screen readers. ana-tooltip fills this in. */
     this.description = '';
     /**
@@ -260,6 +275,19 @@ export class AnaButton extends LitElement {
      * @type {'button' | 'submit' | 'reset'}
      */
     this.type = 'button';
+  }
+
+  updated(changed) {
+    if (!changed.has('done')) return;
+    clearTimeout(this.wait);
+    /** @ignore */
+    if (this.done) this.wait = setTimeout(() => (this.done = false), 3000);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    clearTimeout(this.wait);
+    this.done = false;
   }
 
   /** @private */
@@ -287,8 +315,10 @@ export class AnaButton extends LitElement {
         <span class="label"
           >${this.icon ? html`<ana-icon icon=${this.icon} size="sm"></ana-icon>` : nothing}<span class="text"><slot></slot></span
         ></span>
+        ${this.doneLabel ? html`<span class="done" aria-hidden="true"><ana-icon icon="check" size="sm"></ana-icon><span class="text">${this.doneLabel}</span></span>` : nothing}
         <span class="spinner"></span>
       </button>
+      ${this.doneLabel ? html`<span class="said" role="status">${this.done ? this.doneLabel : ''}</span>` : nothing}
     `;
   }
 }

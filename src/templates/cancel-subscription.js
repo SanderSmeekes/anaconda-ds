@@ -57,7 +57,7 @@ export const cancelPage = (settings) => {
         <form novalidate @submit=${ask}>
           <ana-card>
             <h2 slot="heading">Before you go</h2>
-            <ana-text-area name="reason" label="Why are you leaving?" help="Optional. We read every answer."></ana-text-area>
+            <ana-text-area name="reason" label="Why are you leaving?" help="We read every answer." optional></ana-text-area>
             <ana-checkbox
               name="emails"
               label="Send me emails about news and offers"

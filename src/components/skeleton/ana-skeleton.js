@@ -7,6 +7,7 @@ import { solidGlass, topLight } from '../gloss-styles.js';
  *
  * @element ana-skeleton
  * @rule It MUST only be there while something loads. If there is nothing, or if it went wrong, say that in words.
+ * @rule A list that is on its way MUST have one. A title alone, or one line of text, looks like there is nothing.
  * @rule It MUST look like what is coming. Choose the `variant`, and about as many `rows` as there will be.
  * @rule What the page already knows, like a title, MUST be there right away and not be a grey shape.
  * @rule It MUST NOT be for an action of someone, like saving. Use `loading` on the button.

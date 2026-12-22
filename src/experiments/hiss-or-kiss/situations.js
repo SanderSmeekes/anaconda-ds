@@ -13,7 +13,48 @@ const card = (heading, content, actions) => html`
 `;
 const field = (label, rest = {}) =>
   html`<ana-text-field label=${label} .value=${rest.value ?? ''} error=${rest.error ?? ''}></ana-text-field>`;
+// The same place at two moments, for something that changes when you press it.
+const moments = (...parts) => html`<div class="hk-moments">${parts.map(([title, content]) => html`<div><p class="ana-text-sm-semibold">${title}</p>${content}</div>`)}</div>`;
 const fiveFields = ['Name', 'Company', 'Street and number', 'Postcode', 'City'].map((label) => field(label));
+
+// Not an import, because the scripts in Node read this file too.
+const museum = new URL('../../blocks/images/museum.svg', import.meta.url).href;
+
+// Parts that more than one card uses.
+const phone = (content) => html`
+  <div style="display: grid; gap: var(--ana-space-4); width: 320px; max-width: 100%; justify-self: center">
+    <h2 class="ana-text-2xl-semibold" style="margin: 0">Stories</h2>
+    ${content}
+    ${card('A museum ticket in two steps', html`<p>We took three steps out of the form.</p>`)}
+  </div>
+`;
+const filters = () => html`
+  <ana-filter label="Topics" .value=${['design']}>
+    ${['Design', 'People', 'Technology', 'Travel', 'Food', 'Music'].map((name) => html`<ana-filter-option label=${name} value=${name.toLowerCase()}></ana-filter-option>`)}
+  </ana-filter>
+`;
+const searching = (below) => html`<ana-search label="Search stories and people"></ana-search>${below}`;
+const views = (names) => html`
+  <ana-tabs label="Pages">
+    ${names.map((name) => html`<ana-tab label=${name}><ana-list>${['Home', 'Contact', 'Prices'].map((title) => html`<ana-list-item><p>${title}</p></ana-list-item>`)}</ana-list></ana-tab>`)}
+  </ana-tabs>
+`;
+const paying = (back) => html`
+  <ana-stepper label="Your order" current="3">${['You', 'Delivery', 'Payment', 'Check'].map((name) => html`<ana-step label=${name}></ana-step>`)}</ana-stepper>
+  ${card('How do you want to pay?', html`<ana-radio-group label="Pay with" value="bank"><ana-radio value="bank" label="Bank account"></ana-radio><ana-radio value="card" label="Card"></ana-radio></ana-radio-group>`, html`<ana-button slot="actions">Go to the last step</ana-button>${back}`)}
+`;
+const picture = (caption, credit) => html`
+  <p class="ana-text-md-regular">We took three steps out of the form, and more people finished it.</p>
+  <ana-media caption=${caption} credit=${credit}><img src=${museum} alt="A museum with a blue sky" /></ana-media>
+  <p class="ana-text-md-regular">The hardest part was not the design.</p>
+`;
+const answers = (open) => html`
+  <ana-accordion variant="card">
+    <ana-accordion-item ?open=${open}><h3 slot="heading">Can I stop at any time?</h3><p>Yes. You keep Pro until the end of the month.</p></ana-accordion-item>
+    <ana-accordion-item><h3 slot="heading">What happens to my projects?</h3><p>They stay.</p></ana-accordion-item>
+    <ana-accordion-item><h3 slot="heading">Can I pay for the whole year?</h3><p>Not yet.</p></ana-accordion-item>
+  </ana-accordion>
+`;
 
 export const topics = {
   delete: 'Deleting something',
@@ -29,12 +70,21 @@ export const topics = {
   chosen: 'What you chose from a list',
   limit: 'How to set a limit',
   parts: 'The order of bars',
+  filters: 'More filters than fit on a phone',
+  optional: 'Where it says that you can skip a field',
+  search: 'A search that is still empty',
+  tabs: 'What a tab says before you open it',
+  steps: 'Going back in a few steps',
+  caption: 'Text below a picture',
+  answers: 'Questions that open',
 };
 
 // The open cards. A round has five cards from whole topics, so every round can become rules.
 export const rounds = [
-  ['required-star', 'saved-banner', 'required-optional', 'saved-button', 'required-nothing'],
-  ['loading-shapes', 'chosen-chips', 'loading-words', 'chosen-in-list', 'loading-nothing'],
+  ['chosen-chips', 'filters-lines', 'chosen-in-list', 'filters-scroll', 'filters-button'],
+  ['optional-end', 'search-recent', 'optional-help', 'search-empty', 'optional-group'],
+  ['tabs-number', 'steps-press', 'tabs-plain', 'steps-button', 'tabs-empty'],
+  ['caption-always', 'answers-first-open', 'caption-maker', 'answers-closed', 'caption-none'],
   ['limit-slider', 'parts-biggest', 'limit-type', 'parts-fixed', 'limit-options'],
 ];
 
@@ -294,26 +344,118 @@ export const situations = {
   },
   'chosen-chips': {
     topic: 'chosen',
-    text: 'Press Add, and the person moves from the list to the top.',
-    render: () =>
-      card(
-        'Who was there?',
-        html`
-          <div style="display: flex; flex-wrap: wrap; gap: var(--ana-space-2)"><ana-chip label="Noor Visser"></ana-chip><ana-chip label="Sam Bakker"></ana-chip></div>
-          <ana-list>
-            ${['Lena Hofman', 'Robin de Vries'].map((name) => html`<ana-list-item><p>${name}</p><ana-button slot="end" size="sm" variant="secondary">Add</ana-button></ana-list-item>`)}
-          </ana-list>
-        `,
-      ),
+    text: 'You say who was at dinner. Press Add next to Lena, and she leaves the list and goes to the top.',
+    render: () => {
+      const people = (chosen, others) =>
+        card(
+          'Who was there?',
+          html`
+            <div style="display: flex; flex-wrap: wrap; gap: var(--ana-space-2)">${chosen.map((name) => html`<ana-chip label=${name}></ana-chip>`)}</div>
+            <ana-list>${others.map((name) => html`<ana-list-item><p>${name}</p><ana-button slot="end" size="sm" variant="secondary">Add</ana-button></ana-list-item>`)}</ana-list>
+          `,
+        );
+      return moments(['First', people(['Sam'], ['Lena', 'Noor', 'Robin'])], ['After you press Add next to Lena', people(['Sam', 'Lena'], ['Noor', 'Robin'])]);
+    },
   },
   'chosen-in-list': {
     topic: 'chosen',
-    text: 'Everyone stays in the list, and you see who you chose there.',
+    text: 'You say who was at dinner. Check Lena, and she stays in the same place in the list.',
+    render: () => {
+      const people = (chosen) => card('Who was there?', html`${['Lena', 'Noor', 'Robin', 'Sam'].map((name) => html`<ana-checkbox label=${name} ?checked=${chosen.includes(name)}></ana-checkbox>`)}`);
+      return moments(['First', people(['Sam'])], ['After you check Lena', people(['Sam', 'Lena'])]);
+    },
+  },
+  'filters-lines': {
+    topic: 'filters',
+    text: 'On a phone, the filters go over more lines. You see all of them.',
+    render: () => phone(filters()),
+  },
+  'filters-scroll': {
+    topic: 'filters',
+    text: 'On a phone, the filters stay on one line. You push the line aside to see the rest.',
+    render: () => phone(html`<div style="overflow: hidden"><div style="width: 700px">${filters()}</div></div>`),
+  },
+  'filters-button': {
+    topic: 'filters',
+    text: 'On a phone, there is one button. Press it, and the filters open from the bottom.',
+    render: () => phone(html`<ana-button variant="secondary" style="justify-self: start">Filters (1)</ana-button>`),
+  },
+  'optional-end': {
+    topic: 'optional',
+    text: 'You can skip two fields. It says so at the end of the line above them.',
+    render: () => card('Your details', html`${field('Name')} ${field('Email')}<ana-text-field label="Phone" optional></ana-text-field><ana-text-field label="Company" optional></ana-text-field>`),
+  },
+  'optional-help': {
+    topic: 'optional',
+    text: 'You can skip two fields. It says so in the small text below them.',
     render: () =>
-      card(
-        'Who was there?',
-        html`${['Lena Hofman', 'Noor Visser', 'Robin de Vries', 'Sam Bakker'].map((name, index) => html`<ana-checkbox label=${name} ?checked=${index % 2 === 1}></ana-checkbox>`)}`,
-      ),
+      card('Your details', html`${field('Name')} ${field('Email')}<ana-text-field label="Phone" help="You can skip this."></ana-text-field><ana-text-field label="Company" help="You can skip this."></ana-text-field>`),
+  },
+  'optional-group': {
+    topic: 'optional',
+    text: 'You can skip two fields. They are together, below their own title.',
+    render: () => card('Your details', html`${field('Name')} ${field('Email')}<hr class="ana-divider" /><h3 class="ana-text-md-semibold" style="margin: 0">If you want</h3>${field('Phone')} ${field('Company')}`),
+  },
+  'search-recent': {
+    topic: 'search',
+    text: 'Step into the search, and you see what you looked for before.',
+    render: () => searching(html`<ana-card><h3 slot="heading">You looked for</h3><ana-list>${['museum', 'boat', 'Sam Bakker'].map((word) => html`<ana-list-item><p>${word}</p></ana-list-item>`)}</ana-list></ana-card>`),
+  },
+  'search-empty': {
+    topic: 'search',
+    text: 'Step into the search, and nothing happens until you type.',
+    render: () => searching(''),
+  },
+  'tabs-number': {
+    topic: 'tabs',
+    text: 'Every tab says how many things are in it.',
+    render: () => views(['To review (3)', 'Approved (12)', 'Old (0)']),
+  },
+  'tabs-plain': {
+    topic: 'tabs',
+    text: 'Three things wait for you. You only see that after you open the tab.',
+    render: () => views(['To review', 'Approved', 'Old']),
+  },
+  'tabs-empty': {
+    topic: 'tabs',
+    text: 'There is nothing in Old yet. The tab is not there until there is something in it.',
+    render: () => views(['To review', 'Approved']),
+  },
+  'steps-press': {
+    topic: 'steps',
+    against: ['kiss'],
+    text: 'You are at Payment. Press Delivery at the top, and you go back to it.',
+    render: () => paying(''),
+  },
+  'steps-button': {
+    topic: 'steps',
+    text: 'You are at Payment. Only the button Back goes to the step before.',
+    render: () => paying(html`<ana-button slot="actions" variant="ghost">Back to delivery</ana-button>`),
+  },
+  'caption-always': {
+    topic: 'caption',
+    text: 'Every picture in an article has a text below it, also if it only shows what the story says.',
+    render: () => picture('The museum in Rotterdam, where people try the new ticket.', 'Mia Chen'),
+  },
+  'caption-maker': {
+    topic: 'caption',
+    text: 'The text below a picture only says who made it.',
+    render: () => picture('', 'Mia Chen'),
+  },
+  'caption-none': {
+    topic: 'caption',
+    text: 'There is no text below a picture.',
+    render: () => picture('', ''),
+  },
+  'answers-first-open': {
+    topic: 'answers',
+    text: 'The first question is already open when the page loads.',
+    render: () => answers(true),
+  },
+  'answers-closed': {
+    topic: 'answers',
+    text: 'All questions are closed when the page loads.',
+    render: () => answers(false),
   },
   'limit-slider': {
     topic: 'limit',

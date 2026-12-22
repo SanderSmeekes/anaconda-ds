@@ -9,7 +9,7 @@
   display: grid;
   gap: var(--ana-space-6);
   box-sizing: border-box;
-  max-width: calc(1120px + 2 * var(--side));
+  max-width: calc(var(--ana-size-page) + 2 * var(--side));
   margin-inline: auto;
   padding: var(--ana-space-6) var(--side) var(--ana-space-8);
 }
@@ -58,7 +58,6 @@ html:has(.commonroom, .stories) {
   display: grid;
   gap: var(--ana-space-4);
 }
-.commonroom .save,
 .commonroom .people {
   display: flex;
   flex-wrap: wrap;
@@ -123,7 +122,7 @@ html:has(.commonroom, .stories) {
 }
 .commonroom .task {
   width: 100%;
-  max-width: 640px;
+  max-width: var(--ana-size-page-text);
 }
 .commonroom .task [hidden] {
   display: none;
@@ -139,7 +138,7 @@ html:has(.commonroom, .stories) {
   justify-content: center;
   /* Not in the exact middle. On a high screen, that is far away from the header. */
   padding-block-start: clamp(var(--ana-space-6), 14vh, 160px);
-  grid-template-columns: minmax(0, 400px);
+  grid-template-columns: minmax(0, var(--ana-size-page-small));
   width: 100%;
 }
 

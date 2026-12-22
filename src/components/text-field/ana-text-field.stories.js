@@ -6,12 +6,12 @@ export default {
   id: 'components-text-field',
   component: 'ana-text-field',
   tags: ['draft'],
-  args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', currency: 'EUR', autocomplete: 'email', disabled: false, required: false, name: '' },
+  args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', currency: 'EUR', autocomplete: 'email', disabled: false, required: false, optional: false, name: '' },
   argTypes: {
     type: { control: 'select', options: ['text', 'email', 'tel', 'url', 'password', 'amount'] },
     currency: { control: 'select', options: ['EUR', 'USD', 'GBP', 'CHF', 'JPY'], if: { arg: 'type', eq: 'amount' } },
   },
-  render: ({ label, help, error, value, type, currency, autocomplete, disabled, required, name }) => html`
+  render: ({ label, help, error, value, type, currency, autocomplete, disabled, required, optional, name }) => html`
     <ana-text-field
       style="max-width: 360px"
       label=${label}
@@ -23,6 +23,7 @@ export default {
       autocomplete=${autocomplete}
       ?disabled=${disabled}
       ?required=${required}
+      ?optional=${optional}
       name=${name}
     ></ana-text-field>
   `,
@@ -59,3 +60,6 @@ export const Required = {
 };
 
 export const Disabled = { args: { value: 'robin@example.com', disabled: true } };
+
+/** For a field that people can skip. The other fields say nothing, because people have to fill them in. */
+export const Optional = { render: () => html`<div style="max-width: 360px"><ana-text-field label="Phone" type="tel" help="Only if we cannot find your door." optional></ana-text-field></div>` };

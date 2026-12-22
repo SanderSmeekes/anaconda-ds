@@ -1,7 +1,7 @@
 .tokens {
   display: grid;
   gap: var(--ana-space-4);
-  max-width: 640px;
+  max-width: var(--ana-size-page-text);
   margin: 0;
   padding: 0;
   list-style: none;

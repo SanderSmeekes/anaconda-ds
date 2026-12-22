@@ -9,10 +9,10 @@ export default {
   id: 'components-select',
   component: 'ana-select',
   tags: ['draft'],
-  args: { label: 'Language', help: 'For the menus and emails.', error: '', value: 'English', disabled: false, required: false, name: '' },
+  args: { label: 'Language', help: 'For the menus and emails.', error: '', value: 'English', disabled: false, required: false, optional: false, name: '' },
   argTypes: { value: { control: 'select', options: languages } },
-  render: ({ label, help, error, value, disabled, required, name }) => html`
-    <ana-select style="max-width: 320px" label=${label} help=${help} error=${error} .value=${value} ?disabled=${disabled} ?required=${required} name=${name}>
+  render: ({ label, help, error, value, disabled, required, optional, name }) => html`
+    <ana-select style="max-width: 320px" label=${label} help=${help} error=${error} .value=${value} ?disabled=${disabled} ?required=${required} ?optional=${optional} name=${name}>
       ${options()}
     </ana-select>
   `,
@@ -41,3 +41,6 @@ export const Required = {
 
 export const Error = { args: { value: 'Suomi', error: 'We cannot send emails in Suomi yet. Choose another language.' } };
 export const Disabled = { args: { disabled: true } };
+
+/** For a field that people can skip. The other fields say nothing, because people have to fill them in. */
+export const Optional = { args: { optional: true } };

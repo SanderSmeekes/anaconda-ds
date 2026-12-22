@@ -405,7 +405,7 @@ export const addressPage = (order) => {
         <div class="half">${field('First name', 'first', 'given-name')} ${field('Last name', 'last', 'family-name')}</div>
         <div class="long-short">${field('Street', 'street', 'address-line1')} ${field('Number', 'number', 'address-line2')}</div>
         <div class="short-long">${field('Postcode', 'postcode', 'postal-code')} ${field('City', 'city', 'address-level2')}</div>
-        <div class="half">${field('Phone (optional)', 'phone', 'tel', { type: 'tel', optional: true, help: 'Only if we cannot find your door.' })}</div>
+        <div class="half">${field('Phone', 'phone', 'tel', { type: 'tel', optional: true, help: 'Only if we cannot find your door.' })}</div>
       </div>
       ${known ? html`<ana-checkbox name="keep" label="Save this address for next time" checked></ana-checkbox>` : nothing}
     </ana-card>

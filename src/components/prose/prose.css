@@ -2,7 +2,7 @@
    It styles normal HTML, so the text can come from anywhere. */
 .ana-prose {
   /* About 70 letters on a line. Longer, and people lose the next line. */
-  max-width: 640px;
+  max-width: var(--ana-size-page-text);
   color: var(--ana-color-text-default);
   /* A longer line needs more space to the next one, so it takes the line height of a bigger size. */
   font: var(--ana-font-weight-regular) var(--ana-font-size-lg) / var(--ana-font-line-height-2xl) var(--ana-font-family-body);

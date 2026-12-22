@@ -1,6 +1,6 @@
 import { RequiredController } from '../required.js';
 import { LitElement, css, html, nothing } from 'lit';
-import { fieldStyles } from '../field-styles.js';
+import { fieldStyles, labelText } from '../field-styles.js';
 
 /**
  * Lets someone type a few lines of text, like a reason or a description. It grows with the text.
@@ -11,6 +11,7 @@ import { fieldStyles } from '../field-styles.js';
  * @fires change - When the person leaves the field after changing it.
  * @rule It MUST NOT be for something short, like a name, an email or a number.
  * @rule It MUST NOT get a placeholder. Use `help`.
+ * @rule In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.
  * @keyboard Tab - Moves to the field, and out of it again. A disabled field is skipped.
  * @keyboard Enter - Starts a new line. It does not send the form.
  */
@@ -29,6 +30,7 @@ export class AnaTextArea extends LitElement {
     name: { reflect: true },
     disabled: { type: Boolean, reflect: true },
     required: { type: Boolean, reflect: true },
+    optional: { type: Boolean, reflect: true },
   };
 
   static styles = [
@@ -72,6 +74,8 @@ export class AnaTextArea extends LitElement {
     this.disabled = false;
     /** Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it. */
     this.required = false;
+    /** Says "Optional" above the field, for a field that people can skip. */
+    this.optional = false;
   }
 
   updated(changed) {
@@ -97,7 +101,7 @@ export class AnaTextArea extends LitElement {
   render() {
     const message = this.error || this.help;
     return html`
-      <label for="input">${this.label}</label>
+      <label for="input">${labelText(this)}</label>
       <textarea
         id="input"
         rows="5"

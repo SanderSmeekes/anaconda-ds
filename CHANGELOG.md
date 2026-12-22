@@ -1,8 +1,19 @@
 # Changelog
 
+## 0.71.0
+
+*22 December 2026, 19:05*
+
+- `optional` on `ana-text-field`, `ana-text-area` and `ana-select`: it says "Optional" above a field that people can skip. Decision 73.
+- `done` and `done-label` on `ana-button`: it says "Saved" for three seconds, without a jump. The account settings use it. Decision 74.
+- Hiss or Kiss: the answers of two rounds are rules now. The game shows the questions of a round, explains itself, has a page with all rules, and says which questions are clear. The cards are smaller, and there are five new rounds.
+- New tokens for the width of a page: `size.page`, `size.page-text` and `size.page-small`. Decision 75.
+- The round part of `ana-switch` gets longer while you hold it.
+- The changelog has a time.
+
 ## 0.70.0
 
-*22 December 2026*
+*22 December 2026, 18:49*
 
 - Fixed: you could not take the round part of `ana-slider` and move it. Pressing on the line did work.
 - `ana-slider` looks like a long `ana-switch`. Decision 70.
@@ -12,7 +23,7 @@
 
 ## 0.69.0
 
-*22 December 2026*
+*22 December 2026, 16:58*
 
 - The parts of the site are in the middle of `ana-app-header`, and the icons have more space. The search is an icon, and its field opens over the header, so nothing moves. Decision 65.
 - Every page of the templates has the same background. Stories, products, the cart and the results of a search are in cards. Decision 66.
@@ -26,7 +37,7 @@
 
 ## 0.68.0
 
-*22 December 2026*
+*22 December 2026, 16:01*
 
 - The money app has the bell with a number in its header too, in place of a button with text.
 - New component: `ana-nav-icon`, an icon in the header that can have a number. The templates use it for the cart and the notifications. New icon: `cart`. Decision 63.
@@ -39,7 +50,7 @@
 
 ## 0.67.0
 
-*22 December 2026*
+*22 December 2026, 15:48*
 
 - New template: Money, an app for your own money and for bills you share. You split a bill in three steps, manage your cards, and read your notifications in a drawer.
 - New component: `ana-meter`, a bar that shows how big a part is of a whole. Decision 59.
@@ -52,13 +63,13 @@
 
 ## 0.66.0
 
-*22 December 2026*
+*22 December 2026, 15:45*
 
 - New component: `ana-amount-field`, for an amount of money, with the sign of the currency and the number keys on a phone. Decision 58.
 
 ## 0.65.0
 
-*22 December 2026*
+*22 December 2026, 15:32*
 
 - **Prototype:** all templates as one site that you can walk through, with tasks for a test with people. Decision 57.
 - `ana-app-header` has a slot `links` for the main parts of the site, with the new `ana-nav-item`. On a phone they are on their own row.
@@ -69,7 +80,7 @@
 
 ## 0.64.0
 
-*22 December 2026*
+*22 December 2026, 15:00*
 
 - New component: `ana-filter`, small buttons that you turn on and off to see fewer things in a list. Decision 56.
 - Article overview and the search results use it. On the article overview, it takes the place of the tabs.
@@ -77,7 +88,7 @@
 
 ## 0.63.0
 
-*22 December 2026*
+*22 December 2026, 14:41*
 
 - New component: `ana-toast`, a short message that something worked, with room for "Undo". Decision 54.
 - New component: `ana-table`, with `ana-table-sort` for a column you can sort by. On a phone, every row is a small block. Decision 55.
@@ -86,14 +97,14 @@
 
 ## 0.62.0
 
-*22 December 2026*
+*22 December 2026, 14:22*
 
 - New component: `ana-timeline`, for things that happened one after the other. Decision 53.
 - The page with all stories is called Article overview in the templates, and Short news is a timeline there.
 
 ## 0.61.0
 
-*22 December 2026*
+*22 December 2026, 14:15*
 
 - New component: `ana-menu`, a button that opens a short list of links and buttons. Decision 52.
 - `ana-app-header` has a slot `account` for it. In the templates, the avatar opens your settings and a way to log out.
@@ -103,7 +114,7 @@
 
 ## 0.60.0
 
-*22 December 2026*
+*22 December 2026, 14:00*
 
 - The focus ring is written once now, in `focus-styles.js`, with a token for the space around a part. Decision 51.
 - In Figma, the corners of the focus ring run parallel to the part inside it. The light of the button does not fall on the ring anymore.
@@ -111,7 +122,7 @@
 
 ## 0.59.0
 
-*22 December 2026*
+*22 December 2026, 13:55*
 
 - The theme Glossy is in Figma, with all the light and the glass.
 - The docs are easier to read. Tables are as wide as the page and scroll on a phone, and text has a good length.
@@ -122,7 +133,7 @@
 
 ## 0.58.0
 
-*22 December 2026*
+*22 December 2026, 13:31*
 
 - **Glossy is the default theme.** The first theme is now called Basic, so `data-theme="anaconda"` is `data-theme="basic"`. Decision 49.
 - New component: `ana-breadcrumb`. It is also on Cancel subscription and Article. Decision 47.
@@ -133,7 +144,7 @@
 
 ## 0.57.0
 
-*22 December 2026*
+*22 December 2026, 13:16*
 
 - New templates: [Checkout](https://sandersmeekes.github.io/anaconda-ds/?path=/story/templates-checkout--cart). One flow with a cart, an account or guest, an address, the delivery, the payment and a thank you page.
 - `ana-radio-group` has a `variant="card"`, and `ana-radio` has `end`, for a short text like a price. Decision 46.
@@ -141,7 +152,7 @@
 
 ## 0.56.0
 
-*22 December 2026*
+*22 December 2026, 12:46*
 
 - The search looks like a field in a form, only round. The results are a panel below it, with the same width. Decision 44.
 - The line of a link fades when you hover. It does not jump to a thicker line anymore.
@@ -152,7 +163,7 @@
 
 ## 0.55.0
 
-*22 December 2026*
+*22 December 2026, 12:11*
 
 - The pages in Glossy have a plain background again. Only the log in page has a soft colour. Decision 43.
 - The header stays at the top in the example pages, so in Glossy you see the page move below the glass.
@@ -163,14 +174,14 @@
 
 ## 0.54.1
 
-*22 December 2026*
+*22 December 2026, 11:57*
 
 - Figma has the pages Log in and Cancel subscription, and the card Your plan in the account settings.
 - The docs of the button show `icon-only` once.
 
 ## 0.54.0
 
-*22 December 2026*
+*22 December 2026, 11:56*
 
 - New theme Glossy, with glass, light and a soft shadow in the colour of a button. Choose it in the toolbar. Decision 41.
 - New tokens `color.gloss`, and the class `ana-backdrop` for the background of a page.
@@ -181,7 +192,7 @@
 
 ## 0.53.0
 
-*22 December 2026*
+*22 December 2026, 11:36*
 
 - The examples of components and blocks are in the middle, on their own page and in the docs.
 - Everything is in Figma now: the look, the accordion, tabs, stepper, search and media, and the templates Stories, Article and Search results.
@@ -190,7 +201,7 @@
 
 ## 0.52.0
 
-*22 December 2026*
+*22 December 2026, 11:17*
 
 - Templates have folders: Account, Content and Projects. Decision 40.
 - New template Search results. Type in the header of any page of Commonroom and press Enter.
@@ -202,7 +213,7 @@
 
 ## 0.51.0
 
-*22 December 2026*
+*22 December 2026, 11:07*
 
 - `ana-card` has a `variant`. Use `plain` for a card without a frame, like a story. Decision 39.
 - New class `ana-link-card`, for the link in the title of a card. You can then press the whole card.
@@ -212,7 +223,7 @@
 
 ## 0.50.0
 
-*22 December 2026*
+*22 December 2026, 11:03*
 
 - New components `ana-search` and `ana-search-result`, to find something while you type. They are only in code for now. Decision 38.
 - `ana-app-header` has a slot `search`. On a phone the search is an icon, and it opens over the header.
@@ -222,14 +233,14 @@
 
 ## 0.49.1
 
-*22 December 2026*
+*22 December 2026, 10:56*
 
 - A card has less space inside only on a phone, and not in a row on a large screen. Decision 37.
 - More space above the buttons of a card, between the parts of the block Pricing, and between cards in a row.
 
 ## 0.49.0
 
-*22 December 2026*
+*22 December 2026, 10:53*
 
 - New template Stories, with an overview of stories and one article to read.
 - New component `ana-media`, for an image or a video with a caption. It is only in code for now. Decision 36.
@@ -238,7 +249,7 @@
 
 ## 0.48.0
 
-*22 December 2026*
+*22 December 2026, 10:51*
 
 - **The theme Anaconda has a new look:** black for the main button, blue only for what is chosen, softer greys, a bigger title, and a soft shadow under a card. Decision 35. Figma still has the old look.
 - New tokens `color.selected`, `theme.main`, `font.letter-spacing` and `shadow.raised`.
@@ -248,14 +259,14 @@
 
 ## 0.47.0
 
-*22 December 2026*
+*22 December 2026, 10:40*
 
 - New components `ana-stepper` and `ana-step`, for a task with a few steps. Horizontal or vertical, and on a phone it becomes a short line. They are only in code for now. Decision 34.
 - New experiment "Anaconda looks": the theme as it is now, next to three other looks. Nothing in the theme changed.
 
 ## 0.46.0
 
-*22 December 2026*
+*22 December 2026, 10:26*
 
 - New components `ana-tabs` and `ana-tab`. If the tabs do not fit, the row fades out and gets a button to scroll. They are only in code for now, and a first proposal. Decision 33.
 - New icons `back`, `next` and `collapse`. They are only in code for now.
@@ -264,14 +275,14 @@
 
 ## 0.45.0
 
-*22 December 2026*
+*22 December 2026, 10:16*
 
 - New components `ana-accordion` and `ana-accordion-item`, for titles that open to show more. The variant is `inline` or `card`, and more than one item can be open. They are only in code for now. Decision 32.
 - "How it works" explains when to use a list, an accordion or a toggletip.
 
 ## 0.44.0
 
-*22 December 2026*
+*22 December 2026, 10:07*
 
 - **Changed:** `ana-icon` uses `icon` instead of `name`, and `ana-avatar` uses `label` instead of `name`. `name` is only for forms now. Decision 30.
 - New slot `end` on `ana-card`, for one badge or one small button next to the title. The Projects template and the block Pricing use it.
@@ -281,7 +292,7 @@
 
 ## 0.43.0
 
-*22 December 2026*
+*22 December 2026, 07:00*
 
 - Every component is in Figma now. New in Figma: `ana-list`, `ana-list-item`, `ana-divider`, `ana-banner`, `ana-select`, `ana-text-area`, `ana-tooltip`, `ana-toggletip`, `ana-button-group`, `ana-modal`, `ana-drawer`, and the variant `text` of `ana-button`. Each has a page, a review in every theme and mode, and a spec.
 - The Figma templates Account settings use `ana-list-item`, `ana-list` and `ana-divider` instead of loose rectangles.
@@ -292,7 +303,7 @@
 
 ## 0.42.0
 
-*21 December 2026*
+*21 December 2026, 22:59*
 
 - New components `ana-list` and `ana-list-item`, for rows with a line between them. They are only in code for now.
 - New class `ana-divider`, for a loose line.
@@ -300,21 +311,21 @@
 
 ## 0.41.0
 
-*21 December 2026*
+*21 December 2026, 22:50*
 
 - New component `ana-select`, for one option from a long list. It is the select of the browser with our look, and has the same label, help, error and `required` as `ana-text-field`. It is only in code for now.
 - "How it works" explains when to use a radio group or a select.
 
 ## 0.40.0
 
-*21 December 2026*
+*21 December 2026, 22:45*
 
 - `required` on `ana-text-field`, `ana-text-area`, `ana-checkbox` and `ana-radio-group`. An empty field stops the form, the error shows below it, and the first wrong field gets the focus. Decision 26 has the details.
 - A new round in "Hiss or Kiss": which fields you must fill in, and how you know it worked.
 
 ## 0.39.0
 
-*21 December 2026*
+*21 December 2026, 21:55*
 
 - Rules from the second round of Hiss or Kiss: ending something asks first too, Undo MAY come after that, and a form in a modal or a drawer SHOULD have at most three fields. Decision 25 has the reasons.
 - The template "Cancel subscription" asks first now.
@@ -322,19 +333,19 @@
 
 ## 0.38.0
 
-*21 December 2026*
+*21 December 2026, 20:30*
 
 - New blocks in Feedback: Problem, Success and No results. In Figma too.
 
 ## 0.37.1
 
-*21 December 2026*
+*21 December 2026, 20:19*
 
 - "Copy code" on a block gives only the HTML, so you can paste it right away. There was some JavaScript around it.
 
 ## 0.37.0
 
-*21 December 2026*
+*21 December 2026, 20:16*
 
 - New: blocks. Components filled in for one job, in six folders: Commerce, Content, People, Settings, Projects and Feedback. They replace the recipes, which are all in these folders now. In Figma too.
 - New blocks: Pricing, Article and Articles.
@@ -343,14 +354,14 @@
 
 ## 0.36.0
 
-*21 December 2026*
+*21 December 2026, 19:26*
 
 - After you swipe in "Hiss or Kiss", it shows if your answer fits a rule you made before, or goes against it.
 - You can always skip the reason.
 
 ## 0.35.0
 
-*21 December 2026*
+*21 December 2026, 17:07*
 
 - Five rules from the first answers in "Hiss or Kiss": about deleting, errors, disabled buttons, primary buttons and messages. Decision 23 has the reasons.
 - "Hiss or Kiss" has a new round of five cards. You can play the settled cards again, and it shows what you answer differently.
@@ -360,13 +371,13 @@
 
 ## 0.34.1
 
-*21 December 2026*
+*21 December 2026, 16:58*
 
 - "Hiss or Kiss" has 3 rounds of 5 cards. A round has two whole questions, so you can save it and make rules of it right away.
 
 ## 0.34.0
 
-*21 December 2026*
+*21 December 2026, 16:53*
 
 - "Hiss or Kiss" always asks why, after you swipe. An answer without a reason does not count.
 - Its answers can go to GitHub, as an issue that is already filled in.
@@ -375,20 +386,20 @@
 
 ## 0.33.1
 
-*21 December 2026*
+*21 December 2026, 16:41*
 
 - "Hiss or Kiss" has a field on every card to say why, and one at the end for what is missing.
 
 ## 0.33.0
 
-*21 December 2026*
+*21 December 2026, 16:33*
 
 - New experiment "Hiss or Kiss". You swipe through 15 situations with real components, and copy your answers to make rules of them.
 - Fixed in `ana-modal` and `ana-drawer`: a long form no longer disappears behind the buttons, and there is no black ring if it is open from the start.
 
 ## 0.32.0
 
-*21 December 2026*
+*21 December 2026, 16:23*
 
 - New class `ana-link` for links, with its own page in Storybook.
 - Renamed: the variant `link` of `ana-button` is now `text`, because it does something and does not go anywhere.
@@ -397,14 +408,14 @@
 
 ## 0.31.0
 
-*21 December 2026*
+*21 December 2026, 16:17*
 
 - `ana-button` has the variant `link`, for an action that belongs to a message. It takes the colour of the text around it.
 - A button in `ana-banner` is now a `link`. On a phone, it goes below the text.
 
 ## 0.30.0
 
-*21 December 2026*
+*21 December 2026, 16:12*
 
 - New component `ana-text-area`, for a few lines of text. It grows with the text. It replaces `multiline` on `ana-text-field`, which is gone.
 - The template "Cancel subscription" shows only what is true. If you take the offer, you cannot cancel anymore on the same page. The focus goes to the new title.
@@ -415,7 +426,7 @@
 
 ## 0.29.0
 
-*21 December 2026*
+*21 December 2026, 16:00*
 
 - New component `ana-banner`, with `tone` and a slot for buttons. It is a `draft`.
 - `ana-text-field` has `multiline`, for a long answer. Enter then starts a new line.
@@ -423,7 +434,7 @@
 
 ## 0.28.0
 
-*21 December 2026*
+*21 December 2026, 15:51*
 
 - `CLAUDE.md` starts with the 10 most important rules, and says MUST, MUST NOT or SHOULD.
 - A component can have its own rules, with `@rule` in its comment. You see them under Rules on its page in Storybook.
@@ -432,28 +443,28 @@
 
 ## 0.27.1
 
-*21 December 2026*
+*21 December 2026, 15:45*
 
 - On a screen smaller than 600 pixels, `ana-drawer` comes from the bottom. It is as high as its content, and the page stays visible above it.
 - The pictures of the logo have a new file name, so browsers do not show the old one.
 
 ## 0.27.0
 
-*21 December 2026*
+*21 December 2026, 15:42*
 
 - New page "Component API" in Storybook, with the choices about properties, slots and events, and what is still open.
 - `npm run check` finds a mistake in the table of property names on that page.
 
 ## 0.26.1
 
-*21 December 2026*
+*21 December 2026, 15:38*
 
 - The logo is no longer on the "Start here" page. You still see it in the sidebar and on GitHub.
 - The logo is now a snake with its mouth open, without a background. The blue version stays in the browser tab, because it is easier to see when it is small.
 
 ## 0.26.0
 
-*21 December 2026*
+*21 December 2026, 15:35*
 
 - Added `ana-modal` and `ana-drawer`. They are only in code for now.
 - Added the tokens `color.surface.backdrop` and `opacity.backdrop`, for the dark layer over the page.
@@ -462,39 +473,39 @@
 
 ## 0.25.0
 
-*21 December 2026*
+*21 December 2026, 15:27*
 
 - `ana-toggletip` has the property `icon`, with `add` or `info`.
 
 ## 0.24.1
 
-*21 December 2026*
+*21 December 2026, 15:23*
 
 - Decision 19 explains why the toggletip has a plus, and what to test before you use it in a real product.
 
 ## 0.24.0
 
-*21 December 2026*
+*21 December 2026, 15:16*
 
 - Added `ana-toggletip`. The plus opens a short text and changes into a cross. It is only in code for now.
 - "How it works" explains when to use help text, a tooltip or a toggletip.
 
 ## 0.23.0
 
-*21 December 2026*
+*21 December 2026, 15:12*
 
 - `ana-icon` changes shape between `show` and `hide`, and between `add` and `close`. The password field and every button with an icon use it by themselves.
 
 ## 0.22.0
 
-*21 December 2026*
+*21 December 2026, 15:04*
 
 - The icons, `ana-checkbox`, `ana-radio-group`, the icon in a button and the show password button are in Figma, with specs.
 - Added an experiment with [Morphicons](https://www.morphicons.com), where one icon changes into another.
 
 ## 0.21.0
 
-*21 December 2026*
+*21 December 2026, 14:59*
 
 - Added `ana-icon`, with 15 icons from Lucide.
 - `ana-button` can show an icon, with `icon` and `icon-only`.
@@ -503,14 +514,14 @@
 
 ## 0.20.0
 
-*21 December 2026*
+*21 December 2026, 14:54*
 
 - Added `ana-checkbox` and `ana-radio-group`. They are only in code for now.
 - "How it works" explains when to use a switch, a checkbox or a radio.
 
 ## 0.19.0
 
-*21 December 2026*
+*21 December 2026, 14:48*
 
 - `ana-button` has the variant `critical`, for deleting something.
 - `ana-badge` has the tone `warning`.
@@ -519,19 +530,19 @@
 
 ## 0.18.0
 
-*21 December 2026*
+*21 December 2026, 14:44*
 
 - Added `ana-app-header`, made after the App header in Figma. The Commonroom pages use it.
 
 ## 0.17.1
 
-*21 December 2026*
+*21 December 2026, 14:42*
 
 - The pages about the system are in one group in Storybook, called About.
 
 ## 0.17.0
 
-*21 December 2026*
+*21 December 2026, 14:35*
 
 - Changed: controls are smaller. A button and a field are 36 pixels high instead of 44, and a small button is 28. The text of a button is 14.
 - `ana-switch` has the property `placement`. With `end`, the switch is on the right side of the row.
@@ -539,32 +550,32 @@
 
 ## 0.16.0
 
-*21 December 2026*
+*21 December 2026, 14:29*
 
 - Changed the Commonroom experiment: the save button is in the Profile card, the text that said nothing new is gone, and the project cards show who works on it and when it changed.
 - Removed version 2 of the experiment.
 
 ## 0.15.1
 
-*21 December 2026*
+*21 December 2026, 14:25*
 
 - Each experiment has one story per page. Choose Mobile, Tablet or Desktop in the toolbar.
 
 ## 0.15.0
 
-*21 December 2026*
+*21 December 2026, 14:23*
 
 - Added a second version of the Commonroom experiment, without cards. Each page has one loud part, and the rest is quiet.
 
 ## 0.14.0
 
-*21 December 2026*
+*21 December 2026, 14:16*
 
 - Added the first experiment: two pages of an app called Commonroom, for desktop, tablet and mobile. They are not finished, so do not copy them.
 
 ## 0.13.0
 
-*21 December 2026*
+*21 December 2026, 13:58*
 
 - `ana-switch` has a `help` text.
 - Added the size `3xl`, 28 pixels, for the title of a page. `2xl` is now for the title of a part of a page.
@@ -572,7 +583,7 @@
 
 ## 0.12.0
 
-*21 December 2026*
+*21 December 2026, 13:50*
 
 - Changed: `--ana-color-surface-subtle` is now the background behind cards. In dark mode it is darker, because it had the same colour as a card.
 - Added a class for every text style, like `ana-text-2xl-semibold`.
@@ -582,7 +593,7 @@
 
 ## 0.10.0
 
-*21 December 2026*
+*21 December 2026, 12:13*
 
 - The type scale now has six sizes: 12, 14, 16, 18, 20 and 22. There is a page for it in Foundations.
 - Changed: the size of 20 is now called `xl`. `lg` is 18. If you used `lg`, change it to `xl` to keep the same look.
@@ -590,27 +601,27 @@
 
 ## 0.9.1
 
-*21 December 2026*
+*21 December 2026, 12:03*
 
 - Every component in Figma has a native Figma spec next to it, with its properties, events and keys.
 
 ## 0.9.0
 
-*21 December 2026*
+*21 December 2026, 12:02*
 
 - `ana-badge`, `ana-avatar`, `ana-switch` and `ana-text-field` are in Figma.
 - The 6 card recipes are in Figma too, on the page Recipes, as filled cards to copy. Each recipe in Storybook links to the same one in Figma.
 
 ## 0.8.0
 
-*21 December 2026*
+*21 December 2026, 11:53*
 
 - Added a Recipes section, with 6 ways to fill `ana-card`.
 - `ana-card` is in Figma, with a slot for the content and a slot for the actions.
 
 ## 0.7.0
 
-*21 December 2026*
+*21 December 2026, 11:43*
 
 - Every component page has a table with its keys.
 - `npm run check` fails if a component does not say how it works with a keyboard.
@@ -618,20 +629,20 @@
 
 ## 0.6.0
 
-*21 December 2026*
+*21 December 2026, 11:39*
 
 - All text now has a contrast of at least 7:1, except disabled text. The blue, pink, green, red and some greys are darker. `npm run check` tests this.
 - The label of `ana-button` and the initials of `ana-avatar` are in the real middle.
 
 ## 0.5.1
 
-*21 December 2026*
+*21 December 2026, 11:30*
 
 - The rules for Figma now include the motion tokens.
 
 ## 0.5.0
 
-*21 December 2026*
+*21 December 2026, 11:21*
 
 - Added three themes: Anaconda, Fern and Bubble. Each one works in light and dark.
 - Added a switch for the theme in the toolbar, and a page with all themes.
@@ -640,7 +651,7 @@
 
 ## 0.4.0
 
-*21 December 2026*
+*21 December 2026, 11:11*
 
 - Light and dark are now called modes, so `data-theme` is `data-mode`. A theme is a different look.
 - The tokens page explains how the tokens, modes and themes work.
@@ -649,7 +660,7 @@
 
 ## 0.3.0
 
-*21 December 2026*
+*21 December 2026, 11:02*
 
 - Added `ana-button-group` and `ana-avatar`.
 - Added a Templates section with a log-in page.
@@ -659,7 +670,7 @@
 
 ## 0.2.0
 
-*21 December 2026*
+*21 December 2026, 10:56*
 
 **Changed**
 
@@ -675,6 +686,6 @@
 
 ## 0.1.0
 
-*21 December 2026*
+*21 December 2026, 10:44*
 
 - First version, with a button, badge, text field, switch and card in light and dark.

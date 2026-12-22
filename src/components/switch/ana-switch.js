@@ -104,6 +104,13 @@ export class AnaSwitch extends LitElement {
       background: var(--ana-color-selected-mark);
       transform: translateX(20px);
     }
+    /* The thumb gets longer while you hold it, to the side where it goes. */
+    button:active:not(:disabled) .thumb {
+      width: 20px;
+    }
+    :host([checked]) button:active:not(:disabled) .thumb {
+      transform: translateX(16px);
+    }
     :host([disabled]) button {
       color: var(--ana-color-action-disabled-text);
       cursor: not-allowed;
@@ -118,7 +125,9 @@ export class AnaSwitch extends LitElement {
     }
     @media (prefers-reduced-motion: no-preference) {
       .thumb {
-        transition: transform var(--ana-motion-duration-move) var(--ana-motion-easing-out);
+        transition-property: transform, width;
+        transition-duration: var(--ana-motion-duration-move);
+        transition-timing-function: var(--ana-motion-easing-out);
       }
     }
   `;

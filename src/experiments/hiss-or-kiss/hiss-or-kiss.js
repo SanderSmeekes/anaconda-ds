@@ -1,7 +1,7 @@
 import { LitElement, html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { version } from '../../../package.json';
-import { rules, settled } from './settled.js';
+import { dates, rules, settled } from './settled.js';
 import { rounds, situations, topics } from './situations.js';
 
 const names = { hiss: 'Hiss', kiss: 'Kiss', depends: 'It depends' };
@@ -37,6 +37,7 @@ class HissOrKiss extends LitElement {
     asking: { state: true },
     typed: { state: true },
     status: { state: true },
+    view: { state: true },
   };
 
   constructor() {
@@ -49,6 +50,8 @@ class HissOrKiss extends LitElement {
     this.typed = false;
     this.status = '';
     this.missing = '';
+    /** What lies over the cards: `explainer`, `history` or nothing. */
+    this.view = '';
   }
 
   get rounds() {
@@ -75,6 +78,8 @@ class HissOrKiss extends LitElement {
     try {
       this.round = Math.max(0, Math.min(Number(localStorage.getItem(`${this.key}-round`)) || 0, this.rounds.length - 1));
       this.missing = localStorage.getItem(`${this.key}-missing`) ?? '';
+      // Only the first time. After that, it is behind a button.
+      if (!localStorage.getItem('hiss-or-kiss-explained')) this.view = 'explainer';
     } catch {
       // Without storage it starts at the first card.
     }
@@ -136,6 +141,10 @@ class HissOrKiss extends LitElement {
 
   handleKey = (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (this.view) {
+      if (event.key === 'Escape') this.show('');
+      return;
+    }
     if (this.asking) {
       if (event.key === 'Escape') this.back();
       return;
@@ -304,6 +313,18 @@ class HissOrKiss extends LitElement {
     }
   }
 
+  // The focus goes to the title of what you see now.
+  async show(view) {
+    this.view = view;
+    try {
+      localStorage.setItem('hiss-or-kiss-explained', 'yes');
+    } catch {
+      // Without storage, the explainer comes back next time.
+    }
+    await this.updateComplete;
+    this.querySelector('h1')?.focus();
+  }
+
   startAgain = () => {
     this.save([]);
     this.goTo(0);
@@ -405,7 +426,10 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
               @pointercancel=${this.handleUp}
             >
               <iframe src=${this.frame(id)} title=${situations[id].text} tabindex="-1" inert></iframe>
-              <p class="ana-text-md-semibold">${situations[id].text}</p>
+              <div class="hk-text">
+                <p class="ana-text-sm-regular hk-muted">${topics[situations[id].topic]}</p>
+                <p class="ana-text-md-semibold">${situations[id].text}</p>
+              </div>
               ${Object.entries(names).map(([answer, name]) => html`<span class="hk-stamp ana-text-2xl-semibold" data-for=${answer} aria-hidden="true">${name}</span>`)}
             </div>
           `,
@@ -432,6 +456,92 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
     `;
   }
 
+  // One question can become a rule if something is right and nothing depends.
+  isClear(rows) {
+    return rows.some(({ answer }) => answer === 'kiss') && rows.every(({ answer }) => answer !== 'depends');
+  }
+
+  // Which questions are in this round, and how many cards each one has.
+  renderTopics() {
+    const done = new Set(this.answers.map(({ id }) => id));
+    return html`
+      <ul class="hk-topics ana-text-sm-regular">
+        ${Object.entries(Object.groupBy(this.cards, (id) => situations[id].topic)).map(
+          ([topic, ids]) => html`
+            <li ?data-now=${ids.includes(this.left[0])}>
+              ${topics[topic]}
+              <span class="hk-dots" aria-hidden="true">${ids.map((id) => html`<span ?data-done=${done.has(id)}></span>`)}</span>
+              <span class="hk-hidden">${ids.filter((id) => done.has(id)).length} of ${ids.length}</span>
+            </li>
+          `,
+        )}
+      </ul>
+    `;
+  }
+
+  renderExplainer() {
+    return html`
+      <div class="hk-result">
+        <ana-card data-theme=${this.theme} data-mode=${this.mode}>
+          <ul>
+            <li><ana-badge tone="critical">Hiss</ana-badge><p class="ana-text-md-regular">This is wrong for Anaconda. Swipe to the left, or press the left arrow.</p></li>
+            <li><ana-badge tone="positive">Kiss</ana-badge><p class="ana-text-md-regular">This is right. Swipe to the right, or press the right arrow.</p></li>
+            <li><ana-badge tone="warning">It depends</ana-badge><p class="ana-text-md-regular">It is right in some places. Swipe up, or press the up arrow.</p></li>
+          </ul>
+          <hr class="ana-divider" />
+          <p>A round has five cards. After each one you can say why, but you do not have to. Your answers become rules for people and for AI.</p>
+          <ana-button slot="actions" @click=${() => this.show('')}>${this.answers.length ? 'Go on' : 'Start'}</ana-button>
+        </ana-card>
+      </div>
+    `;
+  }
+
+  // Everything comes from settled.js, so nobody has to keep it up to date.
+  renderHistory() {
+    const byTopic = Object.entries(Object.groupBy(Object.keys(settled), (id) => situations[id].topic));
+    return html`
+      <div class="hk-result">
+        <ana-card data-theme=${this.theme} data-mode=${this.mode}>
+          <ana-accordion>
+            ${byTopic.map(([topic, ids]) => {
+              const { issue } = settled[ids[0]];
+              return html`
+                <ana-accordion-item help=${`Settled on ${dates[issue]}`}>
+                  <h2 slot="heading">${topics[topic]}</h2>
+                  <p><strong>The rule:</strong> ${rules[situations[ids[0]].rule ?? topic]?.replaceAll('`', '')}</p>
+                  <ul>
+                    ${ids.map((id) => html`<li><ana-badge tone=${tones[settled[id].answer]}>${names[settled[id].answer]}</ana-badge><p class="ana-text-sm-regular">${situations[id].text}</p></li>`)}
+                  </ul>
+                  <p><a class="ana-link" href=${issue} target="_blank" rel="noreferrer">See the answers on GitHub</a></p>
+                </ana-accordion-item>
+              `;
+            })}
+          </ana-accordion>
+          <ana-button slot="actions" @click=${() => this.show('')}>Back to the cards</ana-button>
+        </ana-card>
+      </div>
+    `;
+  }
+
+  renderView() {
+    const [title, text] = {
+      explainer: ['How it works', 'You see a situation, and you say if it is right.'],
+      history: ['What we settled', 'All questions that have a rule now.'],
+    }[this.view];
+    return html`
+      <main class="hk">
+        <header>
+          <img src="./snake-small.png" alt="" width="56" height="56" />
+          <div>
+            <h1 class="ana-text-xl-semibold" tabindex="-1">${title}</h1>
+            <p class="ana-text-sm-regular hk-muted">${text}</p>
+          </div>
+        </header>
+        ${this.view === 'explainer' ? this.renderExplainer() : this.renderHistory()}
+      </main>
+    `;
+  }
+
   renderResult() {
     return html`
       <div class="hk-result">
@@ -439,6 +549,9 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
           ({ title, rows }) => html`
             <ana-card data-theme=${this.theme} data-mode=${this.mode}>
               <h2 slot="heading">${title}</h2>
+              ${rows.length && this.isClear(rows)
+                ? html`<ana-badge slot="end" tone="positive">Clear</ana-badge>`
+                : html`<ana-badge slot="end" tone="warning">Still open</ana-badge>`}
               <ul>
                 ${rows.map(
                   ({ id, answer, why }) => html`
@@ -474,6 +587,7 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
   }
 
   render() {
+    if (this.view) return this.renderView();
     const total = this.cards.length;
     if (!total) {
       return html`
@@ -481,10 +595,11 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
           <header>
             <img src="./snake-small.png" alt="" width="56" height="56" />
             <div>
-              <h1 class="ana-text-xl-semibold">No cards left</h1>
+              <h1 class="ana-text-xl-semibold" tabindex="-1">No cards left</h1>
               <p class="ana-text-sm-regular hk-muted">Every question has a rule. New cards come when there is a new gap.</p>
             </div>
           </header>
+          <ana-button variant="secondary" style="justify-self: start; align-self: start" @click=${() => this.show('history')}>What we settled</ana-button>
         </main>
       `;
     }
@@ -496,18 +611,24 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
         <header>
           <img src="./snake-small.png" alt="" width="56" height="56" />
           <div>
-            <h1 class="ana-text-xl-semibold">${done ? 'This round is done' : this.deck === 'settled' ? 'Hiss or Kiss, again' : 'Hiss or Kiss'}</h1>
+            <h1 class="ana-text-xl-semibold" tabindex="-1">${done ? 'This round is done' : this.deck === 'settled' ? 'Hiss or Kiss, again' : 'Hiss or Kiss'}</h1>
             <p class="ana-text-sm-regular hk-muted">
               ${done ? `Save your answers first${last ? '. There are no more cards for now' : ', and then go to the next round'}.` : 'Is this right for Anaconda? Swipe left for no, right for yes, up if it depends.'}
             </p>
           </div>
         </header>
-        ${done ? this.renderResult() : this.renderCards()}
+        ${done ? this.renderResult() : html`${this.renderTopics()} ${this.renderCards()}`}
         <footer>
           <p class="ana-text-sm-regular hk-muted" role="status">
             ${done ? this.status || `${count} answers` : html`${this.rounds.length > 1 ? `Round ${this.round + 1} of ${this.rounds.length}, card` : 'Card'} ${count + 1} of ${total}<span class="hk-hidden">. ${situations[this.left[0]].text}</span>`}
           </p>
           <div>
+            ${done
+              ? nothing
+              : html`
+                  <ana-button variant="ghost" size="sm" @click=${() => this.show('explainer')}>How it works</ana-button>
+                  <ana-button variant="ghost" size="sm" @click=${() => this.show('history')}>What we settled</ana-button>
+                `}
             <ana-button variant="ghost" size="sm" ?disabled=${!count && !this.round} @click=${this.undo}>Undo</ana-button>
             ${done
               ? html`

@@ -1,5 +1,5 @@
 import { well } from './gloss-styles.js';
-import { css } from 'lit';
+import { css, html, nothing } from 'lit';
 import { focusRing } from './focus-styles.js';
 
 // What ana-text-field, ana-text-area and ana-select share: the label, the edge of the field and the text below it.
@@ -12,7 +12,15 @@ export const fieldStyles = css`
       var(--ana-font-family-body);
   }
   label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: var(--ana-space-3);
     font-weight: var(--ana-font-weight-semibold);
+  }
+  .optional {
+    color: var(--ana-color-text-muted);
+    font-weight: var(--ana-font-weight-regular);
   }
   input,
   textarea,
@@ -51,3 +59,6 @@ export const fieldStyles = css`
     color: var(--ana-color-text-critical);
   }
 `;
+
+/** The text above a field. A field that people can skip says so at the end of the line. */
+export const labelText = ({ label, optional }) => html`<span>${label}</span>${optional ? html` <span class="optional">Optional</span>` : nothing}`;

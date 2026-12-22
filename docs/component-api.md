@@ -52,6 +52,7 @@ Look here before you add a property. These names are in two or more components.
 | `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button`, `ana-card`, `ana-radio-group`, `ana-skeleton` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `required` | Someone must fill it in before the form is sent | `ana-checkbox`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
+| `optional` | People can skip it, and it says so | `ana-select`, `ana-text-area`, `ana-text-field` |
 | `size` | `sm` or `md`. The avatar and the spinner also have `lg` | `ana-avatar`, `ana-button`, `ana-icon`, `ana-spinner` |
 | `icon` | Which icon you see | `ana-button`, `ana-icon`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-toggletip` |
 | `count` | A number that belongs to it. Leave it empty to hide it | `ana-filter-option`, `ana-nav-icon` |

@@ -161,8 +161,8 @@ const inbox = (state, page) => {
 
 // What a drawer to move money asks. There are three, and they only differ in words and in what happens after it.
 const moves = {
-  send: { title: 'Send money', button: 'Send', who: 'Who gets it?', note: 'What is it for? (optional)' },
-  request: { title: 'Request money', button: 'Send request', who: 'Who do you ask?', note: 'What is it for? (optional)' },
+  send: { title: 'Send money', button: 'Send', who: 'Who gets it?', note: 'What is it for?' },
+  request: { title: 'Request money', button: 'Send request', who: 'Who do you ask?', note: 'What is it for?' },
   add: { title: 'Add funds', button: 'Add funds', who: 'Where does it come from?', note: '' },
 };
 
@@ -462,7 +462,7 @@ const reportDrawer = (state) => {
         <ana-radio-group label="What is wrong?" name="reason" required @change=${choose}>
           ${Object.entries(reasons).map(([id, text]) => html`<ana-radio value=${id} label=${text}></ana-radio>`)}
         </ana-radio-group>
-        <ana-text-area label=${other ? 'What happened?' : 'What happened? (optional)'} name="text" help="Do not write down your code or password." ?required=${other}></ana-text-area>
+        <ana-text-area label="What happened?" ?optional=${!other} name="text" help="Do not write down your code or password." ?required=${other}></ana-text-area>
         <ana-button-group label="Report an issue">
           <ana-button type="submit">Send report</ana-button>
           <ana-button variant="ghost" @click=${close}>Cancel</ana-button>

@@ -2,6 +2,30 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 75. The width of a page is a token, and the grid is not
+
+*22 December 2026*
+
+1120, 640 and 400 were in seven files. They are tokens now: `size.page`, `size.page-text` and `size.page-small`. The columns of the grid stay a style in Figma, because in code a page uses `grid` and `gap` and never counts columns. The heights of the header and the size of the switch stay in their own component, because nothing else uses them. This answers [issue 12](https://github.com/SanderSmeekes/anaconda-ds/issues/12).
+
+## 74. A button says that it worked
+
+*22 December 2026*
+
+From [Hiss or Kiss](https://github.com/SanderSmeekes/anaconda-ds/issues/43): after Save, the button says "Saved" for a few seconds. That is where people already look. A message at the top is only right in some cases, like when something changed in another card.
+
+`ana-button` has `done` and `done-label` for this. The text goes away by itself after three seconds. The button has room for both texts from the start, so it never changes width while someone looks at it.
+
+## 73. A field that you can skip says so
+
+*22 December 2026*
+
+From [Hiss or Kiss](https://github.com/SanderSmeekes/anaconda-ds/issues/43): people should know it before they press Save, and a star says it about the wrong fields. Most fields in a good form are needed, or they should not be there. So only the others get a mark.
+
+"Phone (optional)" as a label was not right either, because it looks like a part of the name. Now fields have `optional`, and the word is at the end of the line, in a softer colour. There are three new cards about that place.
+
+[The second round](https://github.com/SanderSmeekes/anaconda-ds/issues/44) says that a list on its way gets a skeleton, and never one line of text or only a title. That is a rule of `ana-skeleton` now. What people chose from a list was not clear, because the cards were not clear. They show two moments now, before and after, and they are open again.
+
 ## 72. An amount is a type of the text field
 
 *22 December 2026*

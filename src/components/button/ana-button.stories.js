@@ -7,18 +7,19 @@ export default {
   id: 'components-button',
   component: 'ana-button',
   tags: ['draft'],
-  args: { label: 'Button', variant: 'primary', size: 'md', icon: '', 'icon-only': false, disabled: false, loading: false, description: '', type: 'button' },
+  args: { label: 'Button', variant: 'primary', size: 'md', icon: '', 'icon-only': false, disabled: false, loading: false, done: false, 'done-label': '', description: '', type: 'button' },
   argTypes: {
     // The same as `icon-only`, so it does not need its own row.
     iconOnly: { table: { disable: true } },
+    doneLabel: { table: { disable: true } },
     label: { control: 'text', description: 'Text in the default slot.' },
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'text', 'critical'] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
     type: { control: 'inline-radio', options: ['button', 'submit', 'reset'] },
     icon: { control: 'select', options: ['', ...Object.keys(icons)] },
   },
-  render: ({ label, variant, size, icon, 'icon-only': iconOnly, disabled, loading, description, type }) => html`
-    <ana-button variant=${variant} size=${size} icon=${icon} ?icon-only=${iconOnly} ?disabled=${disabled} ?loading=${loading} description=${description || nothing} type=${type}
+  render: ({ label, variant, size, icon, 'icon-only': iconOnly, disabled, loading, done, 'done-label': doneLabel, description, type }) => html`
+    <ana-button variant=${variant} size=${size} icon=${icon} ?icon-only=${iconOnly} ?disabled=${disabled} ?loading=${loading} .done=${done} done-label=${doneLabel || nothing} description=${description || nothing} type=${type}
       >${label}</ana-button
     >
   `,
@@ -49,13 +50,14 @@ export const Small = { args: { size: 'sm' } };
 export const Disabled = { args: { disabled: true } };
 export const Loading = { args: { loading: true } };
 
-/** Click to see the label change into a spinner and back. */
+/** Click to see the label change into a spinner, then into "Saved", and back. The button keeps its width. */
 export const SaveAndWait = {
   render: () => html`
     <ana-button
+      done-label="Saved"
       @click=${({ currentTarget: button }) => {
         button.loading = true;
-        setTimeout(() => (button.loading = false), 1500);
+        setTimeout(() => Object.assign(button, { loading: false, done: true }), 1500);
       }}
       >Save changes</ana-button
     >

@@ -42,6 +42,18 @@
       "$value": { "value": 64, "unit": "px" },
       "$description": "A large avatar, like at the top of a profile page. It is not the height of a control."
     },
+    "page": {
+      "$value": { "value": 1120, "unit": "px" },
+      "$description": "The most a page and the header can be wide, without the space at the sides."
+    },
+    "page-text": {
+      "$value": { "value": 640, "unit": "px" },
+      "$description": "The most a text or a form can be wide. A longer line is hard to read."
+    },
+    "page-small": {
+      "$value": { "value": 400, "unit": "px" },
+      "$description": "One small card in the middle of a page, like logging in."
+    },
     "focus-gap": {
       "$value": { "value": 2, "unit": "px" },
       "$description": "The space between something and its focus ring. The browser makes the corners of the ring rounder by itself, so both lines stay parallel."

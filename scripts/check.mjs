@@ -113,6 +113,7 @@ for (const file of globSync('src/blocks/*.stories.js')) {
 const { version } = JSON.parse(read('package.json'));
 const lock = JSON.parse(read('package-lock.json'));
 const newest = read('CHANGELOG.md').match(/^## (\S+)/m)?.[1];
+if (!/^## \S+\n\n\*\d+ \w+ \d{4}, \d\d:\d\d\*$/m.test(read('CHANGELOG.md').split('\n').slice(0, 5).join('\n'))) errors.push('CHANGELOG.md: write the date and the time of the newest version, like *22 December 2026, 14:05*');
 for (const [where, found] of [['package-lock.json', lock.version], ['package-lock.json', lock.packages[''].version], ['CHANGELOG.md', newest]]) {
   if (found !== version) errors.push(`package.json has version ${version}, but ${where} has ${found}`);
 }

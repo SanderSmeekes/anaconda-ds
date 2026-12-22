@@ -1,6 +1,6 @@
 import { RequiredController } from '../required.js';
 import { LitElement, css, html, nothing } from 'lit';
-import { fieldStyles } from '../field-styles.js';
+import { fieldStyles, labelText } from '../field-styles.js';
 import '../icon/ana-icon.js';
 import { currencyParts, readAmount } from './amount.js';
 
@@ -13,6 +13,7 @@ import { currencyParts, readAmount } from './amount.js';
  * @rule It MUST NOT get a placeholder. That disappears when you type, and it looks like the field is already filled in. Use `help`.
  * @rule An amount of money MUST have the type `amount`, with the currency in `currency` and not in the label or the help.
  * @rule A number that is not money, like a number of people or a phone number, MUST NOT have the type `amount`.
+ * @rule In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.
  * @keyboard Tab - Moves to the field. A disabled field is skipped.
  * @keyboard Enter - Sends the form that the field is in.
  * @keyboard Tab, in a password field - Moves from the field to the button that shows the password.
@@ -36,6 +37,7 @@ export class AnaTextField extends LitElement {
     autocomplete: {},
     disabled: { type: Boolean, reflect: true },
     required: { type: Boolean, reflect: true },
+    optional: { type: Boolean, reflect: true },
     /** @ignore */
     shown: { state: true },
     /** @ignore */
@@ -140,6 +142,8 @@ export class AnaTextField extends LitElement {
     this.typed = '';
     /** Someone must fill this in before the form is sent. If it is empty, the form stops and shows an error below it. */
     this.required = false;
+    /** Says "Optional" above the field, for a field that people can skip. */
+    this.optional = false;
   }
 
   /** @private */
@@ -204,7 +208,7 @@ export class AnaTextField extends LitElement {
     const { sign, name, decimals } = this.isAmount ? this.parts : {};
     const described = [sign && 'sign', message && 'message'].filter(Boolean).join(' ');
     return html`
-      <label for="input">${this.label}</label>
+      <label for="input">${labelText(this)}</label>
       <div class="box" style=${sign ? `--letters: ${sign.length}` : nothing}>
         <input
           id="input"

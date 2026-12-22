@@ -13,6 +13,19 @@ This is a sandbox for one person. It has just enough structure to learn from, an
 
 Start with an experiment if you are not sure. Blocks and templates are examples to look at and copy, so they are never components that you import. The blocks are also on the page Blocks in the Figma file, to copy. They are not components there either. If a block or a template needs something that does not exist, add it to a component first.
 
+## Which folder is a component in?
+
+These are the folders in Storybook. In the code, every component has its own folder in `src/components`, so an address or an import never changes if a component moves.
+
+| Folder | What people do with it | Components |
+| --- | --- | --- |
+| Actions | Press it, and something happens | Button, button group, link, menu |
+| Forms | Fill in, choose or search | Amount field, checkbox, chip, filter, radio group, search, select, slider, switch, text area, text field |
+| Navigation | Go somewhere, or see where they are | App header, breadcrumb, stepper, tabs |
+| Content | Look at it and read it | Accordion, avatar, badge, card, icon, list, media, meter, prose, table, timeline |
+| Messages | Hear what happened or what is coming | Banner, skeleton, toast |
+| Layers | Open it on top of the page | Drawer, modal, toggletip, tooltip |
+
 ## Which folder is a block in?
 
 | Folder | For |
@@ -54,7 +67,7 @@ A block MUST show a real situation, with content that only fits there (decision 
 | The card | Use |
 | --- | --- |
 | Holds something to do or to change, like a form, a price or a setting | `ana-card` |
-| Is one of a row to look through, like stories | `ana-card variant="plain"`, with `ana-link-card` on the link in the title |
+| Is one of a row to look through, like stories or products | `ana-card`, with `ana-link-card` on the link in the title |
 
 ## List or table?
 
@@ -99,7 +112,7 @@ A block MUST show a real situation, with content that only fits there (decision 
 
 | Someone needs to know | Use |
 | --- | --- |
-| That a list is on its way | `ana-skeleton`, in the place of the list |
+| That a list, a text or a card is on its way | `ana-skeleton`, in the place of it, with the same `variant` |
 | That their action is running | `loading` on the button |
 | How big a part is of a whole | `ana-meter`. Never for loading |
 

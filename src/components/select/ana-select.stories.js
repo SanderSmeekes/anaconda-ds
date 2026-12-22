@@ -5,7 +5,8 @@ const languages = ['Dansk', 'Deutsch', 'English', 'Español', 'Français', 'Ital
 const options = (chosen) => languages.map((language) => html`<option value=${language} ?selected=${language === chosen}>${language}</option>`);
 
 export default {
-  title: 'Components/Select',
+  title: 'Components/Forms/Select',
+  id: 'components-select',
   component: 'ana-select',
   tags: ['draft'],
   args: { label: 'Language', help: 'For the menus and emails.', error: '', value: 'English', disabled: false, required: false, name: '' },

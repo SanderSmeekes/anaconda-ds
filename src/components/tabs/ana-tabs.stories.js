@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Tabs',
+  title: 'Components/Navigation/Tabs',
+  id: 'components-tabs',
   component: 'ana-tabs',
   subcomponents: { 'ana-tab': 'ana-tab' },
   tags: ['draft'],

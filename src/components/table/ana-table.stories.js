@@ -35,7 +35,8 @@ const table = ({ label, narrow }) => html`
 `;
 
 export default {
-  title: 'Components/Table',
+  title: 'Components/Content/Table',
+  id: 'components-table',
   component: 'ana-table',
   subcomponents: { 'ana-table-sort': 'ana-table-sort' },
   tags: ['draft'],

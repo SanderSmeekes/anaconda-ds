@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.69.0
+
+*22 December 2026*
+
+- The parts of the site are in the middle of `ana-app-header`, and the icons have more space. The search is an icon, and its field opens over the header, so nothing moves. Decision 65.
+- Every page of the templates has the same background. Stories, products, the cart and the results of a search are in cards. Decision 66.
+- `ana-filter` is calmer: a first option "All", no icons, and a dark option if it is on. New property: `all`. Decision 67.
+- `ana-slider` slides to where you press, shows that you have it, and has the same label as other fields. A form that you reset brings back the number it started with.
+- `ana-meter` grows when you see it for the first time.
+- `ana-skeleton` has a soft light, and can look like a list, a text or a card. New property: `variant`. Decision 68.
+- `ana-chip` is flat, because the chip itself is not a button.
+- Components have six folders in Storybook. All links still work. Decision 69.
+- Fixed: the pages with text in Storybook stayed light in dark mode, so tables and code were hard to read. They follow the theme and the mode now.
+
 ## 0.68.0
 
 *22 December 2026*

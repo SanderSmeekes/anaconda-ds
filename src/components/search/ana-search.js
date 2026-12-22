@@ -5,13 +5,15 @@ import '../icon/ana-icon.js';
 import './ana-search-result.js';
 
 const GAP = 8;
+// The least width of the results, if it fits.
+const RESULTS = 320;
 // Without capitals and accents, so "cafe" also finds "Café". One letter stays one letter, so the places are the same.
 const plain = (text) => [...text].map((letter) => letter.normalize('NFD')[0].toLowerCase()).join('');
 
 /**
  * Finds something while you type. It is for the header or the top of a page, so it does not look like a field in a form.
  * The page gives the results: listen to `input`, read `value`, and put an `ana-search-result` in it for each one.
- * Without room for a bar, like in a header on a phone, it is only an icon. Press it, and the bar opens over the header.
+ * Without room for a bar, like in a header, it is only an icon. Press it, and the bar opens over what is next to it, so nothing moves.
  *
  * @element ana-search
  * @slot - The results. Each one is an `ana-search-result`. Results that are there before someone types show as soon as they step in.
@@ -424,12 +426,18 @@ export class AnaSearch extends LitElement {
   /** @private */
   place() {
     const { panel } = this;
-    if (this.small) this.style.setProperty('--room', `${this.getBoundingClientRect().right - 2 * GAP}px`);
+    if (this.small) {
+      // All the room there is, or less if the place it is in says so with `--open`.
+      const most = parseFloat(getComputedStyle(this).getPropertyValue('--open')) || Infinity;
+      this.style.setProperty('--room', `${Math.min(this.getBoundingClientRect().right - 2 * GAP, most)}px`);
+    }
     if (!panel?.matches(':popover-open')) return;
     const bar = this.renderRoot.querySelector('.bar').getBoundingClientRect();
-    // The same width and the same sides as the bar, a bit below it.
-    panel.style.width = `${bar.width}px`;
-    panel.style.left = `${bar.left}px`;
+    // On the same line as the end of the bar, a bit below it.
+    // The results need more room than a short bar, and then they start further to the left.
+    const width = Math.max(bar.width, Math.min(RESULTS, bar.right - 2 * GAP));
+    panel.style.width = `${width}px`;
+    panel.style.left = `${bar.right - width}px`;
     panel.style.top = `${bar.bottom + GAP}px`;
   }
 

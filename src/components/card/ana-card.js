@@ -11,7 +11,8 @@ import { LitElement, css, html } from 'lit';
  * @slot end - One badge or one small button next to the title, at the end of the row.
  * @slot actions - Buttons at the bottom of the card.
  * @rule If the whole card goes somewhere, put one link in `heading`, with the classes `ana-link` and `ana-link-card`. Then the text of the card MUST NOT have other links.
- * @rule It SHOULD be `plain` if people look through a row of them, like stories, and `raised` if they do or change something, like a form or a price.
+ * @rule It MUST be `raised` on the soft background of a page. `plain` MAY only be used on a white surface, for a row of things to look through.
+ * @rule On one page, cards MUST all be `raised` or all be `plain`.
  * @rule An image in `media` MUST have an `alt`. If it adds nothing to the text, use `alt=""`.
  * @rule The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary.
  * @rule A card MUST NOT get a red border or background for a dangerous action. Use a `critical` button, that asks first in a modal.
@@ -135,7 +136,7 @@ export class AnaCard extends LitElement {
   constructor() {
     super();
     /**
-     * `raised` has a frame and lies on the page. `plain` has no frame, for a row of things to look through.
+     * `raised` has a frame and lies on the page. `plain` has no frame, for a row of things to look through on a white surface.
      * @type {'raised' | 'plain'}
      */
     this.variant = 'raised';

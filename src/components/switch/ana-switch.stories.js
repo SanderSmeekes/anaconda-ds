@@ -2,7 +2,8 @@ import { html } from 'lit';
 import './ana-switch.js';
 
 export default {
-  title: 'Components/Switch',
+  title: 'Components/Forms/Switch',
+  id: 'components-switch',
   component: 'ana-switch',
   tags: ['draft'],
   args: { label: 'Email updates', help: '', checked: false, disabled: false, placement: 'start', name: '' },

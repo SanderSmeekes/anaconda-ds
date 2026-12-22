@@ -2,7 +2,8 @@ import { html } from 'lit';
 import './ana-badge.js';
 
 export default {
-  title: 'Components/Badge',
+  title: 'Components/Content/Badge',
+  id: 'components-badge',
   component: 'ana-badge',
   tags: ['draft'],
   args: { label: 'Draft', tone: 'neutral' },

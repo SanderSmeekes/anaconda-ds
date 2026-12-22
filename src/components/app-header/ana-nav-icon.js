@@ -95,7 +95,7 @@ export class AnaNavIcon extends LitElement {
     // The number moves for a moment when it goes up, so people see that something came in.
     const more = changed.has('count') && changed.get('count') !== undefined && Number(this.count) > Number(changed.get('count'));
     if (!more || lessMotion.matches) return;
-    this.renderRoot.querySelector('.count')?.animate({ translate: ['0 25%', '0 0'] }, movement(this));
+    this.renderRoot.querySelector('.count')?.animate({ translate: ['0 50%', '0 0'] }, movement(this, true));
   }
 
   render() {

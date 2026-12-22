@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Radio group',
+  title: 'Components/Forms/Radio group',
+  id: 'components-radio-group',
   component: 'ana-radio-group',
   tags: ['draft'],
   args: { label: 'Who can see your profile?', help: '', error: '', value: 'team', disabled: false, required: false, name: '', variant: 'inline' },

@@ -10,8 +10,8 @@ import './ana-nav-item.js';
  *
  * @element ana-app-header
  * @slot logo - A small logo before the name: an `svg`, or an `img` with `alt=""`. An `svg` with `fill="currentColor"` follows light and dark by itself.
- * @slot links - Two to five `ana-nav-item` elements, for the main parts of the site. On a phone they are on their own row, so nobody has to look for them behind a button.
- * @slot search - An `ana-search`. On a large screen it is in the middle, and on a phone it is only an icon.
+ * @slot links - Two to five `ana-nav-item` elements, for the main parts of the site. On a large screen they are in the middle. On a phone they are on their own row, so nobody has to look for them behind a button.
+ * @slot search - An `ana-search`. It is an icon, and the field opens over the header when someone presses it.
  * @slot actions - One or two `ana-nav-icon` elements, like a cart. If nobody is logged in, one button, like "Log in".
  * @slot account - An `ana-menu` with an `ana-avatar`, so someone can go to their settings and log out. It replaces the avatar that you get with the property `account`.
  * @keyboard Tab - Moves to the logo and the name if they are a link, then to the main parts of the site, and then to the search, the icons or the button, and the menu in it. The rest is skipped.
@@ -43,14 +43,14 @@ export class AnaAppHeader extends LitElement {
     }
     .content {
       display: grid;
-      grid-template-columns: 1fr auto auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       grid-template-rows: 55px;
       align-items: center;
-      column-gap: var(--ana-space-2);
+      column-gap: var(--ana-space-3);
       max-width: 1120px;
       margin-inline: auto;
     }
-    /* On a phone, its parts are on their own rows. */
+    /* On a phone, the name and the place are on their own rows. */
     .start {
       display: contents;
     }
@@ -100,14 +100,13 @@ export class AnaAppHeader extends LitElement {
     }
     nav > div {
       display: flex;
-      height: 100%;
     }
     .controls {
       display: flex;
       align-items: center;
       gap: var(--ana-space-1);
       grid-row: 1;
-      grid-column: 3;
+      grid-column: 2;
     }
     /* The avatar in the menu stays in line with the content of the page. */
     ::slotted(ana-menu) {
@@ -116,7 +115,7 @@ export class AnaAppHeader extends LitElement {
     .slash {
       display: none;
     }
-    /* Only room for the icon. */
+    /* An icon, like the ones next to it. The field opens over the header, so nothing in it moves. */
     ::slotted(ana-search) {
       width: var(--ana-size-control-md);
     }
@@ -125,16 +124,15 @@ export class AnaAppHeader extends LitElement {
       header {
         padding-inline: var(--ana-space-6);
       }
+      /* The sides are equally wide, so the parts of the site are in the middle. */
       .content {
-        grid-template-columns: 1fr auto auto;
+        grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
         grid-template-rows: 63px;
-        column-gap: var(--ana-space-3);
       }
       .start {
         display: flex;
         align-items: center;
         gap: var(--ana-space-3);
-        height: 100%;
         min-width: 0;
       }
       .context {
@@ -143,20 +141,18 @@ export class AnaAppHeader extends LitElement {
         padding: 0;
       }
       nav {
-        height: 100%;
+        grid-row: 1;
+        grid-column: 2;
         margin-inline: 0;
+      }
+      .controls {
+        grid-column: 3;
+        justify-self: end;
+        gap: var(--ana-space-3);
       }
       .slash {
         display: inline;
         font-weight: var(--ana-font-weight-regular);
-      }
-      ::slotted(ana-search) {
-        width: 200px;
-      }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      ::slotted(ana-search) {
-        transition: width var(--ana-motion-duration-spring) var(--ana-motion-easing-spring);
       }
     }
 
@@ -164,21 +160,19 @@ export class AnaAppHeader extends LitElement {
       header {
         padding-inline: var(--ana-space-8);
       }
-      /* The search is in the exact middle, so the sides are equally wide. */
       .content {
-        grid-template-columns: 1fr auto 1fr;
         grid-template-rows: 72px;
         column-gap: var(--ana-space-6);
       }
+      nav > div {
+        gap: var(--ana-space-2);
+      }
       .controls {
-        justify-self: end;
+        gap: var(--ana-space-4);
       }
+      /* The field stops before the parts of the site, so people still see them. */
       ::slotted(ana-search) {
-        width: 280px;
-      }
-      /* It stretches to both sides when someone steps into it. */
-      ::slotted(ana-search:focus-within) {
-        width: 400px;
+        --open: 240px;
       }
       .title {
         font-size: var(--ana-font-size-xl);
@@ -214,18 +208,18 @@ export class AnaAppHeader extends LitElement {
       <header>
         <div class="content">
           <div class="start">
-          ${this.href ? html`<a class="brand" href=${this.href}>${name}</a>` : html`<span class="brand">${name}</span>`}
-          ${this.context
-            ? html`<span class="context"><span class="slash" aria-hidden="true">/</span>${this.context}</span>`
-            : nothing}
+            ${this.href ? html`<a class="brand" href=${this.href}>${name}</a>` : html`<span class="brand">${name}</span>`}
+            ${this.context
+              ? html`<span class="context"><span class="slash" aria-hidden="true">/</span>${this.context}</span>`
+              : nothing}
+          </div>
           <nav aria-label="Main" ?hidden=${!this.hasLinks}>
             <div role="list">
               <slot name="links" @slotchange=${({ target }) => (this.hasLinks = target.assignedElements().length > 0)}></slot>
             </div>
           </nav>
-          </div>
-          <slot name="search"></slot>
           <div class="controls">
+            <slot name="search"></slot>
             <slot name="actions"></slot>
             <slot name="account">
               ${this.account ? html`<ana-avatar label=${this.account} src=${this.photo} size="sm"></ana-avatar>` : nothing}

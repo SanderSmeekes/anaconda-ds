@@ -90,6 +90,16 @@ for (const file of globSync('src/**/*.stories.js')) {
   }
 }
 
+// Every component is in one of the folders in docs/how-it-works.md, and keeps its address if it moves.
+const componentFolders = Object.fromEntries(
+  [...read('docs/how-it-works.md').split('## Which folder is a component in?')[1].split('\n## ')[0].matchAll(/^\| ([A-Z]\w+) \| .* \| (.*) \|$/gm)].map(([, name, list]) => [name, list.toLowerCase().split(', ')]),
+);
+for (const file of globSync('src/components/**/*.stories.js')) {
+  const [, folder, name] = read(file).match(/title: 'Components\/(?:(\w+)\/)?([\w ]+)'/) ?? [];
+  if (!componentFolders[folder]?.includes(name?.toLowerCase())) errors.push(`${file}: ${name} is not in the folder ${folder} in docs/how-it-works.md`);
+  if (!read(file).includes(`id: 'components-${name?.toLowerCase().replaceAll(' ', '-')}'`)) errors.push(`${file}: add the id without the folder, so old links still work`);
+}
+
 const folders = [...read('docs/how-it-works.md').split('## Which folder is a block in?')[1].split('\n## ')[0].matchAll(/^\| ([A-Z]\w+) \|/gm)].map(([, name]) => name);
 for (const file of globSync('src/blocks/*.stories.js')) {
   const code = read(file);
@@ -107,7 +117,7 @@ for (const [where, found] of [['package-lock.json', lock.version], ['package-loc
   if (found !== version) errors.push(`package.json has version ${version}, but ${where} has ${found}`);
 }
 
-const allCode = globSync('src/components/**/{ana-*,*-styles,dialog}.js').map(read).join();
+const allCode = globSync('src/components/**/{ana-*,*-styles,dialog,motion}.js').map(read).join();
 for (const [name, value] of Object.entries(core)) {
   if (!name.startsWith('--ana-motion')) continue;
   if (!allCode.includes(name)) errors.push(`${name} is not used by any component`);

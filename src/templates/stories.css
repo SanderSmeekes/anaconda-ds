@@ -2,7 +2,7 @@
 .stories {
   --side: var(--ana-space-4);
   min-height: 100vh;
-  background-color: var(--ana-color-surface-default);
+  background-color: var(--ana-color-surface-subtle);
   color: var(--ana-color-text-default);
 }
 .stories .muted {
@@ -25,10 +25,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ana-space-4);
-}
-/* These have no frame, so they need more space between them. */
-.stories .grid {
-  row-gap: var(--ana-space-8);
 }
 
 /* One story */
@@ -67,7 +63,7 @@
   }
   .stories .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--ana-space-12) var(--ana-space-6);
+    gap: var(--ana-space-6);
   }
   .stories .overview,
   .stories article {
@@ -106,7 +102,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: var(--ana-space-8);
+  gap: var(--ana-space-6);
 }
 .stories aside {
   gap: var(--ana-space-6);
@@ -118,4 +114,8 @@
   .stories .columns .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* In a row of cards, the dates are on one line. */
+.stories .when {
+  margin-block-start: auto;
 }

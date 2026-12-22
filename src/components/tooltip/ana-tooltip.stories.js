@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Tooltip',
+  title: 'Components/Layers/Tooltip',
+  id: 'components-tooltip',
   component: 'ana-tooltip',
   tags: ['draft'],
   args: { text: 'Everyone with the link can see it', placement: 'top' },

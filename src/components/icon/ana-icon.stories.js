@@ -3,7 +3,8 @@ import '../../index.js';
 import { icons, pairs } from './icons.js';
 
 export default {
-  title: 'Components/Icon',
+  title: 'Components/Content/Icon',
+  id: 'components-icon',
   component: 'ana-icon',
   tags: ['draft'],
   args: { icon: 'notifications', size: 'md', label: '' },

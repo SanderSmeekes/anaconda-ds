@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/List',
+  title: 'Components/Content/List',
+  id: 'components-list',
   component: 'ana-list',
   subcomponents: { 'ana-list-item': 'ana-list-item' },
   tags: ['draft'],

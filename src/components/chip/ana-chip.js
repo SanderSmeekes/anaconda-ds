@@ -1,6 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { focusRing } from '../focus-styles.js';
-import { frost } from '../gloss-styles.js';
 import '../icon/ana-icon.js';
 
 /**
@@ -29,7 +28,6 @@ export class AnaChip extends LitElement {
       max-width: 100%;
     }
     .chip {
-      --fill: var(--ana-color-action-secondary-default);
       display: inline-flex;
       align-items: center;
       gap: var(--ana-space-2);
@@ -38,8 +36,10 @@ export class AnaChip extends LitElement {
       box-sizing: border-box;
       padding-inline: var(--ana-space-3) var(--ana-space-1);
       border-radius: var(--ana-radius-full);
-      ${frost}
-      color: var(--ana-color-action-secondary-text);
+      /* Flat, with only a line around it, because the chip itself is not a button. */
+      border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+      background: var(--ana-color-surface-raised);
+      color: var(--ana-color-text-default);
       font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
         var(--ana-font-family-body);
     }

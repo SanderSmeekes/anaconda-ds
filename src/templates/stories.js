@@ -8,13 +8,13 @@ import './stories.css';
 
 // On the overview the titles come right after the title of the page. Below a story there is one more title above them.
 const card = ({ id, image, title, text, when }, isMain) => html`
-  <ana-card variant="plain">
+  <ana-card>
     <img slot="media" src=${image} alt="" />
     ${isMain
       ? html`<h2 slot="heading"><a class="ana-link ana-link-card" href=${`#${id}`}>${title}</a></h2>`
       : html`<h3 slot="heading"><a class="ana-link ana-link-card" href=${`#${id}`}>${title}</a></h3>`}
     <p>${text}</p>
-    <p class="ana-text-sm-regular muted">${when}</p>
+    <p class="ana-text-sm-regular muted when">${when}</p>
   </ana-card>
 `;
 

@@ -299,12 +299,12 @@ Movement answers what someone does, so it is short. Read the rules in [CLAUDE.md
 | `--ana-motion-duration-enter` | 160ms | Something appears. |
 | `--ana-motion-duration-exit` | 120ms | Something leaves. Shorter than enter. |
 | `--ana-motion-duration-move` | 200ms | A part that moves from one place to another, or swaps with another part. |
-| `--ana-motion-duration-spring` | 300ms | A movement with a bounce needs a bit more time. Only together with the easing `spring`, or next to it. |
+| `--ana-motion-duration-spring` | 300ms | A movement that needs a bit more time: one with a bounce, or a larger part that opens or grows. |
 | `--ana-motion-duration-spin` | 600ms | One turn of a spinner. A fast spinner makes waiting feel shorter. |
 | `--ana-motion-delay-open` | 500ms | Wait before the first hint opens, so it does not pop up when the pointer passes by. |
 | `--ana-motion-delay-close` | 150ms | Time to move the pointer to the hint or to the next control. |
 | `--ana-motion-easing-out` | 0.23, 1, 0.32, 1 | Starts fast and slows down. Stronger than the ease-out in CSS. For everything except a spinner. |
-| `--ana-motion-easing-spring` | 0.34, 1.45, 0.64, 1 | Goes a little too far and comes back. Only for one thing that someone opens for fun or often, like the search. |
+| `--ana-motion-easing-spring` | 0.34, 1.45, 0.64, 1 | Goes a little too far and comes back. Only for one small thing at a time, like a number that goes up. |
 | `--ana-motion-scale-press` | 1 | Size of a small control while it is pressed. |
 | `--ana-motion-scale-enter` | 0.95 | Size at which something starts to appear. Never 0. |
 | `--ana-motion-blur-swap` | 2px | Softens the moment when one part replaces another. |

@@ -29,9 +29,9 @@ const count = (event) => page.evaluate((name) => window.events.filter((item) => 
 const get = (id, property) => page.evaluate(([i, p]) => document.getElementById(i)[p], [id, property]);
 const hasFocusRing = (id) =>
   page.evaluate((i) => {
-    // An option that is a card has the ring around the whole card, so around its label.
+    // An option that is a card has the ring around the whole card, so around its label. A slider has it around its thumb.
     const { activeElement } = document.getElementById(i).shadowRoot;
-    return [activeElement, activeElement.closest('label')].filter(Boolean).some((element) => {
+    return [activeElement, activeElement.closest('label'), activeElement.parentElement?.querySelector(':scope > .thumb')].filter(Boolean).some((element) => {
       const { outlineStyle, outlineWidth } = getComputedStyle(element);
       return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
     });
@@ -185,6 +185,12 @@ const tests = {
     await press('Home');
     expect('Home goes to the lowest number', (await value()) === 0);
 
+    await show('<form id="form"><ana-slider id="x" label="Limit" value="30"></ana-slider></form>');
+    await press('Tab');
+    await press('End');
+    await page.evaluate(() => document.getElementById('form').reset());
+    expect('a form that you reset brings back the first number', (await value()) === 30);
+
     await show('<ana-slider label="Limit" disabled></ana-slider>');
     await isSkipped();
   },
@@ -192,19 +198,25 @@ const tests = {
     await show('<ana-filter id="x" label="Topics"><ana-filter-option label="Design" value="a"></ana-filter-option><ana-filter-option label="People" value="b"></ana-filter-option></ana-filter>');
     const label = () => page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.value ?? document.getElementById('x').shadowRoot.activeElement?.localName);
     await press('Tab');
-    expect('Tab moves to the first option', (await label()) === 'a');
+    expect('Tab moves to the option that shows everything', (await label()) === '');
     expect('it shows a focus ring', await hasFocusRing('x'));
+    const allIsOn = () => page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('input').checked);
+    await press('Space');
+    await page.waitForTimeout(50);
+    expect('that one cannot go off by itself', (await allIsOn()) && (await get('x', 'value')).length === 0);
+    await press('Tab');
     await press('Tab');
     expect('Tab moves to the next option', (await label()) === 'b');
     await press('Space');
     await page.waitForTimeout(50);
-    expect('Space turns it on', (await get('x', 'value')).join() === 'b');
-    await press('Tab');
-    expect('Tab moves to the button that shows all', (await label()) === 'ana-button');
-    await press('Enter');
+    expect('Space turns it on', (await get('x', 'value')).join() === 'b' && !(await allIsOn()));
+    await press('Shift+Tab');
+    await press('Shift+Tab');
+    await press('Space');
     await page.waitForTimeout(50);
-    expect('it turns all of them off', (await get('x', 'value')).length === 0);
-    expect('focus goes to the first option', (await label()) === 'a');
+    expect('Space on the first one turns all the others off', (await get('x', 'value')).length === 0 && (await allIsOn()));
+    expect('the focus stays there', (await label()) === '');
+    await press('Tab');
     await press('Tab');
     await press('Tab');
     expect('Tab leaves it', (await focused()) === 'after');

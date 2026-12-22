@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Banner',
+  title: 'Components/Messages/Banner',
+  id: 'components-banner',
   component: 'ana-banner',
   tags: ['draft'],
   args: { label: 'Your trial ends in 5 days.', tone: 'neutral', action: '' },

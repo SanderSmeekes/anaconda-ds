@@ -224,7 +224,7 @@
       },
       "spring": {
         "$value": { "value": 300, "unit": "ms" },
-        "$description": "A movement with a bounce needs a bit more time. Only together with the easing `spring`, or next to it."
+        "$description": "A movement that needs a bit more time: one with a bounce, or a larger part that opens or grows."
       },
       "spin": {
         "$value": { "value": 600, "unit": "ms" },
@@ -250,7 +250,7 @@
       },
       "spring": {
         "$value": [0.34, 1.45, 0.64, 1],
-        "$description": "Goes a little too far and comes back. Only for one thing that someone opens for fun or often, like the search."
+        "$description": "Goes a little too far and comes back. Only for one small thing at a time, like a number that goes up."
       }
     },
     "scale": {

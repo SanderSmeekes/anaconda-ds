@@ -1,7 +1,8 @@
 import { setCustomElementsManifest } from '@storybook/web-components-vite';
-import { create } from 'storybook/theming';
 import manifest from '../custom-elements.json';
 import ComponentPage from './component-page.mdx';
+import { Container } from './docs-container.jsx';
+import { setLook } from './look.js';
 import '../src/styles.css';
 import './preview.css';
 
@@ -21,7 +22,7 @@ export default {
     },
     docs: {
       page: ComponentPage,
-      theme: create({ base: 'light', fontBase: 'var(--ana-font-family-body)' }),
+      container: Container,
     },
   },
   globalTypes: {
@@ -46,8 +47,7 @@ export default {
   initialGlobals: { theme: 'glossy', mode: 'light' },
   decorators: [
     (story, { globals }) => {
-      document.documentElement.dataset.theme = globals.theme;
-      document.documentElement.dataset.mode = globals.mode;
+      setLook(globals);
       return story();
     },
   ],

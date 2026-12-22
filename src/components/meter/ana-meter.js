@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
-import { shine } from '../gloss-styles.js';
+import { shine, well } from '../gloss-styles.js';
 import '../icon/ana-icon.js';
 
 /**
@@ -19,6 +19,8 @@ export class AnaMeter extends LitElement {
     end: {},
     icon: {},
     percent: { type: Number },
+    /** @ignore */
+    seen: { state: true },
   };
 
   static styles = css`
@@ -50,11 +52,14 @@ export class AnaMeter extends LitElement {
       height: var(--ana-space-2);
       overflow: hidden;
       border-radius: var(--ana-radius-full);
-      background: var(--ana-color-feedback-neutral-background);
+      --fill: var(--ana-color-feedback-neutral-background);
+      ${well}
     }
     .fill {
-      width: var(--part);
+      width: 100%;
       height: 100%;
+      /* It slides in from the start, so its end stays round. */
+      transform: translateX(calc(var(--part) - 100%));
       border-radius: inherit;
       --fill: var(--ana-color-selected-default);
       ${shine}
@@ -73,10 +78,13 @@ export class AnaMeter extends LitElement {
       font-size: var(--ana-font-size-sm);
       line-height: var(--ana-font-line-height-sm);
     }
-    /* From the start of the bar, so you see it grow or shrink when the number changes. */
+    :host(:dir(rtl)) .fill {
+      transform: translateX(calc(100% - var(--part)));
+    }
+    /* It grows when you see it for the first time, and it grows or shrinks when the number changes. */
     @media (prefers-reduced-motion: no-preference) {
       .fill {
-        transition: width var(--ana-motion-duration-move) var(--ana-motion-easing-out);
+        transition: transform var(--ana-motion-duration-spring) var(--ana-motion-easing-out);
       }
     }
   `;
@@ -93,6 +101,25 @@ export class AnaMeter extends LitElement {
     this.icon = '';
     /** How much of the bar is full, from 0 to 100. */
     this.percent = 0;
+    /** @ignore */
+    this.seen = false;
+  }
+
+  firstUpdated() {
+    // A bar lower on the page waits until someone gets there.
+    /** @ignore */
+    this.watch = new IntersectionObserver(([{ isIntersecting }]) => {
+      if (!isIntersecting) return;
+      this.seen = true;
+      this.watch.disconnect();
+    });
+    this.watch.observe(this);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.watch?.disconnect();
+    this.seen = true;
   }
 
   render() {
@@ -101,7 +128,7 @@ export class AnaMeter extends LitElement {
       <label for="meter">${this.icon ? html`<ana-icon icon=${this.icon}></ana-icon>` : nothing}<span>${this.label}</span></label>
       ${this.end ? html`<span class="end" id="end">${this.end}</span>` : nothing}
       <div class="bar">
-        <div class="fill" style="--part: ${part}%"></div>
+        <div class="fill" style="--part: ${this.seen ? part : 0}%"></div>
         <meter id="meter" min="0" max="100" .value=${part} aria-describedby=${[this.end && 'end', this.help && 'help'].filter(Boolean).join(' ') || nothing}>
           ${Math.round(part)}%
         </meter>

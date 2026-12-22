@@ -4,7 +4,8 @@ import image from '../../blocks/images/placeholder.svg';
 import { logo } from '../../blocks/images/commonroom.js';
 
 export default {
-  title: 'Components/Search',
+  title: 'Components/Forms/Search',
+  id: 'components-search',
   component: 'ana-search',
   subcomponents: { 'ana-search-result': 'ana-search-result' },
   tags: ['draft'],
@@ -58,7 +59,7 @@ export const Loading = {
   `,
 };
 
-/** In a header it gets wider when you step into it. On a phone it is only an icon. Choose Mobile in the toolbar to see it. */
+/** In a header it is only an icon. Press it, and the field opens over the header, so nothing moves. */
 export const InAHeader = {
   parameters: { layout: 'fullscreen' },
   render: ({ label }) => html`

@@ -151,7 +151,7 @@ const rows = (order, delivery) => html`
 `;
 
 /** The rows of the cart. `page` is the page they are on, so it can draw itself again. */
-const cart = (order, page) => {
+const cart = (order, page, around = (list) => list) => {
   const change = (id, by) => ({ currentTarget }) => {
     order.lines[id] += by;
     order.removed = null;
@@ -181,7 +181,7 @@ const cart = (order, page) => {
           </ana-banner>
         `
       : nothing}</div>
-    <ana-list>
+    ${around(html`<ana-list>
       ${lines(order).map(
         ({ id, name, text, count, price, image }) => html`
           <ana-list-item data-line=${id}>
@@ -201,7 +201,7 @@ const cart = (order, page) => {
           </ana-list-item>
         `,
       )}
-    </ana-list>
+    </ana-list>`)}
   `;
 };
 
@@ -269,7 +269,7 @@ export const cartPage = (order) => {
           <p class="ana-text-md-regular muted">${list.length ? `${count} ${count === 1 ? 'product' : 'products'}` : 'Find something nice in the shop.'}</p>
         </div>
         <div class="steps">
-          ${cart(order, cartPage)}
+          ${cart(order, cartPage, (rows) => (list.length ? html`<ana-card>${rows}</ana-card>` : rows))}
           ${list.length ? nothing : html`<p class="ana-text-md-semibold"><a class="ana-link" href="#shop">Go to the shop</a></p>`}
         </div>
         ${list.length

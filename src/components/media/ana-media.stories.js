@@ -6,7 +6,8 @@ import ticket from './ticket.mp4';
 import start from './ticket.jpg';
 
 export default {
-  title: 'Components/Media',
+  title: 'Components/Content/Media',
+  id: 'components-media',
   component: 'ana-media',
   tags: ['draft'],
   args: { caption: 'What you see in the image, or why it matters.', credit: 'Photo: Robin de Vries' },

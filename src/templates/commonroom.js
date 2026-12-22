@@ -283,17 +283,19 @@ export function resultsPage(asked, chosen = []) {
           ([kind, list]) => html`
             <section aria-labelledby=${`found-${kind}`}>
               <h2 class="ana-text-xl-semibold" id=${`found-${kind}`}>${title(kind)}</h2>
-              <ana-list>
-                ${list.map(
-                  (item) => html`
-                    <ana-list-item>
-                      ${kinds[kind](item)}
-                      <p class="ana-text-md-semibold"><a class="ana-link" href=${`#${item.id}`}>${item.title}</a></p>
-                      <p class="ana-text-sm-regular muted">${item.text}</p>
-                    </ana-list-item>
-                  `,
-                )}
-              </ana-list>
+              <ana-card>
+                <ana-list>
+                  ${list.map(
+                    (item) => html`
+                      <ana-list-item>
+                        ${kinds[kind](item)}
+                        <p class="ana-text-md-semibold"><a class="ana-link" href=${`#${item.id}`}>${item.title}</a></p>
+                        <p class="ana-text-sm-regular muted">${item.text}</p>
+                      </ana-list-item>
+                    `,
+                  )}
+                </ana-list>
+              </ana-card>
             </section>
           `,
         )}

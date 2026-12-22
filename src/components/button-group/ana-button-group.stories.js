@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Button group',
+  title: 'Components/Actions/Button group',
+  id: 'components-button-group',
   component: 'ana-button-group',
   tags: ['draft'],
   args: { label: 'Changes', orientation: 'horizontal' },

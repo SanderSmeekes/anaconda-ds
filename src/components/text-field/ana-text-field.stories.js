@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Text field',
+  title: 'Components/Forms/Text field',
+  id: 'components-text-field',
   component: 'ana-text-field',
   tags: ['draft'],
   args: { label: 'Email', help: 'We only use this to reply to you.', error: '', value: '', type: 'email', autocomplete: 'email', disabled: false, required: false, name: '' },

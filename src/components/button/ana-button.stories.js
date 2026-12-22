@@ -3,7 +3,8 @@ import '../../index.js';
 import { icons } from '../icon/icons.js';
 
 export default {
-  title: 'Components/Button',
+  title: 'Components/Actions/Button',
+  id: 'components-button',
   component: 'ana-button',
   tags: ['draft'],
   args: { label: 'Button', variant: 'primary', size: 'md', icon: '', 'icon-only': false, disabled: false, loading: false, description: '', type: 'button' },

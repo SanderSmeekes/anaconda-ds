@@ -11,6 +11,7 @@ export default {
         'Foundations',
         ['Themes', 'Tokens'],
         'Components',
+        ['Actions', 'Forms', 'Navigation', 'Content', 'Messages', 'Layers'],
         'Blocks',
         ['Commerce', 'Content', 'People', 'Settings', 'Projects', 'Feedback'],
         'Prototype',

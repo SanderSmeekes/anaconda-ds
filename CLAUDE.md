@@ -97,7 +97,7 @@ Based on [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practica
 - A small control shrinks a little while pressed. Use `--ana-motion-scale-press`. Do not use it on a card, because a large surface moves too much.
 - Something that appears starts at `--ana-motion-scale-enter` and fades in. Never start at `scale(0)`.
 - Something that opens grows from the control that opened it. Set `transform-origin`, because the default is the centre.
-- Use `--ana-motion-easing-out`, not the easings that CSS has. Never use an ease-in. Only a spinner is `linear`, and only `ana-search` uses `--ana-motion-easing-spring` (decision 38).
+- Use `--ana-motion-easing-out`, not the easings that CSS has. Never use an ease-in. Only a spinner and the light of a skeleton are `linear`, and only the number of `ana-nav-icon` uses `--ana-motion-easing-spring`.
 - Leaving is faster than appearing: `--ana-motion-duration-exit` and `--ana-motion-duration-enter`. Nothing takes longer than 300ms.
 - The line below a tab slides from the old option to the new one. Use `slideFrom` in `motion.js`.
 - Only the first tooltip waits. If one is open, the next one opens at once and without movement.
@@ -105,7 +105,7 @@ Based on [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practica
 - Only add a pair if the two icons look alike. Try it first in the story Experiments/Morphing icons.
 - When one part replaces another in the same place, add `--ana-motion-blur-swap`. Try the easing and the duration first.
 - Every action gives an answer. If it takes time, use `loading` on the button.
-- Use a CSS `transition` for anything a person can turn on and off, so they can change their mind halfway. Use `@keyframes` only for something that cannot be interrupted, like a spinner.
+- Use a CSS `transition` for anything a person can turn on and off, so they can change their mind halfway. Use `@keyframes` only for something that cannot be interrupted, like a spinner or a skeleton.
 - Never block clicks while something moves.
 - Name the property that moves. Never use `transition: all`.
 - Movement MUST be inside `@media (prefers-reduced-motion: no-preference)`. A spinner is the exception, because it says that something is happening.

@@ -4,7 +4,8 @@ import '../../index.js';
 const stay = (event) => event.preventDefault();
 
 export default {
-  title: 'Components/Breadcrumb',
+  title: 'Components/Navigation/Breadcrumb',
+  id: 'components-breadcrumb',
   component: 'ana-breadcrumb',
   subcomponents: { 'ana-breadcrumb-item': 'ana-breadcrumb-item' },
   tags: ['draft'],

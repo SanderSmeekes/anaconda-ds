@@ -3,7 +3,8 @@ import '../../index.js';
 import { icons } from '../icon/icons.js';
 
 export default {
-  title: 'Components/Meter',
+  title: 'Components/Content/Meter',
+  id: 'components-meter',
   component: 'ana-meter',
   tags: ['draft'],
   args: { label: 'Food', help: '', end: '€212.40', icon: '', percent: 45 },
@@ -13,6 +14,7 @@ export default {
   `,
 };
 
+/** Move `percent` in the controls, and the bar moves with it. */
 export const Default = {};
 
 /** For something people do not know yet, like what counts. */

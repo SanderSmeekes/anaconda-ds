@@ -109,7 +109,7 @@ These differences between Figma and code are on purpose:
 - `ana-toast` has one button in Figma, `show action`. In code that is the slot `actions`.
 - The slots `start` and `end` on `ana-accordion-item` are only in code for now, and so are the icons `bank`, `bills`, `card`, `entertainment`, `food`, `security` and `travel`.
 - The templates Project detail, Shop, Product and Money, and the slot `links` of `ana-app-header`, are only in code for now. The header, Article overview and Project overview look different in code (issue 40). The cart is white in Figma, and has the same background as the other steps in code.
-- `show all` on `ana-filter` exists only in Figma. In code, that button is there if an option is on.
+- `ana-filter` looks different in code: a first option "All", no icons, and a dark option if it is on. `show all` in Figma was the button that this replaces.
 - In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
 - `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.

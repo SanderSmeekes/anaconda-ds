@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Stepper',
+  title: 'Components/Navigation/Stepper',
+  id: 'components-stepper',
   component: 'ana-stepper',
   subcomponents: { 'ana-step': 'ana-step' },
   tags: ['draft'],

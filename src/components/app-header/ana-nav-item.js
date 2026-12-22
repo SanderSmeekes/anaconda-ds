@@ -1,5 +1,4 @@
 import { LitElement, css, html, nothing } from 'lit';
-import { glow } from '../gloss-styles.js';
 
 /**
  * A link to one of the main parts of the site, in the slot `links` of `ana-app-header`.
@@ -30,11 +29,13 @@ export class AnaNavItem extends LitElement {
       place-content: center;
       place-items: center;
       box-sizing: border-box;
-      height: 100%;
       min-height: calc(var(--ana-size-control-md) + var(--ana-space-2));
       padding-inline: var(--ana-space-3);
+      border-radius: var(--ana-radius-md);
       /* Not muted, because a picture can move below the glass of the header. */
       color: var(--ana-color-text-default);
+      font-size: var(--ana-font-size-md);
+      line-height: var(--ana-font-line-height-md);
       font-weight: var(--ana-font-weight-regular);
       text-decoration: none;
       -webkit-tap-highlight-color: transparent;
@@ -47,15 +48,18 @@ export class AnaNavItem extends LitElement {
       visibility: hidden;
       font-weight: var(--ana-font-weight-semibold);
     }
+    /* The word is bold, with a dot below it. A line or a shape makes it look like tabs, and these are pages. */
     :host([here]) a {
       font-weight: var(--ana-font-weight-semibold);
     }
-    /* The same line as below an open tab. It lies on the edge of the header. */
     a::after {
       content: '';
       position: absolute;
-      inset: auto var(--ana-space-3) calc(-1 * var(--ana-border-width-default));
-      height: calc(2 * var(--ana-border-width-default));
+      inset-block-end: var(--ana-space-1);
+      inset-inline-start: calc(50% - var(--ana-space-1) / 2);
+      width: var(--ana-space-1);
+      height: var(--ana-space-1);
+      border-radius: var(--ana-radius-full);
       opacity: 0;
       background: var(--ana-color-border-strong);
     }
@@ -63,20 +67,17 @@ export class AnaNavItem extends LitElement {
       opacity: 1;
     }
     :host([here]) a::after {
-      --fill: var(--ana-color-selected-default);
       opacity: 1;
-      background: var(--fill);
-      box-shadow: ${glow};
-    }
-    a:focus-visible {
-      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-      outline-offset: calc(-1 * var(--ana-space-2));
-      border-radius: var(--ana-radius-md);
+      background: var(--ana-color-selected-default);
     }
     @media (prefers-reduced-motion: no-preference) {
       a::after {
         transition: opacity var(--ana-motion-duration-move) var(--ana-motion-easing-out);
       }
+    }
+    a:focus-visible {
+      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+      outline-offset: calc(-1 * var(--ana-space-1));
     }
   `;
 
@@ -94,7 +95,7 @@ export class AnaNavItem extends LitElement {
   }
 
   render() {
-    return html`<a href=${this.href} aria-current=${this.here ? 'page' : nothing} data-label=${this.label}>${this.label}</a>`;
+    return html`<a href=${this.href} aria-current=${this.here ? 'page' : nothing} data-label=${this.label}><span class="text">${this.label}</span></a>`;
   }
 }
 

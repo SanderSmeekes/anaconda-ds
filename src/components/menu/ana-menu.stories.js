@@ -5,7 +5,8 @@ import '../../index.js';
 const stay = (event) => event.target.closest('ana-menu-item') && event.preventDefault();
 
 export default {
-  title: 'Components/Menu',
+  title: 'Components/Actions/Menu',
+  id: 'components-menu',
   component: 'ana-menu',
   subcomponents: { 'ana-menu-item': 'ana-menu-item' },
   tags: ['draft'],

@@ -5,7 +5,8 @@ const show = ({ currentTarget: button }) => (button.nextElementSibling.open = tr
 const close = ({ currentTarget: button }) => (button.closest('ana-drawer').open = false);
 
 export default {
-  title: 'Components/Drawer',
+  title: 'Components/Layers/Drawer',
+  id: 'components-drawer',
   component: 'ana-drawer',
   tags: ['draft'],
   args: { heading: 'Filter projects', placement: 'end', open: false },

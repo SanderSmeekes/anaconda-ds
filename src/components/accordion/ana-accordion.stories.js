@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Accordion',
+  title: 'Components/Content/Accordion',
+  id: 'components-accordion',
   component: 'ana-accordion',
   subcomponents: { 'ana-accordion-item': 'ana-accordion-item' },
   tags: ['draft'],

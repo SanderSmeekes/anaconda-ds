@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Prose',
+  title: 'Components/Content/Prose',
+  id: 'components-prose',
   tags: ['!autodocs', 'draft'],
 };
 

@@ -1,13 +1,10 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { focusRing } from '../focus-styles.js';
-import { frost } from '../gloss-styles.js';
-import '../button/ana-button.js';
-import '../icon/ana-icon.js';
 import './ana-filter-option.js';
 
 /**
- * A row of small buttons that you turn on and off, to see fewer things in a list. More than one can be on.
+ * A row of words that you turn on and off, to see fewer things in a list. More than one can be on. The first one shows everything.
  * Inside they are checkboxes, so a screen reader and a form already know what they are.
  *
  * @element ana-filter
@@ -18,8 +15,8 @@ import './ana-filter-option.js';
  * @rule With two options on, people MUST see everything that fits one of them. With none on, they see all of it.
  * @rule It MUST NOT be for something that you save. Use `ana-checkbox` for that.
  * @rule It SHOULD have 2 to 8 options.
- * @keyboard Tab - Moves to the next option, and then to the button that shows all again.
- * @keyboard Space - Turns the option on or off.
+ * @keyboard Tab - Moves to the next option.
+ * @keyboard Space - Turns the option on or off. On the first one, it turns all the others off.
  */
 export class AnaFilter extends LitElement {
   /** @ignore */
@@ -30,6 +27,7 @@ export class AnaFilter extends LitElement {
 
   static properties = {
     label: {},
+    all: {},
     name: { reflect: true },
     /** @ignore */
     value: { attribute: false },
@@ -49,40 +47,31 @@ export class AnaFilter extends LitElement {
       gap: var(--ana-space-2);
     }
     label {
-      --fill: var(--ana-color-action-secondary-default);
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: var(--ana-space-1);
+      gap: var(--ana-space-2);
       box-sizing: border-box;
-      min-height: var(--ana-size-control-sm);
-      padding: 0 var(--ana-space-3) 0 var(--ana-space-2);
+      min-height: var(--ana-size-control-md);
+      padding: 0 var(--ana-space-4);
+      border: var(--ana-border-width-default) solid var(--ana-color-border-default);
       border-radius: var(--ana-radius-full);
-      ${frost}
+      background: var(--ana-color-surface-raised);
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
     label:hover {
-      --fill: var(--ana-color-action-secondary-hover);
+      background: var(--ana-color-action-secondary-default);
     }
-    /* The same line as around an option card that is chosen. */
-    label:has(:checked)::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border: var(--ana-border-width-focus) solid var(--ana-color-selected-default);
-      border-radius: inherit;
-      pointer-events: none;
+    /* Dark on light, and light on dark. Not blue, because then it looks like the main button of the page. */
+    label:has(:checked) {
+      border-color: var(--ana-color-surface-inverse);
+      background: var(--ana-color-surface-inverse);
+      color: var(--ana-color-text-inverse);
     }
     label:has(:focus-visible) {
       ${focusRing}
-    }
-    label ana-icon {
-      color: var(--ana-color-text-muted);
-    }
-    label:has(:checked) ana-icon {
-      color: var(--ana-color-selected-default);
     }
     /* You press the whole chip, so the checkbox lies over it. */
     input {
@@ -101,12 +90,6 @@ export class AnaFilter extends LitElement {
     slot {
       display: none;
     }
-    /* A finger needs more room. */
-    @media (pointer: coarse) {
-      label {
-        min-height: var(--ana-size-control-md);
-      }
-    }
     @media (prefers-reduced-motion: no-preference) {
       label {
         transition: transform var(--ana-motion-duration-press) var(--ana-motion-easing-out);
@@ -123,6 +106,8 @@ export class AnaFilter extends LitElement {
     this.internals = this.attachInternals();
     /** What the options are about, like "Topics". Always needed. Only screen readers say it. */
     this.label = '';
+    /** The first option, that shows everything. It is on as long as nothing else is. */
+    this.all = 'All';
     /** Key used when the form is sent. It is sent once for every option that is on. */
     this.name = '';
     /** @ignore */
@@ -155,28 +140,29 @@ export class AnaFilter extends LitElement {
   }
 
   /** @private */
-  showAll() {
-    // The button goes away, so the focus goes to the first option.
-    this.renderRoot.querySelector('input').focus();
-    this.change([]);
+  showAll({ target }) {
+    // It can only go off by choosing something else.
+    if (this.value.length) this.change([]);
+    else target.checked = true;
   }
 
   render() {
     const options = [...this.querySelectorAll('ana-filter-option')];
     return html`
       <div role="group" aria-label=${this.label || nothing}>
-        ${options.map(({ label, value, count }) => {
-          const on = this.value.includes(value);
-          return html`
+        <label>
+          <span>${this.all}</span>
+          <input type="checkbox" value="" .checked=${live(!this.value.length)} @change=${this.showAll} />
+        </label>
+        ${options.map(
+          ({ label, value, count }) => html`
             <label>
-              <ana-icon icon=${on ? 'check' : 'add'} size="sm"></ana-icon>
               <span>${label}</span>
               ${count === '' ? nothing : html`<span class="count">${count}</span>`}
-              <input type="checkbox" value=${value} .checked=${live(on)} @change=${this.handleChange} />
+              <input type="checkbox" value=${value} .checked=${live(this.value.includes(value))} @change=${this.handleChange} />
             </label>
-          `;
-        })}
-        ${this.value.length ? html`<ana-button variant="ghost" size="sm" @click=${this.showAll}>Show all</ana-button>` : nothing}
+          `,
+        )}
       </div>
       <slot @slotchange=${() => this.requestUpdate()}></slot>
     `;

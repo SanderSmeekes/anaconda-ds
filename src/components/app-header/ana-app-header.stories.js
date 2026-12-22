@@ -3,7 +3,8 @@ import '../../index.js';
 import { logo } from '../../blocks/images/commonroom.js';
 
 export default {
-  title: 'Components/App header',
+  title: 'Components/Navigation/App header',
+  id: 'components-app-header',
   component: 'ana-app-header',
   tags: ['draft'],
   parameters: { layout: 'fullscreen' },

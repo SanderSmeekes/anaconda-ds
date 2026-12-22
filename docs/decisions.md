@@ -2,6 +2,40 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 69. Components have folders in Storybook
+
+*22 December 2026*
+
+37 names in one row is too long to look through. There are six folders now, and each one is about what people do with the component: Actions, Forms, Navigation, Content, Messages and Layers. The names in the folders stay in the order of the alphabet. The address of every page is still the same, so old links work. In the code there are no folders for this, because an import should not change if we change our mind.
+
+## 68. A skeleton has a light, and it looks like what is coming
+
+*22 December 2026*
+
+This replaces decision 62. Shapes that stand still look like a page that is broken. A skeleton and a spinner say the same thing, "wait, I am working", so both may go on. The light is calm: one takes three turns of a spinner. With reduced motion, there is no light.
+
+It was only a list. Now it can also be a text or a card, because a page may not jump to another shape when the content comes.
+
+## 67. A filter has "All", and what is on is dark
+
+*22 December 2026*
+
+This changes how the filter of decision 56 looks. The plus and the shadow made every option look like a button that adds something. Now they are words with a thin line around them, and an option that is on is dark. The first one is "All". It is on as long as nothing else is, so people always see what they are looking at, and there is no extra button that comes and goes.
+
+## 66. Every page has the same background, and things lie in cards
+
+*22 December 2026*
+
+This replaces the part of decision 39 about cards without a frame. Stories had a white page and the rest a soft one, so the page flashed when you went from one part to another. Now all of them are soft. What you look through, choose or change lies in a card. Only titles, the filter and a long text lie straight on the page. `plain` is still there, for a row on a white surface.
+
+## 65. The parts of the site are in the middle, and nothing in the header moves
+
+*22 December 2026*
+
+This replaces the parts of decision 63 about the search and the line, and decision 38 about the bar that gets wider. A line below the open part looks like tabs, but these are pages. Now the word is bold, with a small blue dot below it. The word itself is not blue, because over the glass that is too weak to read. The parts of the site are in the exact middle, because they are what people use most.
+
+The search is an icon next to the other icons. Its field opens over the header, so nothing in it moves. The icons have more space between them.
+
 ## 64. A card that is a link has no line below its title
 
 *22 December 2026*

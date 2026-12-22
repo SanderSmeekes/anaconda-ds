@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Checkbox',
+  title: 'Components/Forms/Checkbox',
+  id: 'components-checkbox',
   component: 'ana-checkbox',
   tags: ['draft'],
   args: { label: 'I agree to the terms', help: '', error: '', checked: false, disabled: false, required: false, name: '', value: 'on' },

@@ -528,11 +528,11 @@
               "name": "logo"
             },
             {
-              "description": "Two to five `ana-nav-item` elements, for the main parts of the site. On a phone they are on their own row, so nobody has to look for them behind a button.",
+              "description": "Two to five `ana-nav-item` elements, for the main parts of the site. On a large screen they are in the middle. On a phone they are on their own row, so nobody has to look for them behind a button.",
               "name": "links"
             },
             {
-              "description": "An `ana-search`. On a large screen it is in the middle, and on a phone it is only an icon.",
+              "description": "An `ana-search`. It is an icon, and the field opens over the header when someone presses it.",
               "name": "search"
             },
             {
@@ -1790,7 +1790,7 @@
               "type": {
                 "text": "'raised' | 'plain'"
               },
-              "description": "`raised` has a frame and lies on the page. `plain` has no frame, for a row of things to look through.",
+              "description": "`raised` has a frame and lies on the page. `plain` has no frame, for a row of things to look through on a white surface.",
               "default": "'raised'",
               "attribute": "variant",
               "reflects": true
@@ -1802,7 +1802,7 @@
               "type": {
                 "text": "'raised' | 'plain'"
               },
-              "description": "`raised` has a frame and lies on the page. `plain` has no frame, for a row of things to look through.",
+              "description": "`raised` has a frame and lies on the page. `plain` has no frame, for a row of things to look through on a white surface.",
               "default": "'raised'",
               "fieldName": "variant"
             }
@@ -1821,7 +1821,8 @@
           ],
           "rules": [
             "If the whole card goes somewhere, put one link in `heading`, with the classes `ana-link` and `ana-link-card`. Then the text of the card MUST NOT have other links.",
-            "It SHOULD be `plain` if people look through a row of them, like stories, and `raised` if they do or change something, like a form or a price.",
+            "It MUST be `raised` on the soft background of a page. `plain` MAY only be used on a white surface, for a row of things to look through.",
+            "On one page, cards MUST all be `raised` or all be `plain`.",
             "An image in `media` MUST have an `alt`. If it adds nothing to the text, use `alt=\"\"`.",
             "The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary.",
             "A card MUST NOT get a red border or background for a dangerous action. Use a `critical` button, that asks first in a modal.",
@@ -2447,7 +2448,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A row of small buttons that you turn on and off, to see fewer things in a list. More than one can be on.\nInside they are checkboxes, so a screen reader and a form already know what they are.",
+          "description": "A row of words that you turn on and off, to see fewer things in a list. More than one can be on. The first one shows everything.\nInside they are checkboxes, so a screen reader and a form already know what they are.",
           "name": "AnaFilter",
           "slots": [
             {
@@ -2484,6 +2485,11 @@
             {
               "kind": "method",
               "name": "showAll",
+              "parameters": [
+                {
+                  "name": "{ target }"
+                }
+              ],
               "privacy": "private"
             },
             {
@@ -2496,6 +2502,17 @@
               "description": "What the options are about, like \"Topics\". Always needed. Only screen readers say it.",
               "default": "''",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "all",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The first option, that shows everything. It is on as long as nothing else is.",
+              "default": "'All'",
+              "attribute": "all"
             },
             {
               "kind": "field",
@@ -2530,6 +2547,15 @@
               "fieldName": "label"
             },
             {
+              "name": "all",
+              "type": {
+                "text": "string"
+              },
+              "description": "The first option, that shows everything. It is on as long as nothing else is.",
+              "default": "'All'",
+              "fieldName": "all"
+            },
+            {
               "name": "name",
               "type": {
                 "text": "string"
@@ -2548,11 +2574,11 @@
           "keyboard": [
             {
               "key": "Tab",
-              "description": "Moves to the next option, and then to the button that shows all again."
+              "description": "Moves to the next option."
             },
             {
               "key": "Space",
-              "description": "Turns the option on or off."
+              "description": "Turns the option on or off. On the first one, it turns all the others off."
             }
           ],
           "rules": [
@@ -4159,7 +4185,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Finds something while you type. It is for the header or the top of a page, so it does not look like a field in a form.\nThe page gives the results: listen to `input`, read `value`, and put an `ana-search-result` in it for each one.\nWithout room for a bar, like in a header on a phone, it is only an icon. Press it, and the bar opens over the header.",
+          "description": "Finds something while you type. It is for the header or the top of a page, so it does not look like a field in a form.\nThe page gives the results: listen to `input`, read `value`, and put an `ana-search-result` in it for each one.\nWithout room for a bar, like in a header, it is only an icon. Press it, and the bar opens over what is next to it, so nothing moves.",
           "name": "AnaSearch",
           "slots": [
             {
@@ -4638,7 +4664,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Grey shapes in the place of a list that is on its way. The page already has the right height, so nothing jumps when the list is there.",
+          "description": "Grey shapes in the place of something that is on its way. The page already has the right height, so nothing jumps when it is there.\nA soft light goes over them, so people see that the page is still working.",
           "name": "AnaSkeleton",
           "members": [
             {
@@ -4654,12 +4680,24 @@
             },
             {
               "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'list' | 'text' | 'card'"
+              },
+              "description": "What is coming: rows of an `ana-list`, lines of a text, or one `ana-card` with a picture. Use one for every card.",
+              "default": "'list'",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "rows",
               "privacy": "public",
               "type": {
                 "text": "number"
               },
-              "description": "How many rows you see.",
+              "description": "How many rows or lines you see. In a card, these are the lines below the title.",
               "default": "3",
               "attribute": "rows"
             }
@@ -4675,11 +4713,20 @@
               "fieldName": "label"
             },
             {
+              "name": "variant",
+              "type": {
+                "text": "'list' | 'text' | 'card'"
+              },
+              "description": "What is coming: rows of an `ana-list`, lines of a text, or one `ana-card` with a picture. Use one for every card.",
+              "default": "'list'",
+              "fieldName": "variant"
+            },
+            {
               "name": "rows",
               "type": {
                 "text": "number"
               },
-              "description": "How many rows you see.",
+              "description": "How many rows or lines you see. In a card, these are the lines below the title.",
               "default": "3",
               "fieldName": "rows"
             }
@@ -4698,7 +4745,8 @@
           ],
           "rules": [
             "It MUST only be there while something loads. If there is nothing, or if it went wrong, say that in words.",
-            "It SHOULD have about as many `rows` as the list will have.",
+            "It MUST look like what is coming. Choose the `variant`, and about as many `rows` as there will be.",
+            "What the page already knows, like a title, MUST be there right away and not be a grey shape.",
             "It MUST NOT be for an action of someone, like saving. Use `loading` on the button."
           ]
         }
@@ -4742,6 +4790,16 @@
               "parameters": [
                 {
                   "name": "{ target }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleMove",
+              "parameters": [
+                {
+                  "name": "{ buttons }"
                 }
               ],
               "privacy": "private"
@@ -4980,6 +5038,7 @@
           "rules": [
             "It MUST NOT be for a number that has to be exact, like an amount to pay. Let people type that.",
             "If the number is more than a number, like money or a time, it MUST have `end`, and the page MUST change it on every `input`.",
+            "Close to the slider, people MUST be able to read what the number means. That is the `label`, and `end` if it has a unit.",
             "The `step` SHOULD be big enough to get to a round number with a finger."
           ]
         }

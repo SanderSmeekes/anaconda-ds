@@ -2,13 +2,13 @@
 
 export const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-/** The time and the easing for something that moves, from the tokens. A build can write the time in seconds, to make it shorter. */
-export const movement = (element) => {
+/** The time and the easing for something that moves, from the tokens. With `bounce`, it goes a little too far and comes back. A build can write the time in seconds, to make it shorter. */
+export const movement = (element, bounce = false) => {
   const tokens = getComputedStyle(element);
-  const time = tokens.getPropertyValue('--ana-motion-duration-move').trim();
+  const time = tokens.getPropertyValue(bounce ? '--ana-motion-duration-spring' : '--ana-motion-duration-move').trim();
   return {
     duration: parseFloat(time) * (time.endsWith('ms') ? 1 : 1000),
-    easing: tokens.getPropertyValue('--ana-motion-easing-out'),
+    easing: tokens.getPropertyValue(bounce ? '--ana-motion-easing-spring' : '--ana-motion-easing-out'),
   };
 };
 

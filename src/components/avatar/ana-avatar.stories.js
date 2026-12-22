@@ -7,7 +7,8 @@ const drawing = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 export default {
-  title: 'Components/Avatar',
+  title: 'Components/Content/Avatar',
+  id: 'components-avatar',
   component: 'ana-avatar',
   tags: ['draft'],
   args: { label: 'Robin de Vries', src: '', size: 'md' },

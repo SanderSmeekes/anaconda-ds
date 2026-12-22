@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Chip',
+  title: 'Components/Forms/Chip',
+  id: 'components-chip',
   component: 'ana-chip',
   tags: ['draft'],
   args: { label: 'Amsterdam' },

@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Amount field',
+  title: 'Components/Forms/Amount field',
+  id: 'components-amount-field',
   component: 'ana-amount-field',
   tags: ['draft'],
   args: { label: 'Total of the bill', help: 'With the tip.', error: '', value: '', currency: 'EUR', disabled: false, required: false, name: '' },

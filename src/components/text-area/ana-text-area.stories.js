@@ -2,7 +2,8 @@ import { html } from 'lit';
 import '../../index.js';
 
 export default {
-  title: 'Components/Text area',
+  title: 'Components/Forms/Text area',
+  id: 'components-text-area',
   component: 'ana-text-area',
   tags: ['draft'],
   args: { label: 'Why are you leaving?', help: 'Optional. We read every answer.', error: '', value: '', disabled: false, required: false, name: '' },

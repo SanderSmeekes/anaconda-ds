@@ -1,7 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { focusRing } from '../focus-styles.js';
-import { lift, shine } from '../gloss-styles.js';
+import { lift, shine, well } from '../gloss-styles.js';
 
 /**
  * Chooses a number between two ends, when the exact number does not matter much, like a limit. You always see the number you chose.
@@ -11,6 +11,7 @@ import { lift, shine } from '../gloss-styles.js';
  * @fires change - When someone lets go, or after a key. Read `value`.
  * @rule It MUST NOT be for a number that has to be exact, like an amount to pay. Let people type that.
  * @rule If the number is more than a number, like money or a time, it MUST have `end`, and the page MUST change it on every `input`.
+ * @rule Close to the slider, people MUST be able to read what the number means. That is the `label`, and `end` if it has a unit.
  * @rule The `step` SHOULD be big enough to get to a round number with a finger.
  * @keyboard Tab - Moves to the slider. A disabled slider is skipped.
  * @keyboard Arrow right or Arrow up - One step more.
@@ -35,6 +36,8 @@ export class AnaSlider extends LitElement {
     step: { type: Number },
     name: { reflect: true },
     disabled: { type: Boolean, reflect: true },
+    /** @ignore */
+    dragging: { state: true },
   };
 
   static styles = css`
@@ -44,14 +47,15 @@ export class AnaSlider extends LitElement {
       grid-template-columns: 1fr auto;
       column-gap: var(--ana-space-3);
       color: var(--ana-color-text-default);
-      font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)
+      font: var(--ana-font-weight-regular) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
         var(--ana-font-family-body);
     }
-    label {
+    /* The same label as above every other field. */
+    :is(label, output) {
       min-width: 0;
+      font-weight: var(--ana-font-weight-semibold);
     }
     output {
-      font-weight: var(--ana-font-weight-semibold);
       font-variant-numeric: tabular-nums;
     }
     .control {
@@ -66,10 +70,10 @@ export class AnaSlider extends LitElement {
       height: var(--ana-space-2);
       border-radius: var(--ana-radius-full);
     }
+    /* The same line as in ana-meter. The thumb is what you can see and take. */
     .track {
-      box-sizing: border-box;
-      border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
-      background: var(--ana-color-surface-default);
+      --fill: var(--ana-color-feedback-neutral-background);
+      ${well}
     }
     .fill {
       position: absolute;
@@ -79,7 +83,32 @@ export class AnaSlider extends LitElement {
       --fill: var(--ana-color-selected-default);
       ${shine}
     }
-    /* The input lies over the drawn track, and only its thumb is visible. */
+    /* The thumb is drawn too, because a browser does not let its own thumb slide to a new place. */
+    .thumb {
+      position: absolute;
+      inset-inline-start: calc((100% - var(--thumb)) * var(--part));
+      box-sizing: border-box;
+      width: var(--thumb);
+      height: var(--thumb);
+      border: var(--ana-border-width-focus) solid var(--ana-color-selected-default);
+      border-radius: var(--ana-radius-full);
+      background: var(--ana-color-surface-raised);
+      box-shadow:
+        ${lift},
+        0 0 0 var(--around, 0px) color-mix(in srgb, var(--ana-color-selected-default) 20%, transparent),
+        var(--halo, 0 0 transparent);
+    }
+    /* A soft edge shows that you can take it, and that you have it. */
+    .control:hover .thumb {
+      --around: var(--ana-space-1);
+    }
+    .control:active .thumb {
+      --around: var(--ana-space-2);
+    }
+    input:focus-visible ~ .thumb {
+      ${focusRing}
+    }
+    /* The input lies over all of it, and you do not see it. It does the work. */
     input {
       position: absolute;
       inset: 0;
@@ -87,32 +116,21 @@ export class AnaSlider extends LitElement {
       width: 100%;
       height: 100%;
       margin: 0;
-      border-radius: var(--ana-radius-full);
-      background: transparent;
+      outline: 0;
+      opacity: 0;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
-    input:focus-visible {
-      ${focusRing}
-    }
+    /* As big as the drawn one, so it is right below your finger. */
     input::-webkit-slider-thumb {
       appearance: none;
-      box-sizing: border-box;
       width: var(--thumb);
       height: var(--thumb);
-      border: var(--ana-border-width-focus) solid var(--ana-color-selected-default);
-      border-radius: var(--ana-radius-full);
-      background: var(--ana-color-surface-raised);
-      box-shadow: ${lift};
     }
     input::-moz-range-thumb {
       box-sizing: border-box;
       width: var(--thumb);
       height: var(--thumb);
-      border: var(--ana-border-width-focus) solid var(--ana-color-selected-default);
-      border-radius: var(--ana-radius-full);
-      background: var(--ana-color-surface-raised);
-      box-shadow: ${lift};
     }
     .help {
       grid-column: 1 / -1;
@@ -125,21 +143,33 @@ export class AnaSlider extends LitElement {
       color: var(--ana-color-action-disabled-text);
     }
     :host([disabled]) .track {
-      border-color: var(--ana-color-border-default);
       background: var(--ana-color-action-disabled-default);
+      box-shadow: none;
     }
     :host([disabled]) .fill {
       background: var(--ana-color-action-disabled-text);
       box-shadow: none;
     }
+    :host([disabled]) .thumb {
+      --around: 0px;
+      border-color: var(--ana-color-action-disabled-text);
+      background: var(--ana-color-action-disabled-default);
+      box-shadow: none;
+    }
     :host([disabled]) input {
       cursor: not-allowed;
     }
-    :host([disabled]) input::-webkit-slider-thumb {
-      border-color: var(--ana-color-action-disabled-text);
-    }
-    :host([disabled]) input::-moz-range-thumb {
-      border-color: var(--ana-color-action-disabled-text);
+    @media (prefers-reduced-motion: no-preference) {
+      /* It slides to where you press. While you drag it, it stays with your finger. */
+      .thumb,
+      .fill {
+        transition-property: inset-inline-start, width, box-shadow;
+        transition-duration: var(--ana-motion-duration-move);
+        transition-timing-function: var(--ana-motion-easing-out);
+      }
+      .dragging :is(.thumb, .fill) {
+        transition-property: box-shadow;
+      }
     }
   `;
 
@@ -165,6 +195,13 @@ export class AnaSlider extends LitElement {
     this.name = '';
     /** Blocks the slider. */
     this.disabled = false;
+    /** @ignore */
+    this.dragging = false;
+  }
+
+  firstUpdated() {
+    /** @ignore */
+    this.startValue = this.value;
   }
 
   updated(changed) {
@@ -173,13 +210,19 @@ export class AnaSlider extends LitElement {
 
   /** @private */
   formResetCallback() {
-    this.value = Number(this.getAttribute('value') ?? 0);
+    this.value = this.startValue;
   }
 
   /** @private */
   handleInput({ target }) {
     // The input event leaves the shadow root by itself, and then `value` has to be right.
     this.value = Number(target.value);
+  }
+
+  /** @private */
+  handleMove({ buttons }) {
+    // Not on the first press, because then it still has to slide there.
+    if (buttons && !this.disabled) this.dragging = true;
   }
 
   /** @private */
@@ -194,7 +237,7 @@ export class AnaSlider extends LitElement {
     return html`
       <label for="input">${this.label}</label>
       <output for="input" aria-live="off">${text}</output>
-      <div class="control" style="--part: ${part}">
+      <div class="control ${this.dragging ? 'dragging' : ''}" style="--part: ${part}">
         <div class="track"></div>
         <div class="fill"></div>
         <input
@@ -209,7 +252,11 @@ export class AnaSlider extends LitElement {
           aria-describedby=${this.help ? 'help' : nothing}
           @input=${this.handleInput}
           @change=${this.handleChange}
+          @pointermove=${this.handleMove}
+          @pointerup=${() => (this.dragging = false)}
+          @pointercancel=${() => (this.dragging = false)}
         />
+        <div class="thumb"></div>
       </div>
       ${this.help ? html`<span class="help" id="help">${this.help}</span>` : nothing}
     `;

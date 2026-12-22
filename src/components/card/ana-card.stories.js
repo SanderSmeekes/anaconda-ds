@@ -4,7 +4,8 @@ import '../../index.js';
 import image from '../../blocks/images/placeholder.svg';
 
 export default {
-  title: 'Components/Card',
+  title: 'Components/Content/Card',
+  id: 'components-card',
   component: 'ana-card',
   tags: ['draft'],
   args: { variant: 'raised' },

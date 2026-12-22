@@ -5,7 +5,8 @@ const show = ({ currentTarget: button }) => (button.nextElementSibling.open = tr
 const close = ({ currentTarget: button }) => (button.closest('ana-modal').open = false);
 
 export default {
-  title: 'Components/Modal',
+  title: 'Components/Layers/Modal',
+  id: 'components-modal',
   component: 'ana-modal',
   tags: ['draft'],
   args: { heading: 'Invite someone', open: false },

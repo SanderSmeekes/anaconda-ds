@@ -6,6 +6,7 @@
   --ana-theme-radius-sm: 2px;
   --ana-theme-radius-md: 2px;
   --ana-theme-radius-lg: 4px;
+  --ana-theme-radius-tall: 2px;
   --ana-theme-font-body: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif; /** In Figma, use the font named Source Serif 4. */
   --ana-theme-press-scale: 0.98;
   --ana-theme-neutral-0: var(--ana-palette-sand-0);

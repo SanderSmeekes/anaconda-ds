@@ -39,6 +39,11 @@ export class AnaAvatar extends LitElement {
       height: var(--ana-size-control-sm);
       font-size: var(--ana-font-size-sm);
     }
+    :host([size='lg']) .avatar {
+      width: var(--ana-size-avatar-lg);
+      height: var(--ana-size-avatar-lg);
+      font-size: var(--ana-font-size-3xl);
+    }
     .initials {
       text-box: trim-both cap alphabetic;
     }
@@ -67,8 +72,8 @@ export class AnaAvatar extends LitElement {
     /** Address of the photo. Without a photo, or if it does not load, you see the initials. */
     this.src = '';
     /**
-     * Size, the same as a button of that size.
-     * @type {'sm' | 'md'}
+     * Size. `sm` and `md` are as high as a button of that size. `lg` is for the top of a profile page.
+     * @type {'sm' | 'md' | 'lg'}
      */
     this.size = 'md';
     /** @ignore */

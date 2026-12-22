@@ -70,7 +70,7 @@ The tables in `docs/how-it-works.md` say when to use a link or a button, a switc
 - Centre short text on its capitals with `text-box: trim-both cap alphabetic`.
 - A new icon MUST come from [Lucide](https://lucide.dev). It goes in `src/components/icon/icons.js`.
 - A new component MUST be in the number in `README.md`, and in the table or in the list "Only in code for now" in `docs/figma.md`. `npm run check` looks at both.
-- A part that can be more than one line high MUST NOT use `--ana-radius-md` as it is, because that can be a full round end. Use `min(var(--ana-radius-md), calc(var(--ana-size-control-md) / 2))`.
+- A part that can be more than one line high MUST use `--ana-radius-tall`, not `--ana-radius-md`, because `md` can be a full round end.
 - If you had to choose and no rule helped you, you SHOULD add a card about it to Hiss or Kiss. A new component SHOULD bring two. Read `docs/hiss-or-kiss.md` first.
 - A new component gets the tag `draft`. Only the owner changes it to `stable`.
 

@@ -12,7 +12,7 @@ export default {
   tags: ['draft'],
   args: { name: 'Robin de Vries', src: '', size: 'md' },
   argTypes: {
-    size: { control: 'inline-radio', options: ['sm', 'md'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },
   render: ({ name, src, size }) => html`<ana-avatar name=${name} src=${src} size=${size}></ana-avatar>`,
 };
@@ -20,6 +20,9 @@ export default {
 export const Initials = {};
 export const Photo = { args: { src: drawing } };
 export const Small = { args: { size: 'sm' } };
+
+/** For the top of a profile page. Next to text in a row, use `md` or `sm`. */
+export const Large = { args: { size: 'lg', src: drawing } };
 
 /** You do not know the name yet, for example in an empty form. */
 export const WithoutName = { args: { name: '' } };

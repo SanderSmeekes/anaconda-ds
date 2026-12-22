@@ -38,6 +38,10 @@
       "$value": { "value": 36, "unit": "px" },
       "$description": "Height of default controls."
     },
+    "avatar-lg": {
+      "$value": { "value": 64, "unit": "px" },
+      "$description": "A large avatar, like at the top of a profile page. It is not the height of a control."
+    },
     "icon-sm": {
       "$value": { "value": 16, "unit": "px" },
       "$description": "Icon next to text of 14 or smaller, and in every button."
@@ -52,6 +56,10 @@
     "sm": { "$value": "{theme.radius.sm}", "$description": "Badges and other small parts." },
     "md": { "$value": "{theme.radius.md}", "$description": "Buttons and fields." },
     "lg": { "$value": "{theme.radius.lg}", "$description": "Cards." },
+    "tall": {
+      "$value": "{theme.radius.tall}",
+      "$description": "Fields and messages that can be more than one line high. Never rounder than half a button, so the text fits."
+    },
     "full": {
       "$value": { "value": 999, "unit": "px" },
       "$description": "Round ends, like the switch track."

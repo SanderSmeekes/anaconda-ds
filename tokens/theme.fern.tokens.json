@@ -31,6 +31,9 @@
       },
       "lg": {
         "$value": { "value": 4, "unit": "px" }
+      },
+      "tall": {
+        "$value": { "value": 2, "unit": "px" }
       }
     },
     "font": {

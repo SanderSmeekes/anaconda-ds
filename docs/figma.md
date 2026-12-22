@@ -34,6 +34,7 @@ Work in this order: variables, then components, then the Overview page, then the
 - Motion tokens go in Figma too. A duration or a delay is a variable of the type timing, in seconds, so `120ms` becomes `0.12`. An easing is a variable of the type easing. A scale or a blur is a number.
 - Every size has two text styles, like `text/md/regular` and `text/md/semibold`. The font, weight, size and line height of a style are all variables. If you add a size, add both styles.
 - Text in a component uses a text style. The label of `ana-button` and the initials of `ana-avatar` do not: they need the vertical trim to be in the middle, and a text style would switch that off. Connect those to the four font variables.
+- When you clone a component or a layer with the Plugin API, the copy loses its links to component properties. Link them again, and check in an instance that changing the property changes the layer.
 - Centre short text on its capitals: set the vertical trim of the text to cap height.
 - The fonts are Geist, Source Serif 4 and Nunito. Figma does not know the names that end in "Variable".
 
@@ -44,24 +45,33 @@ Use the code names for components and properties, so both sides can be compared.
 | Component | Variant properties | Boolean | Text | Slots |
 | --- | --- | --- | --- | --- |
 | `ana-app-header` | `breakpoint` | `show context`, `show action`, `show account` | `brand`, `context`, `account` | |
-| `ana-button` | `variant`, `size`, `state` | `show icon` | `label` | |
+| `ana-button` | `variant` (also `text`), `size`, `state` | `show icon` | `label` | |
 | `ana-button icon-only` | `variant`, `size`, `state` | | | |
 | `ana-checkbox` | `checked`, `state` | `show help` | `label`, `help`, `error` | |
 | `ana-radio` | `checked`, `state` | `show help` | `label`, `help` | |
 | `ana-radio-group` | | `show help`, `show error` | `label`, `help`, `error` | `options` |
-| `ana-button-group` | `orientation` | | | |
+| `ana-button-group` | `orientation` | | | `buttons` |
 | `ana-avatar` | `size`, `type` | | `initials` | |
 | `ana-badge` | `tone` | | `label` | |
 | `ana-text-field` | `state` | `show help`, `show password button` | `label`, `help`, `error`, `value` | |
 | `ana-switch` | `checked`, `state`, `placement` | `show help` | `label`, `help` | |
 | `ana-card` | | `show media`, `show actions` | `heading` | `content`, `actions` |
 | `ana-tooltip` | `placement` | | `text` | |
+| `ana-toggletip` | `open`, `state`, `placement` | | `text` | |
+| `ana-banner` | `tone` | `show actions` | `message` | `actions` |
+| `ana-select` | `state` | `show help` | `label`, `help`, `error`, `value` | |
+| `ana-text-area` | `state` | `show help` | `label`, `help`, `error`, `value` | |
+| `ana-modal` | | `show actions` | `heading` | `content`, `actions` |
+| `ana-drawer` | `screen`, `placement` | `show actions` | `heading` | `content`, `actions` |
+| `ana-list` | | | | `rows` |
+| `ana-list-item` | | `show help`, `show line`, `show start`, `show end` | `label`, `help` | `start`, `end` |
+| `ana-divider` | | | | |
 
 Next to every component is a native Figma spec, called `ana-button spec` for the button, with its properties, events and keys, and where each one exists: in Figma, in code or in both. The text comes from the comments in the component file. Edit it with `figma.spec`.
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-banner`, `ana-list`, `ana-list-item`, `ana-select`, `ana-button-group`, `ana-drawer`, `ana-modal`, `ana-text-area`, `ana-toggletip`, `ana-tooltip`. If you build one of these in Figma, take it out of this list. If you add a component in code, put it in.
+Only in code for now: nothing. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 
@@ -82,7 +92,16 @@ These differences between Figma and code are on purpose:
 - The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `name`, and the initials come from `name`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
-- The variant `text` of `ana-button`, and the classes `ana-link` and `ana-divider`, are only in code for now.
+- The class `ana-link` is only in code. A link is text, not a component.
+- `screen` on `ana-drawer` exists only in Figma. In code the drawer comes from the bottom below 600 pixels.
+- `open` on `ana-toggletip` exists only in Figma, to show the text. Its `label` is only in code, for screen readers.
+- `ana-modal` and `ana-drawer` are only the panel in Figma. The page `ana-modal` has a frame with the dark layer behind it.
+- The options of `ana-select` are only in code. In Figma you see the chosen one in `value`.
+- The button in `ana-banner` is the variant `text` with the colour of the message as an override. In code it takes that colour by itself.
+- `ana-divider` is a component in Figma and a class on `<hr>` in code.
+- `show line` on `ana-list-item` exists only in Figma. In code, `ana-list` draws the lines between rows. In Figma, turn the line off on the first row, and put an `ana-divider` between rows that are not an `ana-list-item`, like switches.
+- In Figma the last `ana-list-item` has 12 pixels of space below it. In code the list takes it away from the last row. A Figma component cannot know which row is last.
+- `show start`, `show end` and `show help` on `ana-list-item` exist only in Figma. In code, a part disappears when it is empty.
 - The pressed state is not a variant in Figma. It is movement, not a new look.
 - `ana-tooltip` in Figma is only the hint. In code it also holds the control.
 - `type`, `name`, `autocomplete` and `description` on the button and the text field exist only in code. They do not change how anything looks.

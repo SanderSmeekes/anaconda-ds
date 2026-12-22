@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.43.0
+
+*22 December 2026*
+
+- Every component is in Figma now. New in Figma: `ana-list`, `ana-list-item`, `ana-divider`, `ana-banner`, `ana-select`, `ana-text-area`, `ana-tooltip`, `ana-toggletip`, `ana-button-group`, `ana-modal`, `ana-drawer`, and the variant `text` of `ana-button`. Each has a page, a review in every theme and mode, and a spec.
+- The Figma templates Account settings use `ana-list-item`, `ana-list` and `ana-divider` instead of loose rectangles.
+- New block Order summary, in the folder Commerce, in Storybook and in Figma.
+- New size `lg` on `ana-avatar`, with the token `size-avatar-lg`. Decision 28.
+- An `ana-list-item` without something at the start or the end has no gap there anymore.
+- New token `radius-tall`, for a banner and a text area. They used a `min()` before, which Figma cannot copy. Decision 29.
+
 ## 0.42.0
 
 *21 December 2026*

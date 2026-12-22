@@ -34,13 +34,22 @@ export class AnaListItem extends LitElement {
       align-items: center;
       gap: var(--ana-space-2);
     }
+    slot[name][hidden] {
+      display: none;
+    }
   `;
+
+  /** @private */
+  handleSlot(event) {
+    // An empty slot would still leave a gap before or after the text.
+    event.target.hidden = event.target.assignedElements().length === 0;
+  }
 
   render() {
     return html`
-      <slot name="start"></slot>
+      <slot name="start" hidden @slotchange=${this.handleSlot}></slot>
       <div class="text"><slot></slot></div>
-      <slot name="end"></slot>
+      <slot name="end" hidden @slotchange=${this.handleSlot}></slot>
     `;
   }
 }

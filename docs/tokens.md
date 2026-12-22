@@ -60,6 +60,7 @@ This is what each theme chooses:
 | `theme.radius.sm` | 4px | 2px | 8px |
 | `theme.radius.md` | 8px | 2px | 999px |
 | `theme.radius.lg` | 16px | 4px | 32px |
+| `theme.radius.tall` | 8px | 2px | 18px |
 | `theme.font.body` | Geist Variable, Geist, system-ui, sans-serif | Source Serif 4 Variable, Source Serif 4, Georgia, serif | Nunito Variable, Nunito, system-ui, sans-serif |
 | `theme.press.scale` | 0.97 | 0.98 | 0.95 |
 
@@ -168,6 +169,7 @@ Buttons, fields and avatars share these, so they line up next to each other.
 | --- | --- | --- |
 | `--ana-size-control-sm` | 28px | Height of small controls. |
 | `--ana-size-control-md` | 36px | Height of default controls. |
+| `--ana-size-avatar-lg` | 64px | A large avatar, like at the top of a profile page. It is not the height of a control. |
 | `--ana-size-icon-sm` | 16px | Icon next to text of 14 or smaller, and in every button. |
 | `--ana-size-icon-md` | 20px | Icon next to text of 16, or alone. |
 
@@ -184,6 +186,7 @@ These follow the theme, except `full`. The values here are from Anaconda.
 | `--ana-radius-sm` | 4px | Badges and other small parts. |
 | `--ana-radius-md` | 8px | Buttons and fields. |
 | `--ana-radius-lg` | 16px | Cards. |
+| `--ana-radius-tall` | 8px | Fields and messages that can be more than one line high. Never rounder than half a button, so the text fits. |
 | `--ana-radius-full` | 999px | Round ends, like the switch track. |
 
 <!-- end -->

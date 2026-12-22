@@ -36,7 +36,7 @@ export class AnaTextArea extends LitElement {
     css`
       textarea {
         /* Never rounder than a text field, because a large field with round ends cuts off the text. */
-        border-radius: min(var(--ana-radius-md), calc(var(--ana-size-control-md) / 2));
+        border-radius: var(--ana-radius-tall);
         display: block;
         height: auto;
         min-height: calc(5 * var(--ana-font-line-height-md) + 2 * var(--ana-space-2) + 2 * var(--ana-border-width-default));

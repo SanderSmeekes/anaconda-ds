@@ -2,6 +2,20 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 29. Radius tall for parts that can grow
+
+*22 December 2026*
+
+A banner and a text area can be a few lines high. With `radius-md` they became a pill in the theme Bubble, because there `md` is 999 pixels. A `min()` in the CSS fixed it in code, but Figma cannot do that. So there is a token `radius-tall`, with its own value per theme: 8 in Anaconda, 2 in Fern and 18 in Bubble. Now code and Figma use the same variable.
+
+## 28. A large avatar, and no dot for online yet
+
+*22 December 2026*
+
+`ana-avatar` has the size `lg`, 64 pixels, for the top of a profile page. It has its own token `size-avatar-lg`, because it is not the height of a control like `sm` and `md`. The initials are as big as the title of a page.
+
+A dot for online or away is not added. No page here shows who is online, and a dot needs text for screen readers too. Add it when a page needs it.
+
 ## 27. A list for rows, and a class for a loose line
 
 *21 December 2026*

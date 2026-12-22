@@ -6,6 +6,7 @@
   --ana-theme-radius-sm: 4px;
   --ana-theme-radius-md: 8px;
   --ana-theme-radius-lg: 16px;
+  --ana-theme-radius-tall: 8px;
   --ana-theme-font-body: 'Geist Variable', Geist, system-ui, sans-serif; /** In Figma, use the font named Geist. */
   --ana-theme-press-scale: 0.97;
   --ana-theme-neutral-0: var(--ana-palette-neutral-0);

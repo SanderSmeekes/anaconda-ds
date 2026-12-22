@@ -175,9 +175,9 @@
               "name": "size",
               "privacy": "public",
               "type": {
-                "text": "'sm' | 'md'"
+                "text": "'sm' | 'md' | 'lg'"
               },
-              "description": "Size, the same as a button of that size.",
+              "description": "Size. `sm` and `md` are as high as a button of that size. `lg` is for the top of a profile page.",
               "default": "'md'",
               "attribute": "size",
               "reflects": true
@@ -216,9 +216,9 @@
             {
               "name": "size",
               "type": {
-                "text": "'sm' | 'md'"
+                "text": "'sm' | 'md' | 'lg'"
               },
-              "description": "Size, the same as a button of that size.",
+              "description": "Size. `sm` and `md` are as high as a button of that size. `lg` is for the top of a profile page.",
               "default": "'md'",
               "fieldName": "size"
             },
@@ -1375,7 +1375,18 @@
               "name": "end"
             }
           ],
-          "members": [],
+          "members": [
+            {
+              "kind": "method",
+              "name": "handleSlot",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            }
+          ],
           "superclass": {
             "name": "LitElement",
             "package": "lit"

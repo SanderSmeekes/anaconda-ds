@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.58.0
+
+*22 December 2026*
+
+- **Glossy is the default theme.** The first theme is now called Basic, so `data-theme="anaconda"` is `data-theme="basic"`. Decision 49.
+- New component: `ana-breadcrumb`. It is also on Cancel subscription and Article. Decision 47.
+- The line below a tab and the line around an option slide to the next one. Decision 48.
+- The checkout has fewer cards, starts with only your email address, and you change your order in a modal.
+- The stepper is flat again, without shadows.
+- The icon in a small button with only an icon is in the middle now. It was almost 3 pixels too far to the right.
+
 ## 0.57.0
 
 *22 December 2026*

@@ -2,7 +2,7 @@
  * Do not edit directly, this file was auto-generated.
  */
 
-[data-theme="glossy"] {
+:root, [data-theme="glossy"] {
   --ana-theme-radius-sm: 6px;
   --ana-theme-radius-md: 12px;
   --ana-theme-radius-lg: 20px;

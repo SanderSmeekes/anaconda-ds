@@ -1,4 +1,3 @@
-import { glow, hollow, shine } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../icon/ana-icon.js';
 import './ana-step.js';
@@ -63,7 +62,6 @@ export class AnaStepper extends LitElement {
       font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / 1 var(--ana-font-family-body);
       font-variant-numeric: tabular-nums;
       text-box: trim-both cap alphabetic;
-      box-shadow: ${hollow};
     }
     /* From the edge of this circle to the edge of the next one. */
     li:not(:last-child)::before {
@@ -96,7 +94,7 @@ export class AnaStepper extends LitElement {
     }
     .done .mark {
       --fill: var(--color);
-      ${shine}
+      background: var(--fill);
       color: var(--ana-color-selected-mark);
     }
     .now {
@@ -106,7 +104,6 @@ export class AnaStepper extends LitElement {
     .now .mark {
       --fill: var(--ana-color-selected-default);
       border-color: var(--fill);
-      box-shadow: ${hollow}, ${glow};
     }
     .now .name {
       font-weight: var(--ana-font-weight-semibold);
@@ -164,13 +161,11 @@ export class AnaStepper extends LitElement {
       height: var(--ana-space-1);
       border-radius: var(--ana-radius-full);
       background: var(--ana-color-border-default);
-      box-shadow: ${hollow};
     }
     .parts .done,
     .parts .now {
       --fill: var(--ana-color-selected-default);
       background: var(--fill);
-      box-shadow: ${glow};
     }
     @container (max-width: 479px) {
       :host(:not([orientation='vertical'])) .short {

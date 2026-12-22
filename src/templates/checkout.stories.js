@@ -1,4 +1,4 @@
-import { addressPage, cartPage, deliveryPage, newOrder, paymentPage, thanksPage, whoPage } from './checkout.js';
+import { addressPage, cartPage, contactPage, deliveryPage, newOrder, paymentPage, thanksPage } from './checkout.js';
 
 export default {
   title: 'Templates/Checkout',
@@ -9,14 +9,14 @@ export default {
 /** Start here. It is one flow, so you can walk from the cart to the thank you page. Try it: take something out, and put it back. */
 export const Cart = { render: () => cartPage(newOrder()) };
 
-/** Any email address with any password works. With an account you have saved addresses, and as a guest you fill one in. */
-export const AccountOrGuest = { name: 'Account or guest', render: () => whoPage(newOrder()) };
+/** One field, and you go on as a guest. Try it: log in with any email address and password, and you have saved addresses. */
+export const Contact = { render: () => contactPage(newOrder()) };
 
 /** With an account. Every address is a card. Try it: choose Another address. */
 export const Address = { render: () => addressPage(newOrder('account')) };
 
 /** A guest has no saved addresses, so there is only the form. */
-export const AddressAsGuest = { name: 'Address as a guest', render: () => addressPage({ ...newOrder(), who: 'guest' }) };
+export const AddressAsGuest = { name: 'Address as a guest', render: () => addressPage({ ...newOrder(), who: 'guest', email: 'robin@example.com' }) };
 
 /** The price next to it changes with your choice. Try it: pick it up yourself. */
 export const Delivery = { render: () => deliveryPage(newOrder('account')) };

@@ -1,6 +1,7 @@
 import { glow } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../icon/ana-icon.js';
+import { slideFrom } from '../motion.js';
 import './ana-tab.js';
 
 /**
@@ -237,10 +238,14 @@ export class AnaTabs extends LitElement {
   /** @private */
   async choose(tab) {
     if (tab.open) return;
+    const before = this.row.querySelector('[aria-selected="true"]')?.getBoundingClientRect();
     for (const other of this.tabs) other.open = other === tab;
     this.requestUpdate();
     await this.updateComplete;
-    this.row.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+    const now = this.row.querySelector('[aria-selected="true"]');
+    // The line slides to the new tab, so you see where you came from.
+    slideFrom(before, now);
+    now.focus({ preventScroll: true });
     this.bringIntoView();
     this.dispatchEvent(new Event('change', { bubbles: true }));
   }

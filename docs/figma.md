@@ -21,7 +21,7 @@ Work in this order: variables, then components, then the Overview page, then the
 | File | Collection | Modes |
 | --- | --- | --- |
 | `tokens/primitives.tokens.json` | Primitives | Value |
-| `tokens/theme.*.tokens.json` | Theme | Anaconda, Fern, Bubble |
+| `tokens/theme.*.tokens.json` | Theme | Basic, Fern, Bubble. Glossy is the default in code, and not in Figma yet |
 | `tokens/structure.tokens.json` | Structure | Value |
 | `tokens/color.light.tokens.json`, `tokens/color.dark.tokens.json` | Color | Light, Dark |
 
@@ -80,7 +80,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: nothing. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: `ana-breadcrumb` and `ana-breadcrumb-item`. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 

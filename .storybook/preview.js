@@ -30,10 +30,10 @@ export default {
       toolbar: {
         icon: 'paintbrush',
         items: [
-          { value: 'anaconda', title: 'Anaconda' },
+          { value: 'glossy', title: 'Glossy' },
+          { value: 'basic', title: 'Basic' },
           { value: 'fern', title: 'Fern' },
           { value: 'bubble', title: 'Bubble' },
-          { value: 'glossy', title: 'Glossy' },
         ],
         dynamicTitle: true,
       },
@@ -43,7 +43,7 @@ export default {
       toolbar: { icon: 'contrast', items: ['light', 'dark'], dynamicTitle: true },
     },
   },
-  initialGlobals: { theme: 'anaconda', mode: 'light' },
+  initialGlobals: { theme: 'glossy', mode: 'light' },
   decorators: [
     (story, { globals }) => {
       document.documentElement.dataset.theme = globals.theme;

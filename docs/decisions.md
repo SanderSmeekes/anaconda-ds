@@ -2,6 +2,30 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 49. Glossy is the default, and the old look is Basic
+
+*22 December 2026*
+
+This replaces the part about the default in decision 41. The owner used Glossy for a while and likes it best. The first theme had the name of the whole system, and that was confusing with another default. So it is called `basic` now: the same system, without the shine.
+
+Without `data-theme`, you get Glossy. Figma does not have it yet, so there Basic is still the first one.
+
+## 48. A choice slides to its new place
+
+*22 December 2026*
+
+The line below the open tab and the line around the chosen option slide to the next one. You see what changed, and where you came from. The idea is from [Microinteractions](https://microinteractions.dev/) by Juan Di Nella. We made our own, with the time and the easing of our tokens.
+
+The mark is only decoration that moves. The choice itself changes at once, and with less motion the mark is just there.
+
+## 47. A breadcrumb shows where you are, a stepper shows how far
+
+*22 December 2026*
+
+`ana-breadcrumb` is for the place in the site, like Shop, Cart and Checkout. `ana-stepper` is for the order of a task. The checkout has both, so it has a breadcrumb at the top, and a button to go back at the bottom of every step. On a phone, only the way back to the page above stays.
+
+The checkout also has fewer cards. What you do is straight on the page, and only what you pay is a card, because it stays next to you all the way.
+
 ## 46. An option can be a card
 
 *22 December 2026*

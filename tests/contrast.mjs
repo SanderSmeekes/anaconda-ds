@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 
 const MINIMUM = 7;
-const themes = ['anaconda', 'fern', 'bubble', 'glossy'];
+const themes = ['glossy', 'basic', 'fern', 'bubble'];
 // The page, and the text on it to measure.
 const pages = {
   'components-button--primary': ['ana-button .text'],

@@ -3,10 +3,10 @@
 @import '@fontsource-variable/nunito';
 @import '@fontsource-variable/source-serif-4';
 @import './tokens/primitives.css';
-@import './tokens/theme.anaconda.css';
+@import './tokens/theme.glossy.css';
+@import './tokens/theme.basic.css';
 @import './tokens/theme.fern.css';
 @import './tokens/theme.bubble.css';
-@import './tokens/theme.glossy.css';
 @import './tokens/structure.css';
 @import './tokens/color.light.css';
 @import './tokens/color.dark.css';

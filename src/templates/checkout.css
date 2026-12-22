@@ -1,76 +1,96 @@
-/* The way from the cart to the thank you page: the task on the left, and what you pay next to it. */
+/* The way from the cart to the thank you page: the task on the left, straight on the page, and one card with what you pay next to it. */
+.commonroom:has(.checkout) {
+  background-color: var(--ana-color-surface-default);
+}
 .commonroom .checkout,
-.commonroom .checkout :is(.steps, .aside, .cart-line, .choice) {
+.commonroom .checkout :is(.steps, form, .fields, .in-modal) {
   display: grid;
+  align-content: start;
   gap: var(--ana-space-6);
 }
 .commonroom .checkout {
   align-items: start;
 }
 .commonroom .checkout .steps {
+  position: relative;
   min-width: 0;
 }
-.commonroom .checkout .steps form {
-  gap: var(--ana-space-6);
-}
-.commonroom .checkout ana-card form {
+.commonroom .checkout :is(.fields, .in-modal, ana-tab form) {
   gap: var(--ana-space-4);
 }
-.commonroom .checkout .choice {
-  gap: var(--ana-space-4);
+.commonroom .checkout ana-tab form {
+  padding-block-start: var(--ana-space-2);
 }
-.commonroom .checkout .cart-line {
-  justify-items: start;
-  gap: var(--ana-space-1);
-}
-.commonroom .checkout .amount {
-  display: flex;
-  align-items: center;
-  gap: var(--ana-space-2);
-  margin-block-start: var(--ana-space-2);
-}
-.commonroom .checkout .number {
-  min-width: 2ch;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-.commonroom .checkout .price {
-  font-variant-numeric: tabular-nums;
-}
-/* The place where a message comes. It is always there for a screen reader, but takes no space. */
-.commonroom .checkout .steps > [role='status']:empty {
-  position: absolute;
+.commonroom .checkout .small-image {
+  width: 72px;
 }
 .commonroom .checkout .small {
   width: 64px;
 }
-.commonroom .checkout [hidden] {
-  display: none;
+/* The name and the price are on one line, and the rest is below the name. */
+.commonroom .checkout .cart-line {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 0 var(--ana-space-4);
+}
+.commonroom .checkout .cart-line p {
+  margin: 0;
+}
+.commonroom .checkout .cart-line :is(.muted, .amount) {
+  grid-column: 1;
+}
+.commonroom .checkout .amount {
+  display: flex;
+  align-items: center;
+  gap: var(--ana-space-1);
+  margin-block-start: var(--ana-space-2);
+}
+.commonroom .checkout .number {
+  min-width: 3ch;
+  text-align: center;
+}
+.commonroom .checkout :is(.price, .number) {
+  font-variant-numeric: tabular-nums;
+}
+.commonroom .checkout .account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ana-space-4);
+}
+/* The place where a message comes. It is always there for a screen reader, but takes no space. */
+.commonroom .checkout [role='status']:empty {
+  position: absolute;
 }
 
+@media (max-width: 599px) {
+  .commonroom .checkout .short-long {
+    display: grid;
+    gap: var(--ana-space-4);
+  }
+}
 @media (min-width: 600px) {
+  .commonroom .checkout .small-image:not(.small) {
+    width: 144px;
+  }
+  .commonroom .checkout .in-modal .small-image {
+    width: 96px;
+  }
   .commonroom .checkout .short-long {
     display: grid;
     grid-template-columns: 1fr 2fr;
-    gap: var(--ana-space-4);
-  }
-  .commonroom .checkout .two {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    gap: var(--ana-space-6);
-  }
-}
-@media (max-width: 599px) {
-  .commonroom .checkout :is(.short-long, .two) {
-    display: grid;
     gap: var(--ana-space-4);
   }
 }
 @media (min-width: 960px) {
   .commonroom .checkout.with-order {
     grid-template-columns: minmax(0, 1fr) 360px;
-    gap: var(--ana-space-12);
+    column-gap: var(--ana-space-16);
+  }
+  .commonroom .checkout .wide {
+    grid-column: 1 / -1;
   }
   /* It stays in view, so you always see what you pay. The header is above it. */
   .commonroom .checkout .aside {

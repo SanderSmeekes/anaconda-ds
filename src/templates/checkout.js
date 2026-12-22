@@ -69,6 +69,7 @@ const addressOf = (order) => order.saved[order.address] ?? order.typed;
 // A postcode never breaks over two lines.
 const oneLine = ({ street, postcode, city }) => `${street}, ${postcode.replaceAll(' ', '\u00a0')} ${city}`;
 const passwordError = (text) => (text.length < 8 ? 'Use at least 8 characters.' : '');
+const wrongEmail = 'Enter your full email address, like robin@example.com.';
 const isEmail = (text) => /^\S+@\S+\.\S+$/.test(text);
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -93,19 +94,52 @@ const go = (page, order) => (event) => {
   goTo(event.currentTarget, page(order));
 };
 
-const back = (text, page, order) => html`
-  <p class="ana-text-sm-semibold">
-    <a class="ana-link back" href="#back" @click=${go(page, order)}><ana-icon icon="back" size="sm"></ana-icon>${text}</a>
-  </p>
+const stay = (event) => event.preventDefault();
+
+const breadcrumb = (order, here) => html`
+  <ana-breadcrumb class="wide">
+    <ana-breadcrumb-item label="Shop" href="#shop" @click=${stay}></ana-breadcrumb-item>
+    ${here === 'Cart' ? nothing : html`<ana-breadcrumb-item label="Cart" href="#cart" @click=${go(cartPage, order)}></ana-breadcrumb-item>`}
+    <ana-breadcrumb-item label=${here}></ana-breadcrumb-item>
+  </ana-breadcrumb>
 `;
 
 const stepper = (current) => html`
   <ana-stepper label="Your order" current=${current}>
+    <ana-step label="Contact"></ana-step>
     <ana-step label="Address"></ana-step>
     <ana-step label="Delivery"></ana-step>
     <ana-step label="Payment"></ana-step>
   </ana-stepper>
 `;
+
+// The buttons to go on and back, the same on every step.
+const buttons = (next, back, page, order) => html`
+  <ana-button-group label="Go on or back">
+    <ana-button type="submit">${next}</ana-button>
+    <ana-button variant="ghost" @click=${go(page, order)}>${back}</ana-button>
+  </ana-button-group>
+`;
+
+/** One step: where you are, the question, and what you buy next to it. */
+const step = (order, number, title, text, content) =>
+  shell(
+    order,
+    html`
+      <div class="checkout with-order">
+        ${breadcrumb(order, 'Checkout')}
+        <div class="steps">
+          ${stepper(number)}
+          <div class="title">
+            <h1 class="ana-text-3xl-semibold" tabindex="-1">${title}</h1>
+            ${text ? html`<p class="ana-text-md-regular muted">${text}</p>` : nothing}
+          </div>
+          ${content}
+        </div>
+        ${orderCard(order, stepPages[number], { delivery: number > 2 })}
+      </div>
+    `,
+  );
 
 const rows = (order, delivery) => html`
   <ana-list-item><p>Products</p><span slot="end" class="price">${money(subtotal(order))}</span></ana-list-item>
@@ -119,130 +153,164 @@ const rows = (order, delivery) => html`
   </ana-list-item>
 `;
 
-/** What you buy and what it costs, next to every step. */
-const orderCard = (order, { delivery = false } = {}) => html`
-  <div class="aside">
-    <ana-card>
-      <h2 slot="heading">Your order</h2>
-      <ana-list>
-        ${lines(order).map(
-          ({ name, count, price, image }) => html`
-            <ana-list-item>
-              <img slot="start" class="small-image small" src=${image} alt="" />
-              <p class="ana-text-sm-semibold">${name}</p>
-              <p class="ana-text-sm-regular muted">${count} × ${money(price)}</p>
-            </ana-list-item>
-          `,
-        )}
-        ${rows(order, delivery)}
-      </ana-list>
-      <p class="ana-text-sm-regular"><a class="ana-link" href="#cart" @click=${go(cartPage, order)}>Change your cart</a></p>
-    </ana-card>
-  </div>
-`;
-
-/* 1. The cart */
-
-export const cartPage = (order) => {
-  const change = (id, step) => ({ currentTarget }) => {
-    order.lines[id] += step;
+/** The rows of the cart. `page` is the page they are on, so it can draw itself again. */
+const cart = (order, page) => {
+  const change = (id, by) => ({ currentTarget }) => {
+    order.lines[id] += by;
     order.removed = null;
-    redraw(currentTarget, cartPage, order);
+    redraw(currentTarget, page, order);
   };
   const remove = (id) => ({ currentTarget }) => {
     order.removed = { id, before: order.lines };
     order.lines = Object.fromEntries(Object.entries(order.lines).filter(([other]) => other !== id));
     // The button is gone, so the focus goes to the way back.
-    const root = redraw(currentTarget, cartPage, order);
+    const root = redraw(currentTarget, page, order);
     setTimeout(() => root.querySelector('[data-part="undo"]').focus());
   };
   const undo = ({ currentTarget }) => {
     order.lines = order.removed.before;
+    const { id } = order.removed;
     order.removed = null;
-    redraw(currentTarget, cartPage, order).querySelector('h1').focus();
+    const root = redraw(currentTarget, page, order);
+    setTimeout(() => root.querySelector(`[data-line="${id}"] ana-button`).focus());
   };
-  const list = lines(order);
 
-  const removed = html`
+  return html`
     <div role="status">${order.removed
-        ? html`
-            <ana-banner>
-              <p>${products[order.removed.id].name} is out of your cart.</p>
-              <ana-button slot="actions" variant="text" size="sm" data-part="undo" @click=${undo}>Put it back</ana-button>
-            </ana-banner>
-          `
-        : nothing}</div>
+      ? html`
+          <ana-banner>
+            <p>We took out ${products[order.removed.id].name}.</p>
+            <ana-button slot="actions" variant="text" size="sm" data-part="undo" @click=${undo}>Put it back</ana-button>
+          </ana-banner>
+        `
+      : nothing}</div>
+    <ana-list>
+      ${lines(order).map(
+        ({ id, name, text, count, price, image }) => html`
+          <ana-list-item data-line=${id}>
+            <img slot="start" class="small-image" src=${image} alt="" />
+            <div class="cart-line">
+              <p class="ana-text-md-semibold">${name}</p>
+              <p class="price ana-text-md-semibold">${money(price * count)}</p>
+              <p class="ana-text-sm-regular muted">${text}</p>
+              <div class="amount" role="group" aria-label=${`How many: ${name}`}>
+                ${count > 1
+                  ? html`<ana-button size="sm" variant="secondary" icon="less" icon-only @click=${change(id, -1)}>One less</ana-button>`
+                  : html`<ana-button size="sm" variant="secondary" icon="delete" icon-only @click=${remove(id)}>Take it out</ana-button>`}
+                <span class="number ana-text-sm-semibold" role="status">${count}</span>
+                <ana-button size="sm" variant="secondary" icon="add" icon-only ?disabled=${count > 8} @click=${change(id, 1)}>One more</ana-button>
+              </div>
+            </div>
+          </ana-list-item>
+        `,
+      )}
+    </ana-list>
   `;
+};
 
-  if (!list.length)
-    return shell(
-      order,
-      html`
-        <div class="checkout">
-          <div class="steps">
-            <h1 class="ana-text-3xl-semibold" tabindex="-1">Your cart is empty</h1>
-            ${removed}
-            <p class="ana-text-md-regular muted">What you put in it stays here for 30 days.</p>
-            <p class="ana-text-md-semibold"><a class="ana-link" href="#shop" @click=${(event) => event.preventDefault()}>Go to the shop</a></p>
-          </div>
-        </div>
-      `,
-    );
+/** What you buy and what it costs, next to every step. You change it in a modal, so you do not lose your place. */
+const orderCard = (order, page, { delivery = false } = {}) => {
+  const open = ({ currentTarget }) => {
+    order.removed = null;
+    redraw(currentTarget, page, order).querySelector('[data-part="cart"]').open = true;
+  };
+  const close = ({ currentTarget }) => (currentTarget.closest('ana-modal').open = false);
+  // Nothing left to order, so there is nothing to check out.
+  const closed = ({ currentTarget }) => {
+    order.removed = null;
+    if (!lines(order).length) goTo(currentTarget, cartPage(order));
+  };
+  return html`
+    <div class="aside">
+      <ana-card>
+        <h2 slot="heading">Your order</h2>
+        ${page ? html`<ana-button slot="end" size="sm" variant="secondary" description="your order" @click=${open}>Change</ana-button>` : nothing}
+        <ana-list>
+          ${lines(order).map(
+            ({ name, count, price, image }) => html`
+              <ana-list-item>
+                <img slot="start" class="small-image small" src=${image} alt="" />
+                <p class="ana-text-sm-semibold">${name}</p>
+                <p class="ana-text-sm-regular muted">${count} × ${money(price)}</p>
+              </ana-list-item>
+            `,
+          )}
+          ${rows(order, delivery)}
+        </ana-list>
+      </ana-card>
+      ${page
+        ? html`
+            <ana-modal data-part="cart" heading="Change your order" @close=${closed}>
+              <div class="in-modal">
+                ${cart(order, page)}
+                ${lines(order).length ? nothing : html`<p>There is nothing left to order.</p>`}
+              </div>
+              <ana-button slot="actions" @click=${close}>Done</ana-button>
+            </ana-modal>
+          `
+        : nothing}
+    </div>
+  `;
+};
+
+/* 1. The cart */
+
+export const cartPage = (order) => {
+  const list = lines(order);
+  const count = list.reduce((sum, line) => sum + line.count, 0);
 
   return shell(
     order,
     html`
-      <div class="checkout with-order">
+      <div class=${list.length ? 'checkout with-order' : 'checkout'}>
+        ${breadcrumb(order, 'Cart')}
+        <div class="title wide">
+          <h1 class="ana-text-3xl-semibold" tabindex="-1">${list.length ? 'Your cart' : 'Your cart is empty'}</h1>
+          <p class="ana-text-md-regular muted">${list.length ? `${count} ${count === 1 ? 'product' : 'products'}` : 'Find something nice in the shop.'}</p>
+        </div>
         <div class="steps">
-          <h1 class="ana-text-3xl-semibold" tabindex="-1">Your cart</h1>
-          ${removed}
-          <ana-card>
-            <h2 slot="heading">${list.reduce((sum, { count }) => sum + count, 0)} products</h2>
-            <ana-list>
-              ${list.map(
-                ({ id, name, text, count, price, image }) => html`
-                  <ana-list-item>
-                    <img slot="start" class="small-image" src=${image} alt="" />
-                    <div class="cart-line">
-                      <p class="ana-text-md-semibold">${name}</p>
-                      <p class="ana-text-sm-regular muted">${text}</p>
-                      <div class="amount" role="group" aria-label=${`How many: ${name}`}>
-                        ${count > 1
-                          ? html`<ana-button size="sm" variant="secondary" icon="less" icon-only @click=${change(id, -1)}>One less</ana-button>`
-                          : html`<ana-button size="sm" variant="secondary" icon="delete" icon-only @click=${remove(id)}>Take it out</ana-button>`}
-                        <span class="number ana-text-md-semibold" role="status">${count}</span>
-                        <ana-button size="sm" variant="secondary" icon="add" icon-only ?disabled=${count > 8} @click=${change(id, 1)}>One more</ana-button>
-                      </div>
-                    </div>
-                    <span slot="end" class="price ana-text-md-semibold">${money(price * count)}</span>
-                  </ana-list-item>
-                `,
-              )}
-            </ana-list>
-          </ana-card>
+          ${cart(order, cartPage)}
+          ${list.length ? nothing : html`<p class="ana-text-md-semibold"><a class="ana-link" href="#shop" @click=${stay}>Go to the shop</a></p>`}
         </div>
-        <div class="aside">
-          <ana-card>
-            <h2 slot="heading">What you pay</h2>
-            <ana-list>${rows(order, false)}</ana-list>
-            <p class="ana-text-sm-regular muted">Prices include VAT. You choose the delivery later.</p>
-            <ana-button slot="actions" @click=${go(order.who ? addressPage : whoPage, order)}>Go to checkout</ana-button>
-          </ana-card>
-        </div>
+        ${list.length
+          ? html`
+              <div class="aside">
+                <ana-card>
+                  <h2 slot="heading">What you pay</h2>
+                  <ana-list>${rows(order, false)}</ana-list>
+                  <p class="ana-text-sm-regular muted">Prices include VAT.</p>
+                  <ana-button slot="actions" @click=${go(order.who ? addressPage : contactPage, order)}>Go to checkout</ana-button>
+                </ana-card>
+              </div>
+            `
+          : nothing}
       </div>
     `,
   );
 };
 
-/* 2. With an account, or as a guest */
+/* 2. Who you are. Nobody has to choose what kind of customer they are: you fill in your email address and go on.
+   An account is a faster way to do the same, so it is below that, in a modal. */
 
-export const whoPage = (order) => {
+export const contactPage = (order) => {
+  const next = (event) => {
+    event.preventDefault();
+    const email = event.currentTarget.querySelector('[name="email"]');
+    email.error = isEmail(email.value) ? '' : wrongEmail;
+    if (email.error) return email.focus();
+    Object.assign(order, { who: 'guest', email: email.value });
+    goTo(event.currentTarget, addressPage(order));
+  };
+  const open = (tab) => ({ currentTarget }) => {
+    const modal = currentTarget.closest('.steps').querySelector('ana-modal');
+    modal.querySelector(`[data-tab="${tab}"]`).open = true;
+    modal.open = true;
+  };
   const enter = (as) => async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const email = form.querySelector('[name="email"]');
-    email.error = isEmail(email.value) ? '' : 'Enter your full email address, like robin@example.com.';
-    const password = form.querySelector('[name="password"]');
+    const [email, password] = ['email', 'password'].map((name) => form.querySelector(`[name="${name}"]`));
+    email.error = isEmail(email.value) ? '' : wrongEmail;
     password.error = as === 'new' ? passwordError(password.value) : '';
     const wrong = [email, password].find(({ error }) => error);
     if (wrong) return wrong.focus();
@@ -250,58 +318,67 @@ export const whoPage = (order) => {
     if (submit.loading) return;
     submit.loading = true;
     await wait(800);
-    if (!submit.isConnected) return;
+    const modal = form.closest('ana-modal');
+    // Someone can close it in the meantime.
+    if (!modal?.open) return (submit.loading = false);
     // Any email address with any password works, and then you are Mia. She has two addresses.
     if (as === 'member') Object.assign(order, structuredClone(mia));
     else {
       const name = form.querySelector('[name="name"]').value.trim();
       Object.assign(order, { who: 'new', name, email: email.value, typed: { ...order.typed, name } });
     }
+    modal.open = false;
     goTo(form, addressPage(order));
   };
-  const guest = ({ currentTarget }) => {
-    order.who = 'guest';
-    goTo(currentTarget, addressPage(order));
-  };
 
-  return shell(
+  return step(
     order,
+    1,
+    'Where can we reach you?',
+    '',
     html`
-      <div class="checkout">
-        <div class="steps">
-          <div class="title">
-            ${back('Your cart', cartPage, order)}
-            <h1 class="ana-text-3xl-semibold" tabindex="-1">How do you want to order?</h1>
-          </div>
-          <div class="two">
-            <ana-card>
-              <h2 slot="heading">With an account</h2>
-              <ana-tabs label="With an account">
-                <ana-tab label="Log in" open>
-                  <form @submit=${enter('member')}>
-                    <ana-text-field label="Email" name="email" type="email" autocomplete="username" required></ana-text-field>
-                    <ana-text-field label="Password" name="password" type="password" autocomplete="current-password" required></ana-text-field>
-                    <ana-button type="submit">Log in</ana-button>
-                  </form>
-                </ana-tab>
-                <ana-tab label="Sign up">
-                  <form @submit=${enter('new')}>
-                    <ana-text-field label="Name" name="name" autocomplete="name" required></ana-text-field>
-                    <ana-text-field label="Email" name="email" type="email" autocomplete="username" required></ana-text-field>
-                    <ana-text-field label="Password" name="password" type="password" autocomplete="new-password" help="At least 8 characters." required></ana-text-field>
-                    <ana-button type="submit">Make an account</ana-button>
-                  </form>
-                </ana-tab>
-              </ana-tabs>
-            </ana-card>
-            <ana-card>
-              <h2 slot="heading">As a guest</h2>
-              <p>You only need an email address and a place to send it to. You can still make an account after you order.</p>
-              <ana-button slot="actions" variant="secondary" @click=${guest}>Continue as a guest</ana-button>
-            </ana-card>
-          </div>
+      <form @submit=${next}>
+        <ana-text-field
+          label="Email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          help="For your receipt and news about your order. Nothing else."
+          .value=${order.email}
+          required
+        ></ana-text-field>
+        ${buttons('Continue as a guest', 'Back to cart', cartPage, order)}
+      </form>
+      <hr class="ana-divider" />
+      <div class="account">
+        <div>
+          <p class="ana-text-md-semibold">Want to go faster?</p>
+          <p class="ana-text-sm-regular muted">Log in and pick a saved address, or sign up for next time.</p>
         </div>
+        <ana-button-group label="Account">
+          <ana-button variant="secondary" @click=${open('in')}>Log in</ana-button>
+          <ana-button variant="ghost" @click=${open('up')}>Sign up</ana-button>
+        </ana-button-group>
       </div>
+      <ana-modal heading="Your account">
+        <ana-tabs label="Your account">
+          <ana-tab label="Log in" data-tab="in" open>
+            <form @submit=${enter('member')}>
+              <ana-text-field label="Email" name="email" type="email" autocomplete="username" required></ana-text-field>
+              <ana-text-field label="Password" name="password" type="password" autocomplete="current-password" required></ana-text-field>
+              <ana-button type="submit">Log in</ana-button>
+            </form>
+          </ana-tab>
+          <ana-tab label="Sign up" data-tab="up">
+            <form @submit=${enter('new')}>
+              <ana-text-field label="Name" name="name" autocomplete="name" required></ana-text-field>
+              <ana-text-field label="Email" name="email" type="email" autocomplete="username" required></ana-text-field>
+              <ana-text-field label="Password" name="password" type="password" autocomplete="new-password" help="At least 8 characters." required></ana-text-field>
+              <ana-button type="submit">Sign up</ana-button>
+            </form>
+          </ana-tab>
+        </ana-tabs>
+      </ana-modal>
     `,
   );
 };
@@ -317,64 +394,42 @@ export const addressPage = (order) => {
   };
   const remember = ({ target }) => {
     if (target.name in order.typed) order.typed[target.name] = target.value;
-    if (target.name === 'email') order.email = target.value;
-  };
-  const next = (event) => {
-    event.preventDefault();
-    const email = event.currentTarget.querySelector('[name="email"]');
-    if (email) {
-      email.error = isEmail(email.value) ? '' : 'Enter your full email address, like robin@example.com.';
-      if (email.error) return email.focus();
-    }
-    goTo(event.currentTarget, deliveryPage(order));
   };
   const { name, street, postcode, city } = order.typed;
+  const known = ['member', 'new'].includes(order.who);
 
   const fields = html`
-    <ana-card>
-      <h2 slot="heading">${hasSaved ? 'Another address' : 'Your address'}</h2>
-      <div class="choice">
-        ${order.who === 'guest'
-          ? html`<ana-text-field label="Email" name="email" type="email" autocomplete="email" help="For your receipt, and to follow your order." .value=${order.email} required></ana-text-field>`
-          : nothing}
-        <ana-text-field label="Name" name="name" autocomplete="name" .value=${name} required></ana-text-field>
-        <ana-text-field label="Street and number" name="street" autocomplete="street-address" .value=${street} required></ana-text-field>
-        <div class="short-long">
-          <ana-text-field label="Postcode" name="postcode" autocomplete="postal-code" .value=${postcode} required></ana-text-field>
-          <ana-text-field label="City" name="city" autocomplete="address-level2" .value=${city} required></ana-text-field>
-        </div>
-        ${order.who === 'guest' ? nothing : html`<ana-checkbox name="keep" label="Save this address" help="Then you can choose it next time." checked></ana-checkbox>`}
+    <div class="fields" role="group" aria-label=${hasSaved ? 'Another address' : 'Your address'}>
+      <ana-text-field label="Name" name="name" autocomplete="name" .value=${name} required></ana-text-field>
+      <ana-text-field label="Street and number" name="street" autocomplete="street-address" .value=${street} required></ana-text-field>
+      <div class="short-long">
+        <ana-text-field label="Postcode" name="postcode" autocomplete="postal-code" .value=${postcode} required></ana-text-field>
+        <ana-text-field label="City" name="city" autocomplete="address-level2" .value=${city} required></ana-text-field>
       </div>
-    </ana-card>
+      ${known ? html`<ana-checkbox name="keep" label="Save this address for next time" checked></ana-checkbox>` : nothing}
+    </div>
   `;
 
-  return shell(
+  return step(
     order,
+    2,
+    'Where should it go?',
+    '',
     html`
-      <div class="checkout with-order">
-        <div class="steps">
-          ${stepper(1)}
-          <div class="title">
-            ${back('Your cart', cartPage, order)}
-            <h1 class="ana-text-3xl-semibold" tabindex="-1">Where should it go?</h1>
-          </div>
-          <form @submit=${next} @input=${remember}>
-            ${hasSaved
-              ? html`
-                  <ana-radio-group variant="card" label="Your addresses" name="address" .value=${order.address} @change=${choose}>
-                    ${Object.entries(order.saved).map(
-                      ([id, address]) => html`<ana-radio value=${id} label=${address.label} help=${`${address.name}. ${oneLine(address)}`}></ana-radio>`,
-                    )}
-                    <ana-radio value="other" label="Another address" help="Fill in a new one."></ana-radio>
-                  </ana-radio-group>
-                `
-              : nothing}
-            ${other ? fields : nothing}
-            <ana-button-group label="Address"><ana-button type="submit">Choose a delivery</ana-button></ana-button-group>
-          </form>
-        </div>
-        ${orderCard(order)}
-      </div>
+      <form @submit=${go(deliveryPage, order)} @input=${remember}>
+        ${hasSaved
+          ? html`
+              <ana-radio-group variant="card" label="Your addresses" name="address" .value=${order.address} @change=${choose}>
+                ${Object.entries(order.saved).map(
+                  ([id, address]) => html`<ana-radio value=${id} label=${address.label} help=${`${address.name}. ${oneLine(address)}`}></ana-radio>`,
+                )}
+                <ana-radio value="other" label="Another address" help="A friend, or somewhere new."></ana-radio>
+              </ana-radio-group>
+            `
+          : nothing}
+        ${other ? fields : nothing}
+        ${known ? buttons('Choose delivery', 'Back to cart', cartPage, order) : buttons('Choose delivery', 'Back to contact', contactPage, order)}
+      </form>
     `,
   );
 };
@@ -391,26 +446,19 @@ export const deliveryPage = (order) => {
       ([id, option]) => html`<ana-radio value=${id} label=${option.name} help=${option.street ? `${option.street}. ${option.text}` : option.text} end=${price ? money(option.price) : ''}></ana-radio>`,
     );
 
-  return shell(
+  return step(
     order,
+    3,
+    'How do you want to get it?',
+    '',
     html`
-      <div class="checkout with-order">
-        <div class="steps">
-          ${stepper(2)}
-          <div class="title">
-            ${back('Address', addressPage, order)}
-            <h1 class="ana-text-3xl-semibold" tabindex="-1">How do you want to get it?</h1>
-          </div>
-          <form @submit=${go(paymentPage, order)}>
-            <ana-radio-group variant="card" label="Delivery" name="method" .value=${order.method} @change=${choose('method')}>${options(methods, true)}</ana-radio-group>
-            ${order.method === 'shop'
-              ? html`<ana-radio-group variant="card" label="Which shop?" name="shop" .value=${order.shop} required @change=${choose('shop')}>${options(shops)}</ana-radio-group>`
-              : nothing}
-            <ana-button-group label="Delivery"><ana-button type="submit">Go to payment</ana-button></ana-button-group>
-          </form>
-        </div>
-        ${orderCard(order, { delivery: true })}
-      </div>
+      <form @submit=${go(paymentPage, order)}>
+        <ana-radio-group variant="card" label="Delivery" name="method" .value=${order.method} @change=${choose('method')}>${options(methods, true)}</ana-radio-group>
+        ${order.method === 'shop'
+          ? html`<ana-radio-group variant="card" label="Which shop?" name="shop" .value=${order.shop} required @change=${choose('shop')}>${options(shops)}</ana-radio-group>`
+          : nothing}
+        ${buttons('Go to payment', 'Back to address', addressPage, order)}
+      </form>
     `,
   );
 };
@@ -434,7 +482,7 @@ const chosen = (order, canChange) => {
     <ana-list>
       ${row(shop ? 'You pick it up at' : 'We send it to', shop ? `${shop.name}, ${shop.street}` : `${address.name}, ${oneLine(address)}`, shop ? deliveryPage : addressPage)}
       ${row('When', methods[order.method].text.replace('At a shop near you, from', 'From'), deliveryPage)}
-      ${row('Receipt to', order.email, order.who === 'guest' && addressPage)}
+      ${row('Receipt to', order.email, order.who === 'guest' && contactPage)}
     </ana-list>
   `;
 };
@@ -455,34 +503,28 @@ export const paymentPage = (order) => {
     if (submit.isConnected) goTo(form, thanksPage(order));
   };
 
-  return shell(
+  const amount = money(total(order));
+
+  return step(
     order,
+    4,
+    'Check and pay',
+    '',
     html`
-      <div class="checkout with-order">
-        <div class="steps">
-          ${stepper(3)}
-          <div class="title">
-            ${back('Delivery', deliveryPage, order)}
-            <h1 class="ana-text-3xl-semibold" tabindex="-1">Check and pay</h1>
-          </div>
-          <ana-card>
-            <h2 slot="heading">Is this right?</h2>
-            ${chosen(order, true)}
-          </ana-card>
-          <form @submit=${pay}>
-            <ana-radio-group variant="card" label="How do you want to pay?" name="payment" .value=${order.payment} @change=${choose}>
-              ${Object.entries(payments).map(([id, { name, text }]) => html`<ana-radio value=${id} label=${name} help=${text}></ana-radio>`)}
-            </ana-radio-group>
-            <ana-button-group label="Payment">
-              <ana-button type="submit">${order.payment === 'later' ? `Order, and pay ${money(total(order))} later` : `Pay ${money(total(order))}`}</ana-button>
-            </ana-button-group>
-          </form>
-        </div>
-        ${orderCard(order, { delivery: true })}
-      </div>
+      ${chosen(order, true)}
+      <hr class="ana-divider" />
+      <form @submit=${pay}>
+        <ana-radio-group variant="card" label="How do you want to pay?" name="payment" .value=${order.payment} @change=${choose}>
+          ${Object.entries(payments).map(([id, { name, text }]) => html`<ana-radio value=${id} label=${name} help=${text}></ana-radio>`)}
+        </ana-radio-group>
+        ${buttons(order.payment === 'later' ? `Order now, pay ${amount} later` : `Pay ${amount}`, 'Back to delivery', deliveryPage, order)}
+      </form>
     `,
   );
 };
+
+// Every step with its number, so the card with the order can draw the right one again.
+const stepPages = { 1: contactPage, 2: addressPage, 3: deliveryPage, 4: paymentPage };
 
 /* 6. Thank you */
 
@@ -507,50 +549,31 @@ export const thanksPage = (order) => {
     order,
     html`
       <div class="checkout with-order">
+        <div class="title wide">
+          <h1 class="ana-text-3xl-semibold" tabindex="-1">Thank you, ${name}</h1>
+          <p class="ana-text-md-regular muted">
+            We are packing your order. The number is 20481.${order.payment === 'later' ? ' You pay within 14 days after you get it.' : ''}
+          </p>
+        </div>
         <div class="steps">
-          <div class="title">
-            <h1 class="ana-text-3xl-semibold" tabindex="-1">Thank you, ${name}</h1>
-            <p class="ana-text-md-regular muted">
-              Your order is in. The number is 20481.${order.payment === 'later' ? ' You pay within 14 days after you get it.' : ''}
-            </p>
-          </div>
-          <div role="status">${order.justMade ? html`<ana-banner tone="positive"><p>Your account is ready. You find this order there too.</p></ana-banner>` : nothing}</div>
-          <ana-card>
-            <h2 slot="heading">What happens now</h2>
-            <ana-badge slot="end" tone=${order.payment === 'later' ? 'info' : 'positive'}>${order.payment === 'later' ? 'Not paid yet' : 'Paid'}</ana-badge>
-            ${chosen(order, false)}
-          </ana-card>
+          <div role="status">${order.justMade ? html`<ana-banner tone="positive"><p>Your account is ready. This order is in it too.</p></ana-banner>` : nothing}</div>
+          ${chosen(order, false)}
           ${order.who === 'guest'
             ? html`
-                <ana-card>
-                  <h2 slot="heading">Faster next time?</h2>
-                  <p>Choose a password, and we save your address and this order in an account.</p>
-                  <form @submit=${makeAccount}>
-                    <ana-text-field label="Password" name="password" type="password" autocomplete="new-password" help="At least 8 characters." required></ana-text-field>
-                    <ana-button-group label="Account"><ana-button type="submit" variant="secondary">Make an account</ana-button></ana-button-group>
-                  </form>
-                </ana-card>
+                <hr class="ana-divider" />
+                <form @submit=${makeAccount}>
+                  <div>
+                    <h2 class="ana-text-lg-semibold">Faster next time?</h2>
+                    <p class="ana-text-md-regular muted">Add a password, and we keep your address and this order for you.</p>
+                  </div>
+                  <ana-text-field label="Password" name="password" type="password" autocomplete="new-password" help="At least 8 characters." required></ana-text-field>
+                  <ana-button-group label="Account"><ana-button type="submit" variant="secondary">Make my account</ana-button></ana-button-group>
+                </form>
               `
             : nothing}
-          <p class="ana-text-md-semibold"><a class="ana-link" href="#shop" @click=${(event) => event.preventDefault()}>Back to the shop</a></p>
+          <p class="ana-text-md-semibold"><a class="ana-link" href="#shop" @click=${stay}>Back to the shop</a></p>
         </div>
-        <div class="aside">
-          <ana-card>
-            <h2 slot="heading">Your order</h2>
-            <ana-list>
-              ${lines(order).map(
-                ({ name: product, count, price, image }) => html`
-                  <ana-list-item>
-                    <img slot="start" class="small-image small" src=${image} alt="" />
-                    <p class="ana-text-sm-semibold">${product}</p>
-                    <p class="ana-text-sm-regular muted">${count} × ${money(price)}</p>
-                  </ana-list-item>
-                `,
-              )}
-              ${rows(order, true)}
-            </ana-list>
-          </ana-card>
-        </div>
+        ${orderCard(order, null, { delivery: true })}
       </div>
     `,
   );

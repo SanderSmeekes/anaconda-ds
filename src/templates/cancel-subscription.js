@@ -41,9 +41,10 @@ export const cancelPage = (settings) => {
     html`
       <div class="task">
         <div class="title">
-          <p class="ana-text-sm-semibold">
-            <a class="ana-link back" href="#settings" @click=${leave}><ana-icon icon="back" size="sm"></ana-icon>Account settings</a>
-          </p>
+          <ana-breadcrumb>
+            <ana-breadcrumb-item label="Account settings" href="#settings" @click=${leave}></ana-breadcrumb-item>
+            <ana-breadcrumb-item label="Cancel your subscription"></ana-breadcrumb-item>
+          </ana-breadcrumb>
           <h1 class="ana-text-3xl-semibold" tabindex="-1">Cancel your subscription</h1>
           <p class="ana-text-md-regular muted">You keep Pro until 20 January 2027. After that, your account moves to Free.</p>
         </div>

@@ -4,10 +4,10 @@ import StyleDictionary from 'style-dictionary';
 
 const builds = [
   { file: 'primitives.css', selector: ':root', from: 'primitives' },
-  { file: 'theme.anaconda.css', selector: ':root, [data-theme="anaconda"]', from: 'theme.anaconda' },
+  { file: 'theme.glossy.css', selector: ':root, [data-theme="glossy"]', from: 'theme.glossy' },
+  { file: 'theme.basic.css', selector: '[data-theme="basic"]', from: 'theme.basic' },
   { file: 'theme.fern.css', selector: '[data-theme="fern"]', from: 'theme.fern' },
   { file: 'theme.bubble.css', selector: '[data-theme="bubble"]', from: 'theme.bubble' },
-  { file: 'theme.glossy.css', selector: '[data-theme="glossy"]', from: 'theme.glossy' },
   // These point to the theme, so they are set again on every element that changes the theme.
   { file: 'structure.css', selector: ':root, [data-theme]', from: 'structure' },
   { file: 'color.light.css', selector: ':root, [data-theme], [data-mode="light"]', from: 'color.light' },
@@ -31,7 +31,7 @@ StyleDictionary.registerTransform({
 for (const { file, selector, from } of builds) {
   const sd = new StyleDictionary({
     // A token can point to a primitive or to the theme, so those are loaded too.
-    include: ['primitives', ...(from.startsWith('theme') ? [] : ['theme.anaconda'])]
+    include: ['primitives', ...(from.startsWith('theme') ? [] : ['theme.glossy'])]
       .filter((name) => name !== from && from !== 'primitives')
       .map((name) => `tokens/${name}.tokens.json`),
     source: [`tokens/${from}.tokens.json`],

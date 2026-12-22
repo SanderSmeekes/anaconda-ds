@@ -87,7 +87,11 @@ export const articlePage = () => html`
     <main>
       <article>
         <header>
-          <p class="ana-text-sm-semibold"><a class="ana-link" href="#design">Design</a></p>
+          <ana-breadcrumb>
+            <ana-breadcrumb-item label="Stories" href="#stories"></ana-breadcrumb-item>
+            <ana-breadcrumb-item label="Design" href="#design"></ana-breadcrumb-item>
+            <ana-breadcrumb-item label="A museum ticket in two steps"></ana-breadcrumb-item>
+          </ana-breadcrumb>
           <h1 class="ana-text-3xl-semibold">A museum ticket in two steps</h1>
           <p class="ana-text-xl-regular muted">We took three steps out of the form, and more people finished it. The hardest part was not the design. It was asking who needed each question.</p>
           <div class="writer">

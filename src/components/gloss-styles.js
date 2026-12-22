@@ -88,6 +88,3 @@ export const pressed = css`
     0 2px 6px -4px color-mix(in srgb, var(--fill, transparent) calc(100% * var(--ana-color-gloss-glow)), transparent),
     var(--halo, 0 0 transparent);
 `;
-
-/** For something that is still empty, like a step to come. A small dent, with light on the lower edge. */
-export const hollow = css`inset 0 2px 3px ${shade}, 0 1px 0 ${edge}`;

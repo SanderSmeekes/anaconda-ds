@@ -2,7 +2,7 @@
 
 <img src="public/snake.webp" alt="The logo of Anaconda: a snake with a green eye and its mouth wide open, in front of a pink circle" width="360" height="303" />
 
-A small web components library to practise with design systems, AI and Figma. It has 24 components, a few example pages, and 4 themes that each work in light and dark.
+A small web components library to practise with design systems, AI and Figma. It has 25 components, a few example pages, and 4 themes that each work in light and dark.
 
 This is a practice project, so things will change and break.
 
@@ -47,7 +47,7 @@ Set the theme and the mode on the page, or on a part of it. On a part, always se
 <html data-theme="fern" data-mode="dark">
 ```
 
-The themes are `anaconda`, `fern`, `bubble` and `glossy`.
+The themes are `glossy`, `basic`, `fern` and `bubble`. Without a theme, you get `glossy`.
 
 The class `ana-backdrop` gives a page some colour in Glossy, so the glass has something to show. Only use it for a page with one thing on it, like logging in. In the other themes it does nothing.
 

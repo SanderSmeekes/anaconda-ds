@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
 import { solidGlass, topLight } from '../gloss-styles.js';
 import { choiceStyles } from '../choice-styles.js';
+import { slideFrom } from '../motion.js';
 import { RequiredController } from '../required.js';
 import './ana-radio.js';
 
@@ -76,6 +77,7 @@ export class AnaRadioGroup extends LitElement {
         margin-block-end: var(--ana-space-2);
       }
       :host([variant='card']) label {
+        position: relative;
         --ring: var(--ana-color-border-default);
         justify-self: stretch;
         grid-template-columns: auto 1fr auto;
@@ -89,10 +91,17 @@ export class AnaRadioGroup extends LitElement {
       :host([variant='card']) label:hover:not(:has(input:disabled)) {
         --ring: var(--ana-color-border-strong);
       }
-      /* The line gets thicker to the inside, so nothing moves. */
+      /* One line for the whole group. It lies over the edge of the option you chose, and slides to the next one. */
       :host([variant='card']) label:has(input:checked) {
-        --ring: var(--ana-color-selected-default);
-        box-shadow: inset 0 0 0 calc(var(--ana-border-width-focus) - var(--ana-border-width-default)) var(--ring), var(--halo, 0 0 transparent);
+        z-index: 1;
+      }
+      :host([variant='card']) label:has(input:checked)::after {
+        content: '';
+        position: absolute;
+        inset: calc(-1 * var(--ana-border-width-default));
+        border: var(--ana-border-width-focus) solid var(--ana-color-selected-default);
+        border-radius: inherit;
+        pointer-events: none;
       }
       :host([variant='card'][error]:not([error=''])) label:not(:has(input:checked)) {
         --ring: var(--ana-color-border-critical);
@@ -152,6 +161,8 @@ export class AnaRadioGroup extends LitElement {
 
   /** @private */
   handleChange(event) {
+    const old = [...this.renderRoot.querySelectorAll('input')].find(({ value }) => value === this.value);
+    if (this.variant === 'card' && old) slideFrom(old.closest('label').getBoundingClientRect(), event.target.closest('label'));
     this.value = event.target.value;
     // The change of the input does not leave the shadow root by itself.
     this.dispatchEvent(new Event('change', { bubbles: true }));

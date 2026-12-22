@@ -14,8 +14,8 @@ const primitives = read('primitives');
 const structure = read('structure');
 const light = read('color.light');
 const dark = read('color.dark');
-const themes = ['anaconda', 'fern', 'bubble', 'glossy'].map((name) => [name, read(`theme.${name}`)]);
-const [, anaconda] = themes[0];
+const themes = ['glossy', 'basic', 'fern', 'bubble'].map((name) => [name, read(`theme.${name}`)]);
+const [, glossy] = themes[0];
 
 const shadow = ({ color, offsetX, offsetY, blur, spread }) =>
   `${[offsetX, offsetY, blur, spread].map(({ value, unit }) => `${value}${unit}`).join(' ')} ${color.hex} at ${Math.round(color.alpha * 100)}%`;
@@ -24,8 +24,8 @@ const value = (v) => v.hex ?? (v.unit ? `${v.value}${v.unit}` : [v].flat().join(
 const css = ({ name }) => `\`--ana-${name.replaceAll('.', '-')}\``;
 const label = (name) => name.replace(/^(palette|theme)\./, '').replace('.', ' ');
 
-// Follows a token to its value. The tables show the Anaconda theme, unless they say something else.
-const target = ({ $value }) => [...primitives, ...anaconda].find(({ name }) => `{${name}}` === $value);
+// Follows a token to its value. The tables show the theme Glossy, unless they say something else.
+const target = ({ $value }) => [...primitives, ...glossy].find(({ name }) => `{${name}}` === $value);
 const follow = (token) => (target(token) ? follow(target(token)) : token);
 const color = (token) => `${label(target(token).name)} \`${text(follow(token))}\``;
 const table = (head, rows) =>
@@ -44,8 +44,8 @@ const tables = {
     ),
   theme: () =>
     table(
-      ['Token', 'Anaconda', 'Fern', 'Bubble', 'Glossy'],
-      anaconda.map((token) => [
+      ['Token', 'Glossy', 'Basic', 'Fern', 'Bubble'],
+      glossy.map((token) => [
         `\`${token.name}\``,
         ...themes.map(([, tokens]) => {
           const own = tokens.find(({ name }) => name === token.name);

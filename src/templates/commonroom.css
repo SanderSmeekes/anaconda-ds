@@ -49,12 +49,6 @@ html:has(.commonroom, .stories) {
 .commonroom .title {
   gap: var(--ana-space-2);
 }
-.commonroom .back {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: var(--ana-space-1);
-}
 .commonroom .names {
   display: grid;
   grid-template-columns: 1fr 1fr;

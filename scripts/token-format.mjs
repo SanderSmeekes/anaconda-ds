@@ -55,7 +55,7 @@ function read(file, errors) {
 export function checkTokenFormat() {
   const errors = [];
   const primitives = read('tokens/primitives.tokens.json', errors);
-  const theme = read('tokens/theme.anaconda.tokens.json', []);
+  const theme = read('tokens/theme.glossy.tokens.json', []);
 
   for (const file of globSync('tokens/*.json')) {
     if (!file.endsWith('.tokens.json')) errors.push(`${file}: the name must end in .tokens.json`);

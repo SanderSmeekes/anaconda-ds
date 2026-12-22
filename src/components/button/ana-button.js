@@ -48,7 +48,7 @@ export class AnaButton extends LitElement {
     }
     button {
       position: relative;
-      display: inline-grid;
+      display: grid;
       place-items: center;
       box-sizing: border-box;
       width: 100%;
@@ -183,6 +183,9 @@ export class AnaButton extends LitElement {
 
     :host([size='sm']) button {
       min-height: var(--ana-size-control-sm);
+    }
+    /* Not with only an icon. That is a square, and space at the sides pushes the icon out of the middle. */
+    :host([size='sm']:where(:not([icon-only]))) button {
       padding: 0 var(--ana-space-2);
     }
 

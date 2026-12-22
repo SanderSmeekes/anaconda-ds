@@ -1,13 +1,10 @@
 import { LitElement, css, html, nothing } from 'lit';
+import { lessMotion, movement } from '../motion.js';
 import { icons, pairs } from './icons.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
 const isPair = (a, b) => pairs.some((pair) => pair.includes(a) && pair.includes(b));
-const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
-
-// A build can write the time of a token in seconds, to make it shorter.
-const milliseconds = (time) => parseFloat(time) * (time.trim().endsWith('ms') ? 1 : 1000);
 
 const draw = (tag, attributes) => {
   const part = document.createElementNS(SVG, tag);
@@ -107,11 +104,7 @@ export class AnaIcon extends LitElement {
     }
     // Halfway, it goes on from the shape it has at that moment.
     this.motion?.cancel();
-    const tokens = getComputedStyle(this);
-    const motion = this.svg.animate(null, {
-      duration: milliseconds(tokens.getPropertyValue('--ana-motion-duration-move')),
-      easing: tokens.getPropertyValue('--ana-motion-easing-out'),
-    });
+    const motion = this.svg.animate(null, movement(this));
     this.motion = motion;
     const target = icons[this.icon];
     const frame = () => {

@@ -657,6 +657,188 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/breadcrumb/ana-breadcrumb-item.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One page in an `ana-breadcrumb`.",
+          "name": "AnaBreadcrumbItem",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the page.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page. Leave it out for the page you are on.",
+              "default": "''",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "role",
+              "type": {
+                "text": "string"
+              },
+              "default": "'listitem'"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the page.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page. Leave it out for the page you are on.",
+              "default": "''",
+              "fieldName": "href"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-breadcrumb-item",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Enter",
+              "description": "Opens the page. The last item is not a link."
+            }
+          ],
+          "rules": [
+            "The `label` MUST be the same as the title of that page. It MAY be shorter if the title is long."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaBreadcrumbItem",
+          "declaration": {
+            "name": "AnaBreadcrumbItem",
+            "module": "src/components/breadcrumb/ana-breadcrumb-item.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-breadcrumb-item",
+          "declaration": {
+            "name": "AnaBreadcrumbItem",
+            "module": "src/components/breadcrumb/ana-breadcrumb-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/breadcrumb/ana-breadcrumb.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Shows where a page is in the site, and the way back up. The last item is the page you are on.\nOn a narrow screen, only the way back to the page above it stays.",
+          "name": "AnaBreadcrumb",
+          "slots": [
+            {
+              "description": "The pages, from the top of the site to this one. Each one is an `ana-breadcrumb-item`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "place",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What a screen reader calls it. Only change it for another language.",
+              "default": "'Breadcrumb'",
+              "attribute": "label"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What a screen reader calls it. Only change it for another language.",
+              "default": "'Breadcrumb'",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-breadcrumb",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the next link. The page you are on is not a link, so it is skipped."
+            },
+            {
+              "key": "Enter",
+              "description": "Opens the link."
+            }
+          ],
+          "rules": [
+            "It MUST be above the title of the page, and there MUST NOT be more than one.",
+            "The last item MUST be this page, without an `href`. All others MUST have one.",
+            "It MUST NOT be for steps that have an order, like paying. Use `ana-stepper` for that.",
+            "It SHOULD NOT be on a page that is directly in the menu, because there is nothing above it."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaBreadcrumb",
+          "declaration": {
+            "name": "AnaBreadcrumb",
+            "module": "src/components/breadcrumb/ana-breadcrumb.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-breadcrumb",
+          "declaration": {
+            "name": "AnaBreadcrumb",
+            "module": "src/components/breadcrumb/ana-breadcrumb.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/button-group/ana-button-group.js",
       "declarations": [
         {

@@ -48,7 +48,7 @@ The tables in `docs/how-it-works.md` say when to use a link or a button, a list 
 - Rows with a line between them MUST be an `ana-list`. A loose line MUST be `<hr class="ana-divider">`. You MUST NOT draw your own lines with a border.
 - To go to another page, you MUST use `<a class="ana-link" href="…">`. To start an action, you MUST use `ana-button`. The rules are in `src/components/link/link.md`.
 - Loose text MUST use a text class, like `class="ana-text-3xl-semibold"` for the title of a page. Long text to read, like an article, MUST be in the class `ana-prose`. The rules are in `src/components/prose/prose.md`.
-- A page with cards MUST have `--ana-color-surface-subtle` as background. A page without cards has `--ana-color-surface-default`.
+- A page with cards MUST have `--ana-color-surface-subtle` as background. One card next to the content, like what you pay, does not count. A page without cards has `--ana-color-surface-default`.
 - A page MUST have one story. You MUST NOT make extra stories for a screen size, a theme or a mode, because the toolbar in Storybook switches those.
 - A field that someone must fill in MUST have `required`. Do not check it with your own script, because the component already stops the form and shows the error.
 - An error MUST be below the field that is wrong. A banner at the top MAY come with it, but it MUST NOT be the only message.
@@ -99,6 +99,7 @@ Based on [Craft](https://craft.gustavofior.com/) by Gustavo Fior and [7 practica
 - Something that opens grows from the control that opened it. Set `transform-origin`, because the default is the centre.
 - Use `--ana-motion-easing-out`, not the easings that CSS has. Never use an ease-in. Only a spinner is `linear`, and only `ana-search` uses `--ana-motion-easing-spring` (decision 38).
 - Leaving is faster than appearing: `--ana-motion-duration-exit` and `--ana-motion-duration-enter`. Nothing takes longer than 300ms.
+- A mark on the option you chose, like the line below a tab, slides from the old option to the new one. Use `slideFrom` in `motion.js`.
 - Only the first tooltip waits. If one is open, the next one opens at once and without movement.
 - An icon that shows a state changes with the state, like `show` and `hide`. Only change `icon`. `ana-icon` does the movement for the pairs in `icons.js`, with `--ana-motion-duration-move` and `--ana-motion-easing-out`. Never add your own animation to an icon.
 - Only add a pair if the two icons look alike. Try it first in the story Experiments/Morphing icons.

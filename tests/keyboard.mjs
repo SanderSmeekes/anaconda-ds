@@ -139,6 +139,22 @@ const tests = {
     await show('<ana-checkbox label="Agree" disabled></ana-checkbox>');
     await isSkipped();
   },
+  'ana-breadcrumb': async () => {
+    await show(`<ana-breadcrumb><ana-breadcrumb-item id="x" label="Shop" href="#shop"></ana-breadcrumb-item><ana-breadcrumb-item id="y" label="Paper" href="#paper"></ana-breadcrumb-item><ana-breadcrumb-item label="Notebook"></ana-breadcrumb-item></ana-breadcrumb>`);
+    await press('Tab');
+    expect('Tab moves to the first page', (await focused()) === 'x');
+    expect('it shows a focus ring', await hasFocusRing('x'));
+    await press('Tab');
+    expect('Tab moves to the next page', (await focused()) === 'y');
+    await press('Tab');
+    expect('the page you are on is skipped', (await focused()) === 'after');
+  },
+  'ana-breadcrumb-item': async () => {
+    await show('<ana-breadcrumb><ana-breadcrumb-item id="x" label="Shop" href="#shop"></ana-breadcrumb-item><ana-breadcrumb-item label="Paper"></ana-breadcrumb-item></ana-breadcrumb>');
+    await canTabThrough('x');
+    await press('Enter');
+    expect('Enter opens the link', (await count('click x')) === 1);
+  },
   'ana-modal': async () => dialogTest('ana-modal'),
   'ana-drawer': async () => dialogTest('ana-drawer'),
   'ana-radio-group': async () => {

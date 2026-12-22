@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.55.0
+
+*22 December 2026*
+
+- The pages in Glossy have a plain background again. Only the log in page has a soft colour. Decision 43.
+- The header stays at the top in the example pages, so in Glossy you see the page move below the glass.
+- The header is simpler: only the avatar and not the name next to it, and the example pages do not show where you are.
+- The search bar answers when you hover, gets the colour of a field when you type, and is now one shape with its results.
+- More parts have light in Glossy: the banner, badge, avatar, tooltip, tabs and stepper.
+- The examples of the card, media and search have a neutral picture.
+
 ## 0.54.1
 
 *22 December 2026*

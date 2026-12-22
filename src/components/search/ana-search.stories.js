@@ -1,9 +1,6 @@
 import { html, nothing, render } from 'lit';
 import '../../index.js';
-import museum from '../../blocks/images/museum.svg';
-import palette from '../../blocks/images/palette.svg';
-import plant from '../../blocks/images/plant.svg';
-import letters from '../../blocks/images/letters.svg';
+import image from '../../blocks/images/placeholder.svg';
 import { logo } from '../../blocks/images/commonroom.js';
 
 export default {
@@ -15,10 +12,10 @@ export default {
 };
 
 const stories = [
-  { group: 'Stories', label: 'A museum ticket in two steps', help: '14 December 2026', src: museum, href: '#museum' },
-  { group: 'Stories', label: 'What we learned from using fewer colours', help: '2 December 2026', src: palette, href: '#palette' },
-  { group: 'Stories', label: 'One font for everything', help: '27 November 2026', src: letters, href: '#letters' },
-  { group: 'Stories', label: 'Let your design system grow slowly', help: '20 November 2026', src: plant, href: '#grow' },
+  { group: 'Stories', label: 'A museum ticket in two steps', help: '14 December 2026', src: image, href: '#museum' },
+  { group: 'Stories', label: 'What we learned from using fewer colours', help: '2 December 2026', src: image, href: '#palette' },
+  { group: 'Stories', label: 'One font for everything', help: '27 November 2026', src: image, href: '#letters' },
+  { group: 'Stories', label: 'Let your design system grow slowly', help: '20 November 2026', src: image, href: '#grow' },
   { group: 'People', label: 'Robin de Vries', help: 'Designer', href: '#robin' },
   { group: 'People', label: 'Zoë Sanders', help: 'Writer', href: '#zoe' },
 ];
@@ -66,7 +63,7 @@ export const InAHeader = {
   parameters: { layout: 'fullscreen' },
   render: ({ label }) => html`
     <div style="min-height: 400px" @click=${stay}>
-      <ana-app-header brand="Commonroom" context="Stories" account="Mia Chen">
+      <ana-app-header brand="Commonroom" account="Mia Chen">
         ${logo}
         <ana-search slot="search" label=${label} @input=${find}></ana-search>
       </ana-app-header>

@@ -1,6 +1,6 @@
 body,
 .docs-story {
-  background: var(--backdrop-image), var(--ana-color-surface-default) !important;
+  background: var(--ana-color-surface-default) !important;
   color: var(--ana-color-text-default);
   font-family: var(--ana-font-family-body);
 }

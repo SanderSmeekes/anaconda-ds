@@ -279,7 +279,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
+              "description": "Full name of the person who is logged in. You see the avatar, and screen readers say the name. Without a name, there is no avatar.",
               "default": "''",
               "attribute": "account"
             },
@@ -328,7 +328,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "Full name of the person who is logged in. Without a name, there is no avatar.",
+              "description": "Full name of the person who is logged in. You see the avatar, and screen readers say the name. Without a name, there is no avatar.",
               "default": "''",
               "fieldName": "account"
             },

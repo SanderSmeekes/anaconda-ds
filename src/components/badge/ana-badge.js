@@ -1,3 +1,4 @@
+import { tint } from '../gloss-styles.js';
 import { LitElement, css, html } from 'lit';
 
 /**
@@ -17,8 +18,9 @@ export class AnaBadge extends LitElement {
       display: inline-block;
       padding: 2px var(--ana-space-2);
       border-radius: var(--ana-radius-sm);
-      background: var(--ana-color-feedback-neutral-background);
+      background-color: var(--ana-color-feedback-neutral-background);
       color: var(--ana-color-feedback-neutral-text);
+      ${tint}
       font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
         var(--ana-font-family-body);
     }
@@ -26,19 +28,19 @@ export class AnaBadge extends LitElement {
       display: none;
     }
     :host([tone='info']) {
-      background: var(--ana-color-feedback-info-background);
+      background-color: var(--ana-color-feedback-info-background);
       color: var(--ana-color-feedback-info-text);
     }
     :host([tone='positive']) {
-      background: var(--ana-color-feedback-positive-background);
+      background-color: var(--ana-color-feedback-positive-background);
       color: var(--ana-color-feedback-positive-text);
     }
     :host([tone='warning']) {
-      background: var(--ana-color-feedback-warning-background);
+      background-color: var(--ana-color-feedback-warning-background);
       color: var(--ana-color-feedback-warning-text);
     }
     :host([tone='critical']) {
-      background: var(--ana-color-feedback-critical-background);
+      background-color: var(--ana-color-feedback-critical-background);
       color: var(--ana-color-feedback-critical-text);
     }
   `;

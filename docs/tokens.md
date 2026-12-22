@@ -43,7 +43,7 @@ This is what each theme chooses:
 | Token | Anaconda | Fern | Bubble | Glossy |
 | --- | --- | --- | --- | --- |
 | `theme.neutral.0` | neutral 0 `#ffffff` | sand 0 `#fffdf7` | mauve 0 `#fffbfd` | mist 0 `#ffffff` |
-| `theme.neutral.50` | neutral 50 `#f7f7f8` | sand 50 `#f8f5ec` | mauve 50 `#fcf1f6` | mist 50 `#f6f7f9` |
+| `theme.neutral.50` | neutral 50 `#f7f7f8` | sand 50 `#f8f5ec` | mauve 50 `#fcf1f6` | mist 50 `#f0f2f6` |
 | `theme.neutral.100` | neutral 100 `#efeff1` | sand 100 `#efebde` | mauve 100 `#f6e5ed` | mist 100 `#eceef2` |
 | `theme.neutral.200` | neutral 200 `#e2e2e6` | sand 200 `#dfd9c7` | mauve 200 `#ebd0dd` | mist 200 `#dadee6` |
 | `theme.neutral.300` | neutral 300 `#c6c6cd` | sand 300 `#c8c0aa` | mauve 300 `#d3b3c3` | mist 300 `#c0c6d2` |
@@ -75,8 +75,8 @@ This is what each theme chooses:
 | `theme.gloss.glow.dark` | 0 | 0 | 0 | 0.42 |
 | `theme.gloss.rim.light` | 0 | 0 | 0 | 0.75 |
 | `theme.gloss.rim.dark` | 0 | 0 | 0 | 0.14 |
-| `theme.gloss.clear.light` | 0 | 0 | 0 | 0.38 |
-| `theme.gloss.clear.dark` | 0 | 0 | 0 | 0.44 |
+| `theme.gloss.clear.light` | 0 | 0 | 0 | 0.32 |
+| `theme.gloss.clear.dark` | 0 | 0 | 0 | 0.24 |
 | `theme.gloss.backdrop.light` | 0 | 0 | 0 | 0.2 |
 | `theme.gloss.backdrop.dark` | 0 | 0 | 0 | 0.26 |
 
@@ -380,7 +380,7 @@ Only for other tokens. Do not use these in a component.
 | `--ana-palette-pink-600` | `#9c1e5e` |
 | `--ana-palette-pink-700` | `#7a1749` |
 | `--ana-palette-mist-0` | `#ffffff` |
-| `--ana-palette-mist-50` | `#f6f7f9` |
+| `--ana-palette-mist-50` | `#f0f2f6` |
 | `--ana-palette-mist-100` | `#eceef2` |
 | `--ana-palette-mist-200` | `#dadee6` |
 | `--ana-palette-mist-300` | `#c0c6d2` |

@@ -15,6 +15,12 @@ const pages = {
   'templates-account--account-settings': ['h1', 'ana-app-header .context', 'ana-card h2', '.muted', 'ana-switch .help', 'ana-text-field label', 'ana-text-field p', 'ana-button .text'],
   'templates-content--stories': ['h1', '.muted', 'ana-card p'],
   'templates-content--search-results': ['h1', 'h2', '.muted'],
+  // With a number: the page is scrolled that far, so there is a drawing below the glass of the header.
+  'templates-content--stories 260': ['ana-app-header .title', 'ana-search input'],
+  'templates-content--stories 900': ['ana-app-header .title', 'ana-search input'],
+  'components-banner--info': ['ana-banner p'],
+  'components-badge--warning': ['ana-badge'],
+  'templates-account--log-in': ['ana-card h1', 'ana-text-field label'],
 };
 
 const server = await preview({ build: { outDir: 'storybook-static' }, preview: { port: 6014 }, logLevel: 'silent' });
@@ -22,7 +28,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH 
 const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, reducedMotion: 'reduce' });
 
 // Finds the text, and hides it so only what is behind it stays.
-const hide = (selectors) => {
+const hide = ([selectors, scrolled]) => {
   const found = [];
   const look = (root) => {
     for (const element of root.querySelectorAll('*')) {
@@ -31,8 +37,12 @@ const hide = (selectors) => {
         const [first, rest] = selector.split(/ (.*)/);
         return host === first && rest ? element.matches(rest) : element.matches(selector);
       });
-      const { x, y, width, height } = element.getBoundingClientRect();
-      if (hit && width > 4 && height > 4) found.push({ name: `${host ?? ''} ${element.localName}`.trim(), x: x + scrollX, y: y + scrollY, width, height, color: getComputedStyle(element).color });
+      // Without the space around the text: a line of light on the edge is never behind a letter.
+      const box = element.getBoundingClientRect();
+      const space = getComputedStyle(element);
+      const [top, right, bottom, left] = ['Top', 'Right', 'Bottom', 'Left'].map((side) => parseFloat(space[`padding${side}`]) || 0);
+      const [x, y, width, height] = [box.x + left, box.y + top, box.width - left - right, box.height - top - bottom];
+      if (hit && width > 4 && height > 4) found.push({ name: `${host ?? ''} ${element.localName}`.trim(), x: x + (scrolled ? 0 : scrollX), y: y + (scrolled ? 0 : scrollY), width, height, color: getComputedStyle(element).color });
       if (element.shadowRoot) look(element.shadowRoot);
     }
   };
@@ -75,16 +85,21 @@ for (const theme of themes) {
   for (const mode of ['light', 'dark']) {
     const weak = new Map();
     let least = 21;
-    for (const [id, selectors] of Object.entries(pages)) {
+    for (const [place, selectors] of Object.entries(pages)) {
+      const [id, scroll] = place.split(' ');
       await page.goto(`http://localhost:6014/iframe.html?viewMode=story&id=${id}&globals=theme:${theme};mode:${mode}`);
       await page.waitForSelector(`#storybook-root ${selectors[0].split(' ')[0]}`);
       await page.waitForTimeout(300);
-      const texts = await page.evaluate(hide, selectors);
+      if (scroll) {
+        await page.evaluate((y) => scrollTo(0, y), Number(scroll));
+        await page.waitForTimeout(150);
+      }
+      const texts = await page.evaluate(hide, [selectors, Boolean(scroll)]);
       if (!texts.length) throw new Error(`${id}: there is no text to measure`);
-      const image = (await page.screenshot({ fullPage: true })).toString('base64');
+      const image = (await page.screenshot({ fullPage: !scroll })).toString('base64');
       for (const { name, lowest } of await page.evaluate(measure, [image, texts])) {
         least = Math.min(least, lowest);
-        if (lowest < MINIMUM) weak.set(`${id} ${name}`, Math.min(lowest, weak.get(`${id} ${name}`) ?? 21));
+        if (lowest < MINIMUM) weak.set(`${place} ${name}`, Math.min(lowest, weak.get(`${place} ${name}`) ?? 21));
       }
     }
     failed ||= weak.size > 0;

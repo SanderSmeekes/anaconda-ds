@@ -3,7 +3,6 @@ import { page, projects } from './commonroom.js';
 
 export const projectsPage = () =>
   page(
-    'Projects',
     html`
       <div class="title-row">
         <h1 class="ana-text-3xl-semibold">Projects</h1>

@@ -32,8 +32,8 @@ export const solidGlass = css`
   background: var(--ana-color-surface-raised);
 `;
 
-/** The light along the top of that surface. Put it before the shadow of the surface. */
-export const topLight = css`inset 0 1px 0 ${edge}`;
+/** The light along the top of that surface, and a very thin line around it. Put it before the shadow of the surface. */
+export const topLight = css`inset 0 1px 0 ${edge}, 0 0 0 1px color-mix(in srgb, black calc(40% * var(--ana-color-gloss-depth)), transparent)`;
 
 /** For a small light surface that you press, like the secondary button. Set `--fill` to its colour. */
 export const frost = css`
@@ -50,9 +50,28 @@ export const frost = css`
 
 /** For something you type in. It lies a bit deeper than the surface around it. Set `--fill` to its colour. */
 export const well = css`
-  background: color-mix(in srgb, transparent calc(100% * var(--ana-color-gloss-clear)), var(--fill));
-  box-shadow: inset 0 2px 4px -1px ${shade};
+  background: var(--fill);
+  box-shadow: inset 0 1px 2px ${shade};
 `;
 
 /** A soft shadow below a small part, like the thumb of a switch. */
 export const lift = css`0 1px 3px ${shade}`;
+
+/** For a message or a small label with a soft colour. The edge has the colour of its text. */
+export const tint = css`
+  background-image: linear-gradient(color-mix(in srgb, white calc(18% * var(--ana-color-gloss-rim)), transparent), transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, currentColor calc(18% * var(--ana-color-gloss-rim)), transparent),
+    inset 0 1px 0 1px ${edge};
+`;
+
+/** The light on a small dark surface, like a tooltip. */
+export const darkGlass = css`
+  background-image: linear-gradient(${light(css`70%`)}, transparent 60%);
+  box-shadow:
+    inset 0 1px 0 ${light(css`100%`)},
+    0 8px 20px -8px ${shade};
+`;
+
+/** The shadow in its own colour, for a thin line. Set `--fill` to that colour. */
+export const glow = css`0 2px 8px color-mix(in srgb, var(--fill) calc(100% * var(--ana-color-gloss-glow)), transparent)`;

@@ -13,6 +13,16 @@
   margin-inline: auto;
   padding: var(--ana-space-6) var(--side) var(--ana-space-8);
 }
+/* The page goes below the header, and in a theme with glass you see it move. */
+:is(.commonroom, .stories) ana-app-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+/* So the header does not cover what gets the focus. */
+html:has(.commonroom, .stories) {
+  scroll-padding-top: 88px;
+}
 .commonroom .muted {
   color: var(--ana-color-text-muted);
 }

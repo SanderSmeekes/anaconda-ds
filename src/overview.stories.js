@@ -17,7 +17,7 @@ export const AllComponents = {
     <div
       style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--ana-space-8); max-width: 880px"
     >
-      <ana-app-header brand="Commonroom" context="Overview" account="Robin de Vries" style="grid-column: 1 / -1">${logo}<ana-search slot="search" label="Search"></ana-search></ana-app-header>
+      <ana-app-header brand="Commonroom" account="Robin de Vries" style="grid-column: 1 / -1">${logo}<ana-search slot="search" label="Search"></ana-search></ana-app-header>
       <div style=${column}>
         <div style=${row}>
           <ana-button>Primary</ana-button>

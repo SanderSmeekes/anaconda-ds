@@ -60,7 +60,7 @@
       "depth": { "light": { "$value": 0.16 }, "dark": { "$value": 0.12 } },
       "glow": { "light": { "$value": 0.42 }, "dark": { "$value": 0.42 } },
       "rim": { "light": { "$value": 0.75 }, "dark": { "$value": 0.14 } },
-      "clear": { "light": { "$value": 0.38 }, "dark": { "$value": 0.44 } },
+      "clear": { "light": { "$value": 0.32 }, "dark": { "$value": 0.24 } },
       "backdrop": { "light": { "$value": 0.2 }, "dark": { "$value": 0.26 } }
     }
   }

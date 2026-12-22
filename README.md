@@ -49,7 +49,7 @@ Set the theme and the mode on the page, or on a part of it. On a part, always se
 
 The themes are `anaconda`, `fern`, `bubble` and `glossy`.
 
-Put the class `ana-backdrop` on the background of a page. In Glossy it gives the page some colour, so the glass has something to show. In the other themes it does nothing.
+The class `ana-backdrop` gives a page some colour in Glossy, so the glass has something to show. Only use it for a page with one thing on it, like logging in. In the other themes it does nothing.
 
 ## What is where
 

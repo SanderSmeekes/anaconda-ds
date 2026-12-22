@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 43. Glass needs something that moves behind it
+
+*22 December 2026*
+
+This replaces the part about the background in decision 41. Every page in Glossy had soft colours behind it, only to give the glass something to show. It looked random, and a banner on top of it looked dirty.
+
+- **The pages are plain again.** Only the log in page keeps a soft colour, because there is almost nothing else on it.
+- **The header is the glass.** It stays at the top, and the page moves below it. That is a real reason to see through something.
+- **The search bar and its results are one shape.** They have the same width, and one line goes around both. Before, the results were a loose panel that was wider than the bar.
+- **The header is simple.** It has the logo, the search and the avatar. The name of the account is only for screen readers, and the example pages do not repeat the title of the page.
+- **Examples of a component have a neutral picture,** so you look at the component. The drawings are for blocks and templates.
+
 ## 42. Cancelling is a part of the settings
 
 *22 December 2026*
@@ -12,7 +24,7 @@ The page to cancel a subscription stood on its own, without a header. Now the ac
 
 ## 41. Glossy is a theme, and gloss is a few numbers
 
-*22 December 2026*
+*22 December 2026, the background is replaced by decision 43*
 
 An experiment with glass and shine worked well, so it is a theme now. Anaconda stays the default until we have used Glossy for a while.
 

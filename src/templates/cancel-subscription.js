@@ -38,7 +38,6 @@ export const cancelPage = (settings) => {
   };
 
   return page(
-    'Settings',
     html`
       <div class="task">
         <div class="title">

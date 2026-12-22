@@ -1,6 +1,7 @@
 import { html } from 'lit';
 import '../../index.js';
-import museum from '../../blocks/images/museum.svg';
+// A grey picture, so you look at the component and not at the drawing.
+import image from '../../blocks/images/placeholder.svg';
 import ticket from './ticket.mp4';
 import start from './ticket.jpg';
 
@@ -8,10 +9,10 @@ export default {
   title: 'Components/Media',
   component: 'ana-media',
   tags: ['draft'],
-  args: { caption: 'The new page shows the museum first, and the ticket second.', credit: 'Drawing: Robin de Vries' },
+  args: { caption: 'What you see in the image, or why it matters.', credit: 'Photo: Robin de Vries' },
   render: ({ caption, credit }) => html`
     <ana-media caption=${caption} credit=${credit} style="max-width: 640px">
-      <img src=${museum} alt="A drawing of a museum with four pillars, and a pink sun behind it." />
+      <img src=${image} alt="A grey placeholder with the icon of a picture." />
     </ana-media>
   `,
 };

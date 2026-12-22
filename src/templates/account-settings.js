@@ -1,6 +1,6 @@
 import { html, nothing } from 'lit';
 import { cancelPage } from './cancel-subscription.js';
-import { goTo, page, photo } from './commonroom.js';
+import { goTo, page } from './commonroom.js';
 
 const parts = (root) =>
   Object.fromEntries([...root.querySelectorAll('[data-part]')].map((element) => [element.dataset.part, element]));
@@ -81,7 +81,6 @@ const planCard = (plan) => {
 /** `plan` is what someone has now: `pro`, `half` or `cancelled`. */
 export const accountSettings = (plan = 'pro') =>
   page(
-    'Settings',
     html`
       <h1 class="ana-text-3xl-semibold" tabindex="-1">Account settings</h1>
       <div class="panels">
@@ -89,7 +88,7 @@ export const accountSettings = (plan = 'pro') =>
           <ana-card>
             <h2 slot="heading">Profile</h2>
             <ana-list-item>
-              <ana-avatar slot="start" label="Mia Chen" src=${photo} aria-hidden="true"></ana-avatar>
+              <ana-avatar slot="start" label="Mia Chen" aria-hidden="true"></ana-avatar>
               <p class="ana-text-sm-semibold">Profile photo</p>
               <p class="ana-text-xs-regular muted">JPG or PNG, up to 5 MB.</p>
               <ana-button slot="end" variant="secondary" size="sm">Change photo</ana-button>

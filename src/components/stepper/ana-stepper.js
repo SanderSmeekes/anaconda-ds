@@ -1,4 +1,4 @@
-import { shine } from '../gloss-styles.js';
+import { glow, shine } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../icon/ana-icon.js';
 import './ana-step.js';
@@ -164,7 +164,9 @@ export class AnaStepper extends LitElement {
     }
     .parts .done,
     .parts .now {
-      background: var(--ana-color-selected-default);
+      --fill: var(--ana-color-selected-default);
+      background: var(--fill);
+      box-shadow: ${glow};
     }
     @container (max-width: 479px) {
       :host(:not([orientation='vertical'])) .short {

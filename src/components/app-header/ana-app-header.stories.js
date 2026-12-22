@@ -7,7 +7,7 @@ export default {
   component: 'ana-app-header',
   tags: ['draft'],
   parameters: { layout: 'fullscreen' },
-  args: { brand: 'Commonroom', href: '#start', context: 'Settings', account: 'Mia Chen', photo: '', action: '' },
+  args: { brand: 'Commonroom', href: '#start', context: '', account: 'Mia Chen', photo: '', action: '' },
   argTypes: { action: { control: 'text', description: 'Label of the button in the slot `actions`.' } },
   render: ({ brand, href, context, account, photo, action }) => html`
     <ana-app-header brand=${brand} href=${href} context=${context} account=${account} photo=${photo}>

@@ -1,3 +1,4 @@
+import { glow } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
 import '../icon/ana-icon.js';
 import './ana-tab.js';
@@ -102,7 +103,9 @@ export class AnaTabs extends LitElement {
       position: absolute;
       inset: auto 0 0;
       height: calc(2 * var(--ana-border-width-default));
-      background: var(--ana-color-selected-default);
+      --fill: var(--ana-color-selected-default);
+      background: var(--fill);
+      box-shadow: ${glow};
     }
     /* Inside the tab, because the row cuts off what sticks out. */
     [role='tab']:focus-visible {

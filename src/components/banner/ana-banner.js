@@ -1,3 +1,4 @@
+import { tint } from '../gloss-styles.js';
 import { LitElement, css, html } from 'lit';
 
 /**
@@ -28,8 +29,9 @@ export class AnaBanner extends LitElement {
       padding: var(--ana-space-4);
       /* On a phone the text takes a few lines, so it is never a pill. */
       border-radius: var(--ana-radius-tall);
-      background: var(--ana-color-feedback-neutral-background);
+      background-color: var(--ana-color-feedback-neutral-background);
       color: var(--ana-color-feedback-neutral-text);
+      ${tint}
       font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)
         var(--ana-font-family-body);
     }
@@ -37,19 +39,19 @@ export class AnaBanner extends LitElement {
       display: none;
     }
     :host([tone='info']) {
-      background: var(--ana-color-feedback-info-background);
+      background-color: var(--ana-color-feedback-info-background);
       color: var(--ana-color-feedback-info-text);
     }
     :host([tone='positive']) {
-      background: var(--ana-color-feedback-positive-background);
+      background-color: var(--ana-color-feedback-positive-background);
       color: var(--ana-color-feedback-positive-text);
     }
     :host([tone='warning']) {
-      background: var(--ana-color-feedback-warning-background);
+      background-color: var(--ana-color-feedback-warning-background);
       color: var(--ana-color-feedback-warning-text);
     }
     :host([tone='critical']) {
-      background: var(--ana-color-feedback-critical-background);
+      background-color: var(--ana-color-feedback-critical-background);
       color: var(--ana-color-feedback-critical-text);
     }
     .message {

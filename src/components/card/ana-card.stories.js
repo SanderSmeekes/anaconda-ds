@@ -1,6 +1,7 @@
 import { html } from 'lit';
 import '../../index.js';
-import museum from '../../blocks/images/museum.svg';
+// A grey picture, so you look at the card and not at the drawing.
+import image from '../../blocks/images/placeholder.svg';
 
 export default {
   title: 'Components/Card',
@@ -36,7 +37,7 @@ export const WithoutActions = {
 export const WithImage = {
   render: ({ variant }) => html`
     <ana-card variant=${variant} style="max-width: 400px">
-      <img slot="media" src=${museum} alt="" />
+      <img slot="media" src=${image} alt="" />
       <h2 slot="heading">The new museum website</h2>
       <p>Buying a ticket now takes two steps.</p>
       <ana-button slot="actions" variant="secondary">Open project</ana-button>
@@ -48,7 +49,7 @@ export const WithImage = {
 export const WithLink = {
   render: ({ variant }) => html`
     <ana-card variant=${variant} style="max-width: 400px">
-      <img slot="media" src=${museum} alt="" />
+      <img slot="media" src=${image} alt="" />
       <h2 slot="heading"><a class="ana-link ana-link-card" href="#museum" @click=${stay}>A museum ticket in two steps</a></h2>
       <p>We took three steps out of the form, and more people finished it.</p>
     </ana-card>
@@ -60,7 +61,7 @@ export const Plain = {
   args: { variant: 'plain' },
   render: ({ variant }) => html`
     <ana-card variant=${variant} style="max-width: 400px">
-      <img slot="media" src=${museum} alt="" />
+      <img slot="media" src=${image} alt="" />
       <h2 slot="heading"><a class="ana-link ana-link-card" href="#museum" @click=${stay}>A museum ticket in two steps</a></h2>
       <p>We took three steps out of the form, and more people finished it.</p>
     </ana-card>
@@ -93,7 +94,7 @@ export const WithButton = {
 export const Narrow = {
   render: ({ variant }) => html`
     <ana-card variant=${variant} style="max-width: 320px">
-      <img slot="media" src=${museum} alt="" />
+      <img slot="media" src=${image} alt="" />
       <h2 slot="heading">Museum website</h2>
       <ana-badge slot="end" tone="positive">Live</ana-badge>
       <p>Buying a ticket now takes two steps.</p>

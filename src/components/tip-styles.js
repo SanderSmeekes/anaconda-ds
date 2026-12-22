@@ -1,3 +1,4 @@
+import { darkGlass } from './gloss-styles.js';
 import { css } from 'lit';
 
 const GAP = 8;
@@ -17,7 +18,8 @@ export const tipStyles = css`
     padding: var(--ana-space-1) var(--ana-space-2);
     border: 0;
     border-radius: var(--ana-radius-sm);
-    background: var(--ana-color-surface-inverse);
+    background-color: var(--ana-color-surface-inverse);
+    ${darkGlass}
     color: var(--ana-color-text-inverse);
     font: var(--ana-font-weight-regular) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
       var(--ana-font-family-body);

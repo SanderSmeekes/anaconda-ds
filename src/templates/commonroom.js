@@ -8,13 +8,9 @@ import letters from '../blocks/images/letters.svg';
 import boat from '../blocks/images/boat.svg';
 import blocks from '../blocks/images/blocks.svg';
 import mail from '../blocks/images/mail.svg';
-// A drawing, so there is no photo of a real person in the repo.
-import photo from './person.svg';
 import './commonroom.css';
 
 // What all pages of Commonroom share: the header with the search, and the things you can find with it.
-
-export { photo };
 
 export const stories = [
   { id: 'museum', topic: 'Design', image: museum, title: 'A museum ticket in two steps', text: 'We took three steps out of the form, and more people finished it.', when: '14 December 2026, 4 minutes' },
@@ -79,9 +75,9 @@ const showAll = (event) => {
 };
 
 /** Enter sends the form, so the page with all results opens. The form is empty, because the search is in the header. */
-export const header = (where, asked = '') => html`
+export const header = (asked = '') => html`
   <form id="find" role="none" @submit=${showAll}></form>
-  <ana-app-header brand="Commonroom" href="#start" context=${where} account="Mia Chen" photo=${photo}>
+  <ana-app-header brand="Commonroom" href="#start" account="Mia Chen">
     ${logo}
     <ana-search slot="search" label="Search" name="q" form="find" .value=${asked} @input=${suggest}></ana-search>
   </ana-app-header>
@@ -90,9 +86,9 @@ export const header = (where, asked = '') => html`
 /** The header for someone who is not logged in yet. */
 export const simpleHeader = html`<ana-app-header brand="Commonroom" href="#start">${logo}</ana-app-header>`;
 
-export const page = (where, content, asked) => html`
-  <div class="commonroom ana-backdrop">
-    ${header(where, asked)}
+export const page = (content, asked) => html`
+  <div class="commonroom">
+    ${header(asked)}
     <main>${content}</main>
   </div>
 `;
@@ -108,7 +104,6 @@ export function resultsPage(asked) {
   const found = Object.entries(find(asked)).filter(([, list]) => list.length);
   const total = found.reduce((sum, [, list]) => sum + list.length, 0);
   return page(
-    'Search',
     html`
       <div class="results">
         <div class="results-title">

@@ -1,17 +1,12 @@
 /* What glass needs besides its tokens. See decision 41. */
 
-/* Colour behind the glass, made from the colour of the theme and two that are next to it on the colour wheel.
-   In a theme without gloss, these are see-through, so you see nothing. */
-:root,
-[data-theme],
-[data-mode] {
-  --backdrop-image:
-    radial-gradient(70vmax 50vmax at 100% -6%, color-mix(in oklab, var(--ana-color-selected-default) calc(100% * var(--ana-color-gloss-backdrop)), transparent), transparent),
-    radial-gradient(56vmax 44vmax at -8% 52%, color-mix(in oklab, oklch(from var(--ana-color-selected-default) l c calc(h - 80)) calc(100% * var(--ana-color-gloss-backdrop)), transparent), transparent),
-    radial-gradient(64vmax 40vmax at 82% 106%, color-mix(in oklab, oklch(from var(--ana-color-selected-default) l c calc(h + 70)) calc(100% * var(--ana-color-gloss-backdrop)), transparent), transparent);
-}
+/* Soft colour behind the glass, made from the colour of the theme and one next to it on the colour wheel.
+   Only for a page that is one moment and has nothing else on it, like logging in. On other pages it is in the way of the content.
+   In a theme without gloss, it is see-through, so you see nothing. */
 .ana-backdrop {
-  background-image: var(--backdrop-image);
+  --near: color-mix(in oklab, var(--ana-color-selected-default) calc(100% * var(--ana-color-gloss-backdrop)), transparent);
+  --far: color-mix(in oklab, oklch(from var(--ana-color-selected-default) l c calc(h + 30)) calc(100% * var(--ana-color-gloss-backdrop)), transparent);
+  background-image: radial-gradient(70vmax 50vmax at 84% -6%, var(--near), transparent), radial-gradient(64vmax 44vmax at 10% 106%, var(--far), transparent);
 }
 
 /* Blurring costs a phone some work, also with a blur of zero. So this is not a token, and only on where it does something. */

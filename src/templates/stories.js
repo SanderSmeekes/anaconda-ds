@@ -35,8 +35,8 @@ const signUp = async (event) => {
 export const storiesPage = () => {
   const [first, ...rest] = stories;
   return html`
-    <div class="stories ana-backdrop">
-      ${header('Stories')}
+    <div class="stories">
+      ${header()}
       <main class="overview">
         <h1 class="ana-text-3xl-semibold">Stories</h1>
         <div class="top">
@@ -82,8 +82,8 @@ export const storiesPage = () => {
 };
 
 export const articlePage = () => html`
-  <div class="stories article ana-backdrop">
-    ${header('Stories')}
+  <div class="stories article">
+    ${header()}
     <main>
       <article>
         <header>

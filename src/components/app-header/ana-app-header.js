@@ -89,8 +89,7 @@ export class AnaAppHeader extends LitElement {
       grid-row: 1;
       grid-column: 2;
     }
-    .slash,
-    .name {
+    .slash {
       display: none;
     }
     /* Only room for the icon. */
@@ -121,11 +120,11 @@ export class AnaAppHeader extends LitElement {
         margin-inline-start: auto;
       }
       ::slotted(ana-search) {
-        width: 200px;
+        width: 240px;
       }
-      /* It stretches when someone steps into it. */
+      /* It stretches when someone steps into it, as wide as its results. The rest is for the name and the avatar. */
       ::slotted(ana-search:focus-within) {
-        width: 280px;
+        width: min(400px, 100cqi - 280px);
       }
     }
     @media (prefers-reduced-motion: no-preference) {
@@ -151,12 +150,6 @@ export class AnaAppHeader extends LitElement {
       .controls {
         gap: var(--ana-space-4);
       }
-      .account {
-        gap: var(--ana-space-3);
-      }
-      .name {
-        display: inline;
-      }
     }
   `;
 
@@ -168,7 +161,7 @@ export class AnaAppHeader extends LitElement {
     this.href = '';
     /** Where you are, like "Settings". Leave it empty to hide it. */
     this.context = '';
-    /** Full name of the person who is logged in. Without a name, there is no avatar. */
+    /** Full name of the person who is logged in. You see the avatar, and screen readers say the name. Without a name, there is no avatar. */
     this.account = '';
     /** Address of the photo of that person. Without a photo, you see the initials. */
     this.photo = '';
@@ -188,7 +181,6 @@ export class AnaAppHeader extends LitElement {
             <slot name="actions"></slot>
             ${this.account
               ? html`<div class="account">
-                  <span class="name" aria-hidden="true">${this.account}</span>
                   <ana-avatar label=${this.account} src=${this.photo} size="sm"></ana-avatar>
                 </div>`
               : nothing}

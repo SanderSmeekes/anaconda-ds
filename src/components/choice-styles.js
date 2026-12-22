@@ -1,5 +1,6 @@
 import { shine, well } from './gloss-styles.js';
 import { css } from 'lit';
+import { focusRing } from './focus-styles.js';
 
 // The look that ana-checkbox and ana-radio-group share.
 export const choiceStyles = css`
@@ -42,9 +43,7 @@ export const choiceStyles = css`
     cursor: inherit;
   }
   input:focus-visible {
-    outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-    outline-offset: 2px;
-    --halo: var(--glass-halo);
+    ${focusRing}
   }
   input:checked {
     border-color: var(--ana-color-selected-default);

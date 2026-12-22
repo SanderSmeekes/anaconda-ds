@@ -1,4 +1,5 @@
 import { LitElement, css, html } from 'lit';
+import { focusRing } from '../focus-styles.js';
 import '../icon/ana-icon.js';
 
 /**
@@ -43,8 +44,7 @@ export class AnaBreadcrumbItem extends LitElement {
       text-decoration-color: currentColor;
     }
     a:focus-visible {
-      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-      outline-offset: 2px;
+      ${focusRing}
     }
     /* A finger needs more room than the text shows. */
     @media (pointer: coarse) {

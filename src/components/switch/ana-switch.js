@@ -1,5 +1,6 @@
 import { lift, shine, well } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
+import { focusRing } from '../focus-styles.js';
 
 /**
  * Turns one setting on or off. The change works right away.
@@ -53,9 +54,7 @@ export class AnaSwitch extends LitElement {
       -webkit-tap-highlight-color: transparent;
     }
     button:focus-visible {
-      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-      outline-offset: 2px;
-      --halo: var(--glass-halo);
+      ${focusRing}
     }
     .help {
       grid-column: 2;

@@ -1,4 +1,5 @@
 import { LitElement, css, html } from 'lit';
+import { focusRing } from '../focus-styles.js';
 import '../icon/ana-icon.js';
 import { placeTip, tipStyles } from '../tip-styles.js';
 
@@ -52,8 +53,7 @@ export class AnaToggletip extends LitElement {
         color: var(--ana-color-action-secondary-text);
       }
       button:focus-visible {
-        outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-        outline-offset: 2px;
+        ${focusRing}
       }
       /* A finger needs more room than the button shows. */
       @media (pointer: coarse) {

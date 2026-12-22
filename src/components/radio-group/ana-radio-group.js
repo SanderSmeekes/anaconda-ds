@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { live } from 'lit/directives/live.js';
+import { focusRing } from '../focus-styles.js';
 import { solidGlass, topLight } from '../gloss-styles.js';
 import { choiceStyles } from '../choice-styles.js';
 import { RequiredController } from '../required.js';
@@ -111,9 +112,7 @@ export class AnaRadioGroup extends LitElement {
         --halo: 0 0 transparent;
       }
       :host([variant='card']) label:has(input:focus-visible) {
-        outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-        outline-offset: 2px;
-        --halo: var(--glass-halo);
+        ${focusRing}
       }
     `,
   ];

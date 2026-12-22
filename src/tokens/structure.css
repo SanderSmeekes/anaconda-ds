@@ -14,6 +14,7 @@
   --ana-size-control-sm: 28px; /** Height of small controls. */
   --ana-size-control-md: 36px; /** Height of default controls. */
   --ana-size-avatar-lg: 64px; /** A large avatar, like at the top of a profile page. It is not the height of a control. */
+  --ana-size-focus-gap: 2px; /** The space between something and its focus ring. The browser makes the corners of the ring rounder by itself, so both lines stay parallel. */
   --ana-size-icon-sm: 16px; /** Icon next to text of 14 or smaller, and in every button. */
   --ana-size-icon-md: 20px; /** Icon next to text of 16, or alone. */
   --ana-radius-full: 999px; /** Round ends, like the switch track. */

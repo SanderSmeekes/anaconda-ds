@@ -1,5 +1,6 @@
 import { frost, pressed, shine } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
+import { focusRing } from '../focus-styles.js';
 import '../icon/ana-icon.js';
 
 // Safari on iPhone only shows the pressed state when something listens for touches.
@@ -76,9 +77,7 @@ export class AnaButton extends LitElement {
       --fill: var(--ana-color-action-primary-hover);
     }
     button:focus-visible {
-      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-      outline-offset: 2px;
-      --halo: var(--glass-halo);
+      ${focusRing}
     }
 
     /* The label keeps its place while loading, so the width does not jump. */

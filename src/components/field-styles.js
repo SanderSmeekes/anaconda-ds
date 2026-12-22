@@ -1,5 +1,6 @@
 import { well } from './gloss-styles.js';
 import { css } from 'lit';
+import { focusRing } from './focus-styles.js';
 
 // What ana-text-field, ana-text-area and ana-select share: the label, the edge of the field and the text below it.
 export const fieldStyles = css`
@@ -29,9 +30,7 @@ export const fieldStyles = css`
       var(--ana-font-family-body);
   }
   :is(input, textarea, select):focus-visible {
-    outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-    outline-offset: 2px;
-    --halo: var(--glass-halo);
+    ${focusRing}
   }
   :is(input, textarea, select)[aria-invalid='true'] {
     border-color: var(--ana-color-border-critical);

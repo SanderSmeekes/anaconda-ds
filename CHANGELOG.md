@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.60.0
+
+*22 December 2026*
+
+- The focus ring is written once now, in `focus-styles.js`, with a token for the space around a part. Decision 51.
+- In Figma, the corners of the focus ring run parallel to the part inside it. The light of the button does not fall on the ring anymore.
+- The light on a button is only at the top and the bottom, so the sides are sharp.
+
 ## 0.59.0
 
 *22 December 2026*

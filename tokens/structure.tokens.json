@@ -42,6 +42,10 @@
       "$value": { "value": 64, "unit": "px" },
       "$description": "A large avatar, like at the top of a profile page. It is not the height of a control."
     },
+    "focus-gap": {
+      "$value": { "value": 2, "unit": "px" },
+      "$description": "The space between something and its focus ring. The browser makes the corners of the ring rounder by itself, so both lines stay parallel."
+    },
     "icon-sm": {
       "$value": { "value": 16, "unit": "px" },
       "$description": "Icon next to text of 14 or smaller, and in every button."

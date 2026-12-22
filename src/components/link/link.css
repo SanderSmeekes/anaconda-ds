@@ -12,7 +12,7 @@
 }
 .ana-link:focus-visible {
   outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-  outline-offset: 2px;
+  outline-offset: var(--ana-size-focus-gap);
   box-shadow: var(--glass-halo, none);
 }
 

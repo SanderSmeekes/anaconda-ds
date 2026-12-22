@@ -10,7 +10,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 2. You MUST use `--ana-color-*` for colour. You MUST NOT use `--ana-palette-*`, `--ana-theme-*` or a raw colour in a component or a page.
 3. If no token fits, you MUST stop and ask. You MUST NOT add a token to solve one case.
 4. Text MUST have a contrast of at least 7:1 in every theme and mode. Disabled text and the edges of controls MUST have at least 3:1. If a colour does not reach this, change the colour, not the rule.
-5. Every component MUST work with only a keyboard, and every control MUST have a visible focus ring and a name.
+5. Every component MUST work with only a keyboard, and every control MUST have a visible focus ring and a name. The ring MUST be `focusRing` from `src/components/focus-styles.js`, unless it has to be inside the part.
 6. You MUST reuse the property names that exist. You MUST NOT add a property for movement or another detail of the style.
 7. You MUST NOT edit files that are made by a script: `src/tokens/`, `custom-elements.json` and the tables in `docs/tokens.md`.
 8. You MUST NOT import or copy anything from `src/experiments/`.

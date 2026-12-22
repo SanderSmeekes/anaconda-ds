@@ -52,7 +52,7 @@
 }
 .tokens .track:focus-visible {
   outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-  outline-offset: 2px;
+  outline-offset: var(--ana-size-focus-gap);
 }
 .tokens .track span {
   display: block;

@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 51. The corners of a focus ring are rounder than the part inside it
+
+*22 December 2026*
+
+A ring with the same radius as the button looks wrong in the corners, because the space between them gets wider there. The radius of the ring has to be the radius of the part plus the space between them. In code the browser does that by itself with `outline`, so the only token is that space, `size.focus-gap`. Figma cannot add two numbers, so there we have the extra variables `radius/focus/sm`, `md` and `tall`. They are 2 more than the normal radius, in every theme. Round parts stay round.
+
 ## 50. A block shows a real situation
 
 *22 December 2026*

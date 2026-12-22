@@ -8,15 +8,15 @@ const light = (part) => css`color-mix(in srgb, white calc(${part} * var(--ana-co
 const edge = css`color-mix(in srgb, white calc(100% * var(--ana-color-gloss-rim)), transparent)`;
 const shade = css`color-mix(in srgb, black calc(100% * var(--ana-color-gloss-depth)), transparent)`;
 
-/** For something with a colour, like the main button. Set `--fill` to that colour. */
+/** For something with a colour, like the main button. The light is only at the top and the bottom, so the sides stay sharp. Set `--fill` to that colour. */
 export const shine = css`
   background:
     radial-gradient(90% 70% at 50% 118%, ${light(css`100%`)}, transparent) border-box,
     linear-gradient(transparent, ${shade}) border-box,
     var(--fill);
   box-shadow:
-    inset 0 1px 1px ${light(css`180%`)},
-    inset 0 -1px 3px ${light(css`100%`)},
+    inset 0 2px 1px -1px ${light(css`180%`)},
+    inset 0 -3px 3px -2px ${light(css`100%`)},
     0 10px 20px -8px color-mix(in srgb, var(--fill) calc(100% * var(--ana-color-gloss-glow)), transparent),
     var(--halo, 0 0 transparent);
 `;

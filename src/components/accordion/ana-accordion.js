@@ -32,7 +32,7 @@ export class AnaAccordion extends LitElement {
       --item-heading-spacing: var(--ana-font-letter-spacing-md);
       --item-space-end: var(--ana-space-4);
       --item-radius: var(--ana-radius-sm);
-      --item-ring: 2px;
+      --item-ring: var(--ana-size-focus-gap);
     }
     /* The title is bigger to press than it looks, and still lines up with what is above and below. */
     :host(:not([variant='card'])) {

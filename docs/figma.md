@@ -111,7 +111,8 @@ These differences between Figma and code are on purpose:
 - An inline `ana-accordion` sticks out 12 above and below in code, so the first title lines up. Figma cannot do that.
 - The credit of `ana-media` is on its own line in Figma. In code it comes right after the caption.
 - In Figma, the light of Glossy is a group of colours, `color/gloss`, with effect styles in `gloss/`. In code it is calculated from a few numbers. In the other themes these colours are see-through. If you change a number or a colour of Glossy in code, change them in Figma too.
-- Figma only counts a negative spread of a shadow if the frame clips its content. So a button clips, except with a focus ring.
+- Figma only counts a negative spread of a shadow if the frame clips its content. So a button clips, except with a focus ring. With a ring, the look of the part is on its own layer, `surface`, so the light does not fall on the ring.
+- `radius/focus/sm`, `md` and `tall` exist only in Figma. They are the radius plus 2, for the focus ring. In code the browser adds that by itself. If you change a radius, change this one too.
 - `gloss/focus` is a bit simpler in Figma: only the glow around the ring.
 - The shadows are effect styles in Figma, `shadow/raised` and `shadow/floating`, because a variable cannot hold a shadow.
 - The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.

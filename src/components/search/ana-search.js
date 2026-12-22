@@ -1,5 +1,6 @@
 import { solidGlass, topLight, well } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
+import { focusRing } from '../focus-styles.js';
 import '../icon/ana-icon.js';
 import './ana-search-result.js';
 
@@ -99,9 +100,7 @@ export class AnaSearch extends LitElement {
       ${well}
     }
     .bar:has(input:focus-visible) {
-      outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
-      outline-offset: 2px;
-      --halo: var(--glass-halo);
+      ${focusRing}
     }
     :host([data-small]) .bar {
       position: absolute;

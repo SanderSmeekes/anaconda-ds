@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.65.0
+
+*22 December 2026*
+
+- New component: `ana-amount-field`, for an amount of money, with the sign of the currency and the number keys on a phone. Decision 57.
+
 ## 0.64.0
 
 *22 December 2026*

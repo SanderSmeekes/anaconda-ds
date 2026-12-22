@@ -115,6 +115,13 @@ A block MUST show a real situation, with content that only fits there (decision 
 | Look for something on the site, and go to it | `ana-search`, in the slot `search` of `ana-app-header` or at the top of a page |
 | Fill in a word that you save or send with other fields | `ana-text-field` |
 
+## Text field or amount field?
+
+| Someone types | Use |
+| --- | --- |
+| An amount of money, like the total of a bill | `ana-amount-field` |
+| Any other number, like a postcode or a phone number | `ana-text-field` |
+
 ## Text field or text area?
 
 | Someone types | Use |

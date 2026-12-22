@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 57. An amount field is its own component
+
+*22 December 2026*
+
+It could be a `type` on `ana-text-field`, like `password`. But `type` means the same as in HTML, and HTML has no type for money. It would also need a `currency` that does nothing for every other type. And the `value` works in another way: in a text field it is what someone typed, and in `ana-amount-field` it is always an amount like "12.50". It is the same choice as for the text area in decision 21. The look comes from `field-styles.js`, so the fields stay the same.
+
+Inside is a normal text field with the number keys of a phone, and not `type="number"`. That one changes the amount when you scroll, and it does not accept a comma in every browser.
+
+A comma and a dot can both be the decimal sign, because the keys on a phone follow the language of the phone. "1.250" can be a lot of money or a little, so the field does not guess. It asks to write it in another way. That error shows when the form is sent, like the error of `required`.
+
+The page decides which amounts are allowed, like not more than the bill, and says so with `error`.
+
 ## 56. A filter is a group of checkboxes that look like buttons
 
 *22 December 2026*

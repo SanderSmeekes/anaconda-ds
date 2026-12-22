@@ -129,22 +129,32 @@ const kinds = {
 };
 
 /** All results for one question, in the same groups as below the search bar. */
-export function resultsPage(asked) {
-  const found = Object.entries(find(asked)).filter(([, list]) => list.length);
+export function resultsPage(asked, chosen = []) {
+  const all = Object.entries(find(asked)).filter(([, list]) => list.length);
+  const found = all.filter(([kind]) => !chosen.length || chosen.includes(kind));
+  const title = (kind) => kind[0].toUpperCase() + kind.slice(1);
+  const choose = ({ currentTarget }) => render(resultsPage(asked, currentTarget.value), currentTarget.closest('.commonroom').parentElement);
   const total = found.reduce((sum, [, list]) => sum + list.length, 0);
   return page(
     html`
       <div class="results">
         <div class="results-title">
           <h1 class="ana-text-3xl-semibold" tabindex="-1">${total ? 'Results' : 'Nothing found'} for “${asked}”</h1>
-          <p class="ana-text-md-regular muted">
+          <p class="ana-text-md-regular muted" role="status">
             ${total ? `${total} ${total === 1 ? 'result' : 'results'}` : 'Try another word, or fewer letters.'}
           </p>
         </div>
+        ${all.length > 1
+          ? html`
+              <ana-filter label="Kind of result" .value=${chosen} @change=${choose}>
+                ${all.map(([kind, list]) => html`<ana-filter-option label=${title(kind)} value=${kind} count=${list.length}></ana-filter-option>`)}
+              </ana-filter>
+            `
+          : nothing}
         ${found.map(
           ([kind, list]) => html`
             <section aria-labelledby=${`found-${kind}`}>
-              <h2 class="ana-text-xl-semibold" id=${`found-${kind}`}>${kind[0].toUpperCase() + kind.slice(1)}</h2>
+              <h2 class="ana-text-xl-semibold" id=${`found-${kind}`}>${title(kind)}</h2>
               <ana-list>
                 ${list.map(
                   (item) => html`

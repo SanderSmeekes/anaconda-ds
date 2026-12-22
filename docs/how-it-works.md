@@ -72,6 +72,14 @@ A block MUST show a real situation, with content that only fits there (decision 
 | Need the details of one or two items from a longer list | `ana-accordion`. In a card with `variant="inline"`, straight on the page with `variant="card"` if an item has more than text |
 | Want to know one small extra thing | `ana-toggletip` |
 
+## Filter, tabs or checkboxes?
+
+| People | Use |
+| --- | --- |
+| Want to see fewer things in a list, with one or more choices | `ana-filter` |
+| Look at one of a few views, and each one is something else | `ana-tabs` |
+| Choose something that you save or send | `ana-checkbox` |
+
 ## Tabs, accordion, stepper, timeline or links?
 
 | People | Use |

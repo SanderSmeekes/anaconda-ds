@@ -7,8 +7,8 @@ export default {
   parameters: { layout: 'fullscreen' },
 };
 
-/** One story stands out, short news is next to it in a timeline, and the rest is below. Choose a topic to see fewer. */
-export const ArticleOverview = { render: storiesPage };
+/** One story stands out, short news is next to it in a timeline, and the rest is below. Turn on one or more topics to see fewer. */
+export const ArticleOverview = { render: () => storiesPage() };
 
 /** A page to read. The text has lines of about 70 letters, and the images are wider than the text. */
 export const Article = { render: articlePage };

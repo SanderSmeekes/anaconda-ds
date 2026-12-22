@@ -1,4 +1,5 @@
-import { html } from 'lit';
+import { html, render } from 'lit';
+import { repeat } from 'lit/directives/repeat.js';
 import { header, stories } from './commonroom.js';
 import museum from '../blocks/images/museum.svg';
 import ticket from '../components/media/ticket.mp4';
@@ -14,9 +15,7 @@ const card = ({ id, image, title, text, when }) => html`
   </ana-card>
 `;
 
-const view = (label, list) => html`
-  <ana-tab label=${label}><div class="grid">${list.map(card)}</div></ana-tab>
-`;
+const topics = ['Design', 'People', 'Technology'];
 
 const signUp = async (event) => {
   event.preventDefault();
@@ -32,8 +31,10 @@ const signUp = async (event) => {
   done.focus();
 };
 
-export const storiesPage = () => {
+export const storiesPage = (chosen = []) => {
   const [first, ...rest] = stories;
+  const shown = rest.filter(({ topic }) => !chosen.length || chosen.includes(topic));
+  const choose = ({ currentTarget }) => render(storiesPage(currentTarget.value), currentTarget.closest('.stories').parentElement);
   return html`
     <div class="stories">
       ${header()}
@@ -58,9 +59,16 @@ export const storiesPage = () => {
             </ana-timeline>
           </ana-card>
         </div>
-        <ana-tabs label="Stories per topic">
-          ${view('All', rest)} ${['Design', 'People', 'Technology'].map((topic) => view(topic, stories.filter((story) => story.topic === topic)))}
-        </ana-tabs>
+        <section class="more-stories" aria-labelledby="more-stories">
+          <div class="choose">
+            <h2 class="ana-text-2xl-semibold" id="more-stories">More stories</h2>
+            <ana-filter label="Topics" .value=${chosen} @change=${choose}>
+              ${topics.map((topic) => html`<ana-filter-option label=${topic} value=${topic} count=${rest.filter((story) => story.topic === topic).length}></ana-filter-option>`)}
+            </ana-filter>
+            <p class="ana-text-sm-regular muted" role="status">${shown.length} ${shown.length === 1 ? 'story' : 'stories'}</p>
+          </div>
+          <div class="grid">${repeat(shown, ({ id }) => id, card)}</div>
+        </section>
         <ana-card>
           <h2 slot="heading">Get the best stories on Monday</h2>
           <form style="display: grid; gap: var(--ana-space-4); max-width: 400px" novalidate @submit=${signUp}>

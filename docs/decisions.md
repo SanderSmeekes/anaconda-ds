@@ -2,6 +2,16 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 56. A filter is a group of checkboxes that look like buttons
+
+*22 December 2026*
+
+With tabs you can only see one topic at a time. In `ana-filter` you can turn on more than one, and you see everything that fits one of them. If people only saw what fits all of them, the list would be empty very fast.
+
+An option has a plus, and a check when it is on. So you do not only see it by the colour, and the button keeps its width, so nothing moves below your finger. The line around it is the same as around an option card that is chosen.
+
+The options go over more lines if there is no room, and do not scroll sideways like tabs. You have to see all of them to choose more than one.
+
 ## 55. A table is a normal table, and a row is a block on a phone
 
 *22 December 2026*

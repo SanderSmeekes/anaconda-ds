@@ -155,6 +155,31 @@ const tests = {
     await press('Enter');
     expect('Enter opens the link', (await count('click x')) === 1);
   },
+  'ana-filter': async () => {
+    await show('<ana-filter id="x" label="Topics"><ana-filter-option label="Design" value="a"></ana-filter-option><ana-filter-option label="People" value="b"></ana-filter-option></ana-filter>');
+    const label = () => page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.value ?? document.getElementById('x').shadowRoot.activeElement?.localName);
+    await press('Tab');
+    expect('Tab moves to the first option', (await label()) === 'a');
+    expect('it shows a focus ring', await hasFocusRing('x'));
+    await press('Tab');
+    expect('Tab moves to the next option', (await label()) === 'b');
+    await press('Space');
+    await page.waitForTimeout(50);
+    expect('Space turns it on', (await get('x', 'value')).join() === 'b');
+    await press('Tab');
+    expect('Tab moves to the button that shows all', (await label()) === 'ana-button');
+    await press('Enter');
+    await page.waitForTimeout(50);
+    expect('it turns all of them off', (await get('x', 'value')).length === 0);
+    expect('focus goes to the first option', (await label()) === 'a');
+    await press('Tab');
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
+  },
+  'ana-filter-option': async () => {
+    await show('<ana-filter-option label="Design" value="a"></ana-filter-option>');
+    await isSkipped();
+  },
   'ana-menu': async () => {
     const menuOpen = () => page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('.panel').matches(':popover-open'));
     await show('<ana-menu id="x" label="Your account"><ana-menu-item id="a" label="Settings" href="#a"></ana-menu-item><ana-menu-item id="b" label="Orders" href="#b"></ana-menu-item><ana-menu-item id="c" label="Log out"></ana-menu-item></ana-menu>');

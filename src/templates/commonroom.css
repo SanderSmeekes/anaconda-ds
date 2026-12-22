@@ -152,3 +152,17 @@ html:has(.commonroom, .stories) {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* One project: what to do, and next to it what happened */
+.commonroom .project,
+.commonroom .part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ana-space-6);
+}
+@media (min-width: 960px) {
+  .commonroom .project {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}

@@ -11,6 +11,8 @@ export * from './components/button-group/ana-button-group.js';
 export * from './components/card/ana-card.js';
 export * from './components/checkbox/ana-checkbox.js';
 export * from './components/drawer/ana-drawer.js';
+export * from './components/filter/ana-filter.js';
+export * from './components/filter/ana-filter-option.js';
 export * from './components/icon/ana-icon.js';
 export * from './components/list/ana-list.js';
 export * from './components/list/ana-list-item.js';

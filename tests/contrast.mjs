@@ -22,6 +22,8 @@ const pages = {
   'components-badge--warning': ['ana-badge'],
   'templates-checkout--delivery': ['h1', 'ana-radio-group .text', 'ana-radio-group .message', 'ana-radio-group .end', 'ana-card p'],
   'templates-account--people-and-roles': ['h1', 'ana-table thead th', 'ana-table td', '.muted'],
+  'components-filter--with-numbers': ['ana-filter label > span'],
+  'templates-projects--project': ['h1', 'ana-table thead th', '.muted'],
   'templates-account--log-in': ['ana-card h1', 'ana-text-field label'],
 };
 

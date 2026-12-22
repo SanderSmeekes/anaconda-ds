@@ -99,6 +99,9 @@ ana-table .ana-table-hidden {
     padding-block: var(--ana-space-4);
     border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
   }
+  ana-table:not([narrow='scroll']):not(:has(ana-table-sort)) tbody tr:first-child {
+    padding-block-start: 0;
+  }
   ana-table:not([narrow='scroll']) tbody tr:last-child {
     padding-block-end: 0;
     border-block-end: 0;

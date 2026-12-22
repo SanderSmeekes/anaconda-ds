@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.64.0
+
+*22 December 2026*
+
+- New component: `ana-filter`, small buttons that you turn on and off to see fewer things in a list. Decision 56.
+- Article overview and the search results use it. On the article overview, it takes the place of the tabs.
+- New template: Project. You review pages, publish, and see every step in a timeline. The buttons on the page Projects open it.
+
 ## 0.63.0
 
 *22 December 2026*

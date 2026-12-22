@@ -1678,6 +1678,256 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/filter/ana-filter-option.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One option in an `ana-filter`. It does nothing on its own.",
+          "name": "AnaFilterOption",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the option. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What you find in the `value` of the filter when this option is on.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "How many results it has. Leave it out if you do not know.",
+              "default": "''",
+              "attribute": "count"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the option. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "What you find in the `value` of the filter when this option is on.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "string"
+              },
+              "description": "How many results it has. Leave it out if you do not know.",
+              "default": "''",
+              "fieldName": "count"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-filter-option",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "The keys belong to the filter."
+            }
+          ],
+          "rules": [
+            "The `label` MUST be one or two words."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaFilterOption",
+          "declaration": {
+            "name": "AnaFilterOption",
+            "module": "src/components/filter/ana-filter-option.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-filter-option",
+          "declaration": {
+            "name": "AnaFilterOption",
+            "module": "src/components/filter/ana-filter-option.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/filter/ana-filter.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A row of small buttons that you turn on and off, to see fewer things in a list. More than one can be on.\nInside they are checkboxes, so a screen reader and a form already know what they are.",
+          "name": "AnaFilter",
+          "slots": [
+            {
+              "description": "Two or more `ana-filter-option` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "change",
+              "parameters": [
+                {
+                  "name": "value"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleChange",
+              "parameters": [
+                {
+                  "name": "{ target }"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "showAll",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the options are about, like \"Topics\". Always needed. Only screen readers say it.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent. It is sent once for every option that is on.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When someone turns an option on or off. Read `value`, a list with the value of every option that is on."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What the options are about, like \"Topics\". Always needed. Only screen readers say it.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent. It is sent once for every option that is on.",
+              "default": "''",
+              "fieldName": "name"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-filter",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the next option, and then to the button that shows all again."
+            },
+            {
+              "key": "Space",
+              "description": "Turns the option on or off."
+            }
+          ],
+          "rules": [
+            "The list MUST change right away, without a button to apply it.",
+            "Near the list, there MUST be a text with how many results there are, in an element with `role=\"status\"`. Then a screen reader says it too.",
+            "With two options on, people MUST see everything that fits one of them. With none on, they see all of it.",
+            "It MUST NOT be for something that you save. Use `ana-checkbox` for that.",
+            "It SHOULD have 2 to 8 options."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaFilter",
+          "declaration": {
+            "name": "AnaFilter",
+            "module": "src/components/filter/ana-filter.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-filter",
+          "declaration": {
+            "name": "AnaFilter",
+            "module": "src/components/filter/ana-filter.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/icon/ana-icon.js",
       "declarations": [
         {

@@ -101,3 +101,23 @@
     grid-column: 1 / -1;
   }
 }
+
+/* The rest of the stories, with a filter above them. The number is at the end of the row if it fits. */
+.stories .more-stories {
+  display: grid;
+  gap: var(--ana-space-6);
+}
+.stories .choose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ana-space-3) var(--ana-space-4);
+}
+.stories .choose > h2 {
+  flex-basis: 100%;
+}
+@media (min-width: 600px) {
+  .stories .choose > [role='status'] {
+    margin-inline-start: auto;
+  }
+}

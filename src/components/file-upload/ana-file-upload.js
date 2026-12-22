@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import { repeat } from 'lit/directives/repeat.js';
 import { fieldStyles, labelText } from '../field-styles.js';
 import { solidGlass, topLight } from '../gloss-styles.js';
@@ -23,10 +24,7 @@ const hasFiles = (event) => event.dataTransfer?.types.includes('Files');
  * @keyboard Tab - Moves to the button, and then to the button to take out each file. Something disabled is skipped.
  * @keyboard Enter or Space - Opens the files of the computer, or takes out the file.
  */
-export class AnaFileUpload extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaFileUpload extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -120,11 +118,11 @@ export class AnaFileUpload extends LitElement {
       :host([error]:not([error=''])) .edge {
         border-color: var(--ana-color-border-critical);
       }
-      :host([disabled]) .area {
+      :host(:disabled) .area {
         color: var(--ana-color-action-disabled-text);
         cursor: not-allowed;
       }
-      :host([disabled]) .edge {
+      :host(:disabled) .edge {
         border-color: var(--ana-color-border-default);
         background: var(--ana-color-action-disabled-default);
       }
@@ -311,13 +309,13 @@ export class AnaFileUpload extends LitElement {
       event.preventDefault();
       event.dataTransfer.dropEffect = 'none';
     }
-    this.near = event.type === 'dragover' && !this.disabled;
+    this.near = event.type === 'dragover' && !this.isDisabled;
     if (!event.composedPath().includes(this)) this.over = false;
   };
 
   /** @private */
   handleOver(event) {
-    if (!hasFiles(event) || this.disabled) return;
+    if (!hasFiles(event) || this.isDisabled) return;
     event.preventDefault();
     event.dataTransfer.dropEffect = 'copy';
     this.over = true;
@@ -333,7 +331,7 @@ export class AnaFileUpload extends LitElement {
 
   /** @private */
   handleDrop(event) {
-    if (!hasFiles(event) || this.disabled) return;
+    if (!hasFiles(event) || this.isDisabled) return;
     event.preventDefault();
     this.near = this.over = false;
     this.add([...event.dataTransfer.files], { x: event.clientX, y: event.clientY });
@@ -341,7 +339,7 @@ export class AnaFileUpload extends LitElement {
 
   /** @private */
   choose() {
-    if (!this.disabled) this.renderRoot.querySelector('input').click();
+    if (!this.isDisabled) this.renderRoot.querySelector('input').click();
   }
 
   /** @private */
@@ -463,12 +461,12 @@ export class AnaFileUpload extends LitElement {
     const button = this.variant === 'button';
     const words = button ? this.label : this.multiple ? 'Choose files' : this.files.length ? 'Choose another file' : 'Choose a file';
     const choose = html`
-      <ana-button class="choose" variant="secondary" size=${button ? 'sm' : 'md'} ?disabled=${this.disabled} description=${message || nothing} @click=${(event) => (event.stopPropagation(), this.choose())}
+      <ana-button class="choose" variant="secondary" size=${button ? 'sm' : 'md'} ?disabled=${this.isDisabled} description=${message || nothing} @click=${(event) => (event.stopPropagation(), this.choose())}
         >${words}</ana-button
       >
     `;
     return html`
-      <input type="file" accept=${this.accept || nothing} ?multiple=${this.multiple} ?disabled=${this.disabled} @change=${this.handleChosen} />
+      <input type="file" accept=${this.accept || nothing} ?multiple=${this.multiple} ?disabled=${this.isDisabled} @change=${this.handleChosen} />
       ${button
         ? html`<div>${choose}</div>`
         : html`
@@ -500,7 +498,7 @@ export class AnaFileUpload extends LitElement {
                       <p class="name">${file.name}</p>
                       <p>${sizeText(file.size)}</p>
                     </div>
-                    <ana-button variant="ghost" size="sm" icon="close" icon-only ?disabled=${this.disabled} @click=${() => this.remove(file)}>Take out ${file.name}</ana-button>
+                    <ana-button variant="ghost" size="sm" icon="close" icon-only ?disabled=${this.isDisabled} @click=${() => this.remove(file)}>Take out ${file.name}</ana-button>
                   </li>
                 `,
               )}

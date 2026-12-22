@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import { live } from 'lit/directives/live.js';
 import { focusRing } from '../focus-styles.js';
 import './ana-filter-option.js';
@@ -18,10 +19,7 @@ import './ana-filter-option.js';
  * @keyboard Tab - Moves to the next option.
  * @keyboard Space - Turns the option on or off. On the first one, it turns all the others off.
  */
-export class AnaFilter extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaFilter extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -83,6 +81,11 @@ export class AnaFilter extends LitElement {
       opacity: 0;
       cursor: inherit;
     }
+    :host(:disabled) label {
+      background: var(--ana-color-action-disabled-default);
+      color: var(--ana-color-action-disabled-text);
+      cursor: not-allowed;
+    }
     .count {
       font-weight: var(--ana-font-weight-regular);
       font-variant-numeric: tabular-nums;
@@ -96,6 +99,24 @@ export class AnaFilter extends LitElement {
       }
       label:active {
         transform: scale(var(--ana-motion-scale-press));
+      }
+    }
+    /* High contrast: the browser takes our colours away, so what is on gets a colour of the system. */
+    @media (forced-colors: active) {
+      label:has(:checked) {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        background: Highlight;
+        color: HighlightText;
+      }
+      :host(:disabled) label {
+        border-color: GrayText;
+        color: GrayText;
+      }
+      :host(:disabled) label:has(:checked) {
+        background: Canvas;
+        /* The line around it is thicker, so you still see what is on. */
+        outline: var(--ana-border-width-default) solid GrayText;
       }
     }
   `;
@@ -152,14 +173,14 @@ export class AnaFilter extends LitElement {
       <div role="group" aria-label=${this.label || nothing}>
         <label>
           <span>${this.all}</span>
-          <input type="checkbox" value="" .checked=${live(!this.value.length)} @change=${this.showAll} />
+          <input type="checkbox" value="" .checked=${live(!this.value.length)} ?disabled=${this.isDisabled} @change=${this.showAll} />
         </label>
         ${options.map(
           ({ label, value, count }) => html`
             <label>
               <span>${label}</span>
               ${count === '' ? nothing : html`<span class="count">${count}</span>`}
-              <input type="checkbox" value=${value} .checked=${live(this.value.includes(value))} @change=${this.handleChange} />
+              <input type="checkbox" value=${value} .checked=${live(this.value.includes(value))} ?disabled=${this.isDisabled} @change=${this.handleChange} />
             </label>
           `,
         )}

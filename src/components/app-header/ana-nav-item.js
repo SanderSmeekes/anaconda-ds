@@ -79,6 +79,14 @@ export class AnaNavItem extends LitElement {
       outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
       outline-offset: calc(-1 * var(--ana-space-1));
     }
+    @media (forced-colors: active) {
+      a::after {
+        background: LinkText;
+      }
+      :host([here]) a::after {
+        background: Highlight;
+      }
+    }
   `;
 
   constructor() {

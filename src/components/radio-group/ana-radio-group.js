@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import { live } from 'lit/directives/live.js';
 import { focusRing } from '../focus-styles.js';
 import { solidGlass, topLight } from '../gloss-styles.js';
@@ -20,10 +21,7 @@ import './ana-radio.js';
  * @keyboard Space - Chooses the option you are on.
  * @keyboard Enter - Sends the form that the group is in.
  */
-export class AnaRadioGroup extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaRadioGroup extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -113,6 +111,11 @@ export class AnaRadioGroup extends LitElement {
       }
       :host([variant='card']) label:has(input:focus-visible) {
         ${focusRing}
+      }
+      @media (forced-colors: active) {
+        :host([variant='card']) label:has(input:checked)::after {
+          border-color: Highlight;
+        }
       }
     `,
   ];
@@ -209,7 +212,7 @@ export class AnaRadioGroup extends LitElement {
       <fieldset
         role="radiogroup"
         aria-required=${this.required ? 'true' : 'false'}
-        ?disabled=${this.disabled}
+        ?disabled=${this.isDisabled}
         aria-invalid=${this.error ? 'true' : 'false'}
         aria-describedby=${message ? 'message' : nothing}
         @change=${this.handleChange}

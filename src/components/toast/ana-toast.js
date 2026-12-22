@@ -41,7 +41,8 @@ export class AnaToast extends LitElement {
       width: fit-content;
       max-width: min(480px, calc(100vw - 2 * var(--ana-space-4)));
       margin: 0 auto;
-      padding: var(--ana-space-2) var(--ana-space-2) var(--ana-space-2) var(--ana-space-4);
+      padding-block: var(--ana-space-2);
+      padding-inline: var(--ana-space-4) var(--ana-space-2);
       border: 0;
       border-radius: var(--ana-radius-tall);
       background-color: var(--ana-color-surface-inverse);

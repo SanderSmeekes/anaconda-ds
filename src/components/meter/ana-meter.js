@@ -88,6 +88,16 @@ export class AnaMeter extends LitElement {
         transition: transform var(--ana-motion-duration-spring) var(--ana-motion-easing-out);
       }
     }
+    /* High contrast: the browser takes our colours away, so what is on gets a colour of the system. */
+    @media (forced-colors: active) {
+      .bar {
+        box-sizing: border-box;
+        border: var(--ana-border-width-default) solid CanvasText;
+      }
+      .fill {
+        background: Highlight;
+      }
+    }
   `;
 
   constructor() {

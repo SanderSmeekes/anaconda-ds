@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.77.1
+
+*22 December 2026, 22:53*
+
+- Fixed: in the high contrast mode of Windows you can see again what is on, chosen or done. Buttons and everything that floats have a line around them. Decision 82.
+- Fixed: `<fieldset disabled>` now turns off all our fields and buttons in it.
+- Fixed: from right to left, the switch stays in its track, arrows point the right way, and the tabs and the search open to the right side.
+- The toolbar in Storybook has a button to look at a component from right to left.
+- New test: `npm run test:high-contrast`.
+
 ## 0.77.0
 
 *22 December 2026, 21:39*

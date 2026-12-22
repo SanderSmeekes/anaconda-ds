@@ -76,6 +76,11 @@ export const dialogStyles = css`
     display: none !important;
   }
 
+  @media (forced-colors: active) {
+    dialog {
+      outline: var(--ana-border-width-default) solid;
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
     dialog,
     dialog::backdrop {

@@ -68,6 +68,11 @@ export const tint = css`
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, currentColor calc(18% * var(--ana-color-gloss-rim)), transparent),
     inset 0 1px 0 1px ${edge};
+  /* In high contrast there is no soft colour, so it gets a line. */
+  @media (forced-colors: active) {
+    outline: var(--ana-border-width-default) solid;
+    outline-offset: calc(-1 * var(--ana-border-width-default));
+  }
 `;
 
 /** The light on a small dark surface, like a tooltip. */
@@ -76,6 +81,11 @@ export const darkGlass = css`
   box-shadow:
     inset 0 1px 0 ${light(css`100%`)},
     0 8px 20px -8px ${shade};
+  /* In high contrast it is as light as the page, so it gets a line. */
+  @media (forced-colors: active) {
+    outline: var(--ana-border-width-default) solid;
+    outline-offset: calc(-1 * var(--ana-border-width-default));
+  }
 `;
 
 /** The shadow in its own colour, for a thin line. Set `--fill` to that colour. */

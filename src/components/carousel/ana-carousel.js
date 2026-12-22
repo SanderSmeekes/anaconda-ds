@@ -90,6 +90,15 @@ export class AnaCarousel extends LitElement {
         scroll-behavior: smooth;
       }
     }
+    /* High contrast: the browser takes our colours away, so what is on gets a colour of the system. */
+    @media (forced-colors: active) {
+      .dots span {
+        background: CanvasText;
+      }
+      .dots .worm {
+        background: Highlight;
+      }
+    }
   `;
 
   constructor() {

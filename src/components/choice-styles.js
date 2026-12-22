@@ -96,4 +96,22 @@ export const choiceStyles = css`
       transform: none;
     }
   }
+  /* High contrast: the browser takes our colours away, so what is on gets a colour of the system. */
+  @media (forced-colors: active) {
+    input:checked {
+      border-color: Highlight;
+      background: Highlight;
+    }
+    .mark {
+      color: HighlightText;
+    }
+    input:disabled {
+      border-color: GrayText;
+      background: Canvas;
+    }
+    input:disabled + .mark,
+    label:has(input:disabled) {
+      color: GrayText;
+    }
+  }
 `;

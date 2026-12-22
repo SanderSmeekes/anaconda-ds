@@ -30,6 +30,7 @@ jobs:
       - run: npm run test:keyboard
       - run: npm run test:controls
       - run: npm run test:contrast
+      - run: npm run test:high-contrast
       - uses: actions/upload-pages-artifact@v5
         with:
           path: storybook-static

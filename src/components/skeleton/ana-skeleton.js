@@ -145,6 +145,12 @@ export class AnaSkeleton extends LitElement {
         }
       }
     }
+    @media (forced-colors: active) {
+      .shape {
+        box-sizing: border-box;
+        border: var(--ana-border-width-default) solid GrayText;
+      }
+    }
   `;
 
   constructor() {

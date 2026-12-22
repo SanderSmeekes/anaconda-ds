@@ -1462,8 +1462,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-button",
           "customElement": true,
@@ -1947,8 +1947,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-checkbox",
           "customElement": true,
@@ -2776,8 +2776,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-file-upload",
           "customElement": true,
@@ -3051,8 +3051,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-filter",
           "customElement": true,
@@ -4297,8 +4297,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-quantity",
           "customElement": true,
@@ -4579,8 +4579,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-radio-group",
           "customElement": true,
@@ -5115,8 +5115,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-search",
           "customElement": true,
@@ -5377,8 +5377,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-select",
           "customElement": true,
@@ -5777,8 +5777,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-slider",
           "customElement": true,
@@ -6314,8 +6314,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-switch",
           "customElement": true,
@@ -7083,8 +7083,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-text-area",
           "customElement": true,
@@ -7490,8 +7490,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
           },
           "tagName": "ana-text-field",
           "customElement": true,

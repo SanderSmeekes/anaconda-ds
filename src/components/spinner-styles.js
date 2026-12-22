@@ -10,6 +10,11 @@ export const ring = css`
   border: var(--ana-border-width-focus) solid color-mix(in srgb, currentColor 25%, transparent);
   border-block-start-color: currentColor;
   border-radius: var(--ana-radius-full);
+  /* In high contrast every side gets the same colour, and then you do not see it turn. */
+  @media (forced-colors: active) {
+    border-color: Canvas;
+    border-block-start-color: CanvasText;
+  }
 `;
 
 /** It is there because of someone's wait, so it also turns with reduced motion. */

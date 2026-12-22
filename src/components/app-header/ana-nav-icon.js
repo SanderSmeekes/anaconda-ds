@@ -77,6 +77,13 @@ export class AnaNavIcon extends LitElement {
         transform: scale(var(--ana-motion-scale-press));
       }
     }
+    @media (forced-colors: active) {
+      .count {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+      }
+    }
   `;
 
   constructor() {

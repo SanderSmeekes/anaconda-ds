@@ -1,5 +1,6 @@
 import { RequiredController } from '../required.js';
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import { live } from 'lit/directives/live.js';
 import { choiceStyles } from '../choice-styles.js';
 
@@ -13,10 +14,7 @@ import { choiceStyles } from '../choice-styles.js';
  * @keyboard Space - Turns the checkbox on or off.
  * @keyboard Enter - Sends the form that the checkbox is in.
  */
-export class AnaCheckbox extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaCheckbox extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -106,7 +104,7 @@ export class AnaCheckbox extends LitElement {
           <input
             type="checkbox"
             .checked=${live(this.checked)}
-            ?disabled=${this.disabled}
+            ?disabled=${this.isDisabled}
             ?required=${this.required}
             aria-labelledby="label"
             aria-invalid=${this.error ? 'true' : 'false'}

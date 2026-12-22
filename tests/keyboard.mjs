@@ -865,6 +865,31 @@ const tests = {
     expect('the hint closes when you leave', !(await isOpen('x')));
   },
 };
+// One fieldset turns off everything in it, and on again.
+tests.fieldset = async () => {
+  const options = '<option value="a">A</option>';
+  await show(`<form><fieldset id="all" disabled>
+    <ana-button>Save</ana-button><ana-text-field label="Name"></ana-text-field><ana-text-field label="Secret" type="password"></ana-text-field>
+    <ana-text-area label="Text"></ana-text-area><ana-checkbox label="Yes"></ana-checkbox><ana-switch label="On"></ana-switch>
+    <ana-radio-group label="One"><ana-radio label="A" value="a"></ana-radio></ana-radio-group><ana-select label="Land">${options}</ana-select>
+    <ana-slider label="Size"></ana-slider><ana-quantity label="Many" value="2"></ana-quantity><ana-file-upload label="File"></ana-file-upload>
+    <ana-filter label="Kind"><ana-filter-option label="A" value="a"></ana-filter-option></ana-filter><ana-search label="Find"></ana-search>
+  </fieldset></form>`);
+  // Every control inside, also in a component inside a component.
+  const states = () =>
+    page.evaluate(() => {
+      const inside = (root) => [...root.querySelectorAll('*')].flatMap((one) => [...(one.shadowRoot ? inside(one.shadowRoot) : []), ...(one.matches('button, input, select, textarea') ? [one] : [])]);
+      return [...document.querySelectorAll('#all > *')].map((part) => [part.localName, inside(part.shadowRoot).map((one) => one.matches(':disabled'))]);
+    });
+  for (const [name, all] of await states()) expect(`${name} is off in a disabled fieldset`, all.length > 0 && all.every(Boolean));
+  await isSkipped();
+  await page.evaluate(() => (document.getElementById('all').disabled = false));
+  await page.waitForTimeout(100);
+  for (const [name, all] of await states()) expect(`${name} is on again`, !all.every(Boolean));
+  await page.evaluate(() => (document.querySelector('ana-checkbox').disabled = true));
+  await page.waitForTimeout(100);
+  expect('its own disabled still works', (await states()).find(([name]) => name === 'ana-checkbox')[1][0]);
+};
 const notControls = {
   'ana-list': '<ana-list><ana-list-item>Row</ana-list-item></ana-list>',
   'ana-list-item': '<ana-list-item>Row</ana-list-item>',
@@ -900,7 +925,7 @@ await page.evaluate(() => {
 
 let failed = false;
 // Tests for what more components share, after the tests of each component.
-const shared = ['required', 'ana-link-card'];
+const shared = ['required', 'fieldset', 'ana-link-card'];
 for (const { tagName } of [...components, ...shared.map((tagName) => ({ tagName }))]) {
   problems.length = 0;
   if (tests[tagName]) await tests[tagName]();

@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import { live } from 'lit/directives/live.js';
 import { fieldStyles, labelText } from '../field-styles.js';
 import '../icon/ana-icon.js';
@@ -18,10 +19,7 @@ import { RequiredController } from '../required.js';
  * @keyboard Arrow up or Arrow down - Moves to another option. In the open list, Enter chooses it.
  * @keyboard Escape - Closes the list without a change.
  */
-export class AnaSelect extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaSelect extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -126,7 +124,7 @@ export class AnaSelect extends LitElement {
       <div class="box">
         <select
           id="select"
-          ?disabled=${this.disabled}
+          ?disabled=${this.isDisabled}
           ?required=${this.required}
           aria-invalid=${this.error ? 'true' : 'false'}
           aria-describedby=${message ? 'message' : nothing}

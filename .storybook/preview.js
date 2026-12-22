@@ -43,11 +43,24 @@ export default {
       description: 'Mode',
       toolbar: { icon: 'contrast', items: ['light', 'dark'], dynamicTitle: true },
     },
+    direction: {
+      description: 'Direction of the text',
+      toolbar: {
+        icon: 'transfer',
+        items: [
+          { value: 'ltr', title: 'Left to right' },
+          { value: 'rtl', title: 'Right to left' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: 'glossy', mode: 'light' },
+  initialGlobals: { theme: 'glossy', mode: 'light', direction: 'ltr' },
   decorators: [
-    (story, { globals }) => {
+    (story, { globals, viewMode }) => {
       setLook(globals);
+      // Only for a story by itself, because the text of the docs pages is always English.
+      if (viewMode === 'story') document.documentElement.dir = globals.direction ?? 'ltr';
       return story();
     },
   ],

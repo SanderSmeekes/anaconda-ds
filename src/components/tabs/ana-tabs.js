@@ -32,9 +32,13 @@ export class AnaTabs extends LitElement {
 
   static styles = css`
     :host {
+      --to: to right;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: var(--ana-space-4);
+    }
+    :host(:dir(rtl)) {
+      --to: to left;
     }
     .bar {
       position: relative;
@@ -53,7 +57,7 @@ export class AnaTabs extends LitElement {
       margin-block-end: calc(-1 * var(--ana-border-width-default));
       /* Soft, so it looks like the row goes on. The button is on top of the part that you cannot see. */
       mask-image: linear-gradient(
-        to right,
+        var(--to),
         transparent calc(var(--before) / 2),
         black var(--before),
         black calc(100% - var(--after)),
@@ -134,10 +138,10 @@ export class AnaTabs extends LitElement {
       color: var(--ana-color-action-secondary-text);
     }
     .more.before {
-      left: 0;
+      inset-inline-start: 0;
     }
     .more.after {
-      right: 0;
+      inset-inline-end: 0;
     }
     /* A finger needs more room than the button shows. */
     @media (pointer: coarse) {
@@ -162,6 +166,13 @@ export class AnaTabs extends LitElement {
       }
       .more:active {
         transform: scale(var(--ana-motion-scale-press));
+      }
+    }
+    @media (forced-colors: active) {
+      [role='tab'][aria-selected='true']::after {
+        /* The line of the row is as dark, so this one is thicker. */
+        height: var(--ana-space-1);
+        background: Highlight;
       }
     }
   `;
@@ -224,8 +235,10 @@ export class AnaTabs extends LitElement {
    * @private */
   look() {
     const { scrollLeft, clientWidth, scrollWidth } = this.row;
-    this.before = scrollLeft > 1;
-    this.after = scrollLeft + clientWidth < scrollWidth - 1;
+    // From right to left, the browser counts below zero.
+    const place = Math.abs(scrollLeft);
+    this.before = place > 1;
+    this.after = place + clientWidth < scrollWidth - 1;
   }
 
   /** @private */
@@ -263,7 +276,8 @@ export class AnaTabs extends LitElement {
   /** @private */
   scroll(direction) {
     // Not the whole row, so the last tab you saw stays in view.
-    this.row.scrollBy({ left: direction * this.row.clientWidth * 0.7 });
+    const sign = getComputedStyle(this).direction === 'rtl' ? -1 : 1;
+    this.row.scrollBy({ left: sign * direction * this.row.clientWidth * 0.7 });
   }
 
   render() {

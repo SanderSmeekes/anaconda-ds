@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 82. High contrast, a disabled fieldset, and from right to left
+
+*22 December 2026*
+
+Three things that were broken, and that nobody sees on a normal screen. They are issues [46](https://github.com/SanderSmeekes/anaconda-ds/issues/46), [47](https://github.com/SanderSmeekes/anaconda-ds/issues/47) and [55](https://github.com/SanderSmeekes/anaconda-ds/issues/55).
+
+**In high contrast mode** the browser takes our backgrounds away. What is on now gets `Highlight`, the colour that someone chose for this in Windows. We do not choose our own colours there, because that is the whole point of the mode. Buttons, badges and everything that floats get a line. `npm run test:high-contrast` checks that something that is on looks different from something that is off.
+
+**A fieldset that is disabled** now turns off every part of a form in it. They all share `FormControl`. In the styles we use `:disabled` and not the attribute, because that is true for both ways.
+
+**From right to left,** the switch goes to the other side, an arrow for next or back turns around, and the row of tabs scrolls the right way.
+
 ## 81. Review something, and what changed
 
 *22 December 2026*

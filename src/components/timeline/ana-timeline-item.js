@@ -107,6 +107,12 @@ export class AnaTimelineItem extends LitElement {
         transition: background-color var(--ana-motion-duration-move) var(--ana-motion-easing-out);
       }
     }
+    @media (forced-colors: active) {
+      .dot,
+      .line {
+        background: CanvasText;
+      }
+    }
   `;
 
   constructor() {

@@ -42,6 +42,10 @@ export class AnaIcon extends LitElement {
       width: var(--ana-size-icon-sm);
       height: var(--ana-size-icon-sm);
     }
+    /* From right to left, going on is to the left. */
+    :host(:is([icon='next'], [icon='back'], [icon='leave'], [icon='external']):dir(rtl)) svg {
+      transform: scaleX(-1);
+    }
     svg {
       display: block;
       width: 100%;

@@ -188,6 +188,29 @@ export class AnaStepper extends LitElement {
       clip-path: inset(50%);
       white-space: nowrap;
     }
+    /* High contrast: the browser takes our colours away, so what is on gets a colour of the system. */
+    @media (forced-colors: active) {
+      li:not(:last-child)::before {
+        background: CanvasText;
+      }
+      .done .mark {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        background: Highlight;
+        color: HighlightText;
+      }
+      .now .mark {
+        border-color: Highlight;
+      }
+      .parts span {
+        box-sizing: border-box;
+        border: var(--ana-border-width-default) solid CanvasText;
+      }
+      .parts :is(.done, .now) {
+        border-color: Highlight;
+        background: Highlight;
+      }
+    }
   `;
 
   constructor() {

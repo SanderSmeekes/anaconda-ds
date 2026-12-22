@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import { live } from 'lit/directives/live.js';
 import { focusRing } from '../focus-styles.js';
 import { lift, shine, well } from '../gloss-styles.js';
@@ -20,10 +21,7 @@ import { lift, shine, well } from '../gloss-styles.js';
  * @keyboard Page up or Page down - A bigger step.
  * @keyboard Home or End - Goes to the lowest or the highest number.
  */
-export class AnaSlider extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaSlider extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -103,7 +101,7 @@ export class AnaSlider extends LitElement {
       box-shadow: ${lift};
     }
     /* It gets a bit bigger while you have it. */
-    :host(:not([disabled])) .control:active {
+    :host(:not(:disabled)) .control:active {
       --thumb: 20px;
     }
     /* The input lies over all of it, so you can take it everywhere. You do not see it. */
@@ -137,23 +135,23 @@ export class AnaSlider extends LitElement {
       line-height: var(--ana-font-line-height-sm);
       text-wrap: pretty;
     }
-    :host([disabled]) :is(label, output) {
+    :host(:disabled) :is(label, output) {
       color: var(--ana-color-action-disabled-text);
     }
-    :host([disabled]) .track {
+    :host(:disabled) .track {
       border-color: var(--ana-color-border-default);
       background: var(--ana-color-action-disabled-default);
       box-shadow: none;
     }
-    :host([disabled]) .fill {
+    :host(:disabled) .fill {
       background: var(--ana-color-border-default);
       box-shadow: none;
     }
-    :host([disabled]) .thumb {
+    :host(:disabled) .thumb {
       background: var(--ana-color-action-disabled-text);
       box-shadow: none;
     }
-    :host([disabled]) input {
+    :host(:disabled) input {
       cursor: not-allowed;
     }
     @media (prefers-reduced-motion: no-preference) {
@@ -166,6 +164,24 @@ export class AnaSlider extends LitElement {
       }
       .dragging :is(.thumb, .fill) {
         transition-property: none;
+      }
+    }
+    /* High contrast: the browser takes our colours away, so what is on gets a colour of the system. */
+    @media (forced-colors: active) {
+      .fill {
+        background: Highlight;
+      }
+      .thumb {
+        background: HighlightText;
+      }
+      :host(:disabled) .track {
+        border-color: GrayText;
+      }
+      :host(:disabled) .fill {
+        background: GrayText;
+      }
+      :host(:disabled) .thumb {
+        background: Canvas;
       }
     }
   `;
@@ -219,7 +235,7 @@ export class AnaSlider extends LitElement {
   /** @private */
   handleMove({ buttons }) {
     // Not on the first press, because then it still has to slide there.
-    if (buttons && !this.disabled) this.dragging = true;
+    if (buttons && !this.isDisabled) this.dragging = true;
   }
 
   /** @private */
@@ -245,7 +261,7 @@ export class AnaSlider extends LitElement {
           max=${max}
           step=${this.step}
           .value=${live(String(value))}
-          ?disabled=${this.disabled}
+          ?disabled=${this.isDisabled}
           aria-valuetext=${text}
           aria-describedby=${this.help ? 'help' : nothing}
           @input=${this.handleInput}

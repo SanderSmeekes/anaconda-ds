@@ -61,6 +61,9 @@ The tables in `docs/how-it-works.md` say when to use a link or a button, a list 
 
 - It MUST use the native element inside, like `button` or `input`.
 - The keys MUST follow the [keyboard guidelines on MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Keyboard) and the matching [ARIA pattern](https://www.w3.org/WAI/ARIA/apg/patterns/). You MUST NOT use a `tabindex` above 0.
+- A control for a form MUST extend `FormControl` from `src/components/form-control.js`, use `this.isDisabled` in `render`, and `:host(:disabled)` in the styles. Then `<fieldset disabled>` works too.
+- A state MUST NOT only be a background, because high contrast mode takes that away. Give it a system colour, like `Highlight`, in `@media (forced-colors: active)`, and add it to `tests/high-contrast.mjs`.
+- Something that moves or lies to the left or the right MUST also work with `dir="rtl"`.
 - Write the keys in the comment of the component, like `@keyboard Enter - Starts the action.` This becomes the Keyboard table in Storybook. If it is not a control, write `@keyboard none` with the reason.
 - The first story MUST have a control that works for every property. Put each one in `args` and use it in `render`. A property with a few options gets `inline-radio`. `npm run test:controls` checks this.
 - A surface or a fill MUST use the styles in `gloss-styles.js`, like `solidGlass` for a card, `glass` only for navigation that stays in place and `shine` for a fill with a colour. In a theme without gloss they do nothing. Something that floats over text MUST use `solidGlass`. `npm run test:contrast` checks if the text is still easy to read.

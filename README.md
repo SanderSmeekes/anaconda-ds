@@ -28,6 +28,7 @@ Storybook opens at http://localhost:6006. Change the theme and the mode in the t
 | `npm run test:keyboard` | Presses the keys of each component in a real browser. Run `npm run build-storybook` first, and `npx playwright install chromium` once. |
 | `npm run test:controls` | Uses every control in Storybook, and looks if the component follows. It needs the same two steps first. |
 | `npm run test:contrast` | Measures the contrast of text on the real pixels, in every theme and mode. It needs the same two steps first. |
+| `npm run test:high-contrast` | Checks that you can see what is on in the high contrast mode of Windows. It needs the same two steps first. |
 | `npm run build-storybook` | Makes a version of Storybook you can put online. |
 
 ## Use it on a page

@@ -1,5 +1,6 @@
 import { RequiredController } from '../required.js';
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import { fieldStyles, labelText } from '../field-styles.js';
 
 /**
@@ -15,10 +16,7 @@ import { fieldStyles, labelText } from '../field-styles.js';
  * @keyboard Tab - Moves to the field, and out of it again. A disabled field is skipped.
  * @keyboard Enter - Starts a new line. It does not send the form.
  */
-export class AnaTextArea extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaTextArea extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -106,7 +104,7 @@ export class AnaTextArea extends LitElement {
         id="input"
         rows="5"
         .value=${this.value}
-        ?disabled=${this.disabled}
+        ?disabled=${this.isDisabled}
         ?required=${this.required}
         aria-invalid=${this.error ? 'true' : 'false'}
         aria-describedby=${message ? 'message' : nothing}

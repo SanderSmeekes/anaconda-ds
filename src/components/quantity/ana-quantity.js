@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import '../button/ana-button.js';
 import { lessMotion, movement } from '../motion.js';
 
@@ -14,10 +15,7 @@ import { lessMotion, movement } from '../motion.js';
  * @keyboard Tab - Moves to one less, and then to one more. Something disabled is skipped.
  * @keyboard Enter or Space - Makes the number lower or higher.
  */
-export class AnaQuantity extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaQuantity extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -37,7 +35,7 @@ export class AnaQuantity extends LitElement {
       display: inline-block;
       color: var(--ana-color-text-default);
     }
-    :host([disabled]) {
+    :host(:disabled) {
       color: var(--ana-color-action-disabled-text);
     }
     .row {
@@ -141,12 +139,12 @@ export class AnaQuantity extends LitElement {
           size=${this.size}
           icon=${bin ? 'delete' : 'less'}
           icon-only
-          ?disabled=${this.disabled || (last && !this.removable)}
+          ?disabled=${this.isDisabled || (last && !this.removable)}
           @click=${() => (bin ? this.dispatchEvent(new Event('remove', { bubbles: true })) : this.change(-1))}
           >${bin ? 'Take it out' : 'One less'}</ana-button
         >
         <div class="number" role="status"><span>${this.value}</span></div>
-        <ana-button class="more" variant="secondary" size=${this.size} icon="add" icon-only ?disabled=${this.disabled || this.value >= this.max} @click=${() => this.change(1)}
+        <ana-button class="more" variant="secondary" size=${this.size} icon="add" icon-only ?disabled=${this.isDisabled || this.value >= this.max} @click=${() => this.change(1)}
           >One more</ana-button
         >
       </div>

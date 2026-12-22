@@ -1,5 +1,6 @@
 import { solidGlass, topLight, well } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import { focusRing } from '../focus-styles.js';
 import '../icon/ana-icon.js';
 import './ana-search-result.js';
@@ -26,10 +27,7 @@ const plain = (text) => [...text].map((letter) => letter.normalize('NFD')[0].toL
  * @keyboard Enter - Opens the result you are on. Without one, it sends the form around it, for a page with all results.
  * @keyboard Escape - Closes the results. The next time it clears the field, and then it closes the bar on a phone.
  */
-export class AnaSearch extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaSearch extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -50,6 +48,7 @@ export class AnaSearch extends LitElement {
 
   static styles = css`
     :host {
+      --side: 1;
       --height: var(--ana-size-control-md);
       position: relative;
       display: block;
@@ -58,6 +57,9 @@ export class AnaSearch extends LitElement {
       font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)
         var(--ana-font-family-body);
       text-align: start;
+    }
+    :host(:dir(rtl)) {
+      --side: -1;
     }
     button {
       display: grid;
@@ -72,6 +74,11 @@ export class AnaSearch extends LitElement {
     }
     button:focus-visible {
       outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+    }
+
+    :host(:disabled) :is(button, input, .glass) {
+      color: var(--ana-color-action-disabled-text);
+      cursor: not-allowed;
     }
 
     /* Only an icon */
@@ -107,7 +114,7 @@ export class AnaSearch extends LitElement {
     :host([data-small]) .bar {
       position: absolute;
       inset-block-start: 0;
-      right: 0;
+      inset-inline-end: 0;
       z-index: 1;
       width: var(--room);
       background: var(--fill);
@@ -133,7 +140,8 @@ export class AnaSearch extends LitElement {
       min-width: 0;
       height: 100%;
       /* The text stops before the round end of the bar. */
-      padding: 0 var(--ana-space-3) 0 0;
+      padding: 0;
+      padding-inline-end: var(--ana-space-3);
       border: 0;
       outline: 0;
       background: transparent;
@@ -267,9 +275,8 @@ export class AnaSearch extends LitElement {
           transform: scale(var(--ana-motion-scale-enter));
         }
       }
-      /* The bar swings open from the icon, to the left. */
+      /* The bar swings open from the icon, to the start of the line. */
       :host([data-small]) .bar {
-        transform-origin: right;
         /* Not visibility: it has to be there at once, or it cannot get the focus. */
         transition-property: clip-path;
         transition-duration: var(--ana-motion-duration-spring);
@@ -282,12 +289,15 @@ export class AnaSearch extends LitElement {
         transition-duration: var(--ana-motion-duration-exit);
         clip-path: inset(0 0 0 calc(100% - var(--height)) round var(--ana-radius-full));
       }
+      :host([data-small]:dir(rtl)) .bar[inert] {
+        clip-path: inset(0 calc(100% - var(--height)) 0 0 round var(--ana-radius-full));
+      }
       /* The icon and the text travel with the start of the bar. */
       :host([data-small]) .bar > :is(.glass, input) {
         transition: transform var(--ana-motion-duration-spring) var(--ana-motion-easing-out);
       }
       :host([data-small]) .bar[inert] > :is(.glass, input) {
-        transform: translateX(calc(var(--room) - var(--height)));
+        transform: translateX(calc(var(--side) * (var(--room) - var(--height))));
         transition-duration: var(--ana-motion-duration-exit);
       }
       /* The results drop out of the bar. */
@@ -319,6 +329,16 @@ export class AnaSearch extends LitElement {
         transition-property: transform, height;
         transition-duration: var(--ana-motion-duration-move);
         transition-timing-function: var(--ana-motion-easing-out);
+      }
+    }
+    @media (forced-colors: active) {
+      mark {
+        background: Canvas;
+        color: LinkText;
+      }
+      .highlight {
+        box-sizing: border-box;
+        border: var(--ana-border-width-focus) solid Highlight;
       }
     }
   `;
@@ -530,7 +550,7 @@ export class AnaSearch extends LitElement {
     const said = !visible ? '' : this.loading ? 'Searching' : results.length === 1 ? '1 result' : `${results.length} results`;
     return html`
       ${small
-        ? html`<button class="opener" type="button" aria-label=${this.label} aria-expanded=${opened} ?inert=${opened} @click=${this.open}>
+        ? html`<button class="opener" type="button" aria-label=${this.label} aria-expanded=${opened} ?inert=${opened} ?disabled=${this.isDisabled} @click=${this.open}>
             <ana-icon icon="search"></ana-icon>
           </button>`
         : nothing}
@@ -550,13 +570,14 @@ export class AnaSearch extends LitElement {
           enterkeyhint="search"
           placeholder=${this.label}
           .value=${value}
+          ?disabled=${this.isDisabled}
           @focus=${() => (this.showing = true)}
           @click=${() => (this.showing = true)}
           @input=${({ target }) => this.type(target.value)}
           @keydown=${this.handleKey}
         />
         ${value || small
-          ? html`<button class="clear" type="button" aria-label=${value ? 'Clear' : 'Close'} @click=${this.clear}>
+          ? html`<button class="clear" type="button" aria-label=${value ? 'Clear' : 'Close'} ?disabled=${this.isDisabled} @click=${this.clear}>
               <ana-icon icon="close" size="sm"></ana-icon>
             </button>`
           : nothing}

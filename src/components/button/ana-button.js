@@ -1,5 +1,6 @@
 import { frost, pressed, shine } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import { focusRing } from '../focus-styles.js';
 import { ring, turn } from '../spinner-styles.js';
 import '../icon/ana-icon.js';
@@ -27,10 +28,7 @@ const allowPress = { handleEvent() {}, passive: true };
  * @keyboard Enter - Starts the action.
  * @keyboard Space - Starts the action.
  */
-export class AnaButton extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaButton extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -49,7 +47,11 @@ export class AnaButton extends LitElement {
 
   static styles = css`
     :host {
+      --side: 1;
       display: inline-block;
+    }
+    :host(:dir(rtl)) {
+      --side: -1;
     }
     button {
       position: relative;
@@ -197,7 +199,7 @@ export class AnaButton extends LitElement {
       border-radius: var(--ana-radius-sm);
     }
 
-    :host([disabled]) button:disabled {
+    :host(:disabled) button:disabled {
       background: var(--ana-color-action-disabled-default);
       box-shadow: none;
       color: var(--ana-color-action-disabled-text);
@@ -207,7 +209,7 @@ export class AnaButton extends LitElement {
       background: transparent;
     }
 
-    :host(:not([variant='text'], [disabled], [loading])) button:active {
+    :host(:not([variant='text'], :disabled, [loading])) button:active {
       ${pressed}
     }
 
@@ -227,10 +229,10 @@ export class AnaButton extends LitElement {
       }
       @media (hover: hover) {
         button:hover:not(:disabled) ana-icon:is([icon='next'], [icon='external']) {
-          translate: 2px 0;
+          translate: calc(var(--side) * 2px) 0;
         }
         button:hover:not(:disabled) ana-icon[icon='back'] {
-          translate: -2px 0;
+          translate: calc(var(--side) * -2px) 0;
         }
       }
       :host([variant='text']) .text {
@@ -249,6 +251,22 @@ export class AnaButton extends LitElement {
       :host([done]) .label {
         transform: scale(var(--ana-motion-scale-enter));
         filter: blur(var(--ana-motion-blur-swap));
+      }
+    }
+    /* High contrast: without a background, a line shows where the button is. */
+    @media (forced-colors: active) {
+      :host(:not([variant='text'])) button {
+        border: var(--ana-border-width-default) solid ButtonBorder;
+      }
+      :host(:is(:not([variant]), [variant='primary']):not(:disabled)) button {
+        outline: var(--ana-border-width-default) solid ButtonBorder;
+      }
+      button:focus-visible {
+        outline: var(--ana-border-width-focus) solid Highlight;
+      }
+      :host(:disabled) button {
+        border-color: GrayText;
+        color: GrayText;
       }
     }
   `;
@@ -317,7 +335,7 @@ export class AnaButton extends LitElement {
     return html`
       <button
         type="button"
-        ?disabled=${this.disabled}
+        ?disabled=${this.isDisabled}
         aria-disabled=${this.loading ? 'true' : nothing}
         aria-busy=${this.loading ? 'true' : nothing}
         aria-description=${this.description || nothing}

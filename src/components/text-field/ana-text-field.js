@@ -1,5 +1,6 @@
 import { RequiredController } from '../required.js';
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import { fieldStyles, labelText } from '../field-styles.js';
 import '../icon/ana-icon.js';
 import { currencyParts, readAmount } from './amount.js';
@@ -21,10 +22,7 @@ import { currencyParts, readAmount } from './amount.js';
  * @keyboard Tab, in a password field - Moves from the field to the button that shows the password.
  * @keyboard Enter or Space, on that button - Shows or hides the password.
  */
-export class AnaTextField extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaTextField extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -68,7 +66,7 @@ export class AnaTextField extends LitElement {
         /* Press the sign, and you are in the field. */
         pointer-events: none;
       }
-      :host([disabled]) .sign {
+      :host(:disabled) .sign {
         color: var(--ana-color-action-disabled-text);
       }
       .box:has(.sign) input {
@@ -242,7 +240,7 @@ export class AnaTextField extends LitElement {
           max=${this.max || nothing}
           autocomplete=${this.autocomplete || (sign ? 'off' : nothing)}
           .value=${this.isAmount ? this.typed : this.value}
-          ?disabled=${this.disabled}
+          ?disabled=${this.isDisabled}
           ?required=${this.required}
           aria-invalid=${this.error ? 'true' : 'false'}
           aria-describedby=${described || nothing}
@@ -255,7 +253,7 @@ export class AnaTextField extends LitElement {
           ? html`<button
               type="button"
               aria-label=${this.shown ? 'Hide password' : 'Show password'}
-              ?disabled=${this.disabled}
+              ?disabled=${this.isDisabled}
               @click=${() => (this.shown = !this.shown)}
             >
               <ana-icon icon=${this.shown ? 'hide' : 'show'} size="sm"></ana-icon>

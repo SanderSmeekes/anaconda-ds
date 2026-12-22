@@ -1,5 +1,6 @@
 import { lift, shine, well } from '../gloss-styles.js';
 import { LitElement, css, html, nothing } from 'lit';
+import { FormControl } from '../form-control.js';
 import { focusRing } from '../focus-styles.js';
 
 /**
@@ -15,10 +16,7 @@ import { focusRing } from '../focus-styles.js';
  * @keyboard Space - Turns the switch on or off.
  * @keyboard Enter - Turns the switch on or off.
  */
-export class AnaSwitch extends LitElement {
-  /** @ignore */
-  static formAssociated = true;
-
+export class AnaSwitch extends FormControl {
   /** @ignore */
   static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
@@ -33,7 +31,11 @@ export class AnaSwitch extends LitElement {
 
   static styles = css`
     :host {
+      --side: 1;
       display: inline-block;
+    }
+    :host(:dir(rtl)) {
+      --side: -1;
     }
     button {
       display: inline-grid;
@@ -102,25 +104,25 @@ export class AnaSwitch extends LitElement {
     }
     :host([checked]) .thumb {
       background: var(--ana-color-selected-mark);
-      transform: translateX(20px);
+      transform: translateX(calc(var(--side) * 20px));
     }
     /* The thumb gets longer while you hold it, to the side where it goes. */
     button:active:not(:disabled) .thumb {
       width: 20px;
     }
     :host([checked]) button:active:not(:disabled) .thumb {
-      transform: translateX(16px);
+      transform: translateX(calc(var(--side) * 16px));
     }
-    :host([disabled]) button {
+    :host(:disabled) button {
       color: var(--ana-color-action-disabled-text);
       cursor: not-allowed;
     }
-    :host([disabled]) .track {
+    :host(:disabled) .track {
       border-color: var(--ana-color-border-default);
       background: var(--ana-color-action-disabled-default);
       box-shadow: none;
     }
-    :host([disabled]) .thumb {
+    :host(:disabled) .thumb {
       background: var(--ana-color-action-disabled-text);
     }
     @media (prefers-reduced-motion: no-preference) {
@@ -128,6 +130,26 @@ export class AnaSwitch extends LitElement {
         transition-property: transform, width;
         transition-duration: var(--ana-motion-duration-move);
         transition-timing-function: var(--ana-motion-easing-out);
+      }
+    }
+    /* High contrast: the browser takes our colours away, so what is on gets a colour of the system. */
+    @media (forced-colors: active) {
+      .thumb {
+        background: CanvasText;
+      }
+      :host([checked]) .track {
+        border-color: Highlight;
+        background: Highlight;
+      }
+      :host([checked]) .thumb {
+        background: HighlightText;
+      }
+      :host(:disabled) .track {
+        border-color: GrayText;
+        background: Canvas;
+      }
+      :host(:disabled) .thumb {
+        background: GrayText;
       }
     }
   `;
@@ -181,7 +203,7 @@ export class AnaSwitch extends LitElement {
         aria-labelledby="label"
         aria-describedby=${this.help ? 'help' : nothing}
         aria-checked=${this.checked ? 'true' : 'false'}
-        ?disabled=${this.disabled}
+        ?disabled=${this.isDisabled}
         @click=${this.handleClick}
       >
         <span class="track"><span class="thumb"></span></span>

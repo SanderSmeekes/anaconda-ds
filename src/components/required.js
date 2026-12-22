@@ -15,8 +15,8 @@ export class RequiredController {
 
   hostUpdated() {
     const { host } = this;
-    const wrong = host.disabled ? '' : this.wrong();
-    const empty = !wrong && host.required && !host.disabled && this.missing();
+    const wrong = host.isDisabled ? '' : this.wrong();
+    const empty = !wrong && host.required && !host.isDisabled && this.missing();
     this.problem = wrong || (empty ? this.message : '');
     host.internals.setValidity(wrong ? { badInput: true } : empty ? { valueMissing: true } : {}, this.problem, this.problem ? this.anchor() : undefined);
     // Filled in now, so the error goes away, or it says what is wrong now. An error that the page set itself stays.

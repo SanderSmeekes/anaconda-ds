@@ -20,6 +20,10 @@
   --ana-theme-neutral-800: var(--ana-palette-mauve-800);
   --ana-theme-neutral-900: var(--ana-palette-mauve-900);
   --ana-theme-neutral-950: var(--ana-palette-mauve-950);
+  --ana-theme-main-300: var(--ana-palette-pink-300);
+  --ana-theme-main-400: var(--ana-palette-pink-400);
+  --ana-theme-main-600: var(--ana-palette-pink-600);
+  --ana-theme-main-700: var(--ana-palette-pink-700);
   --ana-theme-accent-300: var(--ana-palette-pink-300);
   --ana-theme-accent-400: var(--ana-palette-pink-400);
   --ana-theme-accent-600: var(--ana-palette-pink-600);

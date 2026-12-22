@@ -26,8 +26,8 @@
   --ana-color-border-default: var(--ana-theme-neutral-800);
   --ana-color-border-strong: var(--ana-theme-neutral-500);
   --ana-color-border-focus: var(--ana-theme-accent-400);
-  --ana-color-action-primary-default: var(--ana-theme-accent-400);
-  --ana-color-action-primary-hover: var(--ana-theme-accent-300);
+  --ana-color-action-primary-default: var(--ana-theme-main-400);
+  --ana-color-action-primary-hover: var(--ana-theme-main-300);
   --ana-color-action-primary-text: var(--ana-theme-neutral-950);
   --ana-color-action-secondary-default: var(--ana-theme-neutral-800);
   --ana-color-action-secondary-hover: var(--ana-theme-neutral-700);
@@ -35,6 +35,8 @@
   --ana-color-action-critical-text: var(--ana-theme-neutral-950);
   --ana-color-action-disabled-default: var(--ana-theme-neutral-800);
   --ana-color-action-disabled-text: var(--ana-theme-neutral-500);
+  --ana-color-selected-default: var(--ana-theme-accent-400);
+  --ana-color-selected-mark: var(--ana-theme-neutral-950);
   --ana-color-feedback-neutral-background: var(--ana-theme-neutral-800);
   --ana-color-feedback-neutral-text: var(--ana-theme-neutral-200);
 }

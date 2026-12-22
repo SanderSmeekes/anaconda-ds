@@ -93,11 +93,11 @@ export class AnaSwitch extends LitElement {
       background: var(--ana-color-border-strong);
     }
     :host([checked]) .track {
-      border-color: var(--ana-color-action-primary-default);
-      background: var(--ana-color-action-primary-default);
+      border-color: var(--ana-color-selected-default);
+      background: var(--ana-color-selected-default);
     }
     :host([checked]) .thumb {
-      background: var(--ana-color-action-primary-text);
+      background: var(--ana-color-selected-mark);
       transform: translateX(20px);
     }
     :host([disabled]) button {

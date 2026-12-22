@@ -44,13 +44,13 @@ export const choiceStyles = css`
     outline-offset: 2px;
   }
   input:checked {
-    border-color: var(--ana-color-action-primary-default);
-    background: var(--ana-color-action-primary-default);
+    border-color: var(--ana-color-selected-default);
+    background: var(--ana-color-selected-default);
   }
   .mark {
     position: absolute;
     inset: 0;
-    color: var(--ana-color-action-primary-text);
+    color: var(--ana-color-selected-mark);
     opacity: 0;
     pointer-events: none;
   }

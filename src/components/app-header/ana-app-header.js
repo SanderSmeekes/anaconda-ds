@@ -44,6 +44,7 @@ export class AnaAppHeader extends LitElement {
       text-overflow: ellipsis;
       white-space: nowrap;
       font-size: var(--ana-font-size-lg);
+      letter-spacing: var(--ana-font-letter-spacing-lg);
       line-height: var(--ana-font-line-height-lg);
     }
     .context {
@@ -101,6 +102,7 @@ export class AnaAppHeader extends LitElement {
       }
       .brand {
         font-size: var(--ana-font-size-xl);
+        letter-spacing: var(--ana-font-letter-spacing-xl);
         line-height: var(--ana-font-line-height-xl);
       }
       .context,

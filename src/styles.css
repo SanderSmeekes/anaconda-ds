@@ -9,6 +9,7 @@
 @import './tokens/color.light.css';
 @import './tokens/color.dark.css';
 @import './tokens/text.css';
+@import './typography.css';
 @import './components/link/link.css';
 @import './components/list/divider.css';
 
@@ -24,10 +25,4 @@
 /* Colours the area behind the page, which shows when you scroll past the edge. */
 html {
   background: var(--ana-color-surface-default);
-}
-
-/* On a Mac, light text on dark looks too heavy without this. */
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }

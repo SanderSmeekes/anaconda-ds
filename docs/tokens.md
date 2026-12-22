@@ -9,14 +9,14 @@ A component asks for a job. The job points to the theme, and the theme points to
 | Step | In light | In dark |
 | --- | --- | --- |
 | The component asks for a job | `color.action.primary.default` | `color.action.primary.default` |
-| The job points to the theme | `theme.accent.600` | `theme.accent.400` |
-| The theme points to the palette | `palette.blue.600` | `palette.blue.400` |
-| The palette holds the value | `#1f45d1` | `#7d9bff` |
+| The job points to the theme | `theme.main.600` | `theme.main.400` |
+| The theme points to the palette | `palette.neutral.900` | `palette.neutral.50` |
+| The palette holds the value | `#17171b` | `#f7f7f8` |
 
 There are four groups:
 
 - **Primitives:** the palette. All colours that exist, without a meaning.
-- **Theme:** the choices that make a look: greys, main colour, corners, font and press.
+- **Theme:** the choices that make a look: greys, the colour of the main button, the colour of what is chosen, corners, font and press.
 - **Color:** the jobs, like text, borders and actions. Once for light and once for dark.
 - **Structure:** space, size, radius, font and motion. A few of these follow the theme. The rest is the same everywhere.
 
@@ -43,19 +43,23 @@ This is what each theme chooses:
 | Token | Anaconda | Fern | Bubble |
 | --- | --- | --- | --- |
 | `theme.neutral.0` | neutral 0 `#ffffff` | sand 0 `#fffdf7` | mauve 0 `#fffbfd` |
-| `theme.neutral.50` | neutral 50 `#f6f7f9` | sand 50 `#f8f5ec` | mauve 50 `#fcf1f6` |
-| `theme.neutral.100` | neutral 100 `#eceef2` | sand 100 `#efebde` | mauve 100 `#f6e5ed` |
-| `theme.neutral.200` | neutral 200 `#dadee6` | sand 200 `#dfd9c7` | mauve 200 `#ebd0dd` |
-| `theme.neutral.300` | neutral 300 `#c0c6d2` | sand 300 `#c8c0aa` | mauve 300 `#d3b3c3` |
-| `theme.neutral.500` | neutral 500 `#7a8396` | sand 500 `#857d68` | mauve 500 `#8e7080` |
-| `theme.neutral.600` | neutral 600 `#4b5262` | sand 600 `#565040` | mauve 600 `#614957` |
-| `theme.neutral.700` | neutral 700 `#3c4456` | sand 700 `#464032` | mauve 700 `#4b3542` |
-| `theme.neutral.800` | neutral 800 `#2b3140` | sand 800 `#332e23` | mauve 800 `#37262f` |
-| `theme.neutral.900` | neutral 900 `#181c26` | sand 900 `#201d15` | mauve 900 `#24181f` |
-| `theme.neutral.950` | neutral 950 `#0f121a` | sand 950 `#14120c` | mauve 950 `#170e13` |
+| `theme.neutral.50` | neutral 50 `#f7f7f8` | sand 50 `#f8f5ec` | mauve 50 `#fcf1f6` |
+| `theme.neutral.100` | neutral 100 `#efeff1` | sand 100 `#efebde` | mauve 100 `#f6e5ed` |
+| `theme.neutral.200` | neutral 200 `#e2e2e6` | sand 200 `#dfd9c7` | mauve 200 `#ebd0dd` |
+| `theme.neutral.300` | neutral 300 `#c6c6cd` | sand 300 `#c8c0aa` | mauve 300 `#d3b3c3` |
+| `theme.neutral.500` | neutral 500 `#7b7b86` | sand 500 `#857d68` | mauve 500 `#8e7080` |
+| `theme.neutral.600` | neutral 600 `#4d4d57` | sand 600 `#565040` | mauve 600 `#614957` |
+| `theme.neutral.700` | neutral 700 `#3f3f48` | sand 700 `#464032` | mauve 700 `#4b3542` |
+| `theme.neutral.800` | neutral 800 `#29292f` | sand 800 `#332e23` | mauve 800 `#37262f` |
+| `theme.neutral.900` | neutral 900 `#17171b` | sand 900 `#201d15` | mauve 900 `#24181f` |
+| `theme.neutral.950` | neutral 950 `#0d0d10` | sand 950 `#14120c` | mauve 950 `#170e13` |
+| `theme.main.300` | neutral 200 `#e2e2e6` | forest 300 `#a3d9b8` | pink 300 `#ffb0d3` |
+| `theme.main.400` | neutral 50 `#f7f7f8` | forest 400 `#7cc39a` | pink 400 `#ff8dc0` |
+| `theme.main.600` | neutral 900 `#17171b` | forest 600 `#1c5f3d` | pink 600 `#9c1e5e` |
+| `theme.main.700` | neutral 700 `#3f3f48` | forest 700 `#164a2f` | pink 700 `#7a1749` |
 | `theme.accent.300` | blue 300 `#9db5ff` | forest 300 `#a3d9b8` | pink 300 `#ffb0d3` |
-| `theme.accent.400` | blue 400 `#7d9bff` | forest 400 `#7cc39a` | pink 400 `#ff8dc0` |
-| `theme.accent.600` | blue 600 `#1f45d1` | forest 600 `#1c5f3d` | pink 600 `#9c1e5e` |
+| `theme.accent.400` | blue 400 `#8199ff` | forest 400 `#7cc39a` | pink 400 `#ff8dc0` |
+| `theme.accent.600` | blue 600 `#2b4dff` | forest 600 `#1c5f3d` | pink 600 `#9c1e5e` |
 | `theme.accent.700` | blue 700 `#1835a0` | forest 700 `#164a2f` | pink 700 `#7a1749` |
 | `theme.radius.sm` | 4px | 2px | 8px |
 | `theme.radius.md` | 8px | 2px | 999px |
@@ -103,32 +107,34 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 
 | Token | Light | Dark | Use it for |
 | --- | --- | --- | --- |
-| `--ana-color-surface-default` | neutral 0 `#ffffff` | neutral 950 `#0f121a` | Background of a page without cards, and of a field. |
-| `--ana-color-surface-subtle` | neutral 50 `#f6f7f9` | neutral 950 `#0f121a` | Background of a page with cards on it. |
-| `--ana-color-surface-backdrop` | neutral 950 `#0f121a` | neutral 950 `#0f121a` | The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`. |
-| `--ana-color-surface-raised` | neutral 0 `#ffffff` | neutral 900 `#181c26` | Cards that sit on top of the page. |
-| `--ana-color-surface-inverse` | neutral 900 `#181c26` | neutral 100 `#eceef2` | Small parts that must stand out from the page, like a tooltip. |
-| `--ana-color-text-default` | neutral 900 `#181c26` | neutral 50 `#f6f7f9` | Headings and body text. |
-| `--ana-color-text-muted` | neutral 600 `#4b5262` | neutral 300 `#c0c6d2` | Help text and secondary information. |
+| `--ana-color-surface-default` | neutral 0 `#ffffff` | neutral 950 `#0d0d10` | Background of a page without cards, and of a field. |
+| `--ana-color-surface-subtle` | neutral 50 `#f7f7f8` | neutral 950 `#0d0d10` | Background of a page with cards on it. |
+| `--ana-color-surface-backdrop` | neutral 950 `#0d0d10` | neutral 950 `#0d0d10` | The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`. |
+| `--ana-color-surface-raised` | neutral 0 `#ffffff` | neutral 900 `#17171b` | Cards that sit on top of the page. |
+| `--ana-color-surface-inverse` | neutral 900 `#17171b` | neutral 100 `#efeff1` | Small parts that must stand out from the page, like a tooltip. |
+| `--ana-color-text-default` | neutral 900 `#17171b` | neutral 50 `#f7f7f8` | Headings and body text. |
+| `--ana-color-text-muted` | neutral 600 `#4d4d57` | neutral 300 `#c6c6cd` | Help text and secondary information. |
 | `--ana-color-text-critical` | red 600 `#992721` | red 300 `#ffa79f` | Error messages. |
-| `--ana-color-text-inverse` | neutral 0 `#ffffff` | neutral 900 `#181c26` | Text on an inverse surface. |
-| `--ana-color-border-default` | neutral 200 `#dadee6` | neutral 800 `#2b3140` | Decorative borders, like a card edge. |
-| `--ana-color-border-strong` | neutral 500 `#7a8396` | neutral 500 `#7a8396` | Borders that show where a control is. |
-| `--ana-color-border-focus` | accent 600 `#1f45d1` | accent 400 `#7d9bff` | Focus ring on every interactive element. |
+| `--ana-color-text-inverse` | neutral 0 `#ffffff` | neutral 900 `#17171b` | Text on an inverse surface. |
+| `--ana-color-border-default` | neutral 200 `#e2e2e6` | neutral 800 `#29292f` | Decorative borders, like a card edge. |
+| `--ana-color-border-strong` | neutral 500 `#7b7b86` | neutral 500 `#7b7b86` | Borders that show where a control is. |
+| `--ana-color-border-focus` | accent 600 `#2b4dff` | accent 400 `#8199ff` | Focus ring on every interactive element. |
 | `--ana-color-border-critical` | red 600 `#992721` | red 300 `#ffa79f` | Border of a field with an error. |
-| `--ana-color-action-primary-default` | accent 600 `#1f45d1` | accent 400 `#7d9bff` | Fill of the main action and of a switch that is on. |
-| `--ana-color-action-primary-hover` | accent 700 `#1835a0` | accent 300 `#9db5ff` |  |
-| `--ana-color-action-primary-text` | neutral 0 `#ffffff` | neutral 950 `#0f121a` | Text and marks on a primary fill. |
-| `--ana-color-action-secondary-default` | neutral 100 `#eceef2` | neutral 800 `#2b3140` | Fill of a supporting action. |
-| `--ana-color-action-secondary-hover` | neutral 200 `#dadee6` | neutral 700 `#3c4456` |  |
-| `--ana-color-action-secondary-text` | neutral 900 `#181c26` | neutral 50 `#f6f7f9` |  |
+| `--ana-color-action-primary-default` | main 600 `#17171b` | main 400 `#f7f7f8` | Fill of the main action. |
+| `--ana-color-action-primary-hover` | main 700 `#3f3f48` | main 300 `#e2e2e6` |  |
+| `--ana-color-action-primary-text` | neutral 0 `#ffffff` | neutral 950 `#0d0d10` | Text and marks on a primary fill. |
+| `--ana-color-action-secondary-default` | neutral 100 `#efeff1` | neutral 800 `#29292f` | Fill of a supporting action. |
+| `--ana-color-action-secondary-hover` | neutral 200 `#e2e2e6` | neutral 700 `#3f3f48` |  |
+| `--ana-color-action-secondary-text` | neutral 900 `#17171b` | neutral 50 `#f7f7f8` |  |
 | `--ana-color-action-critical-default` | red 600 `#992721` | red 300 `#ffa79f` | Fill of an action that deletes something or cannot be undone. |
 | `--ana-color-action-critical-hover` | red 700 `#87221d` | red 200 `#ffc6c0` |  |
-| `--ana-color-action-critical-text` | neutral 0 `#ffffff` | neutral 950 `#0f121a` |  |
-| `--ana-color-action-disabled-default` | neutral 100 `#eceef2` | neutral 800 `#2b3140` | Fill of any disabled control. |
-| `--ana-color-action-disabled-text` | neutral 500 `#7a8396` | neutral 500 `#7a8396` |  |
-| `--ana-color-feedback-neutral-background` | neutral 100 `#eceef2` | neutral 800 `#2b3140` |  |
-| `--ana-color-feedback-neutral-text` | neutral 700 `#3c4456` | neutral 200 `#dadee6` |  |
+| `--ana-color-action-critical-text` | neutral 0 `#ffffff` | neutral 950 `#0d0d10` |  |
+| `--ana-color-action-disabled-default` | neutral 100 `#efeff1` | neutral 800 `#29292f` | Fill of any disabled control. |
+| `--ana-color-action-disabled-text` | neutral 500 `#7b7b86` | neutral 500 `#7b7b86` |  |
+| `--ana-color-selected-default` | accent 600 `#2b4dff` | accent 400 `#8199ff` | What is chosen, on or done, like a switch, a tab or a step. |
+| `--ana-color-selected-mark` | neutral 0 `#ffffff` | neutral 950 `#0d0d10` | A mark on that fill, like a check. Not for text. |
+| `--ana-color-feedback-neutral-background` | neutral 100 `#efeff1` | neutral 800 `#29292f` |  |
+| `--ana-color-feedback-neutral-text` | neutral 700 `#3f3f48` | neutral 200 `#e2e2e6` |  |
 | `--ana-color-feedback-info-background` | blue 50 `#edf2ff` | blue 900 `#172454` |  |
 | `--ana-color-feedback-info-text` | blue 700 `#1835a0` | blue 300 `#9db5ff` |  |
 | `--ana-color-feedback-positive-background` | green 50 `#e9f7f0` | green 900 `#113d2c` |  |
@@ -191,6 +197,18 @@ These follow the theme, except `full`. The values here are from Anaconda.
 
 <!-- end -->
 
+## Shadow
+
+A shadow says that something lies on the page. A card has a soft one, together with its border.
+
+<!-- table: shadow -->
+
+| Token | Value | Use it for |
+| --- | --- | --- |
+| `--ana-shadow-raised` | 0px 1px 2px 0px #0d0d10 at 5% and 0px 8px 24px -12px #0d0d10 at 12% | Under a card, so it lies on the page. In dark mode you do not see it, and the lighter surface does the work. |
+
+<!-- end -->
+
 ## Opacity
 
 Only for the dark layer over the page. Never use it to make text lighter, because then the contrast is not checked.
@@ -231,14 +249,21 @@ The font comes from the theme. Anaconda uses [Geist](https://vercel.com/font), F
 | `--ana-font-size-lg` | 18px | An introduction, or a small heading. |
 | `--ana-font-size-xl` | 20px | The heading of a card. |
 | `--ana-font-size-2xl` | 22px | The title of a page. |
-| `--ana-font-size-3xl` | 28px | The title of a page. |
+| `--ana-font-size-3xl` | 36px | The title of a page. |
 | `--ana-font-line-height-xs` | 16px |  |
 | `--ana-font-line-height-sm` | 20px |  |
 | `--ana-font-line-height-md` | 24px |  |
 | `--ana-font-line-height-lg` | 26px |  |
 | `--ana-font-line-height-xl` | 28px |  |
 | `--ana-font-line-height-2xl` | 30px |  |
-| `--ana-font-line-height-3xl` | 36px |  |
+| `--ana-font-line-height-3xl` | 40px |  |
+| `--ana-font-letter-spacing-xs` | 0.1px |  |
+| `--ana-font-letter-spacing-sm` | 0px |  |
+| `--ana-font-letter-spacing-md` | 0px |  |
+| `--ana-font-letter-spacing-lg` | -0.2px |  |
+| `--ana-font-letter-spacing-xl` | -0.3px |  |
+| `--ana-font-letter-spacing-2xl` | -0.5px |  |
+| `--ana-font-letter-spacing-3xl` | -1.1px |  |
 
 <!-- end -->
 
@@ -273,20 +298,20 @@ Only for other tokens. Do not use these in a component.
 | Token | Value |
 | --- | --- |
 | `--ana-palette-neutral-0` | `#ffffff` |
-| `--ana-palette-neutral-50` | `#f6f7f9` |
-| `--ana-palette-neutral-100` | `#eceef2` |
-| `--ana-palette-neutral-200` | `#dadee6` |
-| `--ana-palette-neutral-300` | `#c0c6d2` |
-| `--ana-palette-neutral-500` | `#7a8396` |
-| `--ana-palette-neutral-600` | `#4b5262` |
-| `--ana-palette-neutral-700` | `#3c4456` |
-| `--ana-palette-neutral-800` | `#2b3140` |
-| `--ana-palette-neutral-900` | `#181c26` |
-| `--ana-palette-neutral-950` | `#0f121a` |
+| `--ana-palette-neutral-50` | `#f7f7f8` |
+| `--ana-palette-neutral-100` | `#efeff1` |
+| `--ana-palette-neutral-200` | `#e2e2e6` |
+| `--ana-palette-neutral-300` | `#c6c6cd` |
+| `--ana-palette-neutral-500` | `#7b7b86` |
+| `--ana-palette-neutral-600` | `#4d4d57` |
+| `--ana-palette-neutral-700` | `#3f3f48` |
+| `--ana-palette-neutral-800` | `#29292f` |
+| `--ana-palette-neutral-900` | `#17171b` |
+| `--ana-palette-neutral-950` | `#0d0d10` |
 | `--ana-palette-blue-50` | `#edf2ff` |
 | `--ana-palette-blue-300` | `#9db5ff` |
-| `--ana-palette-blue-400` | `#7d9bff` |
-| `--ana-palette-blue-600` | `#1f45d1` |
+| `--ana-palette-blue-400` | `#8199ff` |
+| `--ana-palette-blue-600` | `#2b4dff` |
 | `--ana-palette-blue-700` | `#1835a0` |
 | `--ana-palette-blue-900` | `#172454` |
 | `--ana-palette-red-50` | `#fdefee` |

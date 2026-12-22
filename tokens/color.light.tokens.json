@@ -25,8 +25,8 @@
     },
     "action": {
       "primary": {
-        "default": { "$value": "{theme.accent.600}", "$description": "Fill of the main action and of a switch that is on." },
-        "hover": { "$value": "{theme.accent.700}" },
+        "default": { "$value": "{theme.main.600}", "$description": "Fill of the main action." },
+        "hover": { "$value": "{theme.main.700}" },
         "text": { "$value": "{theme.neutral.0}", "$description": "Text and marks on a primary fill." }
       },
       "secondary": {
@@ -43,6 +43,10 @@
         "default": { "$value": "{theme.neutral.100}", "$description": "Fill of any disabled control." },
         "text": { "$value": "{theme.neutral.500}" }
       }
+    },
+    "selected": {
+      "default": { "$value": "{theme.accent.600}", "$description": "What is chosen, on or done, like a switch, a tab or a step." },
+      "mark": { "$value": "{theme.neutral.0}", "$description": "A mark on that fill, like a check. Not for text." }
     },
     "feedback": {
       "neutral": {

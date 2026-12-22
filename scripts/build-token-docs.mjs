@@ -17,7 +17,10 @@ const dark = read('color.dark');
 const themes = ['anaconda', 'fern', 'bubble'].map((name) => [name, read(`theme.${name}`)]);
 const [, anaconda] = themes[0];
 
-const text = ({ $value: v }) => v.hex ?? (v.unit ? `${v.value}${v.unit}` : [v].flat().join(', '));
+const shadow = ({ color, offsetX, offsetY, blur, spread }) =>
+  `${[offsetX, offsetY, blur, spread].map(({ value, unit }) => `${value}${unit}`).join(' ')} ${color.hex} at ${Math.round(color.alpha * 100)}%`;
+const text = ({ $value: v }) => (v[0]?.offsetX ? v.map(shadow).join(' and ') : value(v));
+const value = (v) => v.hex ?? (v.unit ? `${v.value}${v.unit}` : [v].flat().join(', '));
 const css = ({ name }) => `\`--ana-${name.replaceAll('.', '-')}\``;
 const label = (name) => name.replace(/^(palette|theme)\./, '').replace('.', ' ');
 

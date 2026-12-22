@@ -4,20 +4,20 @@
 
 :root {
   --ana-palette-neutral-0: #ffffff;
-  --ana-palette-neutral-50: #f6f7f9;
-  --ana-palette-neutral-100: #eceef2;
-  --ana-palette-neutral-200: #dadee6;
-  --ana-palette-neutral-300: #c0c6d2;
-  --ana-palette-neutral-500: #7a8396;
-  --ana-palette-neutral-600: #4b5262;
-  --ana-palette-neutral-700: #3c4456;
-  --ana-palette-neutral-800: #2b3140;
-  --ana-palette-neutral-900: #181c26;
-  --ana-palette-neutral-950: #0f121a;
+  --ana-palette-neutral-50: #f7f7f8;
+  --ana-palette-neutral-100: #efeff1;
+  --ana-palette-neutral-200: #e2e2e6;
+  --ana-palette-neutral-300: #c6c6cd;
+  --ana-palette-neutral-500: #7b7b86;
+  --ana-palette-neutral-600: #4d4d57;
+  --ana-palette-neutral-700: #3f3f48;
+  --ana-palette-neutral-800: #29292f;
+  --ana-palette-neutral-900: #17171b;
+  --ana-palette-neutral-950: #0d0d10;
   --ana-palette-blue-50: #edf2ff;
   --ana-palette-blue-300: #9db5ff;
-  --ana-palette-blue-400: #7d9bff;
-  --ana-palette-blue-600: #1f45d1;
+  --ana-palette-blue-400: #8199ff;
+  --ana-palette-blue-600: #2b4dff;
   --ana-palette-blue-700: #1835a0;
   --ana-palette-blue-900: #172454;
   --ana-palette-red-50: #fdefee;

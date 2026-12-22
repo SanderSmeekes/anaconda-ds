@@ -118,7 +118,7 @@
         "$description": "The title of a page."
       },
       "3xl": {
-        "$value": { "value": 28, "unit": "px" },
+        "$value": { "value": 36, "unit": "px" },
         "$description": "The title of a page."
       }
     },
@@ -143,8 +143,41 @@
         "$value": { "value": 30, "unit": "px" }
       },
       "3xl": {
-        "$value": { "value": 36, "unit": "px" }
+        "$value": { "value": 40, "unit": "px" }
       }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "$description": "Big letters look too far apart, so they get closer together.",
+      "xs": { "$value": { "value": 0.1, "unit": "px" } },
+      "sm": { "$value": { "value": 0, "unit": "px" } },
+      "md": { "$value": { "value": 0, "unit": "px" } },
+      "lg": { "$value": { "value": -0.2, "unit": "px" } },
+      "xl": { "$value": { "value": -0.3, "unit": "px" } },
+      "2xl": { "$value": { "value": -0.5, "unit": "px" } },
+      "3xl": { "$value": { "value": -1.1, "unit": "px" } }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "raised": {
+      "$value": [
+        {
+          "color": { "colorSpace": "srgb", "components": [0.051, 0.051, 0.0627], "alpha": 0.05, "hex": "#0d0d10" },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "srgb", "components": [0.051, 0.051, 0.0627], "alpha": 0.12, "hex": "#0d0d10" },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 8, "unit": "px" },
+          "blur": { "value": 24, "unit": "px" },
+          "spread": { "value": -12, "unit": "px" }
+        }
+      ],
+      "$description": "Under a card, so it lies on the page. In dark mode you do not see it, and the lighter surface does the work."
     }
   },
   "motion": {

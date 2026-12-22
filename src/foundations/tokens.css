@@ -35,7 +35,7 @@
 }
 .tokens .bar {
   height: 16px;
-  background: var(--ana-color-action-primary-default);
+  background: var(--ana-color-selected-default);
 }
 .tokens .corner {
   width: 64px;
@@ -59,7 +59,7 @@
   width: 24px;
   height: 24px;
   border-radius: var(--ana-radius-sm);
-  background: var(--ana-color-action-primary-default);
+  background: var(--ana-color-selected-default);
   transition: transform var(--duration) var(--ana-motion-easing-out);
 }
 .tokens .track[data-moved] span {

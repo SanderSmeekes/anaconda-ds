@@ -28,6 +28,7 @@ export class AnaAccordion extends LitElement {
       --item-space-block: var(--ana-space-3);
       --item-heading-size: var(--ana-font-size-md);
       --item-heading-line: var(--ana-font-line-height-md);
+      --item-heading-spacing: var(--ana-font-letter-spacing-md);
       --item-space-end: var(--ana-space-4);
       --item-radius: var(--ana-radius-sm);
       --item-ring: 2px;
@@ -47,6 +48,7 @@ export class AnaAccordion extends LitElement {
       --item-space-block: var(--ana-space-4);
       --item-heading-size: var(--ana-font-size-lg);
       --item-heading-line: var(--ana-font-line-height-lg);
+      --item-heading-spacing: var(--ana-font-letter-spacing-lg);
       --item-space-end: var(--item-space);
       --item-radius: var(--ana-radius-lg);
       /* Inside the card, so it does not touch the content of an open item. */
@@ -54,6 +56,7 @@ export class AnaAccordion extends LitElement {
       border: var(--ana-border-width-default) solid var(--ana-color-border-default);
       border-radius: var(--ana-radius-lg);
       background: var(--ana-color-surface-raised);
+      box-shadow: var(--ana-shadow-raised);
     }
     /* The same as ana-card: less space inside when it is under 360 pixels. */
     @container (max-width: 359px) {

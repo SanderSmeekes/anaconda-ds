@@ -42,7 +42,7 @@ export class AnaAvatar extends LitElement {
     :host([size='lg']) .avatar {
       width: var(--ana-size-avatar-lg);
       height: var(--ana-size-avatar-lg);
-      font-size: var(--ana-font-size-3xl);
+      font-size: var(--ana-font-size-2xl);
     }
     .initials {
       text-box: trim-both cap alphabetic;

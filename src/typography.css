@@ -1,0 +1,24 @@
+/* Small things that make text look better. They go down into every component. */
+:root {
+  /* On a Mac, text looks too heavy without this, most of all light text on dark. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Pairs like "AV" and "To" get closer together, also in small text. */
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  /* A font with more than one drawing uses the one for this size. Source Serif has this. */
+  font-optical-sizing: auto;
+  /* Never a fake bold or italic, only what the font really has. */
+  font-synthesis: none;
+  /* A phone on its side does not make the text bigger by itself. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* The lines of a title are about as long as each other, and a text never ends with one lonely word. */
+:where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+:where(p, li, figcaption) {
+  text-wrap: pretty;
+}

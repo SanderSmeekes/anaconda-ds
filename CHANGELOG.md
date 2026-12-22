@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.48.0
+
+*22 December 2026*
+
+- **The theme Anaconda has a new look:** black for the main button, blue only for what is chosen, softer greys, a bigger title, and a soft shadow under a card. Decision 35. Figma still has the old look.
+- New tokens `color.selected`, `theme.main`, `font.letter-spacing` and `shadow.raised`.
+- Text has finer settings: better pairs of letters, no fake bold, titles with lines of the same length, and no lonely word at the end.
+- The parts of `ana-stepper` are connected now, with the names in the middle below the circles.
+- The experiment "Anaconda looks" is gone, because the choice is made.
+
 ## 0.47.0
 
 *22 December 2026*

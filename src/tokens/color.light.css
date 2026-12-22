@@ -26,8 +26,8 @@
   --ana-color-border-default: var(--ana-theme-neutral-200); /** Decorative borders, like a card edge. */
   --ana-color-border-strong: var(--ana-theme-neutral-500); /** Borders that show where a control is. */
   --ana-color-border-focus: var(--ana-theme-accent-600); /** Focus ring on every interactive element. */
-  --ana-color-action-primary-default: var(--ana-theme-accent-600); /** Fill of the main action and of a switch that is on. */
-  --ana-color-action-primary-hover: var(--ana-theme-accent-700);
+  --ana-color-action-primary-default: var(--ana-theme-main-600); /** Fill of the main action. */
+  --ana-color-action-primary-hover: var(--ana-theme-main-700);
   --ana-color-action-primary-text: var(--ana-theme-neutral-0); /** Text and marks on a primary fill. */
   --ana-color-action-secondary-default: var(--ana-theme-neutral-100); /** Fill of a supporting action. */
   --ana-color-action-secondary-hover: var(--ana-theme-neutral-200);
@@ -35,6 +35,8 @@
   --ana-color-action-critical-text: var(--ana-theme-neutral-0);
   --ana-color-action-disabled-default: var(--ana-theme-neutral-100); /** Fill of any disabled control. */
   --ana-color-action-disabled-text: var(--ana-theme-neutral-500);
+  --ana-color-selected-default: var(--ana-theme-accent-600); /** What is chosen, on or done, like a switch, a tab or a step. */
+  --ana-color-selected-mark: var(--ana-theme-neutral-0); /** A mark on that fill, like a check. Not for text. */
   --ana-color-feedback-neutral-background: var(--ana-theme-neutral-100);
   --ana-color-feedback-neutral-text: var(--ana-theme-neutral-700);
 }

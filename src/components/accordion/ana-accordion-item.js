@@ -55,6 +55,7 @@ export class AnaAccordionItem extends LitElement {
       text-wrap: balance;
       font: var(--ana-font-weight-semibold) var(--item-heading-size) / var(--item-heading-line)
         var(--ana-font-family-body);
+      letter-spacing: var(--item-heading-spacing);
     }
     .help {
       margin: 0;

@@ -38,6 +38,7 @@ export const dialogStyles = css`
     text-wrap: balance;
     font: var(--ana-font-weight-semibold) var(--ana-font-size-xl) / var(--ana-font-line-height-xl)
       var(--ana-font-family-body);
+    letter-spacing: var(--ana-font-letter-spacing-xl);
   }
   /* The cross lines up with the edge of the text. */
   header ana-button {

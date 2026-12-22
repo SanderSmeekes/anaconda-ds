@@ -14,6 +14,13 @@
       "900": { "$value": "{palette.mauve.900}" },
       "950": { "$value": "{palette.mauve.950}" }
     },
+    "main": {
+      "$type": "color",
+      "300": { "$value": "{palette.pink.300}" },
+      "400": { "$value": "{palette.pink.400}" },
+      "600": { "$value": "{palette.pink.600}" },
+      "700": { "$value": "{palette.pink.700}" }
+    },
     "accent": {
       "$type": "color",
       "300": { "$value": "{palette.pink.300}" },

@@ -183,8 +183,11 @@ const pairs = [
     ['border-focus', `surface-${s}`, 3],
     ['border-critical', `surface-${s}`, 3],
     ['action-primary-default', `surface-${s}`, 3],
+    ['selected-default', `surface-${s}`, 3],
     ['action-critical-default', `surface-${s}`, 3],
   ]),
+  // A mark like a check is not text, so the usual minimum is enough.
+  ['selected-mark', 'selected-default', 4.5],
   ['text-inverse', 'surface-inverse', TEXT],
   // A ghost button gets this fill on hover.
   ['text-default', 'action-secondary-default', TEXT],

@@ -22,8 +22,8 @@
     },
     "action": {
       "primary": {
-        "default": { "$value": "{theme.accent.400}" },
-        "hover": { "$value": "{theme.accent.300}" },
+        "default": { "$value": "{theme.main.400}" },
+        "hover": { "$value": "{theme.main.300}" },
         "text": { "$value": "{theme.neutral.950}" }
       },
       "secondary": {
@@ -40,6 +40,10 @@
         "default": { "$value": "{theme.neutral.800}" },
         "text": { "$value": "{theme.neutral.500}" }
       }
+    },
+    "selected": {
+      "default": { "$value": "{theme.accent.400}" },
+      "mark": { "$value": "{theme.neutral.950}" }
     },
     "feedback": {
       "neutral": {

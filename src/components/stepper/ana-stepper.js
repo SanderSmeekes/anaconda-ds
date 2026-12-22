@@ -35,48 +35,50 @@ export class AnaStepper extends LitElement {
       padding: 0;
       list-style: none;
     }
+    /* The line and the circles are as thick as each other, and they touch. So it is one thing, and not loose parts. */
     li {
-      --line: var(--ana-border-width-default);
-      --line-color: var(--ana-color-border-default);
+      --thick: calc(2 * var(--ana-border-width-default));
+      --circle: var(--ana-size-control-sm);
+      --color: var(--ana-color-border-default);
       position: relative;
       display: grid;
       flex: 1;
       align-content: start;
-      gap: var(--ana-space-2);
+      justify-items: center;
+      gap: var(--ana-space-1);
       min-width: 0;
-      padding-inline-end: var(--ana-space-4);
+      padding-inline: var(--ana-space-1);
       color: var(--ana-color-text-muted);
-    }
-    li:last-child {
-      flex: none;
-      max-width: 50%;
-      padding: 0;
+      text-align: center;
     }
     .mark {
       display: grid;
       box-sizing: border-box;
       place-items: center;
-      width: var(--ana-size-control-sm);
-      height: var(--ana-size-control-sm);
-      border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
+      width: var(--circle);
+      height: var(--circle);
+      border: var(--thick) solid var(--color);
       border-radius: var(--ana-radius-full);
       font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / 1 var(--ana-font-family-body);
       font-variant-numeric: tabular-nums;
       text-box: trim-both cap alphabetic;
     }
-    /* From this circle to the next one. */
+    /* From the edge of this circle to the edge of the next one. */
     li:not(:last-child)::before {
       content: '';
       position: absolute;
-      inset-inline: calc(var(--ana-size-control-sm) + var(--ana-space-2)) var(--ana-space-2);
-      top: calc((var(--ana-size-control-sm) - var(--line)) / 2);
-      height: var(--line);
-      background: var(--line-color);
+      top: calc((var(--circle) - var(--thick)) / 2);
+      inset-inline-start: calc(50% + var(--circle) / 2);
+      width: calc(100% - var(--circle));
+      height: var(--thick);
+      background: var(--color);
     }
     p {
       margin: 0;
     }
     .name {
+      font-size: var(--ana-font-size-sm);
+      line-height: var(--ana-font-line-height-sm);
       text-wrap: balance;
     }
     .help {
@@ -87,20 +89,19 @@ export class AnaStepper extends LitElement {
       text-wrap: pretty;
     }
     .done {
-      --line: calc(2 * var(--ana-border-width-default));
-      --line-color: var(--ana-color-action-primary-default);
+      --color: var(--ana-color-selected-default);
       color: var(--ana-color-text-default);
     }
     .done .mark {
-      border-color: transparent;
-      background: var(--ana-color-action-primary-default);
-      color: var(--ana-color-action-primary-text);
+      background: var(--color);
+      color: var(--ana-color-selected-mark);
     }
     .now {
       color: var(--ana-color-text-default);
     }
+    /* Only the circle: the line after it is still to come. */
     .now .mark {
-      border: calc(2 * var(--ana-border-width-default)) solid var(--ana-color-action-primary-default);
+      border-color: var(--ana-color-selected-default);
     }
     .now .name {
       font-weight: var(--ana-font-weight-semibold);
@@ -112,22 +113,29 @@ export class AnaStepper extends LitElement {
     :host([orientation='vertical']) li {
       flex: none;
       grid-template-columns: auto minmax(0, 1fr);
+      justify-items: start;
       gap: var(--ana-space-3);
-      max-width: none;
       padding: 0;
+      text-align: start;
     }
     :host([orientation='vertical']) li:not(:last-child) {
       padding-block-end: var(--ana-space-6);
     }
     :host([orientation='vertical']) li:not(:last-child)::before {
-      inset: calc(var(--ana-size-control-sm) + var(--ana-space-1)) auto var(--ana-space-1)
-        calc((var(--ana-size-control-sm) - var(--line)) / 2);
-      width: var(--line);
+      top: var(--circle);
+      bottom: 0;
+      inset-inline-start: calc((var(--circle) - var(--thick)) / 2);
+      width: var(--thick);
       height: auto;
+    }
+    :host([orientation='vertical']) .name,
+    .short .name {
+      font-size: inherit;
+      line-height: inherit;
     }
     /* The name is on the middle of the circle. */
     :host([orientation='vertical']) .text {
-      padding-block-start: calc((var(--ana-size-control-sm) - var(--ana-font-line-height-md)) / 2);
+      padding-block-start: calc((var(--circle) - var(--ana-font-line-height-md)) / 2);
     }
     :host([orientation='vertical']) .help {
       display: block;
@@ -154,7 +162,7 @@ export class AnaStepper extends LitElement {
     }
     .parts .done,
     .parts .now {
-      background: var(--ana-color-action-primary-default);
+      background: var(--ana-color-selected-default);
     }
     @container (max-width: 479px) {
       :host(:not([orientation='vertical'])) .short {

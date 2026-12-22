@@ -13,12 +13,18 @@ const builds = [
   { file: 'color.dark.css', selector: '[data-mode="dark"]', from: 'color.dark' },
 ];
 
+const size = ({ value, unit }) => `${value}${unit}`;
+const shadow = ({ color, offsetX, offsetY, blur, spread }) => {
+  const [r, g, b] = color.components.map((part) => Math.round(part * 255));
+  return `${[offsetX, offsetY, blur, spread].map(size).join(' ')} rgb(${r} ${g} ${b} / ${color.alpha})`;
+};
+
 // The token format stores these as objects. CSS needs text.
 StyleDictionary.registerTransform({
   name: 'ana/value',
   type: 'value',
-  filter: (token) => typeof token.$value === 'object' && ['color', 'duration', 'dimension'].includes(token.$type),
-  transform: ({ $value }) => $value.hex ?? `${$value.value}${$value.unit}`,
+  filter: (token) => typeof token.$value === 'object' && ['color', 'duration', 'dimension', 'shadow'].includes(token.$type),
+  transform: ({ $type, $value }) => ($type === 'shadow' ? [$value].flat().map(shadow).join(', ') : ($value.hex ?? size($value))),
 });
 
 for (const { file, selector, from } of builds) {
@@ -56,6 +62,7 @@ const classes = keys(font.size).flatMap((size) =>
     (weight) => `.ana-text-${size}-${weight} {
   margin: 0;
   font: var(--ana-font-weight-${weight}) var(--ana-font-size-${size}) / var(--ana-font-line-height-${size}) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-${size});
 }`,
   ),
 );

@@ -102,7 +102,7 @@ export class AnaTabs extends LitElement {
       position: absolute;
       inset: auto 0 0;
       height: calc(2 * var(--ana-border-width-default));
-      background: var(--ana-color-action-primary-default);
+      background: var(--ana-color-selected-default);
     }
     /* Inside the tab, because the row cuts off what sticks out. */
     [role='tab']:focus-visible {

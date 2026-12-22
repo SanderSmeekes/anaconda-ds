@@ -21,6 +21,9 @@ const types = {
   number: isNumber,
   cubicBezier: (v) => v?.length === 4 && v.every(isNumber) && [v[0], v[2]].every((x) => x >= 0 && x <= 1),
   fontFamily: (v) => [v].flat().length > 0 && [v].flat().every((name) => typeof name === 'string'),
+  shadow: (v) =>
+    [v].flat().length > 0 &&
+    [v].flat().every((s) => types.color(s.color) && ['offsetX', 'offsetY', 'blur', 'spread'].every((key) => types.dimension(s[key]))),
   fontWeight: (v) => isNumber(v) && v >= 1 && v <= 1000,
 };
 const known = ['$value', '$type', '$description', '$extensions', '$deprecated'];

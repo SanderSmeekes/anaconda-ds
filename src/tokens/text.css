@@ -3,56 +3,70 @@
 .ana-text-xs-regular {
   margin: 0;
   font: var(--ana-font-weight-regular) var(--ana-font-size-xs) / var(--ana-font-line-height-xs) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-xs);
 }
 .ana-text-xs-semibold {
   margin: 0;
   font: var(--ana-font-weight-semibold) var(--ana-font-size-xs) / var(--ana-font-line-height-xs) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-xs);
 }
 .ana-text-sm-regular {
   margin: 0;
   font: var(--ana-font-weight-regular) var(--ana-font-size-sm) / var(--ana-font-line-height-sm) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-sm);
 }
 .ana-text-sm-semibold {
   margin: 0;
   font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / var(--ana-font-line-height-sm) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-sm);
 }
 .ana-text-md-regular {
   margin: 0;
   font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-md);
 }
 .ana-text-md-semibold {
   margin: 0;
   font: var(--ana-font-weight-semibold) var(--ana-font-size-md) / var(--ana-font-line-height-md) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-md);
 }
 .ana-text-lg-regular {
   margin: 0;
   font: var(--ana-font-weight-regular) var(--ana-font-size-lg) / var(--ana-font-line-height-lg) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-lg);
 }
 .ana-text-lg-semibold {
   margin: 0;
   font: var(--ana-font-weight-semibold) var(--ana-font-size-lg) / var(--ana-font-line-height-lg) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-lg);
 }
 .ana-text-xl-regular {
   margin: 0;
   font: var(--ana-font-weight-regular) var(--ana-font-size-xl) / var(--ana-font-line-height-xl) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-xl);
 }
 .ana-text-xl-semibold {
   margin: 0;
   font: var(--ana-font-weight-semibold) var(--ana-font-size-xl) / var(--ana-font-line-height-xl) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-xl);
 }
 .ana-text-2xl-regular {
   margin: 0;
   font: var(--ana-font-weight-regular) var(--ana-font-size-2xl) / var(--ana-font-line-height-2xl) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-2xl);
 }
 .ana-text-2xl-semibold {
   margin: 0;
   font: var(--ana-font-weight-semibold) var(--ana-font-size-2xl) / var(--ana-font-line-height-2xl) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-2xl);
 }
 .ana-text-3xl-regular {
   margin: 0;
   font: var(--ana-font-weight-regular) var(--ana-font-size-3xl) / var(--ana-font-line-height-3xl) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-3xl);
 }
 .ana-text-3xl-semibold {
   margin: 0;
   font: var(--ana-font-weight-semibold) var(--ana-font-size-3xl) / var(--ana-font-line-height-3xl) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-3xl);
 }

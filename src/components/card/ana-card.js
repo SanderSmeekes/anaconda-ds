@@ -25,6 +25,7 @@ export class AnaCard extends LitElement {
       border: var(--ana-border-width-default) solid var(--ana-color-border-default);
       border-radius: var(--ana-radius-lg);
       background: var(--ana-color-surface-raised);
+      box-shadow: var(--ana-shadow-raised);
       color: var(--ana-color-text-default);
       font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)
         var(--ana-font-family-body);
@@ -73,6 +74,7 @@ export class AnaCard extends LitElement {
       text-wrap: balance;
       font: var(--ana-font-weight-semibold) var(--ana-font-size-xl) / var(--ana-font-line-height-xl)
         var(--ana-font-family-body);
+      letter-spacing: var(--ana-font-letter-spacing-xl);
     }
     ::slotted(p) {
       margin: 0;

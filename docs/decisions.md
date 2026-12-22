@@ -2,11 +2,27 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 35. Anaconda is ink now, with blue for what is chosen
+
+*22 December 2026*
+
+The theme looked plain. Everything had the same weight, a hard grey line around it, and one blue for everything. From three looks, the owner chose "Ink".
+
+- **The main button is black,** or almost white in dark mode. Blue is only for what is chosen, on or done, and for the focus ring. That needed new tokens: `theme.main` for the button and `color.selected` for the rest. In Fern and Bubble they are the same colour as before.
+- **The greys have less blue** in them.
+- **The title of a page is 36 instead of 28,** and big letters are closer together. Every size has its own `font.letter-spacing`.
+- **A card has a soft shadow,** `shadow.raised`, with its border. It counts for all themes.
+- **Text has small settings for how it is drawn,** in `src/typography.css`, like better pairs of letters and titles with lines of the same length.
+
+The bold stays 600. In the test it was a bit lighter, but Figma has no such weight of Geist, so code and Figma would not match.
+
 ## 34. A stepper only shows where you are
 
 *22 December 2026*
 
-`ana-stepper` shows three states, and each one has its own shape, icon and text: done is a filled circle with a check mark, now is a thick circle with bold text, and still to come is a thin circle with muted text. So nobody has to see the colour.
+The line touches the circles and is as thick as their edge, and the name is in the middle below. With space between them, it looked like loose parts.
+
+`ana-stepper` shows three states, and each one has its own shape, icon and text: done is a filled circle with a check mark, now is a circle in the colour of the theme with bold text, and still to come is a grey circle with muted text. So nobody has to see the colour.
 
 Vertical is the same component with `orientation`, because it answers the same question. It has room for a line of help.
 
@@ -68,7 +84,7 @@ A banner and a text area can be a few lines high. With `radius-md` they became a
 
 *22 December 2026*
 
-`ana-avatar` has the size `lg`, 64 pixels, for the top of a profile page. It has its own token `size-avatar-lg`, because it is not the height of a control like `sm` and `md`. The initials are as big as the title of a page.
+`ana-avatar` has the size `lg`, 64 pixels, for the top of a profile page. It has its own token `size-avatar-lg`, because it is not the height of a control like `sm` and `md`. The initials have the size `2xl`.
 
 A dot for online or away is not added. No page here shows who is online, and a dot needs text for screen readers too. Add it when a page needs it.
 

@@ -29,7 +29,7 @@ ana-table tbody tr:last-child > * {
 }
 ana-table thead th {
   padding-block: var(--ana-space-2);
-  background: var(--ana-color-surface-subtle);
+  background: var(--ana-color-surface-muted);
   font-size: var(--ana-font-size-sm);
   font-weight: var(--ana-font-weight-semibold);
   line-height: var(--ana-font-line-height-sm);
@@ -66,7 +66,7 @@ ana-table .ana-table-hidden {
   ana-table:not([narrow='scroll']) thead:has(ana-table-sort) {
     display: block;
     padding: var(--ana-space-2) var(--ana-space-4);
-    background: var(--ana-color-surface-subtle);
+    background: var(--ana-color-surface-muted);
     border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
   }
   ana-table:not([narrow='scroll']) thead tr {

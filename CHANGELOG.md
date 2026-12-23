@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.79.1
+
+*23 December 2026, 12:22*
+
+- The columns of the tables in the texts are in the same place in every table, so you can look straight down the page.
+- Fixed: in dark mode, a piece of code and the top row of a table had the colour of the page. They use the new token `color.surface.muted`.
+
 ## 0.79.0
 
 *23 December 2026, 12:12*

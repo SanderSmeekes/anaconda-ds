@@ -45,7 +45,7 @@ body,
   padding: 1px 4px;
   border: 0;
   border-radius: 4px;
-  background: var(--ana-color-surface-subtle);
+  background: var(--ana-color-surface-muted);
   color: inherit;
   font-size: 0.875em;
   line-height: inherit;
@@ -85,8 +85,46 @@ body,
   border-block-end-width: 0;
 }
 .sbdocs .docs-table table th {
-  background: var(--ana-color-surface-subtle);
+  background: var(--ana-color-surface-muted);
   font-weight: var(--ana-font-weight-semibold);
+}
+/* Every table with the same number of columns has them in the same place, so you can look straight down the page. */
+.sbdocs .docs-table table {
+  table-layout: fixed;
+}
+.sbdocs .docs-table:has(th:nth-child(4)) table {
+  min-width: 720px;
+}
+.sbdocs .docs-table:has(th:nth-child(3)) table {
+  min-width: 600px;
+}
+/* Two columns: the situation, and what to use. */
+.sbdocs .docs-table th:first-child:nth-last-child(2) {
+  width: 55%;
+}
+/* Two columns where the first one is a name or a key. */
+.sbdocs .docs-table.docs-names th:first-child {
+  width: 30%;
+}
+/* Three columns: a name, and two sentences. */
+.sbdocs .docs-table th:first-child:nth-last-child(3) {
+  width: 24%;
+}
+.sbdocs .docs-table th:first-child:nth-last-child(4) {
+  width: 18%;
+}
+/* The names of tokens. */
+.sbdocs .docs-table:has(td.docs-name:first-child) th:first-child:nth-last-child(n + 3) {
+  width: 32%;
+}
+.sbdocs .docs-table:has(td.docs-name:first-child) th:first-child:nth-last-child(5) {
+  width: 21%;
+}
+.sbdocs .docs-table:has(td.docs-name:first-child):has(th:nth-child(4)) table {
+  min-width: 860px;
+}
+.sbdocs .docs-table td {
+  overflow-wrap: anywhere;
 }
 /* A cell with a sentence gets room, also on a phone. */
 .sbdocs .docs-table td:not(:first-child, :has(> .docs-color)) {
@@ -97,7 +135,7 @@ body,
   color: var(--ana-color-text-muted);
 }
 /* The name of a token is something to copy, not a label. */
-.sbdocs .docs-table td:first-child > code:only-child {
+.sbdocs .docs-table td.docs-name:first-child > code {
   padding-inline: 0;
   background: none;
 }
@@ -127,7 +165,7 @@ body,
 .sbdocs .docblock-argstable.docblock-argstable thead th {
   padding-block: var(--ana-space-2);
   border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
-  background: var(--ana-color-surface-subtle);
+  background: var(--ana-color-surface-muted);
   color: var(--ana-color-text-default);
 }
 .sbdocs .docblock-argstable.docblock-argstable :is(th, td) {

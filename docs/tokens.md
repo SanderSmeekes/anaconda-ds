@@ -121,6 +121,7 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 | --- | --- | --- | --- |
 | `--ana-color-surface-default` | `#ffffff` neutral 0 | `#0f121a` neutral 950 | Background of a page without cards, and of a field. |
 | `--ana-color-surface-subtle` | `#f0f2f6` neutral 50 | `#0f121a` neutral 950 | Background of a page with cards on it. |
+| `--ana-color-surface-muted` | `#eceef2` neutral 100 | `#2b3140` neutral 800 | A grey part in a page, like the top row of a table or a piece of code. In dark mode it is lighter than the page, so you still see it. Only for normal text, not for an error. |
 | `--ana-color-surface-backdrop` | `#0f121a` neutral 950 | `#0f121a` neutral 950 | The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`. |
 | `--ana-color-surface-raised` | `#ffffff` neutral 0 | `#181c26` neutral 900 | Cards that sit on top of the page. |
 | `--ana-color-surface-inverse` | `#181c26` neutral 900 | `#eceef2` neutral 100 | Small parts that must stand out from the page, like a tooltip. |

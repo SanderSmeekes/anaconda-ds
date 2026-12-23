@@ -4,6 +4,7 @@
     "surface": {
       "default": { "$value": "{theme.neutral.0}", "$description": "Background of a page without cards, and of a field." },
       "subtle": { "$value": "{theme.neutral.50}", "$description": "Background of a page with cards on it." },
+      "muted": { "$value": "{theme.neutral.100}", "$description": "A grey part in a page, like the top row of a table or a piece of code. In dark mode it is lighter than the page, so you still see it. Only for normal text, not for an error." },
       "backdrop": { "$value": "{theme.neutral.950}", "$description": "The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`." },
       "raised": { "$value": "{theme.neutral.0}", "$description": "Cards that sit on top of the page." },
       "inverse": {

@@ -23,6 +23,7 @@
   --ana-color-gloss-backdrop: var(--ana-theme-gloss-backdrop-light); /** How much colour the page behind the glass has. */
   --ana-color-surface-default: var(--ana-theme-neutral-0); /** Background of a page without cards, and of a field. */
   --ana-color-surface-subtle: var(--ana-theme-neutral-50); /** Background of a page with cards on it. */
+  --ana-color-surface-muted: var(--ana-theme-neutral-100); /** A grey part in a page, like the top row of a table or a piece of code. In dark mode it is lighter than the page, so you still see it. Only for normal text, not for an error. */
   --ana-color-surface-backdrop: var(--ana-theme-neutral-950); /** The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`. */
   --ana-color-surface-raised: var(--ana-theme-neutral-0); /** Cards that sit on top of the page. */
   --ana-color-surface-inverse: var(--ana-theme-neutral-900); /** Small parts that must stand out from the page, like a tooltip. */

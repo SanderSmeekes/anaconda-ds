@@ -193,6 +193,11 @@ const luminance = (hex) => {
 // Stricter than the usual minimum of 4.5, because that still looks weak on a filled button.
 const TEXT = 7;
 const pairs = [
+  // Only normal text goes on the grey of a table or a piece of code, so not an error.
+  ['text-default', 'surface-muted', TEXT],
+  ['text-muted', 'surface-muted', TEXT],
+  ['border-strong', 'surface-muted', 3],
+  ['border-focus', 'surface-muted', 3],
   ...['default', 'subtle', 'raised'].flatMap((s) => [
     ['text-default', `surface-${s}`, TEXT],
     ['text-muted', `surface-${s}`, TEXT],

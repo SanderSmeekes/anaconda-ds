@@ -25,7 +25,7 @@ export const Keyboard = () => {
   if (!rows) return null;
   if (rows[0].key === 'none') return <p>{rows[0].description}</p>;
   return (
-    <Table>
+    <Table names>
       <thead>
         <tr>
           <th>Key</th>

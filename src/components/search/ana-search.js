@@ -123,8 +123,22 @@ export class AnaSearch extends FormControl {
       /* Behind the bar is the name of the site. */
       box-shadow: 0 0 0 var(--ana-space-2) var(--ana-color-surface-raised);
     }
-    .bar[inert] {
+    /* Closed, it is a circle in the place of the icon. Then it grows out of it. */
+    :host([data-small]) .bar[inert] {
       visibility: hidden;
+      width: var(--height);
+      border-color: transparent;
+    }
+    /* Not visibility: it has to get the focus at once when the bar closes. */
+    .opener[inert] {
+      opacity: 0;
+    }
+    :host([data-small]) .glass {
+      margin-inline-start: calc(-1 * var(--ana-border-width-default));
+      color: var(--ana-color-text-default);
+    }
+    :host([data-small]) .clear {
+      flex: none;
     }
     .glass {
       display: grid;
@@ -275,29 +289,31 @@ export class AnaSearch extends FormControl {
           transform: scale(var(--ana-motion-scale-enter));
         }
       }
-      /* The bar swings open from the icon, to the start of the line. */
+      /* The bar grows out of the icon, to the start of the line. The icon goes along, because it is at the start of the bar. */
       :host([data-small]) .bar {
         /* Not visibility: it has to be there at once, or it cannot get the focus. */
-        transition-property: clip-path;
+        transition-property: width, border-color;
         transition-duration: var(--ana-motion-duration-spring);
         transition-timing-function: var(--ana-motion-easing-out);
-        /* Wider than the bar, so the focus ring stays. */
-        clip-path: inset(calc(-1 * var(--ana-space-2)) round var(--ana-radius-full));
       }
       :host([data-small]) .bar[inert] {
-        transition-property: clip-path, visibility;
-        transition-duration: var(--ana-motion-duration-exit);
-        clip-path: inset(0 0 0 calc(100% - var(--height)) round var(--ana-radius-full));
+        transition-property: width, border-color, visibility;
+        transition-duration: var(--ana-motion-duration-move);
       }
-      :host([data-small]:dir(rtl)) .bar[inert] {
-        clip-path: inset(0 calc(100% - var(--height)) 0 0 round var(--ana-radius-full));
+      /* The icon comes back when the bar is gone, so you never see two. */
+      .opener:not([inert]) {
+        transition:
+          transform var(--ana-motion-duration-press) var(--ana-motion-easing-out),
+          opacity var(--ana-motion-duration-move) step-end;
       }
-      /* The icon and the text travel with the start of the bar. */
-      :host([data-small]) .bar > :is(.glass, input) {
-        transition: transform var(--ana-motion-duration-spring) var(--ana-motion-easing-out);
+      /* The cross only shows when there is room for it. */
+      :host([data-small]) .clear {
+        transition:
+          transform var(--ana-motion-duration-press) var(--ana-motion-easing-out),
+          opacity var(--ana-motion-duration-move) var(--ana-motion-easing-out);
       }
-      :host([data-small]) .bar[inert] > :is(.glass, input) {
-        transform: translateX(calc(var(--side) * (var(--room) - var(--height))));
+      :host([data-small]) .bar[inert] .clear {
+        opacity: 0;
         transition-duration: var(--ana-motion-duration-exit);
       }
       /* The results drop out of the bar. */
@@ -555,7 +571,7 @@ export class AnaSearch extends FormControl {
           </button>`
         : nothing}
       <div class="bar" ?inert=${small && !opened}>
-        <span class="glass"><ana-icon icon="search" size="sm"></ana-icon></span>
+        <span class="glass"><ana-icon icon="search" size=${small ? 'md' : 'sm'}></ana-icon></span>
         <input
           type="search"
           role="combobox"

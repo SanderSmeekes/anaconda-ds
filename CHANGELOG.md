@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.79.5
+
+*23 December 2026, 13:41*
+
+- Fixed: the search in the header opened with a missing edge, a broken focus ring, and the cross on top of the icon. Now the bar grows out of the icon.
+- The type scale looks like the other token examples.
+
 ## 0.79.4
 
 *23 December 2026, 13:29*

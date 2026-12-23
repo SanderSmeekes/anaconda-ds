@@ -1,5 +1,6 @@
 import { html } from 'lit';
 import structure from '../../tokens/structure.tokens.json';
+import './tokens.css';
 import './type-scale.css';
 
 export default {
@@ -21,24 +22,23 @@ const scale = Object.entries(size)
   .reverse();
 
 const render = ({ text, weight }) => html`
-  <dl class="type-scale">
-    ${scale.map(
-      ({ name, px, line, use }) => html`
-        <div>
-          <dt>
-            <strong>${name}</strong>
-            <span>${px} / ${line}px</span>
-            <span>${px / 16}rem</span>
-          </dt>
-          <dd>
+  <div class="tokens">
+    <p class="ana-text-md-regular">Every size with its line height. Change the theme in the toolbar to see another font, or the text in the controls. The exact values are in <a class="ana-link" href="./?path=/docs/foundations-tokens--docs" target="_top">Tokens</a>.</p>
+    <ul class="type-scale">
+      ${scale.map(
+        ({ name, px, line, use }) => html`
+          <li>
             <p class="ana-text-${name}-${weight}">${text}</p>
-            <span>${use}</span><br />
-            <code>ana-text-${name}-${weight}</code>
-          </dd>
-        </div>
-      `,
-    )}
-  </dl>
+            <div>
+              <code>ana-text-${name}-${weight}</code>
+              <span class="number">${px} / ${line}px, ${px / 16}rem</span>
+              <span>${use}</span>
+            </div>
+          </li>
+        `,
+      )}
+    </ul>
+  </div>
 `;
 
 /** Every size with its line height. Change the theme in the toolbar to see another font. */

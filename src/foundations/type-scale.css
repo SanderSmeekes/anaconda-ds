@@ -1,35 +1,34 @@
-.type-scale {
-  display: grid;
-  gap: var(--ana-space-8);
-  margin: 0;
-  color: var(--ana-color-text-default);
-  font: var(--ana-font-weight-regular) var(--ana-font-size-sm) / var(--ana-font-line-height-sm) var(--ana-font-family-body);
+/* Every size on its own row, with its name next to it. The rest comes from tokens.css. */
+.tokens .type-scale {
+  width: 100%;
+  border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  border-radius: var(--ana-radius-lg);
 }
-.type-scale > div {
-  display: flex;
-  flex-wrap: wrap;
+.tokens .type-scale li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
   gap: var(--ana-space-2) var(--ana-space-6);
+  align-items: center;
+  padding: var(--ana-space-4) var(--ana-space-6);
 }
-.type-scale dt {
-  display: grid;
-  flex: 0 0 96px;
-  align-content: start;
+.tokens .type-scale li + li {
+  border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
 }
-.type-scale strong {
-  font-weight: var(--ana-font-weight-semibold);
-}
-.type-scale dd {
-  flex: 1 1 240px;
-  margin: 0;
-}
-.type-scale p {
-  margin-block-end: var(--ana-space-1);
+.tokens .type-scale p {
+  color: var(--ana-color-text-default);
   text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
-.type-scale code {
-  font-size: var(--ana-font-size-xs);
-}
-.type-scale code,
-.type-scale span {
+.tokens .type-scale div {
+  display: grid;
   color: var(--ana-color-text-muted);
+}
+.tokens .type-scale code {
+  color: var(--ana-color-text-default);
+}
+@media (max-width: 699px) {
+  .tokens .type-scale li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--ana-space-4);
+  }
 }

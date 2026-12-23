@@ -416,8 +416,6 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
               class="hk-card"
               ?data-top=${index === 0}
               ?inert=${index > 0}
-              data-theme=${this.theme}
-              data-mode=${this.mode}
               style="--depth: ${index}; z-index: ${index ? 2 - index : 3}"
               @wheel=${this.handleWheel}
               @pointerdown=${this.handleDown}
@@ -427,7 +425,7 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
             >
               <iframe src=${this.frame(id)} title=${situations[id].text} tabindex="-1" inert></iframe>
               <div class="hk-text">
-                <p class="ana-text-sm-regular hk-muted">${places[situations[id].topic] ?? topics[situations[id].topic]}</p>
+                ${places[situations[id].topic] ? html`<p class="ana-text-sm-regular hk-muted">${places[situations[id].topic]}</p>` : nothing}
                 <p class="ana-text-md-semibold">${situations[id].text}</p>
               </div>
               ${Object.entries(names).map(([answer, name]) => html`<span class="hk-stamp ana-text-2xl-semibold" data-for=${answer} aria-hidden="true">${name}</span>`)}
@@ -461,30 +459,23 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
     return rows.some(({ answer }) => answer === 'kiss') && rows.every(({ answer }) => answer !== 'depends');
   }
 
-  // Which questions are in this round, and how many cards each one has.
-  renderTopics() {
-    const done = new Set(this.answers.map(({ id }) => id));
+  // What this card is about, and how far you are.
+  renderNow(count, total) {
+    const id = this.left[0];
     return html`
-      <ul class="hk-topics ana-text-sm-regular">
-        ${Object.entries(Object.groupBy(this.cards, (id) => situations[id].topic)).map(
-          ([topic, ids]) => html`
-            <li ?data-now=${ids.includes(this.left[0])}>
-              ${topics[topic]}
-              <span class="hk-dots" aria-hidden="true">${ids.map((id) => html`<span ?data-done=${done.has(id)}></span>`)}</span>
-              <span class="hk-hidden">${ids.filter((id) => done.has(id)).length} of ${ids.length}</span>
-            </li>
-          `,
-        )}
-      </ul>
+      <div class="hk-now">
+        <h2 class="ana-text-md-semibold">${topics[situations[id].topic]}</h2>
+        <p class="ana-text-sm-regular hk-muted" role="status">Card ${count + 1} of ${total}<span class="hk-hidden">. ${situations[id].text}</span></p>
+      </div>
     `;
   }
 
   renderExplainer() {
     return html`
       <div class="hk-result">
-        <ana-card data-theme=${this.theme} data-mode=${this.mode}>
+        <ana-card>
           <ul>
-            <li><ana-badge tone="critical">Hiss</ana-badge><p class="ana-text-md-regular">This is wrong for Anaconda. Swipe to the left, or press the left arrow.</p></li>
+            <li><ana-badge tone="critical">Hiss</ana-badge><p class="ana-text-md-regular">This is wrong for the design system. Swipe to the left, or press the left arrow.</p></li>
             <li><ana-badge tone="positive">Kiss</ana-badge><p class="ana-text-md-regular">This is right. Swipe to the right, or press the right arrow.</p></li>
             <li><ana-badge tone="warning">It depends</ana-badge><p class="ana-text-md-regular">It is right in some places. Swipe up, or press the up arrow.</p></li>
           </ul>
@@ -501,7 +492,7 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
     const byTopic = Object.entries(Object.groupBy(Object.keys(settled), (id) => situations[id].topic));
     return html`
       <div class="hk-result">
-        <ana-card data-theme=${this.theme} data-mode=${this.mode}>
+        <ana-card>
           <ana-accordion>
             ${byTopic.map(([topic, ids]) => {
               const { issue } = settled[ids[0]];
@@ -547,7 +538,7 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
       <div class="hk-result">
         ${this.results.map(
           ({ title, rows }) => html`
-            <ana-card data-theme=${this.theme} data-mode=${this.mode}>
+            <ana-card>
               <h2 slot="heading">${title}</h2>
               ${rows.length && this.isClear(rows)
                 ? html`<ana-badge slot="end" tone="positive">Clear</ana-badge>`
@@ -580,10 +571,10 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
     `;
   }
 
-  // The table has the opposite mode of the cards, so they always stand out.
+  // The table and the cards have the same mode. The card stands out with its edge and its shadow.
   willUpdate() {
     this.dataset.theme = this.theme;
-    this.dataset.mode = this.mode === 'dark' ? 'light' : 'dark';
+    this.dataset.mode = this.mode;
   }
 
   render() {
@@ -613,14 +604,14 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
           <div>
             <h1 class="ana-text-xl-semibold" tabindex="-1">${done ? 'This round is done' : this.deck === 'settled' ? 'Hiss or Kiss, again' : 'Hiss or Kiss'}</h1>
             <p class="ana-text-sm-regular hk-muted">
-              ${done ? `Save your answers first${last ? '. There are no more cards for now' : ', and then go to the next round'}.` : 'Is this right for Anaconda? Swipe left for no, right for yes, up if it depends.'}
+              ${done ? `Save your answers first${last ? '. There are no more cards for now' : ', and then go to the next round'}.` : 'Is this right for the design system? Swipe left for no, right for yes, up if it depends.'}
             </p>
           </div>
         </header>
-        ${done ? this.renderResult() : html`${this.renderTopics()} ${this.renderCards()}`}
+        ${done ? this.renderResult() : html`${this.renderNow(count, total)} ${this.renderCards()}`}
         <footer>
           <p class="ana-text-sm-regular hk-muted" role="status">
-            ${done ? this.status || `${count} answers` : html`${this.rounds.length > 1 ? `Round ${this.round + 1} of ${this.rounds.length}, card` : 'Card'} ${count + 1} of ${total}<span class="hk-hidden">. ${situations[this.left[0]].text}</span>`}
+            ${done ? this.status || `${count} answers` : this.rounds.length > 1 ? `Round ${this.round + 1} of ${this.rounds.length}` : ''}
           </p>
           <div>
             ${done

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.79.3
+
+*23 December 2026, 13:17*
+
+- Hiss or Kiss has one mode now. The table had the opposite mode of the cards, and that looked like two pages. The table is grey, and the card has an edge all around, like a playing card.
+- The dots above the cards are gone. You see what the card is about, and "Card 1 of 5".
+- The question is "Is this right for the design system?".
+
 ## 0.79.2
 
 *23 December 2026, 13:07*

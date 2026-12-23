@@ -2,25 +2,45 @@
 
 A token is a design choice with a name. Components use the name, so you change a value in one place and it changes everywhere.
 
-## How they fit together
+## Primitive, semantic or component?
+
+Most design systems have three layers of tokens. We have the first two, with one extra in between, and we leave the third one out on purpose.
+
+| Layer | The question it answers | Ours | Can a component use it? |
+| --- | --- | --- | --- |
+| **Primitive** | What do we have? | `palette.*`, `space.*`, and `font.size`, `font.weight`, `font.line-height` and `font.letter-spacing` | The palette never. Space and font sizes yes |
+| **Theme** | What does this look choose? | `theme.*` | Never. It only feeds the layer below |
+| **Semantic** | What is it for? | `color.*`, `radius.*`, `size.*`, `shadow.*`, `border-width.*`, `opacity.*`, `motion.*` and `font.family.body` | Yes, always this one first |
+| **Component** | What is it for in one component? | None | There are none, see below |
+
+You often see it in the name. `palette.cobalt.600` says which blue it is, and not where it goes. `color.action.primary.default` says where it goes, and not which blue it is.
+
+### From a blue to a button
 
 A component asks for a job. The job points to the theme, and the theme points to the palette. This is the fill of the main button in the theme Glossy:
 
-| Step | In light | In dark |
+| Layer | In light | In dark |
 | --- | --- | --- |
-| The component asks for a job | `color.action.primary.default` | `color.action.primary.default` |
-| The job points to the theme | `theme.main.600` | `theme.main.400` |
-| The theme points to the palette | `palette.cobalt.600` | `palette.cobalt.400` |
-| The palette holds the value | `#1f3ee2` | `#93a8ff` |
+| The component `ana-button` asks for | `color.action.primary.default` | `color.action.primary.default` |
+| Semantic, points to | `theme.main.600` | `theme.main.400` |
+| Theme, points to | `palette.cobalt.600` | `palette.cobalt.400` |
+| Primitive, holds the value | `#1f3ee2` | `#93a8ff` |
 
-There are four groups:
+A token only points to a layer above it in the first table, and never to its own layer. You see this with real components in [Token examples](https://sandersmeekes.github.io/anaconda-ds/?path=/story/foundations-token-examples--layers).
 
-- **Primitives:** the palette. All colours that exist, without a meaning.
-- **Theme:** the choices that make a look: greys, the colour of the main button, the colour of what is chosen, corners, font and press.
-- **Color:** the jobs, like text, borders and actions. Once for light and once for dark.
-- **Structure:** space, size, radius, font and motion. A few of these follow the theme. The rest is the same everywhere.
+### Three things that are a bit different here
 
-Components only use Color and Structure.
+- **Space and font sizes have no semantic layer.** `space.4` is 16, and it has no job in its name. A component uses it straight away. A name like `space.card` would only be a second name for the same number.
+- **Radius has the names of a scale, but it is semantic.** `radius.md` is not "the middle one", it is "buttons and fields". The description says the job. In the theme Bubble it is fully round, and in Fern almost square.
+- **Red, green, yellow and the blue of a message skip the theme.** They go from semantic straight to the palette, because an error has to look like an error in every theme.
+
+### Why no component tokens?
+
+A component token is a name like `button.background`. It is useful if you want to change only the button and nothing else, for a brand or a team. Nobody needs that here, and each one is one more name to keep up to date. A button and a selected switch may change together, and that is what we want.
+
+Two tokens come close: `size.avatar-lg` and `size.control-lg`. They were made for one place, but they are about a size and not about one component.
+
+Make a component token only if one component has to be different in a theme, and the semantic one cannot do it. Then write down why in [Decisions](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/decisions.md). Sometimes a component has a variable that does not start with `--ana-`, like `--fill`. That is for the inside of the component, so it is not a token and you MUST NOT use it.
 
 ## Modes and themes
 
@@ -36,7 +56,7 @@ Set them on the page, or on a part of it. On a part, always set both:
 <div data-theme="fern" data-mode="dark">...</div>
 ```
 
-This is what each theme chooses:
+This is what each theme chooses. **Layer:** Theme, between primitive and semantic.
 
 <!-- table: theme -->
 
@@ -115,14 +135,16 @@ color: var(--ana-color-text-muted);
 
 The values on this page come from these files. They follow the format of the [Design Tokens Community Group](https://www.designtokens.org) (DTCG), so a tool can read them.
 
-| File | What is in it |
-| --- | --- |
-| [primitives.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/primitives.tokens.json) | The palette |
-| [structure.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/structure.tokens.json) | Space, size, radius, font and motion |
-| [color.light.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/color.light.tokens.json) and [color.dark.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/color.dark.tokens.json) | The colours by purpose, for light and for dark |
-| [theme.glossy.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.glossy.tokens.json), [basic](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.basic.tokens.json), [fern](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.fern.tokens.json) and [bubble](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.bubble.tokens.json) | What each theme chooses |
+| File | Layer | What is in it |
+| --- | --- | --- |
+| [primitives.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/primitives.tokens.json) | Primitive | The palette |
+| [structure.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/structure.tokens.json) | Primitive for space and font sizes, semantic for the rest | Space, size, radius, font and motion |
+| [color.light.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/color.light.tokens.json) and [color.dark.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/color.dark.tokens.json) | Semantic | The colours by purpose, for light and for dark |
+| [theme.glossy.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.glossy.tokens.json), [basic](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.basic.tokens.json), [fern](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.fern.tokens.json) and [bubble](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.bubble.tokens.json) | Theme | What each theme chooses |
 
 ## Color
+
+**Layer:** Semantic.
 
 Each colour has a value for light and for dark. The name stays the same, so a component does not need to know which mode is on. The values here are from the theme Glossy.
 
@@ -178,6 +200,8 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 
 ## Space
 
+**Layer:** Primitive, and components use it straight away.
+
 The space inside and between things.
 
 <!-- table: space -->
@@ -196,6 +220,8 @@ The space inside and between things.
 <!-- end -->
 
 ## Size
+
+**Layer:** Semantic.
 
 Buttons, fields and avatars share these, so they line up next to each other.
 
@@ -218,6 +244,8 @@ Buttons, fields and avatars share these, so they line up next to each other.
 
 ## Radius
 
+**Layer:** Semantic.
+
 These follow the theme, except `full`. The values here are from Glossy.
 
 <!-- table: radius -->
@@ -234,6 +262,8 @@ These follow the theme, except `full`. The values here are from Glossy.
 
 ## Shadow
 
+**Layer:** Semantic.
+
 A shadow says that something lies on the page. A card has a soft one, together with its border.
 
 <!-- table: shadow -->
@@ -247,6 +277,8 @@ A shadow says that something lies on the page. A card has a soft one, together w
 
 ## Opacity
 
+**Layer:** Semantic.
+
 Only for the dark layer over the page. Never use it to make text lighter, because then the contrast is not checked.
 
 <!-- table: opacity -->
@@ -259,6 +291,8 @@ Only for the dark layer over the page. Never use it to make text lighter, becaus
 
 ## Border width
 
+**Layer:** Semantic.
+
 <!-- table: border-width -->
 
 | Token | Value |
@@ -269,6 +303,8 @@ Only for the dark layer over the page. Never use it to make text lighter, becaus
 <!-- end -->
 
 ## Font
+
+**Layer:** Primitive, except the font family, which is semantic.
 
 The font comes from the theme. Glossy uses [Figtree](https://fonts.google.com/specimen/Figtree), Basic uses [Geist](https://vercel.com/font), Fern uses [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) and Bubble uses [Nunito](https://fonts.google.com/specimen/Nunito). Always use a size together with the line height of the same name. You see all sizes on the page Type scale. For text outside a component, use a class that sets everything at once, like `ana-text-3xl-semibold`. It has the same name as the text style in Figma, `text/3xl/semibold`.
 
@@ -305,6 +341,8 @@ The font comes from the theme. Glossy uses [Figtree](https://fonts.google.com/sp
 
 ## Motion
 
+**Layer:** Semantic.
+
 Movement answers what someone does, so it is short. Read the rules in [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md#how-it-should-feel).
 
 <!-- table: motion -->
@@ -328,6 +366,8 @@ Movement answers what someone does, so it is short. Read the rules in [CLAUDE.md
 <!-- end -->
 
 ## Palette
+
+**Layer:** Primitive.
 
 Only for other tokens. Do not use these in a component.
 

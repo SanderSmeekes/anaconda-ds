@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.84.3
+
+*23 December 2026, 22:05*
+
+- Tokens says which ones are primitive and which ones are semantic, that the theme is in between, and why there are no component tokens. Every table says its layer.
+- New example: [From primitive to component](https://sandersmeekes.github.io/anaconda-ds/?path=/story/foundations-token-examples--layers), with four real rows that change with the theme and the mode.
+
 ## 0.84.2
 
 *23 December 2026, 21:23*

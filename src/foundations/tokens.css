@@ -244,3 +244,30 @@
     filter: blur(var(--blur));
   }
 }
+
+/* The table with the layers. */
+.tokens ana-table {
+  width: 100%;
+}
+@media (min-width: 900px) {
+  .tokens ana-table th[scope='row'] {
+    white-space: nowrap;
+  }
+  .tokens ana-table .example {
+    width: 260px;
+  }
+}
+.tokens .layer code {
+  overflow-wrap: normal;
+}
+.tokens .layer {
+  display: flex;
+  align-items: center;
+  gap: var(--ana-space-2);
+}
+.tokens .swatch {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ana-radius-full);
+}

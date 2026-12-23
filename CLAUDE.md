@@ -90,7 +90,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 ## Changing a token
 
 - A token file ends in `.tokens.json`. A colour is an object with `colorSpace`, `components` and `hex`. A size or a time is an object with `value` and `unit`.
-- The layers are primitives, theme, color and structure, component. A token MUST point to a layer below, never to its own layer. Greys and the main colour go through the theme. Red, green, yellow and the blue of a message point to the palette, because their meaning is the same in every theme.
+- The layers are primitive (`palette`, `space` and the font sizes), theme, semantic (`color` and the rest of `structure`). There are no component tokens, and you MUST ask before you add one. A token MUST point to a layer below, never to its own layer. Greys and the main colour go through the theme. Red, green, yellow and the blue of a message point to the palette, because their meaning is the same in every theme.
 - All themes MUST have the same tokens. If you add one, add it to each theme.
 - A new colour token MUST be in both the light and the dark file.
 

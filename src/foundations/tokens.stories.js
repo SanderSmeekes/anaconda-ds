@@ -1,5 +1,11 @@
 import { html, nothing } from 'lit';
 import color from '../../tokens/color.light.tokens.json';
+import dark from '../../tokens/color.dark.tokens.json';
+import primitives from '../../tokens/primitives.tokens.json';
+import basic from '../../tokens/theme.basic.tokens.json';
+import bubble from '../../tokens/theme.bubble.tokens.json';
+import fern from '../../tokens/theme.fern.tokens.json';
+import glossy from '../../tokens/theme.glossy.tokens.json';
 import structure from '../../tokens/structure.tokens.json';
 import '../index.js';
 import './tokens.css';
@@ -39,6 +45,74 @@ const tile = (names, sample, about) => html`
 const both = (theme, content, look = '') =>
   ['light', 'dark'].map((mode) => html`<div class="mode ${look}" data-theme=${theme} data-mode=${mode}>${content}</div>`);
 const fill = (name, text, content) => html`<span class="fill" style="background: var(--ana-color-${name}); color: var(--ana-color-${text})">${content}</span>`;
+
+// Follows a token through the layers, until there is a value.
+const themes = { basic, bubble, fern, glossy };
+const find = (path, ...files) => {
+  for (const file of files) {
+    const found = path.split('.').reduce((node, key) => node?.[key], file);
+    if (found) return found;
+  }
+  return undefined;
+};
+const follow = (path, theme, mode) => {
+  const files = [mode === 'dark' ? dark : color, structure, themes[theme], primitives];
+  const steps = [];
+  for (let next = path; next; ) {
+    const { $value } = find(next, ...files);
+    const link = typeof $value === 'string' && $value.match(/^\{(.+)\}$/)?.[1];
+    steps.push({ name: next, value: link ? '' : ($value.hex ?? `${$value.value}${$value.unit}`) });
+    next = link;
+  }
+  const at = (test) => steps.find(({ name }) => test.test(name));
+  return { primitive: at(/^(palette|space)\./), theme: at(/^theme\./), semantic: at(/^(color|radius)\./) };
+};
+const swatch = (name) => (name.startsWith('palette.') || name.startsWith('theme.main') ? html`<span class="swatch" style="background: var(--ana-${name.replaceAll('.', '-')})"></span>` : nothing);
+const step = (token, none) =>
+  token ? html`<div class="layer">${swatch(token.name)}<div><code>${token.name.split('.').map((word, index) => (index ? html`<wbr />.${word}` : word))}</code>${token.value ? html`<p>${token.value}</p>` : nothing}</div></div>` : html`<p>${none}</p>`;
+
+/** The same value in every layer, from what we have to what you see. Change the theme or the mode in the toolbar, and see which layers change. */
+export const Layers = {
+  name: 'From primitive to component',
+  render: (_, { globals: { theme, mode } }) => {
+    const row = (what, path, none, example) => {
+      const layers = follow(path, theme, mode);
+      return html`
+        <tr>
+          <th scope="row">${what}</th>
+          <td>${step(layers.primitive, none.primitive)}</td>
+          <td>${step(layers.theme, none.theme)}</td>
+          <td>${step(layers.semantic, none.semantic)}</td>
+          <td class="example">${example}</td>
+        </tr>
+      `;
+    };
+    return page(
+      'Primitive is what we have, theme is what this look chooses, and semantic is what it is for. Every token points to the one on its left. We have no component tokens, so a component uses the semantic one.',
+      html`
+        <ana-table label="From primitive to component">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">What</th>
+                <th scope="col">Primitive</th>
+                <th scope="col">Theme</th>
+                <th scope="col">Semantic</th>
+                <th scope="col">Component</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${row('The main colour', 'color.action.primary.default', {}, html`<ana-button>Save changes</ana-button>`)}
+              ${row('An error', 'color.text.critical', { theme: 'Skipped. An error is the same in every theme.' }, html`<ana-text-field label="Name" error="Fill in your name."></ana-text-field>`)}
+              ${row('A corner', 'radius.md', { primitive: 'Skipped. The theme holds the value.' }, html`<ana-button variant="secondary">Edit</ana-button>`)}
+              ${row('Space', 'space.6', { theme: 'Skipped. It is the same in every theme.', semantic: 'Skipped. The component uses the primitive.' }, html`<ana-card><p>The space around this text.</p></ana-card>`)}
+            </tbody>
+          </table>
+        </ana-table>
+      `,
+    );
+  },
+};
 
 /** Every colour doing its job, in light on the left and in dark on the right. */
 export const Color = {

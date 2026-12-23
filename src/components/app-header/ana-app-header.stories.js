@@ -24,6 +24,7 @@ export const Default = {};
 
 /** The main parts of the site. On a phone they are below the name. */
 export const WithLinks = {
+  name: 'With links',
   render: ({ brand, href, account }) => html`
     <ana-app-header brand=${brand} href=${href} account=${account}>
       ${logo}
@@ -37,6 +38,7 @@ export const WithLinks = {
 
 /** Icons with a number, for something that waits for you. */
 export const WithIcons = {
+  name: 'With icons',
   render: ({ brand, href, account }) => html`
     <ana-app-header brand=${brand} href=${href} account=${account}>
       ${logo}
@@ -51,6 +53,7 @@ export const WithIcons = {
 
 /** The avatar opens a menu. This is what a real page needs. */
 export const WithMenu = {
+  name: 'With a menu',
   render: ({ brand, href, context }) => html`
     <ana-app-header brand=${brand} href=${href} context=${context}>
       ${logo}
@@ -63,7 +66,8 @@ export const WithMenu = {
     </ana-app-header>
   `,
 };
-export const WithAction = { args: { action: 'Invite' } };
+
+export const WithAction = { name: 'With a button', args: { action: 'Invite' } };
 
 /** Nobody is logged in yet, so there is a button and no avatar. */
-export const LoggedOut = { args: { context: '', account: '', action: 'Log in' } };
+export const LoggedOut = { name: 'Logged out', args: { context: '', account: '', action: 'Log in' } };

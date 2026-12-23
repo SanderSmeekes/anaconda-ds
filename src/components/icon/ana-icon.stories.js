@@ -16,13 +16,33 @@ export default {
 };
 
 export const Default = {};
+
+/** Every icon you can use. */
+export const All = {
+  name: 'All icons',
+  render: () => html`
+    <ul
+      style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--ana-space-4); margin: 0; padding: 0; list-style: none"
+    >
+      ${Object.keys(icons).map(
+        (name) => html`
+          <li class="ana-text-sm-regular" style="display: flex; align-items: center; gap: var(--ana-space-2)">
+            <ana-icon icon=${name}></ana-icon>${name}
+          </li>
+        `,
+      )}
+    </ul>
+  `,
+};
+
 export const Small = { args: { size: 'sm' } };
 
 /** There is no text here, so the icon has a label for screen readers. */
-export const WithLabel = { args: { icon: 'warning', label: 'Warning' } };
+export const WithLabel = { name: 'With a label', args: { icon: 'warning', label: 'Warning' } };
 
 /** Press a button. These icons change shape, and all others switch at once. Press again halfway, and it turns around. */
 export const Changing = {
+  name: 'Changes into another',
   render: () => html`
     <div style="display: flex; gap: var(--ana-space-2)">
       ${pairs.map(
@@ -36,22 +56,5 @@ export const Changing = {
         `,
       )}
     </div>
-  `,
-};
-
-/** Every icon you can use. */
-export const All = {
-  render: () => html`
-    <ul
-      style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--ana-space-4); margin: 0; padding: 0; list-style: none"
-    >
-      ${Object.keys(icons).map(
-        (name) => html`
-          <li class="ana-text-sm-regular" style="display: flex; align-items: center; gap: var(--ana-space-2)">
-            <ana-icon icon=${name}></ana-icon>${name}
-          </li>
-        `,
-      )}
-    </ul>
   `,
 };

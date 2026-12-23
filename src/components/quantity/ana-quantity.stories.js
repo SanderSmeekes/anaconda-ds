@@ -22,6 +22,8 @@ export default {
 export const Default = {};
 
 /** At one, the minus is a bin. The page takes it out, and says how to get it back. */
-export const Removable = { args: { removable: true, value: 1 } };
+export const Removable = { name: 'Can be taken out', args: { removable: true, value: 1 } };
+
 export const Small = { args: { size: 'sm' } };
+
 export const Disabled = { args: { disabled: true } };

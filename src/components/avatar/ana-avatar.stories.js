@@ -19,14 +19,16 @@ export default {
 };
 
 export const Initials = {};
+
 export const Photo = { args: { src: drawing } };
+
 export const Small = { args: { size: 'sm' } };
 
 /** For the top of a profile page. Next to text in a row, use `md` or `sm`. */
 export const Large = { args: { size: 'lg', src: drawing } };
 
 /** You do not know the name yet, for example in an empty form. */
-export const WithoutName = { args: { label: '' } };
+export const WithoutName = { name: 'Without a name', args: { label: '' } };
 
 /** The photo cannot load, so the initials take over. */
-export const BrokenPhoto = { args: { src: 'data:image/png;base64,broken' } };
+export const BrokenPhoto = { name: 'The photo does not load', args: { src: 'data:image/png;base64,broken' } };

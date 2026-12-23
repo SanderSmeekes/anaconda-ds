@@ -1,10 +1,11 @@
 import { CodeOrSourceMdx, Markdown } from '@storybook/addon-docs/blocks';
+import '../src/components/table/ana-table.js';
 
-// A table can be wider than a phone. Then the table scrolls, and not the page.
+// The same table as everywhere else. On a phone the table scrolls, and not the page.
 export const Table = (props) => (
-  <div className="docs-table" tabIndex={0}>
+  <ana-table className="docs-table" class="docs-table" label="Table" narrow="scroll">
     <table {...props} />
-  </div>
+  </ana-table>
 );
 
 // A colour gets a dot, so you see it.

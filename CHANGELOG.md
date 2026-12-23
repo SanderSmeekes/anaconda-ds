@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.79.0
+
+*23 December 2026, 12:12*
+
+- Every table has the same look now, with lines between the columns. `ana-table` MUST NOT be in a card anymore. Decision 84.
+- `ana-carousel` has `variant="gallery"`: one large picture with small ones below it. The page of a product uses it.
+- In a row, the picture that is cut off fades out.
+- The stories have a better order and clearer names. The addresses are the same.
+- A project has photos, people and comments. Approving and publishing are gone.
+- New experiment: hold to delete, inside a window that says what you lose.
+
 ## 0.78.0
 
 *23 December 2026, 11:55*

@@ -38,6 +38,7 @@ export const Default = {};
 
 /** A photo shows itself. Another file has an icon. */
 export const WithFiles = {
+  name: 'With files',
   args: {
     label: 'What do you want to send?',
     help: 'Up to 10 MB each.',
@@ -47,11 +48,9 @@ export const WithFiles = {
   },
 };
 
-/** The error says which file it is about, and what to do. The files that were right stay. */
-export const Error = { args: { error: '“beach.tiff” is 18 MB. Choose a file up to 5 MB.' } };
-
 /** Only a button, for a page that shows the photo itself. Choose one, and it grows out of the middle of the old one. */
 export const Photo = {
+  name: 'One photo',
   args: { label: 'Change photo', help: 'JPG or PNG, up to 5 MB.', variant: 'button', multiple: false },
   render: ({ label, help, error, variant, accept, 'max-size': maxSize }) => html`
     <div style="display: flex; align-items: center; gap: var(--ana-space-4)">
@@ -78,5 +77,8 @@ export const Required = {
     </form>
   `,
 };
+
+/** The error says which file it is about, and what to do. The files that were right stay. */
+export const Error = { args: { error: '“beach.tiff” is 18 MB. Choose a file up to 5 MB.' } };
 
 export const Disabled = { args: { disabled: true } };

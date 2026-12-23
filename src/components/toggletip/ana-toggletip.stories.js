@@ -26,10 +26,12 @@ export const Default = {};
 
 /** The "i" does not change shape, because it does not look like a cross. */
 export const Info = { args: { icon: 'info' } };
+
 export const Bottom = { args: { placement: 'bottom' } };
 
 /** Unlike a tooltip, the text can have a link. */
 export const WithLink = {
+  name: 'With a link',
   args: { label: 'About your plan' },
   render: ({ label, icon, placement }) => html`
     <div class="ana-text-md-regular" style=${room}>

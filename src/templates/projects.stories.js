@@ -8,7 +8,7 @@ export default {
 };
 
 /** The page is `surface-subtle`, so the cards stand out. Try it: create a project, and add a few photos. */
-export const ProjectOverview = { name: 'Project overview', render: () => projectsPage() };
+export const ProjectOverview = { name: 'All projects', render: () => projectsPage() };
 
-/** One project. Try it: approve all three pages, and then publish. Every step also shows up in the timeline. */
-export const ProjectDetail = { name: 'Project detail', render: () => projectPage() };
+/** One project: photos, people and comments. Try it: add a photo or write a comment. A new photo also shows up in What happened. */
+export const ProjectDetail = { name: 'Project', render: () => projectPage() };

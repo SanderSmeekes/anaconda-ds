@@ -21,6 +21,7 @@ export const Person = {
 
 /** More than one goes over more lines. Try it: take one out, and the focus goes to the next one. */
 export const MoreThanOne = {
+  name: 'More than one',
   render: () => {
     const close = ({ currentTarget: chip }) => {
       (chip.nextElementSibling ?? chip.previousElementSibling)?.focus();

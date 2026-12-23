@@ -20,6 +20,9 @@ export default {
 
 export const Default = {};
 
+/** For a field that people can skip. The other fields say nothing, because people have to fill them in. */
+export const Optional = { args: { optional: true } };
+
 /** The first option says what to choose, and does not count as a choice. Press Save to see the error. */
 export const Required = {
   render: () => html`
@@ -40,7 +43,5 @@ export const Required = {
 };
 
 export const Error = { args: { value: 'Suomi', error: 'We cannot send emails in Suomi yet. Choose another language.' } };
-export const Disabled = { args: { disabled: true } };
 
-/** For a field that people can skip. The other fields say nothing, because people have to fill them in. */
-export const Optional = { args: { optional: true } };
+export const Disabled = { args: { disabled: true } };

@@ -39,6 +39,7 @@ export const Critical = {
 
 /** A long text scrolls, and the title and the buttons stay in view. If this happens often, use a page. */
 export const LongContent = {
+  name: 'More than fits',
   args: { heading: 'What changed in the terms' },
   render: ({ heading }) => html`
     <ana-button variant="secondary" @click=${show}>Read the terms</ana-button>

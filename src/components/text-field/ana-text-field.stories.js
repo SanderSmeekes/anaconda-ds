@@ -37,30 +37,21 @@ export default {
 };
 
 export const Default = {};
+
 export const Filled = { args: { value: 'robin@example.com' } };
-export const Error = {
-  args: { value: 'robin@example', error: 'Add the last part of the address, like .com.' },
-};
 
 /** Press the eye to see what you typed. */
 export const Password = { args: { label: 'Password', help: '', type: 'password', value: 'correct horse' } };
-/** Type half an address or a short password, and press Sign up. The field says what is wrong, and the error goes away when it is right. */
-export const Checks = {
-  render: () => html`
-    <form style="display: grid; gap: var(--ana-space-4); max-width: 320px" @submit=${(event) => event.preventDefault()}>
-      <ana-text-field label="Email" type="email" autocomplete="email" required></ana-text-field>
-      <ana-text-field label="Password" type="password" min-length="8" help="At least 8 characters." autocomplete="new-password" required></ana-text-field>
-      <div><ana-button type="submit">Sign up</ana-button></div>
-    </form>
-  `,
-};
+
+/** The calendar is the one of the browser, so it is in the language of the person, and it works on every phone. */
+export const Date = { args: { label: 'Goes online', help: 'You can change this later.', type: 'date', autocomplete: '', value: '2027-01-12', min: '2026-12-22' } };
 
 /** Type 12,5 and leave the field. A comma and a dot both work, and the value is always written the same way. */
 export const Amount = { args: { label: 'Total of the bill', help: 'With the tip.', type: 'amount', autocomplete: '', value: '86.40' } };
-/** The calendar is the one of the browser, so it is in the language of the person, and it works on every phone. */
-export const Date = { args: { label: 'Goes online', help: 'You can change this later.', type: 'date', autocomplete: '', value: '2027-01-12', min: '2026-12-22' } };
+
 /** The sign and the decimals come from the currency. A yen has no decimals. */
 export const OtherCurrencies = {
+  name: 'Amount in other currencies',
   render: () => html`
     <div style="display: grid; gap: var(--ana-space-4); max-width: 360px">
       <ana-text-field type="amount" label="Dinner in Boston" currency="USD" value="64.00"></ana-text-field>
@@ -69,6 +60,10 @@ export const OtherCurrencies = {
     </div>
   `,
 };
+
+/** For a field that people can skip. The other fields say nothing, because people have to fill them in. */
+export const Optional = { render: () => html`<div style="max-width: 360px"><ana-text-field label="Phone" type="tel" help="Only if we cannot find your door." optional></ana-text-field></div>` };
+
 /** Press Save without filling it in. The form stops, and the error shows below the field. */
 export const Required = {
   render: () => html`
@@ -79,7 +74,20 @@ export const Required = {
   `,
 };
 
-export const Disabled = { args: { value: 'robin@example.com', disabled: true } };
+/** Type half an address or a short password, and press Sign up. The field says what is wrong, and the error goes away when it is right. */
+export const Checks = {
+  name: 'Checks an email address',
+  render: () => html`
+    <form style="display: grid; gap: var(--ana-space-4); max-width: 320px" @submit=${(event) => event.preventDefault()}>
+      <ana-text-field label="Email" type="email" autocomplete="email" required></ana-text-field>
+      <ana-text-field label="Password" type="password" min-length="8" help="At least 8 characters." autocomplete="new-password" required></ana-text-field>
+      <div><ana-button type="submit">Sign up</ana-button></div>
+    </form>
+  `,
+};
 
-/** For a field that people can skip. The other fields say nothing, because people have to fill them in. */
-export const Optional = { render: () => html`<div style="max-width: 360px"><ana-text-field label="Phone" type="tel" help="Only if we cannot find your door." optional></ana-text-field></div>` };
+export const Error = {
+  args: { value: 'robin@example', error: 'Add the last part of the address, like .com.' },
+};
+
+export const Disabled = { args: { value: 'robin@example.com', disabled: true } };

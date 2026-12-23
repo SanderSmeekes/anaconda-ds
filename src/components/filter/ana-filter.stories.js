@@ -22,6 +22,7 @@ export const Default = {};
 
 /** With the number of results, so people know what they get. */
 export const WithNumbers = {
+  name: 'With numbers',
   render: ({ label, all, name }) => html`
     <ana-filter label=${label} all=${all} name=${name} .value=${['design']}>
       <ana-filter-option label="Design" value="design" count="12"></ana-filter-option>

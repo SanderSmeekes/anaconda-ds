@@ -31,4 +31,4 @@ export const Video = {
 };
 
 /** Without a caption, only the image is left. */
-export const WithoutCaption = { args: { caption: '', credit: '' } };
+export const WithoutCaption = { name: 'Without a caption', args: { caption: '', credit: '' } };

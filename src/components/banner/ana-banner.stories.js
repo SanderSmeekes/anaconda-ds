@@ -21,10 +21,14 @@ export default {
 };
 
 export const Neutral = {};
+
 export const Info = { args: { tone: 'info', label: 'Stay and pay 50% less for the next 3 months.' } };
+
 export const Positive = { args: { tone: 'positive', label: 'Your payment went through.' } };
+
 export const Warning = { args: { tone: 'warning', label: 'Your card expires this month. Add a new one to keep your plan.' } };
+
 export const Critical = { args: { tone: 'critical', label: 'We could not charge your card. Your plan stops on 1 February.' } };
 
 /** A button that belongs to the message goes in `actions`. */
-export const WithAction = { args: { tone: 'info', label: 'Stay and pay 50% less for the next 3 months.', action: 'Get the discount' } };
+export const WithAction = { name: 'With a link or button', args: { tone: 'info', label: 'Stay and pay 50% less for the next 3 months.', action: 'Get the discount' } };

@@ -23,6 +23,7 @@ export const Default = {};
 
 /** Under 480 pixels, only the way back stays. */
 export const Narrow = {
+  name: 'On a phone',
   render: ({ label }) => html`
     <ana-breadcrumb label=${label} style="width: 320px" @click=${stay}>
       <ana-breadcrumb-item label="Shop" href="#shop"></ana-breadcrumb-item>

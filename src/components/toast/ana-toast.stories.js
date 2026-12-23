@@ -22,6 +22,7 @@ export const Default = {};
 
 /** With a button it stays for 10 seconds, so there is time to get there. */
 export const Undo = {
+  name: 'With Undo',
   render: ({ open }) => html`
     <div>
       <ana-button variant="secondary" @click=${show}>Remove Sam</ana-button>

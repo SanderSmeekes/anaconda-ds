@@ -27,8 +27,17 @@ export const Default = {};
 /** Below each other, with a line of help. Good next to a form, or when the names are long. */
 export const Vertical = { args: { orientation: 'vertical', current: 3 } };
 
+/** All steps are done, so nothing is "now" anymore. */
+export const AllDone = { name: 'All done', args: { current: 5 } };
+
+const step = ({ currentTarget }, change) => {
+  const stepper = currentTarget.closest('[data-order]').querySelector('ana-stepper');
+  stepper.current = Math.min(Math.max(stepper.current + change, 1), 5);
+};
+
 /** Under 480 pixels, it becomes a short line. A screen reader still reads all steps. */
 export const Narrow = {
+  name: 'On a phone',
   render: ({ label, current }) => html`
     <ana-stepper label=${label} current=${current} style="max-width: 358px">
       <ana-step label="Your details"></ana-step>
@@ -39,16 +48,9 @@ export const Narrow = {
   `,
 };
 
-/** All steps are done, so nothing is "now" anymore. */
-export const AllDone = { args: { current: 5 } };
-
-const step = ({ currentTarget }, change) => {
-  const stepper = currentTarget.closest('[data-order]').querySelector('ana-stepper');
-  stepper.current = Math.min(Math.max(stepper.current + change, 1), 5);
-};
-
 /** Press the buttons to see it change. */
 export const TryIt = {
+  name: 'Try it',
   render: ({ label }) => html`
     <div data-order style="display: grid; gap: var(--ana-space-6); max-width: 640px">
       <ana-stepper label=${label} current="1">

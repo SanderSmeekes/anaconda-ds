@@ -203,6 +203,17 @@ const tests = {
     await press('Tab');
     expect('Tab leaves it', (await focused()) === 'after');
   },
+  gallery: async () => {
+    const at = (code) => page.evaluate(code);
+    await show(`<ana-carousel id="x" variant="gallery" label="Pictures" style="display: block; width: 400px">${'<div style="height: 80px"></div>'.repeat(3)}${[1, 2, 3].map((n) => `<b slot="small-${n}">${n}</b>`).join('')}</ana-carousel>`);
+    await page.waitForTimeout(100);
+    await press('Tab');
+    await press('Tab');
+    await press('Enter');
+    await page.waitForTimeout(100);
+    expect('Enter makes the second picture large', await at(() => document.querySelector('#x').shadowRoot.activeElement.getAttribute('aria-current') === 'true' && document.querySelector('#x').shadowRoot.querySelector('.row').scrollLeft >= 400));
+    expect('only one is the large one', await at(() => document.querySelector('#x').shadowRoot.querySelectorAll("[aria-current='true']").length === 1));
+  },
   'ana-embed': async () => {
     await show('<ana-embed id="x" label="Map" site="Maps" src="about:blank"></ana-embed>');
     await press('Tab');
@@ -925,7 +936,7 @@ await page.evaluate(() => {
 
 let failed = false;
 // Tests for what more components share, after the tests of each component.
-const shared = ['required', 'fieldset', 'ana-link-card'];
+const shared = ['gallery', 'required', 'fieldset', 'ana-link-card'];
 for (const { tagName } of [...components, ...shared.map((tagName) => ({ tagName }))]) {
   problems.length = 0;
   if (tests[tagName]) await tests[tagName]();

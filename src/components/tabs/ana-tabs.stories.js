@@ -19,8 +19,21 @@ export default {
 
 export const Default = {};
 
+/** Start with another tab open. */
+export const OtherTabFirst = {
+  name: 'Another tab is open',
+  render: ({ label }) => html`
+    <ana-tabs label=${label} style="max-width: 560px">
+      <ana-tab label="Overview"><p>3 pages to review before 12 January.</p></ana-tab>
+      <ana-tab label="Photos" open><p>38 of 412 photos still need a description.</p></ana-tab>
+      <ana-tab label="People"><p>Robin de Vries and Sam Bakker work on this project.</p></ana-tab>
+    </ana-tabs>
+  `,
+};
+
 /** The tabs do not fit, so the row fades out where there is more. Press the button, swipe, or use the arrow keys. */
 export const MoreThanFits = {
+  name: 'More than fits',
   args: { label: 'Bills per year' },
   render: ({ label }) => html`
     <ana-tabs label=${label} style="max-width: 390px">
@@ -40,17 +53,6 @@ export const MoreThanFits = {
           </ana-tab>
         `,
       )}
-    </ana-tabs>
-  `,
-};
-
-/** Start with another tab open. */
-export const OtherTabFirst = {
-  render: ({ label }) => html`
-    <ana-tabs label=${label} style="max-width: 560px">
-      <ana-tab label="Overview"><p>3 pages to review before 12 January.</p></ana-tab>
-      <ana-tab label="Photos" open><p>38 of 412 photos still need a description.</p></ana-tab>
-      <ana-tab label="People"><p>Robin de Vries and Sam Bakker work on this project.</p></ana-tab>
     </ana-tabs>
   `,
 };

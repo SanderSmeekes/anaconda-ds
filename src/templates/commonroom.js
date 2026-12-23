@@ -23,9 +23,9 @@ export const stories = [
 ];
 
 export const projects = [
-  { id: 'website', image: museum, title: 'New website', tone: 'info', status: 'In review', text: '3 pages to review before 12 January', who: ['Noor Visser', 'Mia Chen'], when: 'Changed today, 10:42' },
-  { id: 'photos', image: plant, title: 'Photo library', tone: 'positive', status: 'Published', text: '38 of 412 photos still need a description', who: ['Sam Bakker', 'Mia Chen'], when: 'Changed yesterday' },
-  { id: 'newsletter', image: mail, title: 'Spring newsletter', tone: 'neutral', status: 'Draft', text: 'Goes out on 3 March', who: ['Mia Chen'], when: 'Changed on Thursday' },
+  { id: 'website', image: museum, title: 'New website', tone: 'info', status: 'In progress', text: 'Goes online on 12 January', who: ['Noor Visser', 'Mia Chen'], when: 'Changed today, 10:42' },
+  { id: 'photos', image: plant, title: 'Photo library', tone: 'positive', status: 'Online', text: 'Online since 1 December', who: ['Sam Bakker', 'Mia Chen'], when: 'Changed yesterday' },
+  { id: 'newsletter', image: mail, title: 'Spring newsletter', tone: 'neutral', status: 'Draft', text: 'Goes online on 3 March', who: ['Mia Chen'], when: 'Changed on Thursday' },
 ];
 
 export const people = [
@@ -154,7 +154,7 @@ const mia = {
   topics: [],
   // `to` is the page that opens. What is new comes first.
   notifications: [
-    { id: 1, to: 'website', kind: 'Projects', who: 'Noor Visser', time: 'Today, 10:42', text: 'Noor asks you to look at Tickets', isNew: true },
+    { id: 1, to: 'website', kind: 'Projects', who: 'Noor Visser', time: 'Today, 10:42', text: 'Noor wrote a comment in New website', isNew: true },
     { id: 2, to: 'people', kind: 'People', who: 'Sam Bakker', time: 'Yesterday', text: 'Sam wants to change the photo library', isNew: true },
     { id: 3, to: 'photos', kind: 'Projects', who: 'Sam Bakker', time: '18 December', text: 'Sam wrote a text for 12 photos' },
     { id: 4, to: 'museum', kind: 'Stories', who: 'Noor Visser', time: '14 December', text: 'Noor likes your story about the museum' },

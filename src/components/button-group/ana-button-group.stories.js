@@ -20,4 +20,5 @@ export default {
 };
 
 export const Horizontal = {};
+
 export const Vertical = { args: { orientation: 'vertical' } };

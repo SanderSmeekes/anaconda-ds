@@ -31,6 +31,18 @@ Ask the questions from top to bottom, and stop at the first yes.
 | Feedback | Does the site tell you how it is going? | Banner, skeleton, spinner, toast |
 | Overlays | Does it open on top of the page? | Drawer, modal, toggletip, tooltip |
 
+## The order of the stories
+
+| Place | What | Like |
+| --- | --- | --- |
+| 1 | The normal one, with all the controls | Default, Primary, Off |
+| 2 | The other looks and sizes | Secondary, Critical, Small |
+| 3 | Something extra in it | With an icon, With help |
+| 4 | A state | Optional, Required, Error, Loading, Disabled |
+| 5 | Another place | On a phone, In a card |
+
+A name is in plain words and says what you see. A story for one option of a property has the name of that option. The name of the export stays the same, because that is the address.
+
 ## Which folder is a block or a page in?
 
 Blocks and templates share these folders, so a block is next to the page that it is for. They are in the order in which someone meets them.

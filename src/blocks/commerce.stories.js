@@ -63,29 +63,6 @@ export const Pricing = {
 };
 
 /**
- * What someone pays, just before they pay. Every amount is a row in an `ana-list`, and the last row is the total. The button says the amount again, so it is clear what happens.
- *
- * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=52-211" target="_blank" rel="noreferrer">Open Order summary in Figma</a>
- */
-export const OrderSummary = {
-  name: 'Order summary',
-  render: () => html`
-    <div style="max-width: 400px">
-      <ana-card>
-        <h2 slot="heading">Your order</h2>
-        <ana-list>
-          <ana-list-item><p>Pro, monthly</p><span slot="end">€8.00</span></ana-list-item>
-          <ana-list-item><p>Discount for 3 months</p><span slot="end">−€4.00</span></ana-list-item>
-          <ana-list-item><p class="ana-text-md-semibold">To pay now</p><span slot="end" class="ana-text-md-semibold">€4.00</span></ana-list-item>
-        </ana-list>
-        <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">After 3 months you pay €8.00 a month. You can stop at any time.</p>
-        <ana-button slot="actions">Pay €4.00</ana-button>
-      </ana-card>
-    </div>
-  `,
-};
-
-/**
  * What someone wants to buy. The price is for the whole row, so it always fits with the number.
  *
  * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-314" target="_blank" rel="noreferrer">Open Cart in Figma</a>
@@ -132,5 +109,28 @@ export const ChooseAddress = {
       <ana-radio value="work" label="Work" help="Harbour Road 80, 1234 CD Amsterdam"></ana-radio>
       <ana-radio value="other" label="Another address" help="A friend, or somewhere new."></ana-radio>
     </ana-radio-group>
+  `,
+};
+
+/**
+ * What someone pays, just before they pay. Every amount is a row in an `ana-list`, and the last row is the total. The button says the amount again, so it is clear what happens.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=52-211" target="_blank" rel="noreferrer">Open Order summary in Figma</a>
+ */
+export const OrderSummary = {
+  name: 'Order summary',
+  render: () => html`
+    <div style="max-width: 400px">
+      <ana-card>
+        <h2 slot="heading">Your order</h2>
+        <ana-list>
+          <ana-list-item><p>Pro, monthly</p><span slot="end">€8.00</span></ana-list-item>
+          <ana-list-item><p>Discount for 3 months</p><span slot="end">−€4.00</span></ana-list-item>
+          <ana-list-item><p class="ana-text-md-semibold">To pay now</p><span slot="end" class="ana-text-md-semibold">€4.00</span></ana-list-item>
+        </ana-list>
+        <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">After 3 months you pay €8.00 a month. You can stop at any time.</p>
+        <ana-button slot="actions">Pay €4.00</ana-button>
+      </ana-card>
+    </div>
   `,
 };

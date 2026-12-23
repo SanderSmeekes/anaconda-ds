@@ -21,13 +21,10 @@ export default {
 };
 
 export const Default = {};
-export const NothingChosen = { args: { value: '' } };
-export const WithHelp = { args: { help: 'You can change this later.' } };
-export const Error = { args: { value: '', error: 'Choose who can see your profile.' } };
-export const Disabled = { args: { disabled: true } };
 
 /** Every option is a card, with a short text at the end. You can press the whole card. */
 export const Card = {
+  name: 'As cards',
   args: { variant: 'card', label: 'How do you want to get it?', value: 'standard' },
   argTypes: { value: { control: 'inline-radio', options: ['', 'standard', 'evening', 'shop'] } },
   render: ({ label, help, error, value, disabled, required, name, variant }) => html`
@@ -49,8 +46,13 @@ export const Card = {
   `,
 };
 
+export const NothingChosen = { name: 'Nothing chosen yet', args: { value: '' } };
+
+export const WithHelp = { name: 'With help', args: { help: 'You can change this later.' } };
+
 /** Each option can have its own help, and you can block one option. */
 export const HelpPerOption = {
+  name: 'With help per option',
   render: () => html`
     <ana-radio-group label="How often do you want an email?" value="day">
       <ana-radio value="now" label="Right away" help="One email for every change."></ana-radio>
@@ -59,3 +61,7 @@ export const HelpPerOption = {
     </ana-radio-group>
   `,
 };
+
+export const Error = { args: { value: '', error: 'Choose who can see your profile.' } };
+
+export const Disabled = { args: { disabled: true } };

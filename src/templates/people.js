@@ -96,51 +96,49 @@ export const peoplePage = (team = newTeam()) => {
       <ana-button icon="add" @click=${openInvite}>Invite</ana-button>
     </div>
 
-    <ana-card>
-      <ana-table label="People in Commonroom">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col"><ana-table-sort label="Name" direction=${direction('name')} @change=${sortBy('name')}></ana-table-sort></th>
-              <th scope="col">Role</th>
-              <th scope="col"><ana-table-sort label="Last here" direction=${direction('seen')} @change=${sortBy('seen')}></ana-table-sort></th>
-              <th scope="col" class="ana-table-actions"><span class="ana-table-hidden">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            ${repeat(
-              sorted,
-              ({ id }) => id,
-              (person) => html`
-                <tr>
-                  <th scope="row">
-                    <div class="person">
-                      <ana-avatar label=${person.name} aria-hidden="true"></ana-avatar>
-                      <div>
-                        <p class="ana-text-md-semibold">${person.name}</p>
-                        ${person.invited ? nothing : html`<p class="ana-text-sm-regular muted">${person.email}</p>`}
-                      </div>
+    <ana-table label="People in Commonroom">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><ana-table-sort label="Name" direction=${direction('name')} @change=${sortBy('name')}></ana-table-sort></th>
+            <th scope="col">Role</th>
+            <th scope="col"><ana-table-sort label="Last here" direction=${direction('seen')} @change=${sortBy('seen')}></ana-table-sort></th>
+            <th scope="col" class="ana-table-actions"><span class="ana-table-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${repeat(
+            sorted,
+            ({ id }) => id,
+            (person) => html`
+              <tr>
+                <th scope="row">
+                  <div class="person">
+                    <ana-avatar label=${person.name} aria-hidden="true"></ana-avatar>
+                    <div>
+                      <p class="ana-text-md-semibold">${person.name}</p>
+                      ${person.invited ? nothing : html`<p class="ana-text-sm-regular muted">${person.email}</p>`}
                     </div>
-                  </th>
-                  <td>${roles[person.role].name}</td>
-                  <td>${person.invited ? html`<ana-badge tone="info">Invited</ana-badge>` : person.when}</td>
-                  <td class="ana-table-actions">
-                    ${person.role === 'owner'
-                      ? nothing
-                      : html`
-                          <ana-menu label=${`More for ${person.name}`}>
-                            <ana-menu-item label="Change role" @click=${openRole(person)}></ana-menu-item>
-                            <ana-menu-item label="Take out of the team" separate @click=${remove(person)}></ana-menu-item>
-                          </ana-menu>
-                        `}
-                  </td>
-                </tr>
-              `,
-            )}
-          </tbody>
-        </table>
-      </ana-table>
-    </ana-card>
+                  </div>
+                </th>
+                <td>${roles[person.role].name}</td>
+                <td>${person.invited ? html`<ana-badge tone="info">Invited</ana-badge>` : person.when}</td>
+                <td class="ana-table-actions">
+                  ${person.role === 'owner'
+                    ? nothing
+                    : html`
+                        <ana-menu label=${`More for ${person.name}`}>
+                          <ana-menu-item label="Change role" @click=${openRole(person)}></ana-menu-item>
+                          <ana-menu-item label="Take out of the team" separate @click=${remove(person)}></ana-menu-item>
+                        </ana-menu>
+                      `}
+                </td>
+              </tr>
+            `,
+          )}
+        </tbody>
+      </table>
+    </ana-table>
 
     <ana-modal data-part="role" heading=${`What can ${editing ? first(editing) : 'this person'} do?`}>
       <form id="role" @submit=${saveRole}>

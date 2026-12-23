@@ -29,10 +29,12 @@ export default {
 
 /** Press the button. The page behind it stays where it was. Choose Mobile in the toolbar to see it come from the bottom. */
 export const End = {};
+
 export const Start = { args: { placement: 'start' } };
 
 /** Only to read something, so there are no actions. */
 export const WithoutActions = {
+  name: 'Without buttons',
   args: { heading: 'Photo library' },
   render: ({ heading, placement, open }) => html`
     <ana-button variant="secondary" @click=${show}>Show details</ana-button>

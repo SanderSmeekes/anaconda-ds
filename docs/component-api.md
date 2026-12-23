@@ -51,7 +51,7 @@ Look here before you add a property. These names are in two or more components.
 | `src` | Address of an image | `ana-avatar`, `ana-embed`, `ana-search-result` |
 | `href` | Where it goes | `ana-app-header`, `ana-breadcrumb-item`, `ana-menu-item`, `ana-nav-icon`, `ana-nav-item`, `ana-search-result`, `ana-timeline-item` |
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes. The text field also has `amount`, and its `date` is the one of the browser | `ana-button`, `ana-text-field` |
-| `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button`, `ana-card`, `ana-file-upload`, `ana-radio-group`, `ana-skeleton` |
+| `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button`, `ana-card`, `ana-carousel`, `ana-file-upload`, `ana-radio-group`, `ana-skeleton` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
 | `required` | Someone must fill it in before the form is sent | `ana-checkbox`, `ana-file-upload`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `optional` | People can skip it, and it says so | `ana-file-upload`, `ana-select`, `ana-text-area`, `ana-text-field` |

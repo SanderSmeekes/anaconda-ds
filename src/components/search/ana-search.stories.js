@@ -43,6 +43,7 @@ export const Default = {
 
 /** These results are there before someone types, like what most people look for. */
 export const WithSuggestions = {
+  name: 'With suggestions',
   render: ({ label }) => html`
     <div style="max-width: 400px; min-height: 360px" @click=${stay}>
       <ana-search label=${label}>
@@ -61,6 +62,7 @@ export const Loading = {
 
 /** In a header it is only an icon. Press it, and the field opens over the header, so nothing moves. */
 export const InAHeader = {
+  name: 'In a header',
   parameters: { layout: 'fullscreen' },
   render: ({ label }) => html`
     <div style="min-height: 400px" @click=${stay}>

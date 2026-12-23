@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { html, nothing } from 'lit';
 import '../../index.js';
 import boat from '../../blocks/images/boat.svg';
 import letters from '../../blocks/images/letters.svg';
@@ -19,19 +19,21 @@ export default {
   id: 'components-carousel',
   component: 'ana-carousel',
   tags: ['draft'],
-  args: { label: 'The week in five drawings' },
-  render: ({ label }) => html`
-    <ana-carousel label=${label} style="max-width: 560px">
+  args: { label: 'The week in five drawings', variant: 'row' },
+  render: ({ label, variant }) => html`
+    <ana-carousel label=${label} variant=${variant} style="max-width: 560px">
       ${drawings.map(([image, caption]) => html`<ana-media caption=${caption}><img src=${image} alt="" /></ana-media>`)}
+      ${variant === 'gallery' ? drawings.map(([image], index) => html`<img slot=${`small-${index + 1}`} src=${image} alt="" />`) : nothing}
     </ana-carousel>
   `,
 };
 
 /** Swipe slowly, and look at the dots: the blue one stretches to the next, and then pulls its tail along. */
-export const Default = {};
+export const Default = { name: 'Row' };
 
 /** With a width on the slides, more of them fit. There are only dots for the places where it can stop. */
 export const Cards = {
+  name: 'Row of cards',
   args: { label: 'More stories' },
   render: ({ label }) => html`
     <ana-carousel label=${label} style="max-width: 760px">
@@ -47,3 +49,6 @@ export const Cards = {
     </ana-carousel>
   `,
 };
+
+/** One large picture, for a product. Press a small one to make it large. On a phone you swipe, and there are dots. */
+export const Gallery = { args: { label: 'Pictures of the print', variant: 'gallery' } };

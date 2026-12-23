@@ -9,8 +9,9 @@
 .hold button {
   position: relative;
   overflow: hidden;
-  min-width: 208px;
-  padding: var(--ana-space-3) var(--ana-space-6);
+  min-width: 184px;
+  height: var(--ana-size-control-md);
+  padding: 0 var(--ana-space-6);
   border: 0;
   border-radius: var(--ana-radius-md);
   background: var(--ana-color-feedback-critical-background);

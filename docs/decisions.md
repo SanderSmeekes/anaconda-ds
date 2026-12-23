@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 84. One table, one large picture, and projects without approving
+
+*23 December 2026*
+
+**One look for every table.** There were three: `ana-table`, the tables in the texts, and the one with controls. Now they all have a line around them, a grey row with the names, and lines between the rows and the columns. The texts use `ana-table` itself. The table with controls is from Storybook, so that one only gets the same look. A table has its own line, so it is not in a card anymore.
+
+**A gallery** is a variant of `ana-carousel`: one large picture, with small ones below it. On a phone you swipe. A press on a small one does not slide, because you chose that one. In a row, the picture that is cut off fades out now. This answers issue [60](https://github.com/SanderSmeekes/anaconda-ds/issues/60).
+
+**Projects** have photos, people and comments. Approving and publishing are gone, because they were about one way of working, and not about Commonroom.
+
+**The order of the stories** is the same everywhere: the normal one, the other looks, a size, something extra in it, a state, and then a place where it is used. A name says what you see. If a story shows one option of a property, it has the name of that option.
+
 ## 83. The same folders for blocks and pages, and no page to review
 
 *23 December 2026*

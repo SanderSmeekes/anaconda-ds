@@ -18,10 +18,11 @@ export default {
 export const Default = {};
 
 /** For something people do not know yet, like what counts. */
-export const WithHelp = { args: { label: 'Storage', help: 'Photos count, and texts do not.', end: '6 of 10 GB', percent: 60 } };
+export const WithHelp = { name: 'With help', args: { label: 'Storage', help: 'Photos count, and texts do not.', end: '6 of 10 GB', percent: 60 } };
 
 /** Parts of the same whole, so you can compare the bars. They have one colour, and the name and the icon tell them apart. */
 export const MoreThanOne = {
+  name: 'More than one',
   render: () => html`
     <div style="display: grid; gap: var(--ana-space-4); max-width: 400px">
       <ana-meter icon="food" label="Food" end="€212.40" percent="45"></ana-meter>

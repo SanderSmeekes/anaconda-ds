@@ -10,6 +10,7 @@ const roles = { TABLE: 'table', THEAD: 'rowgroup', TBODY: 'rowgroup', TR: 'row',
  * @element ana-table
  * @slot - One `table`, with a `thead` and a `tbody`. The first cell of a row is a `th` with `scope="row"`.
  * @rule It MUST be for facts that people compare or look up. For a few people or settings with one button each, use `ana-list`.
+ * @rule It MUST NOT be in an `ana-card`, because it already has a line around it.
  * @rule The first cell of every row MUST say what the row is about.
  * @rule A cell with a number MUST have the class `ana-table-number`. The cell with the buttons MUST be the last one, with `ana-table-actions`.
  * @rule It SHOULD have at most one button and one `ana-menu` in a row.
@@ -33,13 +34,19 @@ export class AnaTable extends LitElement {
       font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md)
         var(--ana-font-family-body);
     }
+    /* One look for every table: a line around it, a grey row with the names, and lines between the rows and the columns. */
+    .scroll {
+      overflow: clip;
+      border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+      border-radius: var(--ana-radius-lg);
+      background: var(--ana-color-surface-default);
+    }
     .scroll[tabindex] {
       overflow-x: auto;
     }
     .scroll:focus-visible {
       outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
       outline-offset: var(--ana-size-focus-gap);
-      border-radius: var(--ana-radius-sm);
     }
   `;
 
@@ -78,7 +85,8 @@ export class AnaTable extends LitElement {
   /** @private */
   measure() {
     const table = this.querySelector('table');
-    this.wide = !!table && table.scrollWidth > this.clientWidth + 1;
+    // Without the line around it.
+    this.wide = !!table && table.scrollWidth > this.clientWidth - 1;
   }
 
   /** @private */

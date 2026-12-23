@@ -13,8 +13,13 @@ export default {
 };
 
 export const Off = {};
+
 export const On = { args: { checked: true } };
-export const WithHelp = { args: { checked: true, help: 'One email on Monday, with everything that changed.' } };
-export const AtTheEnd = { args: { ...WithHelp.args, placement: 'end' } };
+
+export const WithHelp = { name: 'With help', args: { checked: true, help: 'One email on Monday, with everything that changed.' } };
+
+export const AtTheEnd = { name: 'At the end of a row', args: { ...WithHelp.args, placement: 'end' } };
+
 export const Disabled = { args: { disabled: true } };
-export const DisabledOn = { args: { checked: true, disabled: true } };
+
+export const DisabledOn = { name: 'Disabled and on', args: { checked: true, disabled: true } };

@@ -22,10 +22,11 @@ export default {
 };
 
 /** The account of the person who is logged in. In a page, it is in the slot `account` of `ana-app-header`. */
-export const Default = {};
+export const Default = { name: 'Below an avatar' };
 
 /** Without something in the slot `button`, you see three dots. Use it for the things you can do with one row. */
 export const More = {
+  name: 'Below three dots',
   args: { label: 'More for Museum website', heading: '', help: '' },
   render: ({ label, heading, help, placement }) => html`
     <ana-menu label=${label} heading=${heading} help=${help} placement=${placement}>

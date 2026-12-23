@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import { goTo, page, pageFor, projects } from './commonroom.js';
-import { createProject, currentProject, statusOf } from './project.js';
+import { createProject, currentProject } from './project.js';
 
 export const openForm = ({ currentTarget }) => (currentTarget.closest('main').querySelector('ana-modal').open = true);
 const create = async (event) => {
@@ -24,33 +24,30 @@ export const newProjectForm = html`
   </ana-modal>
 `;
 
-const toReview = ({ items, published }) => (published ? 0 : items.filter(({ approved }) => !approved).length);
-
-/** What waits for you is on the card, so you do not have to open a project to know it. The project with the most work comes first. */
+/** All projects. The one that changed last comes first. */
 export const projectsPage = () => {
-  const all = projects.map(({ id }) => currentProject(id)).sort((a, b) => toReview(b) - toReview(a));
-  const waiting = all.reduce((sum, project) => sum + toReview(project), 0);
+  const all = projects.map(({ id }) => currentProject(id));
 
   return page(
     html`
       <div class="title-row">
         <div class="title">
           <h1 class="ana-text-3xl-semibold" tabindex="-1">Projects</h1>
-          <p class="ana-text-md-regular muted">${waiting ? `${waiting} ${waiting === 1 ? 'thing waits' : 'things wait'} for you` : 'Nothing waits for you'}</p>
+          <p class="ana-text-md-regular muted">What we are working on, with photos and what people say about them.</p>
         </div>
         <ana-button icon="add" @click=${openForm}>Create project</ana-button>
       </div>
       <div class="panels projects">
         ${all.map((project) => {
-          const { id, image, title, who, date, published } = project;
-          const [tone, status] = statusOf(project);
-          const left = toReview(project);
+          const { id, image, title, who, date, online, tone, status, items, comments } = project;
+          const count = (list, one) => `${list.length || 'No'} ${one}${list.length === 1 ? '' : 's'}`;
           return html`
             <ana-card>
               <img slot="media" src=${image} alt="" />
               <h2 slot="heading"><a class="ana-link ana-link-card" href=${`#${id}`}>${title}</a></h2>
               <ana-badge slot="end" tone=${tone}>${status}</ana-badge>
-              <p>${published ? 'Online for everyone' : !project.items.length ? `Empty. Goes online on ${date}` : left ? html`<strong class="ana-text-md-semibold">${left} to review</strong> before ${date}` : `Ready for ${date}`}</p>
+              <p>${online ? 'Online since' : 'Goes online on'} ${date}</p>
+              <p class="ana-text-sm-regular muted">${count(items, 'photo')}, ${count(comments, 'comment').toLowerCase()}</p>
               <div class="people">
                 ${who.map((person) => html`<ana-avatar label=${person} size="sm"></ana-avatar>`)}
                 <span class="ana-text-sm-regular muted">${who.length === 1 ? 'Only you' : `${who.length} people`}</span>

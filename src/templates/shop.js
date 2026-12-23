@@ -1,4 +1,4 @@
-import { html, render } from 'lit';
+import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { money, products } from './checkout.js';
 import { page } from './commonroom.js';
@@ -12,7 +12,7 @@ export const addTo = (order, id, count = 1) => {
 };
 
 /** `view` is how you see it: `close`, or at someone's `home`. */
-export const picture = ({ kind, image }, slot, view = '') => html`<div slot=${slot} class="picture" data-kind=${kind} data-view=${view}><img src=${image} alt="" /></div>`;
+export const picture = ({ kind, image }, slot, view = '') => html`<div slot=${slot ?? nothing} class="picture" data-kind=${kind} data-view=${view}><img src=${image} alt="" /></div>`;
 
 /** Products next to each other. The whole card goes to the product, and the button puts one in the cart right away. */
 export const productCards = (ids, add, isMain = true) =>

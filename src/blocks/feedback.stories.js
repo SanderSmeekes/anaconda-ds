@@ -32,6 +32,50 @@ export const FirstTime = {
 };
 
 /**
+ * Something worked, and someone else has to do the next step. Say who, and how long they have.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-872" target="_blank" rel="noreferrer">Open Invite sent in Figma</a>
+ */
+export const InviteSent = {
+  name: 'Invite sent',
+  render: () => html`
+    <ana-card style="max-width: 480px">
+      <h2 slot="heading">Your invite is on its way</h2>
+      <ana-list-item>
+        <ana-avatar slot="start" label="Noor Visser" aria-hidden="true"></ana-avatar>
+        <p class="ana-text-md-semibold">Noor Visser</p>
+        <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">noor.visser@example.com</p>
+        <ana-badge slot="end" tone="info">Invited</ana-badge>
+      </ana-list-item>
+      <p>Noor gets an email with a link. It works until 29 December.</p>
+      <ana-button slot="actions" variant="secondary">Invite someone else</ana-button>
+      <ana-button slot="actions" variant="ghost">Take it back</ana-button>
+    </ana-card>
+  `,
+};
+
+/**
+ * Saving did not work. The message is above the thing it is about. It first says that nothing is lost, because that is the first question.
+ *
+ * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-837" target="_blank" rel="noreferrer">Open Not saved in Figma</a>
+ */
+export const NotSaved = {
+  name: 'Not saved',
+  render: () => html`
+    <div style="display: grid; gap: var(--ana-space-4); max-width: 480px">
+      <ana-banner tone="critical" role="alert">
+        <p>Your text is still here, but we could not save it. Are you online?</p>
+        <ana-button slot="actions" variant="text" size="sm">Try again</ana-button>
+      </ana-banner>
+      <ana-text-area
+        label="Notes for the team"
+        value="The museum wants the new photos before 12 January. Sam still has to write the text for 38 of them."
+      ></ana-text-area>
+    </div>
+  `,
+};
+
+/**
  * A search without results. Say what someone was looking for, guess what they mean, and show something they can use.
  *
  * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-809" target="_blank" rel="noreferrer">Open Nothing found in Figma</a>
@@ -61,49 +105,5 @@ export const NothingFound = {
         </ana-list>
       </div>
     </div>
-  `,
-};
-
-/**
- * Saving did not work. The message is above the thing it is about. It first says that nothing is lost, because that is the first question.
- *
- * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-837" target="_blank" rel="noreferrer">Open Not saved in Figma</a>
- */
-export const NotSaved = {
-  name: 'Not saved',
-  render: () => html`
-    <div style="display: grid; gap: var(--ana-space-4); max-width: 480px">
-      <ana-banner tone="critical" role="alert">
-        <p>Your text is still here, but we could not save it. Are you online?</p>
-        <ana-button slot="actions" variant="text" size="sm">Try again</ana-button>
-      </ana-banner>
-      <ana-text-area
-        label="Notes for the team"
-        value="The museum wants the new photos before 12 January. Sam still has to write the text for 38 of them."
-      ></ana-text-area>
-    </div>
-  `,
-};
-
-/**
- * Something worked, and someone else has to do the next step. Say who, and how long they have.
- *
- * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-872" target="_blank" rel="noreferrer">Open Invite sent in Figma</a>
- */
-export const InviteSent = {
-  name: 'Invite sent',
-  render: () => html`
-    <ana-card style="max-width: 480px">
-      <h2 slot="heading">Your invite is on its way</h2>
-      <ana-list-item>
-        <ana-avatar slot="start" label="Noor Visser" aria-hidden="true"></ana-avatar>
-        <p class="ana-text-md-semibold">Noor Visser</p>
-        <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">noor.visser@example.com</p>
-        <ana-badge slot="end" tone="info">Invited</ana-badge>
-      </ana-list-item>
-      <p>Noor gets an email with a link. It works until 29 December.</p>
-      <ana-button slot="actions" variant="secondary">Invite someone else</ana-button>
-      <ana-button slot="actions" variant="ghost">Take it back</ana-button>
-    </ana-card>
   `,
 };

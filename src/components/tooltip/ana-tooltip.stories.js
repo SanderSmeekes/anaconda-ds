@@ -18,10 +18,12 @@ export default {
 };
 
 export const Top = {};
+
 export const Bottom = { args: { placement: 'bottom' } };
 
 /** Wait on the first button, then move to the others. Only the first hint makes you wait. */
 export const Group = {
+  name: 'More than one',
   render: () => html`
     <div style="display: flex; gap: var(--ana-space-1); padding: var(--ana-space-8)">
       <ana-tooltip text="Make a copy in this project"><ana-button variant="ghost">Copy</ana-button></ana-tooltip>

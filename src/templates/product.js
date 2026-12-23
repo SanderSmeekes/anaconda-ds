@@ -9,6 +9,9 @@ const madeOf = {
   Notebooks: 'A hard cover, and 120 pages of 100 grams. It stays open on every page.',
 };
 
+// The whole thing, close by, and at someone's home.
+const views = ['', 'close', 'home'];
+
 /** One product. What you need to choose is next to the picture, and what only some people want to know is below it. */
 export const productPage = (order, id, { count = 1, added = '' } = {}) => {
   const product = products[id];
@@ -33,8 +36,9 @@ export const productPage = (order, id, { count = 1, added = '' } = {}) => {
         <ana-breadcrumb-item label=${name}></ana-breadcrumb-item>
       </ana-breadcrumb>
       <div class="product">
-        <ana-carousel label=${`Pictures of ${name}`}>
-          ${picture(product)} ${picture(product, undefined, 'close')} ${picture(product, undefined, 'home')}
+        <ana-carousel variant="gallery" label=${`Pictures of ${name}`}>
+          ${views.map((view) => picture(product, undefined, view))}
+          ${views.map((view, index) => picture(product, `small-${index + 1}`, view))}
         </ana-carousel>
         <div class="buy">
           <div class="title">

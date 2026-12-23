@@ -40,6 +40,7 @@ export const Inline = {};
 
 /** Every item is a card. Use it straight on the page, when an item has more in it than some text. */
 export const Card = {
+  name: 'As cards',
   args: { variant: 'card' },
   render: ({ variant }) => html`
     <ana-accordion variant=${variant} style="max-width: 560px">
@@ -61,6 +62,7 @@ export const Card = {
 
 /** In a card, the accordion is always `inline`. */
 export const InACard = {
+  name: 'In a card',
   render: () => html`
     <ana-card style="max-width: 440px">
       <h2 slot="heading">Questions about Pro</h2>
@@ -81,7 +83,7 @@ export const InACard = {
 
 /** With something before the title and at the end of the row, so people know enough without opening it. */
 export const StartAndEnd = {
-  name: 'Start and end',
+  name: 'With more in a row',
   render: () => html`
     <ana-accordion style="max-width: 480px">
       <ana-accordion-item help="Today, 10:42">

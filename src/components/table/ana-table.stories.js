@@ -48,11 +48,13 @@ export const Default = {};
 
 /** Under 560 pixels, every row is a block. The name of the column is in front of each fact. */
 export const Narrow = {
+  name: 'On a phone',
   render: (args) => html`<div style="width: 320px">${table(args)}</div>`,
 };
 
 /** For numbers that people compare. The columns stay, and the table scrolls sideways. */
 export const Scroll = {
+  name: 'Scrolls sideways',
   args: { label: 'Visitors per month', narrow: 'scroll' },
   render: ({ label, narrow }) => html`
     <ana-table label=${label} narrow=${narrow} style="width: 320px">

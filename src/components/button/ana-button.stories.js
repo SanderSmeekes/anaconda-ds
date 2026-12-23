@@ -26,16 +26,23 @@ export default {
 };
 
 export const Primary = {};
+
 export const Secondary = { args: { variant: 'secondary' } };
+
 export const Ghost = { args: { variant: 'ghost' } };
 
 /** For an action that belongs to a message, like in a banner. It takes the colour of the text around it. */
 export const Text = { args: { variant: 'text', label: 'Get 50% off' } };
+
 export const Critical = { args: { variant: 'critical', label: 'Delete account' } };
-export const WithIcon = { args: { icon: 'add', label: 'Create project' } };
+
+export const Small = { args: { size: 'sm' } };
+
+export const WithIcon = { name: 'With an icon', args: { icon: 'add', label: 'Create project' } };
 
 /** The hint shows the text that you do not see on the button. */
 export const IconOnly = {
+  name: 'Only an icon',
   args: { icon: 'edit', label: 'Edit', variant: 'ghost', 'icon-only': true },
   render: ({ label, variant, size, icon, 'icon-only': iconOnly, disabled, loading }) => html`
     <ana-tooltip text=${label} placement="bottom">
@@ -46,12 +53,11 @@ export const IconOnly = {
   `,
 };
 
-export const Small = { args: { size: 'sm' } };
-export const Disabled = { args: { disabled: true } };
 export const Loading = { args: { loading: true } };
 
 /** Click to see the label change into a spinner, then into "Saved", and back. The button keeps its width. */
 export const SaveAndWait = {
+  name: 'Loading, then done',
   render: () => html`
     <ana-button
       done-label="Saved"
@@ -63,3 +69,5 @@ export const SaveAndWait = {
     >
   `,
 };
+
+export const Disabled = { args: { disabled: true } };

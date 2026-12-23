@@ -10,7 +10,7 @@ export default {
 };
 
 /**
- * One project in an overview. You see what it is, how it is going and what has to happen, without opening it. You can press the whole card.
+ * One project in an overview. You see what it is, how it is going and when it is done, without opening it. You can press the whole card.
  *
  * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=88-663" target="_blank" rel="noreferrer">Open Project in Figma</a>
  */
@@ -19,8 +19,8 @@ export const Project = {
     <ana-card style="max-width: 400px">
       <img slot="media" src=${museum} alt="" />
       <h2 slot="heading"><a class="ana-link ana-link-card" href="#website">Museum website</a></h2>
-      <ana-badge slot="end" tone="info">In review</ana-badge>
-      <p>3 pages to review before 12 January</p>
+      <ana-badge slot="end" tone="info">In progress</ana-badge>
+      <p>Goes online on 12 January</p>
       <div style="display: flex; align-items: center; gap: var(--ana-space-2)">
         <ana-avatar size="sm" label="Noor Visser"></ana-avatar>
         <ana-avatar size="sm" label="Mia Chen"></ana-avatar>

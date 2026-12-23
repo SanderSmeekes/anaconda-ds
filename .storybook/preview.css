@@ -52,42 +52,40 @@ body,
   white-space: nowrap;
 }
 
-/* Tables: as wide as the page, with only a line between the rows. */
+/* Tables: these are ana-table. Storybook has its own style for every table, so that has to go first. */
 .docs-table {
-  overflow-x: auto;
   margin-block: var(--ana-space-4) var(--ana-space-6);
-}
-.docs-table:focus-visible {
-  outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
 }
 .sbdocs .docs-table table {
   display: table;
-  width: 100%;
   margin: 0;
   border: 0;
-  border-collapse: collapse;
+  border-spacing: 0;
+  border-collapse: separate;
   font-size: var(--ana-font-size-sm);
   line-height: 1.5;
 }
 .sbdocs .docs-table table tr:nth-of-type(n) {
   border: 0;
-  border-block-end: 1px solid var(--ana-color-border-default);
   background: none;
 }
-.sbdocs .docs-table :is(th, td) {
+.sbdocs .docs-table table :is(th, td) {
   min-width: 9ch;
-  padding: var(--ana-space-2) var(--ana-space-6) var(--ana-space-2) 0;
-  border: 0;
-  background: none;
+  padding: var(--ana-space-2) var(--ana-space-3);
+  border: 0 solid var(--ana-color-border-default);
+  border-block-end-width: var(--ana-border-width-default);
   color: var(--ana-color-text-default);
   text-align: start;
   vertical-align: baseline;
 }
-.sbdocs .docs-table :is(th, td):last-child {
-  padding-inline-end: 0;
+.sbdocs .docs-table table :is(th, td):not(:last-child) {
+  border-inline-end-width: var(--ana-border-width-default);
 }
-.sbdocs .docs-table th {
-  color: var(--ana-color-text-muted);
+.sbdocs .docs-table table tbody tr:last-child > * {
+  border-block-end-width: 0;
+}
+.sbdocs .docs-table table th {
+  background: var(--ana-color-surface-subtle);
   font-weight: var(--ana-font-weight-semibold);
 }
 /* A cell with a sentence gets room, also on a phone. */
@@ -118,7 +116,31 @@ body,
   border-radius: 50%;
   vertical-align: -2px;
 }
-/* The table with controls is from Storybook. On a phone, it scrolls too. */
+/* The table with controls is from Storybook, so we can only give it the same look. */
+.sbdocs .docblock-argstable.docblock-argstable {
+  overflow: clip;
+  border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  border-radius: var(--ana-radius-lg);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.sbdocs .docblock-argstable.docblock-argstable thead th {
+  padding-block: var(--ana-space-2);
+  border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  background: var(--ana-color-surface-subtle);
+  color: var(--ana-color-text-default);
+}
+.sbdocs .docblock-argstable.docblock-argstable :is(th, td) {
+  border-radius: 0;
+}
+.sbdocs .docblock-argstable.docblock-argstable :is(th, td):not(:last-child, [colspan]) {
+  border-inline-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
+}
+.sbdocs .docblock-argstable.docblock-argstable tbody {
+  box-shadow: none;
+  filter: none;
+}
+/* On a phone, it scrolls too. */
 @media (max-width: 599px) {
   .sbdocs-content :has(> .docblock-argstable) {
     overflow-x: auto;

@@ -27,12 +27,12 @@ export const ForgotPassword = { name: 'Forgot password', render: () => resetPage
 export const SignUp = { name: 'Sign up', render: () => signUpPage() };
 
 /** Try it: type your name, and look at the round picture. It shows what your team will see. */
-export const YourName = { name: 'Your name', render: () => namePage() };
+export const YourName = { name: 'Sign up: your name', render: () => namePage() };
 
 /** From here on you can skip a question, because we do not need the answer. */
-export const YourWork = { name: 'Your work', render: () => workPage() };
+export const YourWork = { name: 'Sign up: your work', render: () => workPage() };
 
-export const YourTopics = { name: 'Your topics', render: () => topicsPage() };
+export const YourTopics = { name: 'Sign up: your topics', render: () => topicsPage() };
 
 /** The first page of someone new. Nothing is on it yet, so it says what you can do first. */
 export const FirstPage = { name: 'First page', render: () => startPage('Robin', ['Technology'], []) };

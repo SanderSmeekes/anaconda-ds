@@ -1628,12 +1628,16 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A row of pictures or cards that is wider than the page, for things that belong together and where it is fine to miss one.\nYou swipe or press a button, and it stops at each one. A part of the next one is always in view.",
+          "description": "A row of pictures or cards that is wider than the page, for things that belong together and where it is fine to miss one.\nYou swipe or press a button, and it stops at each one. A part of the next one is always in view, and it fades out.\nWith `variant=\"gallery\"` there is one large picture, with the small ones below it.",
           "name": "AnaCarousel",
           "slots": [
             {
               "description": "The slides, like an `ana-media`, an `ana-card` or a picture. A page can give them another width.",
               "name": ""
+            },
+            {
+              "description": "Only for `gallery`: the small version of the first picture. The second one goes in `small-2`, and so on. Without `alt`.",
+              "name": "small-1"
             }
           ],
           "members": [
@@ -1649,6 +1653,12 @@
               "readonly": true
             },
             {
+              "kind": "field",
+              "name": "slides",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
               "kind": "method",
               "name": "measure",
               "description": "Where the row can stop. The last slides can share one place, if they fit next to each other.",
@@ -1657,6 +1667,17 @@
             {
               "kind": "method",
               "name": "follow",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "show",
+              "parameters": [
+                {
+                  "name": "index"
+                }
+              ],
+              "description": "Makes one picture large. In a gallery it does not slide past the others, because you chose this one.",
               "privacy": "private"
             },
             {
@@ -1679,6 +1700,18 @@
               "description": "What the row is, like \"The week in four drawings\". Only screen readers say it. Always needed.",
               "default": "''",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'row' | 'gallery'"
+              },
+              "description": "`row` shows a part of the next one. `gallery` shows one at a time, with small pictures below it on a large screen.",
+              "default": "'row'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "attributes": [
@@ -1690,6 +1723,15 @@
               "description": "What the row is, like \"The week in four drawings\". Only screen readers say it. Always needed.",
               "default": "''",
               "fieldName": "label"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'row' | 'gallery'"
+              },
+              "description": "`row` shows a part of the next one. `gallery` shows one at a time, with small pictures below it on a large screen.",
+              "default": "'row'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -1705,13 +1747,14 @@
             },
             {
               "key": "Enter or Space",
-              "description": "On a button, goes to the previous or the next one."
+              "description": "On a button, goes to the previous or the next one. On a small picture, makes that one large."
             }
           ],
           "rules": [
             "It MUST NOT move by itself.",
             "It MUST NOT hold something that everyone needs to see, because many people never go past the first one. Use a grid for that.",
-            "It SHOULD have 3 to 8 slides.",
+            "It SHOULD have 3 to 8 slides. A `gallery` SHOULD have 2 to 6, so the small pictures fit on one line.",
+            "`gallery` MUST only be for pictures of the same thing, like a product.",
             "The `label` MUST say what the row is, like \"The week in four drawings\"."
           ]
         }
@@ -6574,6 +6617,7 @@
           ],
           "rules": [
             "It MUST be for facts that people compare or look up. For a few people or settings with one button each, use `ana-list`.",
+            "It MUST NOT be in an `ana-card`, because it already has a line around it.",
             "The first cell of every row MUST say what the row is about.",
             "A cell with a number MUST have the class `ana-table-number`. The cell with the buttons MUST be the last one, with `ana-table-actions`.",
             "It SHOULD have at most one button and one `ana-menu` in a row.",

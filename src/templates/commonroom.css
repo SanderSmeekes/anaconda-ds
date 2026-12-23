@@ -190,16 +190,16 @@ html:has(.commonroom, .stories) {
   clip-path: inset(50%);
 }
 
-/* What to review in a project: a picture of everything, straight on the page */
-.commonroom .review,
+/* The photos in a project, straight on the page */
+.commonroom .photos,
 .commonroom .items {
   display: grid;
   gap: var(--ana-space-4);
 }
-.commonroom .review {
+.commonroom .photos {
   margin-block-end: var(--ana-space-4);
 }
-.commonroom .review[hidden] {
+.commonroom .photos[hidden] {
   display: none;
 }
 @media (min-width: 600px) {

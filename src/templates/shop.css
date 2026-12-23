@@ -45,6 +45,16 @@
   border-inline-start: 12px solid var(--ana-color-surface-inverse);
   border-radius: 2px 10px 10px 2px;
 }
+.commonroom .picture[slot^='small-'] img {
+  box-shadow: none;
+}
+.commonroom .picture[data-kind='Cards'][slot^='small-'] img {
+  border-width: 2px;
+}
+.commonroom .picture[data-kind='Notebooks'][slot^='small-'] img {
+  border-inline-start-width: 3px;
+  border-radius: 1px 3px 3px 1px;
+}
 .commonroom .products .price {
   margin: 0;
 }

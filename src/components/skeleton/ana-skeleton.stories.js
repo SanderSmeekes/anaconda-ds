@@ -15,7 +15,7 @@ export default {
   render: ({ label, variant, rows }) => html`<ana-skeleton label=${label} variant=${variant} rows=${rows} style="max-width: 480px"></ana-skeleton>`,
 };
 
-export const Default = {};
+export const Default = { name: 'List' };
 
 /** For a text, like the introduction of a page. */
 export const Text = { args: { label: 'The text is loading', variant: 'text', rows: 4 } };
@@ -28,6 +28,7 @@ export const Card = {
 
 /** The title of the card is already there, because the page knows it. */
 export const InACard = {
+  name: 'In a card',
   args: { rows: 4 },
   render: ({ label, variant, rows }) => html`
     <ana-card style="max-width: 480px">
@@ -39,6 +40,7 @@ export const InACard = {
 
 /** Press the button, and the cards come in. Nothing on the page jumps. */
 export const ThenTheContent = {
+  name: 'And then the content',
   render: () => {
     const load = ({ currentTarget: button }) => {
       if (button.loading) return;

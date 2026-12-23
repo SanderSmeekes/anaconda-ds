@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import '../index.js';
 import { lessMotion } from '../components/motion.js';
 import './small-movements.css';
 
@@ -12,7 +13,8 @@ const start = 'Hold to delete';
 const again = 'Press again to delete';
 
 // Someone who cannot hold a button presses it twice. That is also what a screen reader and speech do.
-const holding = () => {
+// `finish` runs when it is really done.
+const holding = (finish) => {
   let fill = null;
   let asked = false;
   let timer = 0;
@@ -26,6 +28,7 @@ const holding = () => {
   };
   const done = (button) => {
     stop(button);
+    if (finish) return finish(button);
     button.disabled = true;
     const status = button.parentElement.querySelector('[role="status"]');
     status.textContent = 'The project is deleted.';
@@ -72,6 +75,13 @@ const holding = () => {
   };
 };
 
+const button = ({ press, letGo, click, keydown, keyup }) => html`
+  <button class="ana-text-md-semibold" @pointerdown=${press} @pointerup=${letGo} @pointerleave=${letGo} @pointercancel=${letGo} @click=${click} @keydown=${keydown} @keyup=${keyup} @blur=${letGo} @contextmenu=${(event) => event.preventDefault()}>
+    <span class="words">${start}</span>
+    <span class="fill" aria-hidden="true"><span class="words">${start}</span></span>
+  </button>
+`;
+
 /**
  * For something you cannot undo. Hold the button until it is full. If you let go, it goes back. One short press asks you to press again, for people who cannot hold a button.
  *
@@ -80,14 +90,40 @@ const holding = () => {
 export const HoldToConfirm = {
   name: 'Hold to confirm',
   render: () => {
-    const { press, letGo, click, keydown, keyup } = holding();
     return html`
       <div class="hold">
-        <button class="ana-text-md-semibold" @pointerdown=${press} @pointerup=${letGo} @pointerleave=${letGo} @pointercancel=${letGo} @click=${click} @keydown=${keydown} @keyup=${keyup} @blur=${letGo} @contextmenu=${(event) => event.preventDefault()}>
-          <span class="words">${start}</span>
-          <span class="fill" aria-hidden="true"><span class="words">${start}</span></span>
-        </button>
+        ${button(holding())}
         <p class="ana-text-sm-regular" role="status"></p>
+      </div>
+    `;
+  },
+};
+
+/**
+ * The two together. The window says what you lose, and holding makes sure that you do not press too fast. Cancel gets the focus first, so Enter does no harm.
+ *
+ * Open the window, and try it.
+ */
+export const HoldInAWindow = {
+  name: 'Hold in a window',
+  render: () => {
+    const open = ({ currentTarget }) => (currentTarget.parentElement.querySelector('ana-modal').open = true);
+    const close = (element) => (element.closest('ana-modal').open = false);
+    const finish = (element) => {
+      const status = element.closest('.hold').querySelector('[role="status"]');
+      close(element);
+      status.textContent = 'New website is deleted.';
+      setTimeout(() => (status.textContent = ''), 4000);
+    };
+    return html`
+      <div class="hold">
+        <ana-button variant="critical" @click=${open}>Delete project</ana-button>
+        <p class="ana-text-sm-regular" role="status"></p>
+        <ana-modal heading="Delete New website?">
+          <p class="ana-text-md-regular">You lose 3 photos and 2 comments, and nobody can get them back.</p>
+          <ana-button slot="actions" variant="secondary" autofocus @click=${({ currentTarget }) => close(currentTarget)}>Cancel</ana-button>
+          <span slot="actions">${button(holding(finish))}</span>
+        </ana-modal>
       </div>
     `;
   },

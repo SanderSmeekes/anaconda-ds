@@ -10895,7 +10895,7 @@
           "instead": [
             {
               "use": "ana-checkbox",
-              "when": "It only counts when someone saves the form."
+              "when": "It only counts after someone saves the form."
             },
             {
               "use": "ana-button",

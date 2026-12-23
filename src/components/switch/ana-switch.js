@@ -12,7 +12,7 @@ import { focusRing } from '../focus-styles.js';
  * @rule A page with switches MUST NOT have one save button for the whole page.
  * @rule An explanation SHOULD be in `help`, not in loose text next to it.
  * @rule In a list of settings, it SHOULD have `placement="end"`.
- * @instead ana-checkbox - It only counts when someone saves the form.
+ * @instead ana-checkbox - It only counts after someone saves the form.
  * @instead ana-button - It does something once.
  * @keyboard Tab - Moves to the switch. A disabled switch is skipped.
  * @keyboard Space - Turns the switch on or off.

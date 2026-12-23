@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.84.4
+
+*23 December 2026, 22:26*
+
+- On the plain pages, "use this one instead", "do not combine" and "how it is checked" are sentences and not tables. An AI can quote a sentence by itself. In Storybook the tables stay, because people scan those faster.
+
 ## 0.84.3
 
 *23 December 2026, 22:05*

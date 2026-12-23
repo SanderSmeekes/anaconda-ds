@@ -10,6 +10,8 @@ const read = (file) => readFileSync(file, 'utf8');
 const { version } = JSON.parse(read('package.json'));
 const manifest = JSON.parse(read('custom-elements.json'));
 const all = manifest.modules.flatMap(({ declarations }) => declarations).filter(({ tagName }) => tagName);
+// A sentence in the middle of another one starts with a small letter.
+const small = (text) => text[0].toLowerCase() + text.slice(1);
 const slug = (name) => name.toLowerCase().replaceAll(' ', '-');
 const cell = (text = '') => String(text).replace(/\s+/g, ' ').replaceAll('|', '\\|').trim();
 const table = (names, rows) => `| ${names.join(' | ')} |\n|${' --- |'.repeat(names.length)}\n${rows.map((row) => `| ${row.map(cell).join(' | ')} |`).join('\n')}`;
@@ -90,8 +92,8 @@ const describe = (one) => {
   if (one.slots?.length) parts.push(`### Slots of ${name}\n\n${table(['Slot', 'What goes in it'], one.slots.map(({ name: slot, description }) => [slot ? `\`${slot}\`` : 'No name, so straight in the element', description]))}`);
   const events = one.events?.filter(({ description }) => description) ?? [];
   if (events.length) parts.push(`### Events of ${name}\n\n${table(['Event', 'When'], events.map(({ name: event, description }) => [`\`${event}\``, description]))}`);
-  if (one.rules) parts.push(`### Rules for ${name}\n\n${one.rules.map((rule) => `- ${rule.replace(/\b(MUST NOT|MUST|SHOULD NOT|SHOULD|MAY)\b/g, '**$1**')}`).join('\n')}`);
-  if (one.never) parts.push(`### What you cannot combine in ${name}\n\n${table(['You **MUST NOT** combine', 'Why'], one.never.map(({ what, why }) => [what, why]))}`);
+  if (one.rules) parts.push(`### Rules for ${name}\n\nThese rules are checked by hand, when someone looks at the page. How it is checked, at the end of this page, says what a script does.\n\n${one.rules.map((rule) => `- ${rule.replace(/\b(MUST NOT|MUST|SHOULD NOT|SHOULD|MAY)\b/g, '**$1**')}`).join('\n')}`);
+  if (one.never) parts.push(`### What you cannot combine in ${name}\n\n${one.never.map(({ what, why }) => `- You **MUST NOT** use ${small(what)}${/^`[^`]+` and `[^`]+`$/.test(what) ? ' together' : ''}. ${why}`).join('\n')}`);
   const keys = one.keyboard ?? [];
   parts.push(`### Keyboard for ${name}\n\n${keys[0]?.key === 'none' ? `It has no keyboard input. ${keys[0].description}` : table(['Key', 'What it does'], keys.map(({ key, description }) => [key, description]))}`);
   return parts.join('\n\n');
@@ -113,7 +115,7 @@ The element is \`${main.tagName}\`.
 ## When to use it
 
 ${main.description}
-${main.instead ? `\n## When to use another one\n\n${table(['If', 'Use'], main.instead.map(({ use, when }) => [when, use === '.ana-link' ? 'Link: `<a class="ana-link">`' : `\`${use}\``]))}\n` : ''}
+${main.instead ? `\n## When to use another one\n\n${main.instead.map(({ use, when }) => `- Use ${use === '.ana-link' ? 'a link (`<a class="ana-link">`)' : `\`${use}\``} instead of \`${main.tagName}\` when ${small(when)}`).join('\n')}\n` : ''}
 ## Examples
 
 ### Short
@@ -133,14 +135,12 @@ ${[main, ...parts].map(describe).join('\n\n')}
 
 ## How it is checked
 
-| What | How |
-| --- | --- |
-| The keys | A script presses them in a real browser: \`npm run test:keyboard\` |
-| Every property | A script changes it and looks if the component follows: \`npm run test:controls\` |
-| Names, roles and contrast | A script looks at every example in light and dark: \`npm run test:accessibility\` and \`npm run test:contrast\` |
-| High contrast mode | A script: \`npm run test:high-contrast\` |
-| Tokens, and a submit button in a group | A script reads the code: \`npm run check\` |
-| The other rules on this page | By hand, when someone looks at the page |
+- The keys are checked by a script that presses them in a real browser: \`npm run test:keyboard\`.
+- The properties are checked by a script that changes each one: \`npm run test:controls\`.
+- Names, roles and contrast are checked by a script, for every example in light and dark: \`npm run test:accessibility\` and \`npm run test:contrast\`.
+- High contrast mode is checked by a script: \`npm run test:high-contrast\`.
+- The tokens, and a submit button in a group, are checked by a script that reads the code: \`npm run check\`.
+- All other rules on this page are checked by hand.
 ${used.length ? `\n## Where it is used\n\n${used.map(({ kind, name: place, story }) => `- [${place}](${SITE}?path=/story/${story})${kind === 'Block' ? ', a block' : ''}`).join('\n')}\n` : ''}`;
 };
 

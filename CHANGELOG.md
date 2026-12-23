@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.80.0
+
+*23 December 2026, 16:35*
+
+- New prototype: Doormat, all your parcels in one place. You see what you have to do today, show the code, ask a friend, change the delivery, and solve it when you are too late.
+- A page about the case: the problem, the idea, the words, what we do not know yet, and tasks for a test.
+
 ## 0.79.7
 
 *23 December 2026, 15:49*

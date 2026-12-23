@@ -56,6 +56,7 @@ Blocks and templates share these folders, so a block is next to the page that it
 | People | Who someone is, and who works together | Yes | Yes |
 | Account | Your own settings, messages and plan | Yes | Yes |
 | Money | Splitting costs with friends. This is another site, so it has its own name | | Yes |
+| Parcels | Doormat, all your parcels in one place. This is another site too | | Yes |
 | Feedback | The moments that are easy to forget: the first time, nothing found, something went wrong, and it worked | Yes | |
 
 A block MUST show a real situation, with content that only fits there (decision 50). A block has the name of its job, like "Pricing", and not of its look, like "Three cards". If it fits in two folders, choose the one where someone would look first.

@@ -1,5 +1,5 @@
 // Blocks and templates share these, in the order in which someone meets them. docs/how-it-works.md says what is in each one.
-const folders = ['Log in', 'Content', 'Shop', 'Projects', 'People', 'Account', 'Money', 'Feedback'];
+const folders = ['Log in', 'Content', 'Shop', 'Projects', 'People', 'Account', 'Money', 'Parcels', 'Feedback'];
 
 export default {
   framework: '@storybook/web-components-vite',
@@ -34,7 +34,7 @@ export default {
         'Blocks',
         folders,
         'Prototype',
-        ['Commonroom', 'Tasks for a test'],
+        ['Commonroom', 'Tasks for a test', 'Doormat: the case'],
         'Templates',
         folders,
         'Experiments',

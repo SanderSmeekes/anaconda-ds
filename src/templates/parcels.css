@@ -1,0 +1,19 @@
+/* Doormat: only the few things that the frame in commonroom.css does not have. */
+.parcels p {
+  margin: 0;
+}
+/* A long fact goes over more lines, and leaves room for its name. */
+.parcels .fact {
+  max-width: 240px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+/* The code has to be easy to read from the other side of a counter. */
+.parcels .code {
+  display: grid;
+  gap: var(--ana-space-2);
+  justify-items: center;
+  padding-block: var(--ana-space-6);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

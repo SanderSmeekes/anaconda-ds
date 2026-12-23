@@ -2,6 +2,12 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 85. Doormat sorts by what you have to do
+
+Doormat is a prototype for all your parcels. It could have had one list per delivery company, or one long list by date. It has groups for what someone has to do: something today, something this week, or nothing. The company only shows in the details, because it does not change what you do.
+
+It is a second site next to Commonroom, like Money, so it has its own folder with templates. [The case](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/parcels.md) has the problem, the choices and what we do not know yet. It uses only components that we had, and no new ones.
+
 ## 84. One table, one large picture, and projects without approving
 
 *23 December 2026*

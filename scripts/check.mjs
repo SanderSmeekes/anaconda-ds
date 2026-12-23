@@ -17,7 +17,8 @@
 // 15. The page Component API lists the right components for every property that is shared.
 import { globSync, readFileSync } from 'node:fs';
 import { rules as gameRules, settled } from '../src/experiments/hiss-or-kiss/settled.js';
-import { places, rounds, situations, topics } from '../src/experiments/hiss-or-kiss/situations.js';
+import { pairs as cards, rounds } from '../src/experiments/hiss-or-kiss/pairs.js';
+import { situations, topics } from '../src/experiments/hiss-or-kiss/situations.js';
 import { checkTokenFormat } from './token-format.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
@@ -170,17 +171,20 @@ for (const { tagName } of manifest.modules.flatMap(({ declarations }) => declara
   if (tagName && !inFigmaDoc.includes(tagName) && tagName !== 'ana-icon') errors.push(`docs/figma.md: add ${tagName} to the table, or to "Only in code for now"`);
 }
 
-for (const [id, { topic }] of Object.entries(situations)) {
-  const places = rounds.flat().filter((card) => card === id).length + (id in settled ? 1 : 0);
-  if (places !== 1) errors.push(`Hiss or Kiss: ${id} should be in one round or in settled.js, and it is in ${places} places`);
-  if (!topics[topic]) errors.push(`Hiss or Kiss: ${id} has a topic that does not exist: ${topic}`);
+for (const id of [...Object.keys(situations), ...Object.keys(cards)]) {
+  const found = rounds.flat().filter((card) => card === id).length + (id in settled ? 1 : 0);
+  if (found !== 1) errors.push(`Hiss or Kiss: ${id} should be in one round or in settled.js, and it is in ${found} places`);
+}
+for (const [id, { topic }] of Object.entries(situations)) if (!topics[topic]) errors.push(`Hiss or Kiss: ${id} has a topic that does not exist: ${topic}`);
+for (const [id, { ask, place, left, right }] of Object.entries(cards)) {
+  if (!ask?.endsWith('?') || !place) errors.push(`Hiss or Kiss: ${id} needs a question, and a place that says where someone is`);
+  if (!left?.name || !right?.name || left.name === right.name) errors.push(`Hiss or Kiss: ${id} needs two names that are different`);
 }
 const allRules = manifest.modules.flatMap(({ declarations }) => declarations.flatMap(({ rules = [] }) => rules)).join('\n') + read('CLAUDE.md');
 for (const [topic, rule] of Object.entries(gameRules)) {
   if (!allRules.includes(rule)) errors.push(`Hiss or Kiss: the rule about ${topic} in settled.js is not the same as in the component or CLAUDE.md`);
 }
-for (const id of rounds.flat()) if (!places[situations[id]?.topic]) errors.push(`Hiss or Kiss: say in places where someone is for ${id}`);
-for (const id of [...rounds.flat(), ...Object.keys(settled)]) if (!situations[id]) errors.push(`Hiss or Kiss: there is no card called ${id}`);
+for (const id of [...rounds.flat(), ...Object.keys(settled)]) if (!situations[id] && !cards[id]) errors.push(`Hiss or Kiss: there is no card called ${id}`);
 
 const used = {};
 for (const { tagName, attributes = [] } of manifest.modules.flatMap(({ declarations }) => declarations)) {

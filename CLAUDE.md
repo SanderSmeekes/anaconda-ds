@@ -55,6 +55,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 - A page MUST have one story. You MUST NOT make extra stories for a screen size, a theme or a mode, because the toolbar in Storybook switches those.
 - A field that someone must fill in MUST have `required`, and a field that they can skip MUST have `optional`. Do not check it with your own script, because the component already stops the form and shows the error. The same counts for an email address (`type="email"`) and the length of a password (`min-length`). A check that only the page can do, like "this person is already in the team", goes in `error`.
 - An error MUST be below the field that is wrong. A banner at the top MAY come with it, but it MUST NOT be the only message.
+- If someone chooses more than one thing from a list, everything MUST stay in its place. The control in the row shows that it is chosen, with a check. You MUST NOT move it to the top or to another list.
 - If a control disappears while someone uses it, the focus MUST go to a logical place, like the title of what comes instead. A screen reader MUST hear what changed.
 - A page MUST NOT say two things that cannot both be true. If someone makes a choice, take away what does not count anymore.
 - Look at a new page in every theme, on a phone and on a large screen.

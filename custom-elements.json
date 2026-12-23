@@ -1758,6 +1758,7 @@
           "rules": [
             "It MUST NOT move by itself.",
             "It MUST NOT hold something that everyone needs to see, because many people never go past the first one. Use a grid for that.",
+            "People MUST see a part of the next one, because that says there is more. One at a time is only for `gallery`.",
             "It SHOULD have 3 to 8 slides. A `gallery` SHOULD have 2 to 6, so the small pictures fit on one line.",
             "`gallery` MUST only be for pictures of the same thing, like a product.",
             "The `label` MUST say what the row is, like \"The week in four drawings\"."
@@ -3307,7 +3308,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A row of words that you turn on and off, to see fewer things in a list. More than one can be on. The first one shows everything.\nInside they are checkboxes, so a screen reader and a form already know what they are.",
+          "description": "A row of words that you turn on and off, to see fewer things in a list. More than one can be on. The first one shows everything.\nOn a phone they stay on one line. You push the line aside, and it fades out where there is more.\nInside they are checkboxes, so a screen reader and a form already know what they are.",
           "name": "AnaFilter",
           "slots": [
             {
@@ -3316,6 +3317,11 @@
             }
           ],
           "members": [
+            {
+              "kind": "method",
+              "name": "follow",
+              "privacy": "private"
+            },
             {
               "kind": "method",
               "name": "formResetCallback",
@@ -3445,7 +3451,7 @@
             "Near the list, there MUST be a text with how many results there are, in an element with `role=\"status\"`. Then a screen reader says it too.",
             "With two options on, people MUST see everything that fits one of them. With none on, they see all of it.",
             "It MUST NOT be for something that you save. Use `ana-checkbox` for that.",
-            "It SHOULD have 2 to 8 options."
+            "It SHOULD have 2 to 8 options. With more than 6, a phone MUST show one button instead, that says how many are on. It opens an `ana-drawer` with an `ana-checkbox-group`."
           ]
         }
       ],

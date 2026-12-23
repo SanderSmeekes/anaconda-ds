@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.83.0
+
+*23 December 2026, 19:00*
+
+- Hiss or Kiss shows one page in two versions now, next to each other. You swipe to the one you like: that one gets the Kiss, and the other one gets the Hiss. On a phone you tap to see the other one.
+- 15 new cards about choices that almost every site has to make, on real pages. The old open cards are gone, because they were too small and too vague.
+- Three new rules from the answers: what you choose from a list stays in its place, filters stay on one line on a phone, and a row of pictures shows a part of the next one.
+- `ana-filter` stays on one line on a phone. You push it aside, and it fades out where there is more.
+- A long email address in an `ana-list-item` breaks, so the row never gets wider than its card.
+- In Money, the people you add to a bill stay in the list, and the button says Added.
+
 ## 0.82.0
 
 *23 December 2026, 18:29*

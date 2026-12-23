@@ -24,6 +24,8 @@ export class AnaListItem extends LitElement {
     .text {
       flex: 1;
       min-width: 0;
+      /* A long email address breaks, so it never pushes the end of the row off the card. */
+      overflow-wrap: anywhere;
     }
     ::slotted(*) {
       margin: 0;

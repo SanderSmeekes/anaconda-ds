@@ -120,13 +120,12 @@ export const billPage = (state) => {
   );
 };
 
-/* 2. The people. The ones you chose are above the search, and the others are in the list below it. */
+/* 2. The people. Everyone stays in the same place, and the button says who you added. */
 
 export const peoplePage = (state) => {
   const { split } = state;
   const typed = plain(split.asked.trim());
-  const others = contacts.filter(({ id }) => !split.people.includes(id));
-  const found = others.filter(({ name, email }) => plain(`${name} ${email}`).includes(typed));
+  const found = contacts.filter(({ name, email }) => plain(`${name} ${email}`).includes(typed));
 
   const change = (element, people, more = {}) => {
     // Other people, so the parts that someone filled in do not count anymore.
@@ -138,19 +137,12 @@ export const peoplePage = (state) => {
     update(currentTarget, state, peoplePage, { errors: {} });
   };
   const field = (root) => root.querySelector('[data-part="search"]').focus();
-  const choose = (id) => ({ currentTarget }) => field(change(currentTarget, [...split.people, id], { asked: '' }));
-  const takeOut = (id) => ({ currentTarget }) => {
-    const place = split.people.indexOf(id);
-    const root = change(currentTarget, split.people.filter((other) => other !== id));
-    // The chip is gone, so the focus goes to the next one, or to the search.
-    const chips = root.querySelectorAll('ana-chip');
-    if (chips.length) (chips[place] ?? chips[chips.length - 1]).focus();
-    else field(root);
-  };
-  // Enter adds the person if there is only one left.
+  // The button stays under your finger, so the focus stays there too.
+  const choose = (id) => ({ currentTarget }) => change(currentTarget, split.people.includes(id) ? split.people.filter((other) => other !== id) : [...split.people, id]);
+  // Enter adds the person if there is only one in the list.
   const enter = (event) => {
     event.preventDefault();
-    if (typed && found.length === 1) field(change(event.currentTarget, [...split.people, found[0].id], { asked: '' }));
+    if (typed && found.length === 1 && !split.people.includes(found[0].id)) field(change(event.currentTarget, [...split.people, found[0].id], { asked: '' }));
   };
   const next = ({ currentTarget }) => {
     if (split.people.length) return open(currentTarget, state, partsPage);
@@ -164,20 +156,11 @@ export const peoplePage = (state) => {
     'Who was there?',
     html`
       <ana-card>
-        <div class="chips" role="group" aria-label="People you chose">
-          ${split.people.length
-            ? repeat(
-                split.people,
-                (id) => id,
-                (id) => html`<ana-chip label=${contact(id).name} @close=${takeOut(id)}><ana-avatar slot="start" size="sm" label=${contact(id).name} src=${photoOf(contact(id).name)} aria-hidden="true"></ana-avatar></ana-chip>`,
-              )
-            : html`<p class="muted">Only you, for now.</p>`}
-        </div>
         <form role="search" @submit=${enter}>
           <ana-text-field data-part="search" label="Find a contact" help="By name or email." .value=${split.asked} error=${state.errors.people ?? ''} @input=${search}></ana-text-field>
         </form>
         <p class="ana-text-sm-regular muted" role="status">
-          ${found.length ? `${found.length} ${found.length === 1 ? 'person' : 'people'} to add` : others.length ? `Nobody found for “${split.asked.trim()}”. Try fewer letters.` : 'You added everyone.'}
+          ${found.length ? (split.people.length ? `You added ${new Intl.ListFormat('en-GB').format(names(split.people))}.` : 'Only you, for now.') : `Nobody found for “${split.asked.trim()}”. Try fewer letters.`}
         </p>
         <ana-list>
           ${repeat(
@@ -188,7 +171,7 @@ export const peoplePage = (state) => {
                 <ana-avatar slot="start" label=${name} src=${photoOf(name)} aria-hidden="true"></ana-avatar>
                 <p class="ana-text-md-semibold">${name}</p>
                 <p class="ana-text-sm-regular muted">${email}</p>
-                <ana-button slot="end" size="sm" variant="secondary" description=${name} @click=${choose(id)}>Add</ana-button>
+                <ana-button slot="end" size="sm" variant=${split.people.includes(id) ? 'ghost' : 'secondary'} icon=${split.people.includes(id) ? 'check' : ''} description=${name} @click=${choose(id)}>${split.people.includes(id) ? 'Added' : 'Add'}</ana-button>
               </ana-list-item>
             `,
           )}

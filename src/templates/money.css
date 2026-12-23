@@ -38,12 +38,6 @@
 .money .below {
   margin-block-start: var(--ana-space-1);
 }
-.money .chips {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ana-space-2);
-}
 
 @media (min-width: 960px) {
   .money .home {

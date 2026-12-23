@@ -6,6 +6,7 @@ import './ana-filter-option.js';
 
 /**
  * A row of words that you turn on and off, to see fewer things in a list. More than one can be on. The first one shows everything.
+ * On a phone they stay on one line. You push the line aside, and it fades out where there is more.
  * Inside they are checkboxes, so a screen reader and a form already know what they are.
  *
  * @element ana-filter
@@ -15,7 +16,7 @@ import './ana-filter-option.js';
  * @rule Near the list, there MUST be a text with how many results there are, in an element with `role="status"`. Then a screen reader says it too.
  * @rule With two options on, people MUST see everything that fits one of them. With none on, they see all of it.
  * @rule It MUST NOT be for something that you save. Use `ana-checkbox` for that.
- * @rule It SHOULD have 2 to 8 options.
+ * @rule It SHOULD have 2 to 8 options. With more than 6, a phone MUST show one button instead, that says how many are on. It opens an `ana-drawer` with an `ana-checkbox-group`.
  * @keyboard Tab - Moves to the next option.
  * @keyboard Space - Turns the option on or off. On the first one, it turns all the others off.
  */
@@ -33,16 +34,49 @@ export class AnaFilter extends FormControl {
 
   static styles = css`
     :host {
+      --to: to right;
       display: block;
       color: var(--ana-color-text-default);
       font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
         var(--ana-font-family-body);
+    }
+    :host(:dir(rtl)) {
+      --to: to left;
     }
     [role='group'] {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: var(--ana-space-2);
+    }
+    @media (max-width: 599px) {
+      /* As wide as its place, and never as wide as all the words together. */
+      :host {
+        width: 100%;
+        contain: inline-size;
+      }
+      [role='group'] {
+        --before: 0px;
+        --after: 0px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        /* Room for the focus ring, because a line that you push aside cuts off everything around it. */
+        margin: calc(-1 * var(--ana-space-1));
+        padding: var(--ana-space-1);
+        scroll-padding-inline: var(--ana-space-12);
+        mask-image: linear-gradient(var(--to), transparent, black var(--before), black calc(100% - var(--after)), transparent);
+      }
+      [data-before] {
+        --before: var(--ana-space-12);
+      }
+      [data-after] {
+        --after: var(--ana-space-12);
+      }
+      label {
+        flex: none;
+      }
     }
     label {
       position: relative;
@@ -135,7 +169,29 @@ export class AnaFilter extends FormControl {
     this.value = [];
   }
 
+  connectedCallback() {
+    super.connectedCallback();
+    /** @ignore */
+    this.resize ??= new ResizeObserver(() => this.follow());
+    this.resize.observe(this);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.resize.disconnect();
+  }
+
+  /** @private */
+  follow() {
+    const row = this.renderRoot.querySelector('[role="group"]');
+    if (!row) return;
+    const place = Math.abs(row.scrollLeft);
+    row.toggleAttribute('data-before', place > 1);
+    row.toggleAttribute('data-after', place < row.scrollWidth - row.clientWidth - 1);
+  }
+
   updated(changed) {
+    this.follow();
     if (!changed.has('value') && !changed.has('name')) return;
     const data = new FormData();
     if (this.name) for (const value of this.value) data.append(this.name, value);
@@ -170,7 +226,7 @@ export class AnaFilter extends FormControl {
   render() {
     const options = [...this.querySelectorAll('ana-filter-option')];
     return html`
-      <div role="group" aria-label=${this.label || nothing}>
+      <div role="group" aria-label=${this.label || nothing} @scroll=${this.follow}>
         <label>
           <span>${this.all}</span>
           <input type="checkbox" value="" .checked=${live(!this.value.length)} ?disabled=${this.isDisabled} @change=${this.showAll} />

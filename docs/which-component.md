@@ -28,7 +28,7 @@ For when two components both look right. The parts have the same names as the fo
 | --- | --- |
 | Turns one thing on or off, and it works right away | `ana-switch` |
 | Says yes or no to one thing, and then saves the form | `ana-checkbox` |
-| Chooses as many things as they want from a list | `ana-checkbox-group` |
+| Chooses as many things as they want from a list | `ana-checkbox-group`, or an `ana-list` with a button that says Add and then Added |
 | Chooses one thing from 2 to 6 options | `ana-radio-group` |
 
 ### Which look for one choice?
@@ -153,7 +153,7 @@ The number of options can change, like the free times on a day. Choose the look 
 
 | It is | Use |
 | --- | --- |
-| Something that someone chose, and can take out again | `ana-chip` |
+| Something that someone chose, and can take out again, where you do not see the list it came from | `ana-chip` |
 | A short status that nobody can press | `ana-badge` |
 
 ## Feedback

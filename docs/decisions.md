@@ -2,6 +2,22 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 90. Hiss or Kiss is this or that
+
+The cards had one picture, and you said if it was right. Many answers were "it depends", "weird example" or "I do not understand", in the issues [61](https://github.com/SanderSmeekes/anaconda-ds/issues/61), [66](https://github.com/SanderSmeekes/anaconda-ds/issues/66) and [67](https://github.com/SanderSmeekes/anaconda-ds/issues/67). It is hard to say if something is right when you do not see what else it could be. And a small part without a page does not say where you are.
+
+Now a card is one page in two versions, and only one thing is different. You choose, and that is easier than to judge. The swipe stays, and so do the names: the one you choose gets the Kiss, and the other one gets the Hiss. The questions about an address and the button to go on come back in this form. The others are gone.
+
+## 89. What you choose from a list stays there
+
+These three rules come from Hiss or Kiss, in the issues [66](https://github.com/SanderSmeekes/anaconda-ds/issues/66) and [67](https://github.com/SanderSmeekes/anaconda-ds/issues/67).
+
+**A row does not move when you choose it.** Money put the people you added above the list, and everything below it moved. Now they stay, and the button says Added with a check.
+
+**Filters on a phone stay on one line,** and it fades out where there is more. With more than six filters there is one button that opens them from the bottom. No page has that many yet, so that is only a rule.
+
+**A row of pictures shows a part of the next one.** It did that already, and now it is a rule. One at a time is only for the gallery.
+
 ## 88. Things that belong together are in one card, and all cards have the same space
 
 The page of an appointment had three small cards below each other: the day, the treatment and your details. They had less space between them than the card next to it, to show that they belong together. It looked like a mistake. Now it is one card with three rows, and all cards on a page have the same space between them.

@@ -1,13 +1,14 @@
 import { LitElement, html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { version } from '../../../package.json';
+import { pairs, roundNames, rounds } from './pairs.js';
 import { dates, rules, settled } from './settled.js';
-import { places, rounds, situations, topics } from './situations.js';
+import { places, situations, topics } from './situations.js';
 
 const names = { hiss: 'Hiss', kiss: 'Kiss', depends: 'It depends' };
 const tones = { hiss: 'critical', kiss: 'positive', depends: 'warning' };
 const questions = { hiss: 'Why is it wrong?', kiss: 'Why is it right?', depends: 'It is right if…' };
-const rest = { hiss: [-1, 0], kiss: [1, 0], depends: [0, -1] }; // The side where the card waits while you write.
+const rest = { hiss: [-1, 0], left: [-1, 0], kiss: [1, 0], right: [1, 0], depends: [0, -1] }; // The side where the card waits while you write.
 const ISSUE = 'https://github.com/SanderSmeekes/anaconda-ds/issues/new';
 const LONGEST = 7500; // GitHub does not open a longer address.
 const old = Object.keys(settled);
@@ -15,16 +16,27 @@ const decks = {
   open: rounds,
   settled: Array.from({ length: Math.ceil(old.length / 5) }, (_, index) => old.slice(index * 5, index * 5 + 5)),
 };
+const sides = ['left', 'right'];
+const other = { left: 'right', right: 'left' };
 const FAR = 110; // How far you drag before it counts.
 
 const load = (key) => {
   try {
     const saved = JSON.parse(localStorage.getItem(key)) ?? [];
-    return saved.filter(({ id }) => situations[id]);
+    return saved.filter(({ id }) => situations[id] ?? pairs[id]);
   } catch {
     return [];
   }
 };
+
+// A new card has two answers, and you swipe to the one you like. An old card has one, and you say if it is right.
+const titleOf = (id) => pairs[id]?.ask ?? topics[situations[id].topic];
+const placeOf = (id) => pairs[id]?.place ?? places[situations[id].topic];
+const ruleOf = (id) => rules[pairs[id] ? id : (situations[id].rule ?? situations[id].topic)]?.replaceAll('`', '');
+const question = (id, answer) => (!pairs[id] ? questions[answer] : answer === 'depends' ? 'When do you use which one?' : 'Why is this one better?');
+const inWords = (id, answer) => (pairs[id] && answer !== 'depends' ? pairs[id][answer].name : names[answer]);
+// Pairs are a question each, and old cards about the same thing are together.
+const group = (id) => (pairs[id] ? id : situations[id].topic);
 
 // An experiment: swipe through situations, and turn the answers into rules.
 class HissOrKiss extends LitElement {
@@ -38,6 +50,7 @@ class HissOrKiss extends LitElement {
     typed: { state: true },
     status: { state: true },
     view: { state: true },
+    shown: { state: true },
   };
 
   constructor() {
@@ -52,6 +65,8 @@ class HissOrKiss extends LitElement {
     this.missing = '';
     /** What lies over the cards: `explainer`, `history` or nothing. */
     this.view = '';
+    /** On a phone there is only room for one of the two. */
+    this.shown = 'left';
   }
 
   get rounds() {
@@ -101,8 +116,8 @@ class HissOrKiss extends LitElement {
   // The answers of this round, for each question.
   get results() {
     const answers = this.answers.filter(({ id }) => this.cards.includes(id));
-    return Object.entries(Object.groupBy(answers, ({ id }) => situations[id].topic)).map(([topic, rows]) => ({
-      title: topics[topic],
+    return Object.entries(Object.groupBy(answers, ({ id }) => group(id))).map(([, rows]) => ({
+      title: titleOf(rows[0].id),
       rows: rows.sort((a, b) => this.cards.indexOf(a.id) - this.cards.indexOf(b.id)),
     }));
   }
@@ -151,17 +166,31 @@ class HissOrKiss extends LitElement {
     }
     // In a field, the keys are for the text.
     if (event.target.closest?.('ana-text-area')) return;
-    const answer = { ArrowLeft: 'hiss', ArrowRight: 'kiss', ArrowUp: 'depends' }[event.key];
-    if (answer && this.left.length) {
+    if (!this.left.length && event.key !== 'Backspace') return;
+    const answer = { ArrowLeft: this.isPair ? 'left' : 'hiss', ArrowRight: this.isPair ? 'right' : 'kiss', ArrowUp: 'depends' }[event.key];
+    if (answer) {
       event.preventDefault();
       this.choose(answer);
     }
     if (event.key === 'Backspace') this.undo();
   };
 
+  get isPair() {
+    return Boolean(pairs[this.left[0]]);
+  }
+
+  // Of a pair, the page below the mouse scrolls.
+  aim({ clientX, clientY }) {
+    this.aimed = [...this.top.querySelectorAll('iframe')].findIndex((frame) => {
+      const { left, right, top, bottom } = frame.getBoundingClientRect();
+      return clientX >= left && clientX <= right && clientY >= top && clientY <= bottom;
+    });
+  }
+
   // The part of a card that scrolls: an open modal or drawer, or else the page itself.
   get scroller() {
-    const page = this.top.querySelector('iframe').contentDocument;
+    const frames = this.top.querySelectorAll('iframe');
+    const page = (frames[this.aimed] ?? frames[0]).contentDocument;
     const open = page?.querySelector('ana-modal[open], ana-drawer[open]');
     return open?.shadowRoot.querySelector('.content') ?? page?.scrollingElement;
   }
@@ -179,6 +208,7 @@ class HissOrKiss extends LitElement {
     handleEvent: (event) => {
       if (event.ctrlKey) return;
       event.preventDefault();
+      this.aim(event);
       this.scroller?.scrollBy(0, event.deltaY);
     },
   };
@@ -187,6 +217,7 @@ class HissOrKiss extends LitElement {
   handleDown = (event) => {
     if (event.button || this.leaving || this.asking) return;
     event.currentTarget.setPointerCapture(event.pointerId);
+    this.aim(event);
     this.start = { x: event.clientX, y: event.clientY, time: event.timeStamp };
     event.currentTarget.dataset.dragging = '';
   };
@@ -219,8 +250,14 @@ class HissOrKiss extends LitElement {
     const x = event.clientX - this.start.x;
     const y = event.clientY - this.start.y;
     const quick = Math.hypot(x, y) / (event.timeStamp - this.start.time) > 0.5 && Math.hypot(x, y) > 30;
+    const tapped = event.type === 'pointerup' && Math.hypot(x, y) < 6;
     this.start = undefined;
     delete card.dataset.dragging;
+    if (tapped) {
+      this.shown = other[this.shown];
+      this.draw(card, 0, 0);
+      return;
+    }
     const answer = this.meaning(x, y);
     const far = answer === 'depends' ? -y : Math.abs(x);
     if (event.type === 'pointerup' && answer && (far > FAR || quick)) this.choose(answer);
@@ -229,7 +266,9 @@ class HissOrKiss extends LitElement {
 
   meaning(x, y) {
     if (-y > Math.abs(x)) return 'depends';
-    return x < 0 ? 'hiss' : x > 0 ? 'kiss' : undefined;
+    if (!x) return undefined;
+    if (this.isPair) return x < 0 ? 'left' : 'right';
+    return x < 0 ? 'hiss' : 'kiss';
   }
 
   draw(card, x, y) {
@@ -240,6 +279,8 @@ class HissOrKiss extends LitElement {
     card.style.setProperty('--turn', `${x / 40}deg`);
     this.style.setProperty('--sure', Math.min(1, far / FAR));
     card.dataset.answer = answer ?? '';
+    // On a phone, you see the one that you swipe to.
+    if (sides.includes(answer)) this.shown = answer;
   }
 
   // First your gut, then the reason. The card stays, so you can look at it while you write.
@@ -276,10 +317,11 @@ class HissOrKiss extends LitElement {
     this.leaving = true;
     card.dataset.leaving = '';
     const { offsetWidth: width, offsetHeight: height } = this;
-    this.draw(card, { hiss: -width, kiss: width, depends: 0 }[answer], answer === 'depends' ? -height : 0);
+    this.draw(card, rest[answer][0] * width, answer === 'depends' ? -height : 0);
     await Promise.all(card.getAnimations().map(({ finished }) => finished.catch(() => {})));
     this.leaving = false;
     this.style.setProperty('--sure', 0);
+    this.shown = 'left';
     this.save([...this.answers, { id, answer, why }]);
   }
 
@@ -332,10 +374,10 @@ class HissOrKiss extends LitElement {
 
   // Does this answer fit with what was decided before? Only after the swipe, so it does not change your mind.
   compare(id, answer) {
-    const { topic, rule = topic, against = [] } = situations[id];
+    const { against = [] } = pairs[id] ?? situations[id];
     const before = settled[id]?.answer;
-    const text = rules[rule]?.replaceAll('`', '');
-    if (before) return { text, fits: before === answer, title: before === answer ? 'Settled before, and you say the same' : `Settled before: you said ${names[before]}` };
+    const text = ruleOf(id);
+    if (before) return { text, fits: before === answer, title: before === answer ? 'Settled before, and you say the same' : `Settled before: you said ${inWords(id, before)}` };
     if (!text) return undefined;
     const fits = !against.includes(answer);
     return { text, fits, title: fits ? 'This fits a rule you made' : 'This goes against a rule you made' };
@@ -358,13 +400,20 @@ class HissOrKiss extends LitElement {
   }
 
   get report() {
-    const lines = this.results.map(
-      ({ title, rows }) =>
-        `## ${title}\n\n${rows.map(({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${why ? `${answer === 'depends' ? ' It is right if' : ' Why'}: "${why}"` : ''}${this.conflict(id, answer)} (\`${id}\`)`).join('\n')}`,
-    );
+    const reason = (answer, why) => (why ? `${answer === 'depends' ? ' It is right if' : ' Why'}: "${why}"` : '');
+    const single = ({ id, answer, why }) => `- **${names[answer]}:** ${situations[id].text}${reason(answer, why)}${this.conflict(id, answer)} (\`${id}\`)`;
+    const pair = ({ id, answer, why }) => {
+      const { left, right, place } = pairs[id];
+      const chosen =
+        answer === 'depends'
+          ? `- **It depends:** ${left.name} (left), or ${right.name.toLowerCase()} (right)${why ? `. When which one: "${why}"` : ''}`
+          : `- **Kiss:** ${pairs[id][answer].name}${why ? `. Why: "${why}"` : ''}\n- **Hiss:** ${pairs[id][other[answer]].name}`;
+      return `${place}\n\n${chosen}\n\n(\`${id}\`: ${answer})${this.conflict(id, answer)}`;
+    };
+    const lines = this.results.map(({ title, rows }) => `## ${title}\n\n${rows.map((row) => (pairs[row.id] ? pair(row) : single(row))).join('\n')}`);
     return `# Hiss or Kiss${this.deck === 'settled' ? ', settled cards' : ''}
 
-Anaconda ${version}, ${innerWidth < 600 ? 'on a phone' : 'on a large screen'}. Hiss is wrong, Kiss is right.
+Anaconda ${version}, ${innerWidth < 600 ? 'on a phone' : 'on a large screen'}. ${this.cards.some((id) => pairs[id]) ? 'Each card has two versions of a page. The one that got the Kiss is the choice.' : 'Hiss is wrong, Kiss is right.'}
 
 ${lines.join('\n\n')}${this.missing ? `\n\n## What is missing\n\n${this.missing}` : ''}
 
@@ -387,7 +436,7 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
 
   // Opens a new issue that is already filled in. You still press Create yourself.
   saveToGitHub = () => {
-    const title = `Hiss or Kiss${this.deck === 'settled' ? ' again' : ''}: ${this.results.map(({ title: topic }) => topic.toLowerCase()).join(', ')}`;
+    const title = `Hiss or Kiss${this.deck === 'settled' ? ' again' : ''}: ${this.deck === 'open' ? roundNames[this.round].toLowerCase() : this.results.map(({ title: topic }) => topic.toLowerCase()).join(', ')}`;
     const address = (body) => `${ISSUE}?${new URLSearchParams({ title, labels: 'rules', body })}`;
     const full = address(this.report);
     if (full.length < LONGEST) {
@@ -398,9 +447,39 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
     this.copy().then(() => (this.status = 'Too long for a link, so it is copied. Paste it in the issue'));
   };
 
-  frame(id) {
+  frame(id, side) {
     const globals = `theme:${this.theme};mode:${this.mode}`;
-    return `iframe.html?viewMode=story&id=experiments-hiss-or-kiss--situation&args=which:${id}&globals=${globals}`;
+    return `iframe.html?viewMode=story&id=experiments-hiss-or-kiss--${side ? 'one-of-two' : 'situation'}&args=which:${id}${side ? `;side:${side}` : ''}&globals=${globals}`;
+  }
+
+  renderOne(id) {
+    return html`
+      <iframe src=${this.frame(id)} title=${situations[id].text} tabindex="-1" inert></iframe>
+      <div class="hk-text">
+        ${placeOf(id) ? html`<p class="ana-text-sm-regular hk-muted">${placeOf(id)}</p>` : nothing}
+        <p class="ana-text-md-semibold">${situations[id].text}</p>
+      </div>
+      ${Object.entries(names).map(([answer, name]) => html`<span class="hk-stamp ana-text-2xl-semibold" data-for=${answer} aria-hidden="true">${name}</span>`)}
+    `;
+  }
+
+  // The one that you swipe to gets the Kiss, and the other one gets the Hiss.
+  renderPair(id) {
+    return html`
+      <div class="hk-pair" data-shown=${this.shown}>
+        ${sides.map(
+          (side) => html`
+            <div data-side=${side}>
+              <p class="ana-text-md-semibold">${pairs[id][side].name}<span class="hk-tap ana-text-sm-regular hk-muted">Tap to see the other one</span></p>
+              <iframe src=${this.frame(id, side)} title=${pairs[id][side].name} tabindex="-1" inert></iframe>
+              <span class="hk-stamp ana-text-2xl-semibold" data-for="kiss" aria-hidden="true">Kiss</span>
+              <span class="hk-stamp ana-text-2xl-semibold" data-for="hiss" aria-hidden="true">Hiss</span>
+            </div>
+          `,
+        )}
+      </div>
+      <span class="hk-stamp ana-text-2xl-semibold" data-for="depends" aria-hidden="true">It depends</span>
+    `;
   }
 
   // The next two cards are already there, so you never wait.
@@ -423,12 +502,7 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
               @pointerup=${this.handleUp}
               @pointercancel=${this.handleUp}
             >
-              <iframe src=${this.frame(id)} title=${situations[id].text} tabindex="-1" inert></iframe>
-              <div class="hk-text">
-                ${places[situations[id].topic] ? html`<p class="ana-text-sm-regular hk-muted">${places[situations[id].topic]}</p>` : nothing}
-                <p class="ana-text-md-semibold">${situations[id].text}</p>
-              </div>
-              ${Object.entries(names).map(([answer, name]) => html`<span class="hk-stamp ana-text-2xl-semibold" data-for=${answer} aria-hidden="true">${name}</span>`)}
+              ${pairs[id] ? this.renderPair(id) : this.renderOne(id)}
             </div>
           `,
         )}
@@ -437,7 +511,7 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
         ? html`
             <form class="hk-why" @submit=${this.handleWhy}>
               ${this.renderNote(this.left[0], this.asking)}
-              <ana-text-field name="why" label=${questions[this.asking]} @input=${this.handleTyping}></ana-text-field>
+              <ana-text-field name="why" label=${question(this.left[0], this.asking)} @input=${this.handleTyping}></ana-text-field>
               <div>
                 <ana-button type="submit">${this.typed ? 'Next' : 'Skip'}</ana-button>
                 <ana-button variant="ghost" @click=${this.back}>Back</ana-button>
@@ -446,9 +520,17 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
           `
         : html`
             <div class="hk-buttons">
-              <ana-button variant="secondary" icon="close" @click=${() => this.choose('hiss')}>Hiss</ana-button>
-              <ana-button variant="ghost" @click=${() => this.choose('depends')}>It depends</ana-button>
-              <ana-button variant="secondary" icon="check" @click=${() => this.choose('kiss')}>Kiss</ana-button>
+              ${this.isPair
+                ? html`
+                    <ana-button variant="secondary" description=${pairs[this.left[0]].left.name} @click=${() => this.choose('left')}>Kiss left</ana-button>
+                    <ana-button variant="ghost" @click=${() => this.choose('depends')}>It depends</ana-button>
+                    <ana-button variant="secondary" description=${pairs[this.left[0]].right.name} @click=${() => this.choose('right')}>Kiss right</ana-button>
+                  `
+                : html`
+                    <ana-button variant="secondary" icon="close" @click=${() => this.choose('hiss')}>Hiss</ana-button>
+                    <ana-button variant="ghost" @click=${() => this.choose('depends')}>It depends</ana-button>
+                    <ana-button variant="secondary" icon="check" @click=${() => this.choose('kiss')}>Kiss</ana-button>
+                  `}
             </div>
           `}
     `;
@@ -456,7 +538,7 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
 
   // One question can become a rule if something is right and nothing depends.
   isClear(rows) {
-    return rows.some(({ answer }) => answer === 'kiss') && rows.every(({ answer }) => answer !== 'depends');
+    return rows.some(({ id, answer }) => pairs[id] || answer === 'kiss') && rows.every(({ answer }) => answer !== 'depends');
   }
 
   // What this card is about, and how far you are.
@@ -464,8 +546,11 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
     const id = this.left[0];
     return html`
       <div class="hk-now">
-        <h2 class="ana-text-md-semibold">${topics[situations[id].topic]}</h2>
-        <p class="ana-text-sm-regular hk-muted" role="status">Card ${count + 1} of ${total}<span class="hk-hidden">. ${situations[id].text}</span></p>
+        <h2 class=${pairs[id] ? 'ana-text-2xl-semibold' : 'ana-text-md-semibold'}>${titleOf(id)}</h2>
+        <p class="ana-text-sm-regular hk-muted" role="status">
+          Card ${count + 1} of ${total}<span class="hk-hidden">. ${pairs[id] ? `Left: ${pairs[id].left.name}. Right: ${pairs[id].right.name}.` : situations[id].text}</span>
+        </p>
+        ${pairs[id] ? html`<p class="hk-place ana-text-md-regular">${placeOf(id)}</p>` : nothing}
       </div>
     `;
   }
@@ -475,11 +560,11 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
       <div class="hk-result">
         <ana-card>
           <ul>
-            <li><ana-badge tone="critical">Hiss</ana-badge><p class="ana-text-md-regular">This is wrong for the design system. Swipe to the left, or press the left arrow.</p></li>
-            <li><ana-badge tone="positive">Kiss</ana-badge><p class="ana-text-md-regular">This is right. Swipe to the right, or press the right arrow.</p></li>
-            <li><ana-badge tone="warning">It depends</ana-badge><p class="ana-text-md-regular">It is right in some places. Swipe up, or press the up arrow.</p></li>
+            <li><ana-badge tone="positive">Kiss</ana-badge><p class="ana-text-md-regular">Swipe to the one you like, or press the left or the right arrow. The other one gets the Hiss.</p></li>
+            <li><ana-badge tone="warning">It depends</ana-badge><p class="ana-text-md-regular">Both can be right. Swipe up, or press the up arrow, and say when.</p></li>
           </ul>
           <hr class="ana-divider" />
+          <p>On a phone, you see one version at a time. Tap it to see the other one.</p>
           <p>A round has five cards. After each one you can say why, but you do not have to. Your answers become rules for people and for AI.</p>
           <ana-button slot="actions" @click=${() => this.show('')}>${this.answers.length ? 'Go on' : 'Start'}</ana-button>
         </ana-card>
@@ -489,19 +574,19 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
 
   // Everything comes from settled.js, so nobody has to keep it up to date.
   renderHistory() {
-    const byTopic = Object.entries(Object.groupBy(Object.keys(settled), (id) => situations[id].topic));
+    const byTopic = Object.entries(Object.groupBy(Object.keys(settled), group));
     return html`
       <div class="hk-result">
         <ana-card>
           <ana-accordion>
-            ${byTopic.map(([topic, ids]) => {
+            ${byTopic.map(([, ids]) => {
               const { issue } = settled[ids[0]];
               return html`
                 <ana-accordion-item help=${`Settled on ${dates[issue]}`}>
-                  <h2 slot="heading">${topics[topic]}</h2>
-                  <p><strong>The rule:</strong> ${rules[situations[ids[0]].rule ?? topic]?.replaceAll('`', '')}</p>
+                  <h2 slot="heading">${titleOf(ids[0])}</h2>
+                  <p><strong>The rule:</strong> ${ruleOf(ids[0])}</p>
                   <ul>
-                    ${ids.map((id) => html`<li><ana-badge tone=${tones[settled[id].answer]}>${names[settled[id].answer]}</ana-badge><p class="ana-text-sm-regular">${situations[id].text}</p></li>`)}
+                    ${ids.map((id) => this.renderAnswer(id, settled[id].answer))}
                   </ul>
                   <p><a class="ana-link" href=${issue} target="_blank" rel="noreferrer">See the answers on GitHub</a></p>
                 </ana-accordion-item>
@@ -516,7 +601,7 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
 
   renderView() {
     const [title, text] = {
-      explainer: ['How it works', 'You see a situation, and you say if it is right.'],
+      explainer: ['How it works', 'You see one page in two versions. Only one thing is different.'],
       history: ['What we settled', 'All questions that have a rule now.'],
     }[this.view];
     return html`
@@ -533,6 +618,18 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
     `;
   }
 
+  // One line for what you said. A pair has two: the one you chose, and the other one.
+  renderAnswer(id, answer, why) {
+    const line = (what, text, more = nothing) => html`<li><ana-badge tone=${tones[what]}>${names[what]}</ana-badge><div><p class="ana-text-md-regular">${text}</p>${more}</div></li>`;
+    const more = html`
+      ${why ? html`<p class="ana-text-sm-regular hk-muted">${answer === 'depends' && !pairs[id] ? 'It is right if… ' : ''}${why}</p>` : nothing}
+      ${this.conflict(id, answer) ? html`<p class="ana-text-sm-semibold">${this.conflict(id, answer).trim()}</p>` : nothing}
+    `;
+    if (!pairs[id]) return line(answer, situations[id].text, more);
+    if (answer === 'depends') return line('depends', `${pairs[id].left.name}, or ${pairs[id].right.name.toLowerCase()}`, more);
+    return html`${line('kiss', pairs[id][answer].name, more)}${line('hiss', pairs[id][other[answer]].name)}`;
+  }
+
   renderResult() {
     return html`
       <div class="hk-result">
@@ -545,16 +642,7 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
                 : html`<ana-badge slot="end" tone="warning">Still open</ana-badge>`}
               <ul>
                 ${rows.map(
-                  ({ id, answer, why }) => html`
-                    <li>
-                      <ana-badge tone=${tones[answer]}>${names[answer]}</ana-badge>
-                      <div>
-                        <p class="ana-text-md-regular">${situations[id].text}</p>
-                        ${why ? html`<p class="ana-text-sm-regular hk-muted">${answer === 'depends' ? 'It is right if… ' : ''}${why}</p>` : nothing}
-                        ${this.conflict(id, answer) ? html`<p class="ana-text-sm-semibold">${this.conflict(id, answer).trim()}</p>` : nothing}
-                      </div>
-                    </li>
-                  `,
+                  ({ id, answer, why }) => this.renderAnswer(id, answer, why),
                 )}
               </ul>
             </ana-card>
@@ -598,20 +686,20 @@ Read docs/hiss-or-kiss.md, and do step 2.`;
     const done = count === total;
     const last = this.round === this.rounds.length - 1;
     return html`
-      <main class="hk" ?data-asking=${this.asking}>
+      <main class="hk" ?data-asking=${this.asking} ?data-wide=${!done && this.isPair}>
         <header>
           <img src="./snake-small.png" alt="" width="56" height="56" />
           <div>
             <h1 class="ana-text-xl-semibold" tabindex="-1">${done ? 'This round is done' : this.deck === 'settled' ? 'Hiss or Kiss, again' : 'Hiss or Kiss'}</h1>
             <p class="ana-text-sm-regular hk-muted">
-              ${done ? `Save your answers first${last ? '. There are no more cards for now' : ', and then go to the next round'}.` : 'Is this right for the design system? Swipe left for no, right for yes, up if it depends.'}
+              ${done ? `Save your answers first${last ? '. There are no more cards for now' : ', and then go to the next round'}.` : this.isPair ? 'Which one is right for the design system? Swipe to the one you like, or up if it depends.' : 'Is this right for the design system? Swipe left for no, right for yes, up if it depends.'}
             </p>
           </div>
         </header>
         ${done ? this.renderResult() : html`${this.renderNow(count, total)} ${this.renderCards()}`}
         <footer>
           <p class="ana-text-sm-regular hk-muted" role="status">
-            ${done ? this.status || `${count} answers` : this.rounds.length > 1 ? `Round ${this.round + 1} of ${this.rounds.length}` : ''}
+            ${done ? this.status || `${count} answers` : this.rounds.length > 1 ? `Round ${this.round + 1} of ${this.rounds.length}${this.deck === 'open' ? `: ${roundNames[this.round]}` : ''}` : ''}
           </p>
           <div>
             ${done

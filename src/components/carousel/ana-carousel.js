@@ -15,6 +15,7 @@ const DOT = 8;
  * @slot small-1 - Only for `gallery`: the small version of the first picture. The second one goes in `small-2`, and so on. Without `alt`.
  * @rule It MUST NOT move by itself.
  * @rule It MUST NOT hold something that everyone needs to see, because many people never go past the first one. Use a grid for that.
+ * @rule People MUST see a part of the next one, because that says there is more. One at a time is only for `gallery`.
  * @rule It SHOULD have 3 to 8 slides. A `gallery` SHOULD have 2 to 6, so the small pictures fit on one line.
  * @rule `gallery` MUST only be for pictures of the same thing, like a product.
  * @rule The `label` MUST say what the row is, like "The week in four drawings".

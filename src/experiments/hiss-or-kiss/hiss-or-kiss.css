@@ -59,9 +59,17 @@ hiss-or-kiss:has([data-asking])::before {
 .hk h1:focus {
   outline: 0;
 }
+/* Two pages next to each other need more room. */
+.hk[data-wide] {
+  max-width: 960px;
+}
+.hk[data-wide]:has(.hk-stack) {
+  grid-template-rows: auto auto minmax(240px, 680px) auto auto;
+}
 /* What the card is about, and how far you are. */
 .hk-now {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--ana-space-4);
@@ -69,6 +77,14 @@ hiss-or-kiss:has([data-asking])::before {
 }
 .hk-now h2 {
   margin: 0;
+}
+/* Where someone is, on its own line below the question. */
+.hk-now .hk-place {
+  flex: 1 0 100%;
+  margin-block-start: calc(var(--ana-space-3) * -1);
+}
+.hk-now h2 {
+  flex: 1;
 }
 .hk-now p {
   flex: none;
@@ -121,6 +137,92 @@ hiss-or-kiss:has([data-asking])::before {
   border-radius: max(0px, var(--ana-radius-lg) - var(--ana-space-2));
   pointer-events: none;
 }
+/* Two versions of one page, with their names above them. */
+.hk-pair {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ana-space-2);
+}
+.hk-pair > div {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--ana-space-2);
+}
+.hk-pair p {
+  padding-block: var(--ana-space-2);
+  text-align: center;
+}
+.hk-pair iframe {
+  border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+}
+.hk-pair .hk-stamp {
+  inset-block-start: var(--ana-space-12);
+}
+.hk-card[data-answer='left'] :is([data-side='left'] [data-for='kiss'], [data-side='right'] [data-for='hiss']),
+.hk-card[data-answer='right'] :is([data-side='right'] [data-for='kiss'], [data-side='left'] [data-for='hiss']) {
+  opacity: var(--sure, 0);
+}
+/* On a phone there is room for one. A tap shows the other one. */
+.hk-tap {
+  display: none;
+}
+@media (max-width: 599px) {
+  .hk-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hk-tap {
+    display: block;
+  }
+  /* The card goes to the left, so the word is on the side that stays in view. */
+  .hk-pair [data-side='left'] [data-for='kiss'] {
+    inset-inline: auto var(--ana-space-6);
+  }
+  .hk-pair[data-shown='left'] [data-side='right'],
+  .hk-pair[data-shown='right'] [data-side='left'] {
+    display: none;
+  }
+}
+/* Numbers of pages, next to each other. */
+.hk-pages {
+  display: flex;
+  justify-content: center;
+  gap: var(--ana-space-1);
+}
+/* Only a drawing of a calendar. */
+.hk-month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--ana-space-1);
+  text-align: center;
+}
+.hk-month span {
+  padding-block: var(--ana-space-1);
+  border-radius: var(--ana-radius-sm);
+}
+.hk-month [data-day='full'] {
+  color: var(--ana-color-text-muted);
+  font-weight: var(--ana-font-weight-regular);
+  text-decoration: line-through;
+}
+.hk-month [data-day='chosen'] {
+  background: var(--ana-color-action-primary-default);
+  color: var(--ana-color-action-primary-text);
+}
+/* A button that stays at the bottom of the screen, in one of the cards. */
+.hk-stays {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0;
+  padding: var(--ana-space-3) var(--ana-space-4);
+  border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  background: var(--ana-color-surface-raised);
+}
+.commonroom:has(+ .hk-stays) {
+  padding-block-end: var(--ana-space-16);
+}
+
 /* Catches the mouse, so the frame below it does not scroll by itself. */
 .hk-card::after {
   content: '';

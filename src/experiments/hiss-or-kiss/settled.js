@@ -5,11 +5,19 @@ const issue21 = 'https://github.com/SanderSmeekes/anaconda-ds/issues/21';
 const issue43 = 'https://github.com/SanderSmeekes/anaconda-ds/issues/43';
 const issue44 = 'https://github.com/SanderSmeekes/anaconda-ds/issues/44';
 const issue45 = 'https://github.com/SanderSmeekes/anaconda-ds/issues/45';
+const issue66 = 'https://github.com/SanderSmeekes/anaconda-ds/issues/66';
+const issue67 = 'https://github.com/SanderSmeekes/anaconda-ds/issues/67';
 
 // When the answers of each issue came in.
-export const dates = { [issue]: '21 December 2026', [issue21]: '21 December 2026', [issue43]: '22 December 2026', [issue44]: '22 December 2026', [issue45]: '22 December 2026' };
+export const dates = { [issue]: '21 December 2026', [issue21]: '21 December 2026', [issue43]: '22 December 2026', [issue44]: '22 December 2026', [issue45]: '22 December 2026', [issue66]: '23 December 2026', [issue67]: '23 December 2026' };
 
 export const settled = {
+  'chosen-chips': { answer: 'hiss', issue: issue67 },
+  'chosen-in-list': { answer: 'kiss', issue: issue67 },
+  'filters-scroll': { answer: 'kiss', issue: issue67 },
+  'filters-button': { answer: 'kiss', issue: issue67 },
+  'slides-part': { answer: 'kiss', issue: issue66 },
+  'slides-whole': { answer: 'depends', issue: issue66 },
   'limit-slider': { answer: 'kiss', issue: issue45 },
   'parts-biggest': { answer: 'depends', issue: issue45 },
   'parts-fixed': { answer: 'kiss', issue: issue45 },
@@ -46,12 +54,14 @@ export const settled = {
 // The rules that came from these cards, for each topic. The game shows them after you swipe.
 // The text is the same as in the component or in CLAUDE.md, and npm run check compares them.
 export const rules = {
+  chosen: 'If someone chooses more than one thing from a list, everything MUST stay in its place. The control in the row shows that it is chosen, with a check. You MUST NOT move it to the top or to another list.',
+  filters: 'It SHOULD have 2 to 8 options. With more than 6, a phone MUST show one button instead, that says how many are on. It opens an `ana-drawer` with an `ana-checkbox-group`.',
+  slides: 'People MUST see a part of the next one, because that says there is more. One at a time is only for `gallery`.',
   limit: 'A limit that people set for themselves SHOULD be a slider, and it MUST count right away, without a button to save it.',
   parts: 'Meters below each other MUST keep the same order, also if the numbers change. A choice above them MAY let people change the order.',
   required: 'In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.',
   saved: 'After something is saved and people stay on the page, the button MUST say so with `done`. If something changed in another place, a message in that card MAY come with it.',
   loading: 'A list that is on its way MUST have one. A title alone, or one line of text, looks like there is nothing.',
-  steps: 'The page MUST have its own buttons to go on and back. You cannot press a step.',
   delete: 'Deleting or ending something, like a subscription, MUST ask first in an ana-modal, also if it is something small. After that, you MAY also offer Undo.',
   form: 'A form in it SHOULD have at most three fields. A longer form goes on its own page.',
   back: 'Deleting or ending something, like a subscription, MUST ask first in an ana-modal, also if it is something small. After that, you MAY also offer Undo.',

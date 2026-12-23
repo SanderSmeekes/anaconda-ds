@@ -1,7 +1,9 @@
 import { html } from 'lit';
 import '../../index.js';
+import '../../templates/commonroom.css';
 import './hiss-or-kiss.css';
 import './hiss-or-kiss.js';
+import { pairs } from './pairs.js';
 import { situations } from './situations.js';
 
 export default {
@@ -28,4 +30,13 @@ export const Situation = {
   args: { which: 'delete-small-now' },
   argTypes: { which: { control: 'select', options: Object.keys(situations) } },
   render: ({ which }) => html`<div class="hk-situation">${situations[which].render()}</div>`,
+};
+
+/** One of the two versions of a page. The game shows them next to each other. */
+export const OneOfTwo = {
+  name: 'One of two',
+  tags: ['!dev'],
+  args: { which: 'day-first-free', side: 'left' },
+  argTypes: { which: { control: 'select', options: Object.keys(pairs) }, side: { control: 'inline-radio', options: ['left', 'right'] } },
+  render: ({ which, side }) => pairs[which][side].render(),
 };

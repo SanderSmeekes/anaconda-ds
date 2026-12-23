@@ -1,0 +1,171 @@
+# Which component?
+
+For when two components both look right. The parts have the same names as the folders of the components.
+
+## Actions
+
+### Link or button?
+
+| It | Use |
+| --- | --- |
+| Goes to another page or place | `<a class="ana-link" href="…">` |
+| Does something | `ana-button`. In a message, with `variant="text"` |
+
+### Menu, select or buttons?
+
+| People | Use |
+| --- | --- |
+| Go to their settings or log out, from the header | `ana-menu`, in the slot `account` of `ana-app-header` |
+| Do one of a few small things with one row or card, like rename or delete | `ana-menu` with the three dots |
+| Do the most important thing on the page | `ana-button`. Never only in a menu |
+| Choose a value that you save or send | `ana-select` |
+
+## Forms
+
+### Switch, checkbox or radio?
+
+| Someone | Use |
+| --- | --- |
+| Turns one thing on or off, and it works right away | `ana-switch` |
+| Says yes or no to one thing, and then saves the form | `ana-checkbox` |
+| Chooses as many things as they want from a list | A few times `ana-checkbox` |
+| Chooses one thing from 2 to 6 options | `ana-radio-group` |
+
+### Radio group or select?
+
+| There are | Use |
+| --- | --- |
+| 2 to 6 options, and people should see them all | `ana-radio-group` |
+| 2 to 6 options that are the main thing on the page, and need a line of help or a price, like an address | `ana-radio-group` with `variant="card"` |
+| 7 or more options, like a language or a time zone | `ana-select` |
+
+### Slider, quantity or text field?
+
+| Someone chooses | Use |
+| --- | --- |
+| A number that has to be about right, like a limit | `ana-slider` |
+| How many of something, like two notebooks | `ana-quantity` |
+| A number that has to be exact, like an amount to pay | `ana-text-field`, with `type="amount"` if it is money |
+
+### Text field or text area?
+
+| Someone types | Use |
+| --- | --- |
+| One line, like a name, an email or a password | `ana-text-field` |
+| A few lines, like a reason or a description | `ana-text-area` |
+
+### Which file upload?
+
+| Someone adds | Use |
+| --- | --- |
+| Photos or documents that go along with a form | `ana-file-upload`, with an area to drop them |
+| One photo that the page shows itself, like a profile photo | `ana-file-upload` with `variant="button"`, next to the photo |
+
+## Navigation
+
+### Tabs, accordion, stepper, timeline or links?
+
+| People | Use |
+| --- | --- |
+| Look at one of a few views of the same thing, and rarely need two at once | `ana-tabs` |
+| Read a few titles and open one or more | `ana-accordion` |
+| Go through three to six steps with an order | `ana-stepper` above the step, with your own buttons to go on and back |
+| See what happened, and when | `ana-timeline` |
+| Go to one of the main parts of the site | `ana-nav-item`, in the slot `links` of `ana-app-header` |
+| Go to their cart or new messages, and see how many there are | `ana-nav-icon`, in the slot `actions` of `ana-app-header` |
+| Go to another page | Links |
+| Want to see where a page is in the site, and go back up | `ana-breadcrumb` above the title |
+
+### Search or text field?
+
+| People | Use |
+| --- | --- |
+| Look for something on the site, and go to it | `ana-search`, in the slot `search` of `ana-app-header` or at the top of a page |
+| Fill in a word that you save or send with other fields | `ana-text-field` |
+
+## Data
+
+### List or table?
+
+| People | Use |
+| --- | --- |
+| See a few things of the same kind, each with a line of text and one button | `ana-list` |
+| Compare or look up the same facts about each thing, like a role, a date or a price | `ana-table` |
+
+### Filter, tabs or checkboxes?
+
+| People | Use |
+| --- | --- |
+| Want to see fewer things in a list, with one or more choices | `ana-filter` |
+| Look at one of a few views, and each one is something else | `ana-tabs` |
+| Choose something that you save or send | `ana-checkbox` |
+
+### Show more, pages or a carousel?
+
+| There is more than fits | Use |
+| --- | --- |
+| A list to look through, like stories | An `ana-button variant="secondary"` below it, like "Show 4 more". The focus goes to the first new one, and a text says how many you see of how many. No pages: nobody remembers what was on page 3 |
+| A table with hundreds of rows | A search or an `ana-filter` above it first. We do not have pages in a table |
+| A few pictures that belong together, and it is fine to miss one | `ana-carousel` |
+
+## Content
+
+### Raised or plain card?
+
+| The card | Use |
+| --- | --- |
+| Holds something to do or to change, like a form, a price or a setting | `ana-card` |
+| Is one of a row to look through, like stories or products | `ana-card`, with `ana-link-card` on the link in the title |
+
+### List, accordion or toggletip?
+
+| People | Use |
+| --- | --- |
+| Need all of it, so nothing is hidden | `ana-list`, or text on the page |
+| Need the details of one or two items from a longer list | `ana-accordion`. In a card with `variant="inline"`, straight on the page with `variant="card"` if an item has more than text |
+| Want to know one small extra thing | `ana-toggletip` |
+
+### Chip, badge or filter?
+
+| It is | Use |
+| --- | --- |
+| Something that someone chose, and can take out again | `ana-chip` |
+| A short status that nobody can press | `ana-badge` |
+| A choice to see fewer things in a list | `ana-filter` |
+
+## Feedback
+
+### Toast, banner or error?
+
+| Someone needs to know | Use |
+| --- | --- |
+| That something small worked, and they can go on | `ana-toast` |
+| Something about the whole page, and it stays true | `ana-banner` |
+| What went wrong in a field | `error` on that field |
+
+### Skeleton, spinner, loading or meter?
+
+| Someone needs to know | Use |
+| --- | --- |
+| That a list, a text or a card is on its way | `ana-skeleton`, in the place of it, with the same `variant` |
+| That something without a known shape is on its way, like a file that opens | `ana-spinner` |
+| That their action is running | `loading` on the button |
+| How big a part is of a whole | `ana-meter`. Never for loading |
+
+## Overlays
+
+### Modal, drawer or page?
+
+| Someone | Use |
+| --- | --- |
+| Has to answer one question or do one short task before going on | `ana-modal` |
+| Looks at details or does a task that belongs to the page behind it | `ana-drawer` |
+| Does something with many steps, or needs to share the link | A page |
+
+### Help text, tooltip or toggletip?
+
+| The text is | Use |
+| --- | --- |
+| Something people need to do it right | `help` on the field, or text on the page |
+| An extra that only some people want to know | `ana-toggletip` |
+| The name of a button with only an icon, or a short hint about a control | `ana-tooltip` |

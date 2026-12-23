@@ -5,7 +5,8 @@ import boat from './images/boat.svg';
 import museum from './images/museum.svg';
 
 export default {
-  title: 'Blocks/Commerce',
+  title: 'Blocks/Shop',
+  id: 'blocks-commerce',
   tags: ['draft'],
   parameters: blocks('For choosing, buying and paying.'),
 };

@@ -154,7 +154,7 @@ const mia = {
   topics: [],
   // `to` is the page that opens. What is new comes first.
   notifications: [
-    { id: 1, to: 'website/tickets', kind: 'Projects', who: 'Noor Visser', time: 'Today, 10:42', text: 'Noor asks you to look at Tickets', isNew: true },
+    { id: 1, to: 'website', kind: 'Projects', who: 'Noor Visser', time: 'Today, 10:42', text: 'Noor asks you to look at Tickets', isNew: true },
     { id: 2, to: 'people', kind: 'People', who: 'Sam Bakker', time: 'Yesterday', text: 'Sam wants to change the photo library', isNew: true },
     { id: 3, to: 'photos', kind: 'Projects', who: 'Sam Bakker', time: '18 December', text: 'Sam wrote a text for 12 photos' },
     { id: 4, to: 'museum', kind: 'Stories', who: 'Noor Visser', time: '14 December', text: 'Noor likes your story about the museum' },
@@ -222,13 +222,6 @@ export const pageFor = async (name) => {
     const [{ productPage }, { currentOrder, products }] = await Promise.all([import('./product.js'), import('./checkout.js')]);
     const id = name.slice('product-'.length);
     return products[id] && (() => productPage(currentOrder(), id));
-  }
-  // Something to review in a project, like "website/tickets".
-  const [project, item] = name.split('/');
-  if (item) {
-    const { currentProject, reviewPage } = await import('./project.js');
-    const isThere = projects.some(({ id }) => id === project) && currentProject(project).items.some(({ id }) => id === item);
-    return isThere ? () => reviewPage(currentProject(project), item) : undefined;
   }
   if (projects.some(({ id }) => id === name)) {
     const { currentProject, projectPage } = await import('./project.js');

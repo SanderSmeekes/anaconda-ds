@@ -3,7 +3,8 @@ import './index.js';
 import { logo } from './blocks/images/commonroom.js';
 
 export default {
-  title: 'About/Overview',
+  title: 'Components/All components',
+  id: 'about-overview',
   tags: ['!autodocs'],
   parameters: { layout: 'padded' },
 };
@@ -13,6 +14,7 @@ const column = 'display: grid; gap: var(--ana-space-6); align-content: start';
 
 /** Everything on one page. A good first screen to rebuild in Figma. */
 export const AllComponents = {
+  name: 'All components',
   render: () => html`
     <div
       style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--ana-space-8); max-width: 880px"

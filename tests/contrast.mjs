@@ -23,7 +23,7 @@ const pages = {
   'components-banner--info': ['ana-banner p'],
   'components-badge--warning': ['ana-badge'],
   'templates-checkout--delivery': ['h1', 'ana-radio-group .text', 'ana-radio-group .message', 'ana-radio-group .end', 'ana-card p'],
-  'templates-account--people-and-roles': ['h1', 'ana-table thead th', 'ana-table td', '.muted'],
+  'templates-people--people-and-roles': ['h1', 'ana-table thead th', 'ana-table td', '.muted'],
   'components-meter--with-help': ['ana-meter label', 'ana-meter .end', 'ana-meter .help'],
   'components-slider--money': ['ana-slider label', 'ana-slider output', 'ana-slider .help'],
   'components-chip--person': ['ana-chip .label'],
@@ -34,7 +34,7 @@ const pages = {
   'templates-money--split-parts': ['h1', '.muted', '.digits', 'ana-radio-group .text'],
   'templates-money--cards': ['h1', '.digits', 'ana-switch .help', 'ana-slider label', 'ana-slider output'],
   'prototype-commonroom--prototype': ['ana-card h1', 'ana-text-field label'],
-  'templates-account--log-in': ['ana-card h1', 'ana-text-field label'],
+  'templates-log-in--log-in': ['ana-card h1', 'ana-text-field label'],
 };
 
 const server = await preview({ build: { outDir: 'storybook-static' }, preview: { port: 6014 }, logLevel: 'silent' });

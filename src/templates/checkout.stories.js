@@ -3,7 +3,8 @@ import { productPage } from './product.js';
 import { shopPage } from './shop.js';
 
 export default {
-  title: 'Templates/Checkout',
+  title: 'Templates/Shop',
+  id: 'templates-checkout',
   tags: ['!autodocs', 'draft'],
   parameters: { layout: 'fullscreen' },
 };

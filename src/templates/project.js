@@ -1,6 +1,6 @@
 import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import { goTo, myName, page, projects } from './commonroom.js';
+import { myName, page, projects } from './commonroom.js';
 import blocks from '../blocks/images/blocks.svg';
 import boat from '../blocks/images/boat.svg';
 import letters from '../blocks/images/letters.svg';
@@ -10,34 +10,15 @@ import placeholder from '../blocks/images/placeholder.svg';
 import plant from '../blocks/images/plant.svg';
 
 // What has to be looked at in each project, and what happened before.
-// `before` and `now` are what someone compares, and `words` is the text with what went out and what came in.
 const work = {
   website: {
     about: 'A new site for the museum, with fewer steps to a ticket.',
     date: '12 January',
     started: '12 October',
     items: [
-      {
-        id: 'tickets',
-        image: museum,
-        name: 'Tickets',
-        who: 'Noor Visser',
-        when: 'Today, 10:42',
-        why: 'On a phone, people did not see the button. The photo is smaller now, so it fits.',
-        before: { image: museum, tall: true, title: 'Visit the museum', text: 'We are open every day.', button: 'Buy a ticket' },
-        now: { image: museum, title: 'Visit the museum', text: 'We are open every day except Monday.', button: 'Buy a ticket' },
-        words: [['same', 'We are open every day'], ['new', 'except Monday'], ['same', '.']],
-      },
-      {
-        id: 'hours',
-        image: letters,
-        name: 'Opening hours',
-        who: 'Noor Visser',
-        when: 'Yesterday',
-        why: 'People from other countries were not sure what “10 to 5” means.',
-        words: [['same', 'You can visit us from'], ['old', '10 to 5'], ['new', '10:00 to 17:00'], ['same', '. The last ticket is'], ['old', 'an hour before that'], ['new', 'at 16:00'], ['same', '.']],
-      },
-      { id: 'shop', image: blocks, name: 'Museum shop', who: 'Mia Chen', when: '18 December', why: 'This page is new. It shows what you can buy when you leave.' },
+      { id: 'tickets', image: museum, name: 'Tickets', who: 'Noor Visser', when: 'Today, 10:42' },
+      { id: 'hours', image: letters, name: 'Opening hours', who: 'Noor Visser', when: 'Yesterday' },
+      { id: 'shop', image: blocks, name: 'Museum shop', who: 'Mia Chen', when: '18 December' },
     ],
     history: [
       { time: 'Today, 10:42', text: 'Noor changed Tickets' },
@@ -83,7 +64,7 @@ const newProject = (id = 'website') => {
     ...project,
     ...structuredClone(work[id]),
     published: false,
-    toast: '',
+    toast: { text: '', undo: null },
     comments: [
       { who: 'Noor Visser', when: 'Today, 10:42', text: 'I made the photo smaller, so the button fits on a phone. Can you look at it again?' },
       { who: 'Mia Chen', when: 'Today, 11:15', text: 'Much better. I read the texts this afternoon.' },
@@ -104,14 +85,9 @@ export const statusOf = ({ published, items, tone, status }) => {
   return items.length && items.every(({ approved }) => approved) ? ['positive', 'Ready'] : [tone, status];
 };
 
-/** What still waits for you. If you asked for a change, it waits for someone else. */
-export const toReview = ({ items, published }) => (published ? [] : items.filter(({ approved, asked }) => !approved && !asked));
-const firstName = (name) => name.split(' ')[0];
-
 /** One project: what someone has to do comes first, and what happened is next to it. */
 export const projectPage = (project = newProject()) => {
-  const left = toReview(project);
-  const isReady = project.items.length > 0 && project.items.every(({ approved }) => approved);
+  const left = project.items.filter(({ approved }) => !approved);
   const [tone, status] = statusOf(project);
 
   const update = (element, changes) => {
@@ -122,13 +98,28 @@ export const projectPage = (project = newProject()) => {
   };
   const happened = (text) => [{ time: 'Just now', text }, ...project.history];
 
+  const approve = (item) => ({ currentTarget }) => {
+    const old = { items: project.items, history: project.history };
+    const undo = ({ currentTarget: button }) => {
+      button.closest('ana-toast').open = false;
+      update(button, old);
+    };
+    const root = update(currentTarget, {
+      items: project.items.map((one) => (one === item ? { ...one, approved: true } : one)),
+      history: happened(`You approved ${item.name}`),
+      toast: { text: `${item.name} is approved.`, undo },
+    });
+    root.querySelector('ana-toast').open = true;
+    // The button is gone, so the focus goes to the next thing to do.
+    root.querySelector('[data-part="approve"], [data-part="publish"]').focus();
+  };
   const publish = async ({ currentTarget: button }) => {
     if (button.loading) return;
     button.loading = true;
     // There is no server, so this only waits a moment.
     await new Promise((resolve) => setTimeout(resolve, 1000));
     if (!button.isConnected) return;
-    const root = update(button, { published: true, history: happened(`You published ${project.title}`), toast: `${project.title} is online.` });
+    const root = update(button, { published: true, history: happened(`You published ${project.title}`), toast: { text: `${project.title} is online.`, undo: null } });
     root.querySelector('ana-toast').open = true;
     root.querySelector('h1').focus();
   };
@@ -169,7 +160,7 @@ export const projectPage = (project = newProject()) => {
           <h1 class="ana-text-3xl-semibold" tabindex="-1">${project.title}</h1>
           <ana-badge tone=${tone}>${status}</ana-badge>
         </div>
-        ${project.published || !isReady ? nothing : html`<ana-button data-part="publish" @click=${publish}>Publish</ana-button>`}
+        ${left.length || project.published || !project.items.length ? nothing : html`<ana-button data-part="publish" @click=${publish}>Publish</ana-button>`}
       </div>
       ${project.about ? html`<p class="ana-text-md-regular muted">${project.about}</p>` : nothing}
     </div>
@@ -178,8 +169,8 @@ export const projectPage = (project = newProject()) => {
       <div class="part">
         <section class="review" aria-labelledby="review" ?hidden=${!project.items.length}>
           <div class="title-row">
-            <h2 class="ana-text-2xl-semibold" id="review" tabindex="-1">${left.length ? `${left.length} to review` : isReady || project.published ? 'All reviewed' : 'Nothing for you now'}</h2>
-            <p class="ana-text-sm-regular muted">${project.items.filter(({ approved }) => approved).length} of ${project.items.length} approved</p>
+            <h2 class="ana-text-2xl-semibold" id="review" tabindex="-1">${left.length ? `${left.length} to review` : 'All reviewed'}</h2>
+            <p class="ana-text-sm-regular muted">${project.items.length - left.length} of ${project.items.length} approved</p>
           </div>
           <div class="items">
             ${repeat(
@@ -188,13 +179,11 @@ export const projectPage = (project = newProject()) => {
               (item) => html`
                 <ana-card>
                   <img slot="media" src=${item.image} alt="" />
-                  <h3 slot="heading"><a class="ana-link ana-link-card" href=${`#${project.id}/${item.id}`}>${item.name}</a></h3>
+                  <h3 slot="heading">${item.name}</h3>
                   <p class="ana-text-sm-regular muted">${item.who}<br />${item.when}</p>
                   ${item.approved
                     ? html`<ana-badge slot="actions" tone="positive">Approved</ana-badge>`
-                    : item.asked
-                      ? html`<ana-badge slot="actions" tone="warning">Waiting for ${firstName(item.who)}</ana-badge>`
-                      : html`<ana-badge slot="actions" tone="info">To review</ana-badge>`}
+                    : html`<ana-button slot="actions" data-part="approve" variant="secondary" @click=${approve(item)}>Approve<span class="hidden"> ${item.name}</span></ana-button>`}
                 </ana-card>
               `,
             )}
@@ -214,11 +203,11 @@ export const projectPage = (project = newProject()) => {
           <h2 slot="heading">${project.comments.length || 'No'} ${project.comments.length === 1 ? 'comment' : 'comments'}${project.comments.length ? '' : ' yet'}</h2>
           <ana-list>
             ${project.comments.map(
-              ({ who, when, text, about }) => html`
+              ({ who, when, text }) => html`
                 <ana-list-item style="align-items: start">
                   <ana-avatar slot="start" label=${who} aria-hidden="true"></ana-avatar>
                   <p class="ana-text-sm-semibold">${who}</p>
-                  <p class="ana-text-sm-regular muted">${when}${about ? `, about ${about.name}` : ''}</p>
+                  <p class="ana-text-sm-regular muted">${when}</p>
                   <p style="margin-block-start: var(--ana-space-1)">${text}</p>
                 </ana-list-item>
               `,
@@ -253,142 +242,8 @@ export const projectPage = (project = newProject()) => {
     </div>
 
     <ana-toast>
-      ${project.toast}
+      ${project.toast.text}
+      ${project.toast.undo ? html`<ana-button slot="actions" variant="text" size="sm" @click=${project.toast.undo}>Undo</ana-button>` : nothing}
     </ana-toast>
-  `, '', 'projects');
-};
-
-/* Review one thing */
-
-const kindOf = { old: 'Taken out: ', new: 'Added: ' };
-// A text with what went out and what came in. The line through it and the bold words say it too, not only the colour.
-const changedText = (words) => html`
-  <p class="ana-text-lg-regular changed">
-    ${words.map(([kind, text], index) => {
-      const space = index && !/^[.,]/.test(text) ? ' ' : '';
-      if (kind === 'same') return `${space}${text}`;
-      return kind === 'old'
-        ? html`${space}<del><span class="hidden">${kindOf.old}</span>${text}</del>`
-        : html`${space}<ins><span class="hidden">${kindOf.new}</span>${text}</ins>`;
-    })}
-  </p>
-`;
-
-// A small phone with the page in it. Nothing in it works, because it is a picture of the page.
-const phone = (name, { image, tall, title, text, button }) => html`
-  <figure>
-    <figcaption class="ana-text-md-semibold">${name}</figcaption>
-    <div class="phone" role="img" aria-label=${`${title}. ${text} ${tall ? 'The button is below the screen, so you do not see it.' : `The button ${button} is on the screen.`}`}>
-      <div inert>
-        <img src=${image} alt="" ?data-tall=${tall} />
-        <p class="ana-text-lg-semibold">${title}</p>
-        <p class="ana-text-sm-regular muted">${text}</p>
-        <ana-button>${button}</ana-button>
-      </div>
-    </div>
-  </figure>
-`;
-
-/** One thing to review: what changed is large, and the answer is next to it. You can always change your mind. */
-export const reviewPage = (project = newProject(), id = 'tickets', isAsking = false) => {
-  const item = project.items.find((one) => one.id === id);
-  const next = toReview(project).find((one) => one !== item);
-  const draw = (element, asking = false) => {
-    const root = element.closest('.commonroom').parentElement;
-    render(reviewPage(project, id, asking), root);
-    return root;
-  };
-  // Keeps the answer, and moves the focus to it, because the button is gone.
-  const answer = (element, changes, text) => {
-    project.items = project.items.map((one) => (one.id === id ? { ...one, approved: false, asked: '', ...changes } : one));
-    project.history = [{ time: 'Just now', text }, ...project.history];
-    draw(element).querySelector('#answer').focus();
-  };
-  const approve = ({ currentTarget }) => answer(currentTarget, { approved: true }, `You approved ${item.name}`);
-  const ask = async ({ currentTarget }) => {
-    const field = draw(currentTarget, true).querySelector('ana-text-area');
-    // A new field can only get the focus after it is drawn.
-    await field.updateComplete;
-    field.focus();
-  };
-  const stop = ({ currentTarget }) => draw(currentTarget).querySelector('[data-part="ask"]').focus();
-  const send = (event) => {
-    event.preventDefault();
-    const text = new FormData(event.currentTarget).get('change').trim();
-    project.comments = [...project.comments, { who: myName(), when: 'Just now', text, about: { id, name: item.name } }];
-    answer(event.currentTarget, { asked: text }, `You asked for a change in ${item.name}`);
-  };
-  const takeBack = ({ currentTarget }) => {
-    if (item.asked) project.comments = project.comments.filter(({ about, text }) => about?.id !== id || text !== item.asked);
-    answer(currentTarget, {}, `You took back your answer about ${item.name}`);
-  };
-  const isMine = item.who === myName();
-  const who = isMine ? 'your team' : firstName(item.who);
-
-  const goOn = html`
-    <ana-button-group label="Go on">
-      ${next
-        ? html`<ana-button @click=${({ currentTarget }) => goTo(currentTarget, () => reviewPage(project, next.id), `#${project.id}/${next.id}`)}>Next: ${next.name}</ana-button>`
-        : html`<ana-button @click=${({ currentTarget }) => goTo(currentTarget, () => projectPage(project), `#${project.id}`)}>Back to ${project.title}</ana-button>`}
-      ${project.published ? nothing : html`<ana-button variant="ghost" @click=${takeBack}>Take it back</ana-button>`}
-    </ana-button-group>
-  `;
-
-  return page(html`
-    <div class="title">
-      <ana-breadcrumb>
-        <ana-breadcrumb-item label="Projects" href="#projects"></ana-breadcrumb-item>
-        <ana-breadcrumb-item label=${project.title} href=${`#${project.id}`}></ana-breadcrumb-item>
-        <ana-breadcrumb-item label=${item.name}></ana-breadcrumb-item>
-      </ana-breadcrumb>
-      <h1 class="ana-text-3xl-semibold" tabindex="-1">${item.name}</h1>
-    </div>
-
-    <div class="project">
-      <div class="part">
-        <ana-card>
-          <h2 slot="heading">${item.now || item.words ? 'What changed' : 'This is new'}</h2>
-          <ana-list-item style="align-items: start">
-            <ana-avatar slot="start" label=${item.who} aria-hidden="true"></ana-avatar>
-            <p class="ana-text-sm-semibold">${item.who}</p>
-            <p class="ana-text-sm-regular muted">${item.when}</p>
-            ${item.why ? html`<p style="margin-block-start: var(--ana-space-1)">${item.why}</p>` : nothing}
-          </ana-list-item>
-          ${item.now ? html`<div class="compare">${phone('Before', item.before)} ${phone('Now', item.now)}</div>` : nothing}
-          ${item.words ? changedText(item.words) : nothing}
-          ${item.now || item.words ? nothing : html`<img class="whole" src=${item.image} alt=${item.name} />`}
-        </ana-card>
-      </div>
-
-      <div class="part">
-        <ana-card>
-          <h2 slot="heading" id="answer" tabindex="-1">${item.approved ? 'You approved this' : item.asked ? 'You asked for a change' : 'What do you think?'}</h2>
-          ${item.approved
-            ? goOn
-            : item.asked
-              ? html`
-                  <p>“${item.asked}”</p>
-                  <p class="ana-text-sm-regular muted">${isMine ? 'Your team sees this in the project.' : `${who} gets a message, and you see it here again after the change.`}</p>
-                  ${goOn}
-                `
-              : isAsking
-                ? html`
-                    <form class="step" @submit=${send}>
-                      <ana-text-area label="What should be different?" name="change" help=${`Say what ${who} can do, like “Make the button larger”.`} required></ana-text-area>
-                      <ana-button-group label="Send or stop">
-                        <ana-button type="submit">Send to ${who}</ana-button>
-                        <ana-button variant="ghost" @click=${stop}>Cancel</ana-button>
-                      </ana-button-group>
-                    </form>
-                  `
-                : html`
-                    <ana-button-group label="Your answer">
-                      <ana-button @click=${approve}>Approve</ana-button>
-                      <ana-button data-part="ask" variant="secondary" @click=${ask}>Ask for a change</ana-button>
-                    </ana-button-group>
-                  `}
-        </ana-card>
-      </div>
-    </div>
   `, '', 'projects');
 };

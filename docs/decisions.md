@@ -2,6 +2,21 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 83. The same folders for blocks and pages, and no page to review
+
+*23 December 2026*
+
+The menu in Storybook had grown page by page, so the same thing had two names or was in two places.
+
+- **Blocks and templates share their folders now.** Commerce and Checkout were about the same thing, and so were Settings and Account. The order is the one in which someone meets them: log in, read, shop, work together, and your own settings.
+- **Account was a drawer for everything.** It is now Log in, People and Account.
+- **Which component?** has its own page. It was the largest part of How it works, and you need it at another moment.
+- **Hiss or Kiss** has its explanation next to the game, and **All components** is on top of the components.
+
+Pages that only got another folder keep their address. The pages of Log in and People have a new one.
+
+**The pages to review something are gone.** They replace nothing that we need, and they felt strange: Commonroom is a place to read, buy and work together, and that page was a tool for checking work. It had its own way of working that nothing else used. You approve something on its card in the project again. This takes back decision 81. The code is in version 0.77.0, if we ever need it.
+
 ## 82. High contrast, a disabled fieldset, and from right to left
 
 *22 December 2026*
@@ -14,7 +29,7 @@ Three things that were broken, and that nobody sees on a normal screen. They are
 
 **From right to left,** the switch goes to the other side, an arrow for next or back turns around, and the row of tabs scrolls the right way.
 
-## 81. Review something, and what changed
+## 81. Review something, and what changed (taken back in 83)
 
 *22 December 2026*
 

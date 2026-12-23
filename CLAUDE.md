@@ -23,7 +23,8 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 | Where | What | Read it when |
 | --- | --- | --- |
 | `custom-elements.json` | The API and the rules of every component, made from the code comments | You use a component |
-| `docs/how-it-works.md` | Where something belongs, which component to choose, and what the statuses mean | You add something, or choose between two components |
+| `docs/how-it-works.md` | Where something belongs, and what the statuses mean | You add something |
+| `docs/which-component.md` | Which component to choose | You choose between two components |
 | `docs/component-api.md` | The choices about properties, slots and events. `npm run check` compares its table of shared names with the code | You add a component or a property |
 | `docs/tokens.md` | All tokens with their value and use | You need a token |
 | `docs/decisions.md` | Why things are the way they are | You want to change the setup |
@@ -34,13 +35,13 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 - `src/tokens/`: CSS made from `tokens/`.
 - `src/components/<name>/`: one component and its stories.
 - `src/blocks/`: components filled in for one job, like pricing. One file is one folder in Storybook, and `docs/how-it-works.md` says which one. Look here before you make something new. Storybook is the source. The same blocks are in Figma, so change a block in both places.
-- `src/templates/`: whole pages built from the components.
+- `src/templates/`: whole pages built from the components, in the same folders as the blocks.
 - `src/experiments/`: tests without rules.
 - `public/`: the logo. `snake.webp` and `snake-small.png` have no background, so they work in light and dark. `snake-icon.png` is a close-up of the head on pink, for the browser tab. `logo-square.jpg` is the blue version, for places that need a large square. You MUST NOT redraw, recolour or crop the logo. If you replace a picture, give the file a new name, because browsers keep the old one for a while.
 
 ## Choosing
 
-The tables in `docs/how-it-works.md` say when to use a link or a button, a list or an accordion, tabs or a stepper, a switch, a checkbox or a radio, a radio group or a select, a text field or a text area, help text, a tooltip or a toggletip, and a modal, a drawer or a page.
+The tables in `docs/which-component.md` say when to use a link or a button, a list or an accordion, tabs or a stepper, a switch, a checkbox or a radio, a radio group or a select, a text field or a text area, help text, a tooltip or a toggletip, and a modal, a drawer or a page.
 
 ## Making a page
 

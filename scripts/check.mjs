@@ -100,14 +100,20 @@ for (const file of globSync('src/components/**/*.stories.js')) {
   if (!read(file).includes(`id: 'components-${name?.toLowerCase().replaceAll(' ', '-')}'`)) errors.push(`${file}: add the id without the folder, so old links still work`);
 }
 
-const folders = [...read('docs/how-it-works.md').split('## Which folder is a block in?')[1].split('\n## ')[0].matchAll(/^\| ([A-Z]\w+) \|/gm)].map(([, name]) => name);
+const folders = [...read('docs/how-it-works.md').split('## Which folder is a block or a page in?')[1].split('\n## ')[0].matchAll(/^\| ([A-Z][\w ]+) \| .* \| (Yes)? ?\| (Yes)? ?\|$/gm)];
+const foldersFor = (place) => folders.filter((row) => row[place]).map(([, name]) => name);
 for (const file of globSync('src/blocks/*.stories.js')) {
   const code = read(file);
-  const folder = code.match(/title: 'Blocks\/(\w+)'/)?.[1];
-  if (!folders.includes(folder)) errors.push(`${file}: there is no folder called ${folder} in docs/how-it-works.md`);
+  const folder = code.match(/title: 'Blocks\/([\w ]+)'/)?.[1];
+  if (!foldersFor(2).includes(folder)) errors.push(`${file}: there is no folder called ${folder} in docs/how-it-works.md`);
   const links = code.match(/figma\.com\/design\/[^"]*node-id=\d+-\d+/g)?.length ?? 0;
   const stories = code.match(/^export const /gm).length;
   if (links !== stories) errors.push(`${file}: ${stories} blocks, but ${links} links to Figma`);
+}
+
+for (const file of globSync('src/templates/*.stories.js')) {
+  const folder = read(file).match(/title: 'Templates\/([\w ]+)'/)?.[1];
+  if (!foldersFor(3).includes(folder)) errors.push(`${file}: there is no folder for templates called ${folder} in docs/how-it-works.md`);
 }
 
 const { version } = JSON.parse(read('package.json'));

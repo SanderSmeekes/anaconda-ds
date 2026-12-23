@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.78.0
+
+*23 December 2026, 11:55*
+
+- The menu in Storybook is tidied up. Blocks and templates have the same folders now: Log in, Content, Shop, Projects, People, Account, Money and Feedback. Decision 83.
+- "Which component?" is a page by itself.
+- The explanation of Hiss or Kiss is next to the game, and All components is on top of the components.
+- Removed: the pages to review something in a project. You approve something on its card again.
+
 ## 0.77.1
 
 *22 December 2026, 22:53*

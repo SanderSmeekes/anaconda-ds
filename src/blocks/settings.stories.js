@@ -3,9 +3,10 @@ import '../index.js';
 import { blocks } from '../../.storybook/blocks.js';
 
 export default {
-  title: 'Blocks/Settings',
+  title: 'Blocks/Account',
+  id: 'blocks-settings',
   tags: ['draft'],
-  parameters: blocks('For choices that someone makes once and changes later.'),
+  parameters: blocks('For your own settings, messages and plan.'),
 };
 
 /**

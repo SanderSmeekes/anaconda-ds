@@ -1,3 +1,6 @@
+// Blocks and templates share these, in the order in which someone meets them. docs/how-it-works.md says what is in each one.
+const folders = ['Log in', 'Content', 'Shop', 'Projects', 'People', 'Account', 'Money', 'Feedback'];
+
 export default {
   framework: '@storybook/web-components-vite',
   stories: ['../src/**/*.mdx', '../src/**/*.stories.js'],
@@ -7,17 +10,33 @@ export default {
     {
       order: [
         'About',
-        ['Start here', 'Overview', 'How it works', 'Component API', 'Decisions', 'Hiss or Kiss', 'Changelog'],
+        ['Start here', 'How it works', 'Which component', 'Component API', 'Decisions', 'Changelog'],
         'Foundations',
-        ['Themes', 'Tokens'],
+        ['Themes', 'Tokens', 'Token examples', 'Type scale'],
         'Components',
-        ['Actions', 'Forms', 'Navigation', 'Data', 'Content', 'Feedback', 'Overlays'],
+        [
+          'All components',
+          'Actions',
+          ['Button', 'Button group', 'Link', 'Menu'],
+          'Forms',
+          ['Checkbox', 'File upload', 'Quantity', 'Radio group', 'Select', 'Slider', 'Switch', 'Text area', 'Text field'],
+          'Navigation',
+          ['App header', 'Breadcrumb', 'Search', 'Stepper', 'Tabs'],
+          'Data',
+          ['Filter', 'List', 'Meter', 'Table', 'Timeline'],
+          'Content',
+          ['Accordion', 'Avatar', 'Badge', 'Card', 'Carousel', 'Chip', 'Embed', 'Icon', 'Media', 'Prose'],
+          'Feedback',
+          ['Banner', 'Skeleton', 'Spinner', 'Toast'],
+          'Overlays',
+          ['Drawer', 'Modal', 'Toggletip', 'Tooltip'],
+        ],
         'Blocks',
-        ['Commerce', 'Content', 'People', 'Settings', 'Projects', 'Feedback'],
+        folders,
         'Prototype',
         ['Commonroom', 'Tasks for a test'],
         'Templates',
-        ['Account', 'Checkout', 'Content', 'Money', 'Projects'],
+        folders,
         'Experiments',
       ],
     },

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.84.2
+
+*23 December 2026, 21:23*
+
+- The files that Storybook writes for an AI have the whole text now. Before, a guide like Tokens was only three lines of code in there, and a component had no rules and no keys.
+- Component pages say what you cannot combine, like `required` and `optional` on one field.
+- The page Tokens links to the token files, and every component page to the same facts as data.
+- The plain pages say for each kind of rule how it is checked: by a script, or by hand.
+
 ## 0.84.1
 
 *23 December 2026, 20:25*

@@ -91,6 +91,7 @@ const describe = (one) => {
   const events = one.events?.filter(({ description }) => description) ?? [];
   if (events.length) parts.push(`### Events of ${name}\n\n${table(['Event', 'When'], events.map(({ name: event, description }) => [`\`${event}\``, description]))}`);
   if (one.rules) parts.push(`### Rules for ${name}\n\n${one.rules.map((rule) => `- ${rule.replace(/\b(MUST NOT|MUST|SHOULD NOT|SHOULD|MAY)\b/g, '**$1**')}`).join('\n')}`);
+  if (one.never) parts.push(`### What you cannot combine in ${name}\n\n${table(['You **MUST NOT** combine', 'Why'], one.never.map(({ what, why }) => [what, why]))}`);
   const keys = one.keyboard ?? [];
   parts.push(`### Keyboard for ${name}\n\n${keys[0]?.key === 'none' ? `It has no keyboard input. ${keys[0].description}` : table(['Key', 'What it does'], keys.map(({ key, description }) => [key, description]))}`);
   return parts.join('\n\n');
@@ -126,7 +127,20 @@ ${examples.slice(0, 4).map(([title, text]) => `### ${title}\n\n\`\`\`html\n${tex
 See [every example of ${name} in Storybook](${SITE}?path=/docs/${id}--docs).
 ## How to use it
 
+The same as data, made from the code: [custom-elements.json](${SITE}docs/custom-elements.json).
+
 ${[main, ...parts].map(describe).join('\n\n')}
+
+## How it is checked
+
+| What | How |
+| --- | --- |
+| The keys | A script presses them in a real browser: \`npm run test:keyboard\` |
+| Every property | A script changes it and looks if the component follows: \`npm run test:controls\` |
+| Names, roles and contrast | A script looks at every example in light and dark: \`npm run test:accessibility\` and \`npm run test:contrast\` |
+| High contrast mode | A script: \`npm run test:high-contrast\` |
+| Tokens, and a submit button in a group | A script reads the code: \`npm run check\` |
+| The other rules on this page | By hand, when someone looks at the page |
 ${used.length ? `\n## Where it is used\n\n${used.map(({ kind, name: place, story }) => `- [${place}](${SITE}?path=/story/${story})${kind === 'Block' ? ', a block' : ''}`).join('\n')}\n` : ''}`;
 };
 
@@ -218,4 +232,45 @@ writeFileSync(
     .replace(/<title>.*?<\/title>/, '<title>Anaconda design system</title>')
     .replace('</body>', `<noscript>\n<main>\n${toHtml(`# Anaconda design system\n\n${intro}\n\n${list((page) => `./docs/${page}.html`)}`, 'index')}\n</main>\n</noscript>\n</body>`),
 );
+/* What Storybook gives to an AI */
+
+// Storybook also writes files for an AI. For a component they only have the first lines, and for a guide only the code that imports the text.
+// So the whole text goes in here too. The pages of Storybook itself do not use these parts.
+const change = (file, edit) => {
+  const data = JSON.parse(read(file));
+  edit(data);
+  writeFileSync(file, JSON.stringify(data));
+};
+const CORE = 'storybook-static/services/core/docgen/';
+const elements = Object.fromEntries(folders.flatMap(([, names]) => names.map((name) => [`components-${slug(name)}`, pages[slug(name)]])));
+change('storybook-static/manifests/components.json', ({ components }) => {
+  for (const [id, text] of Object.entries(elements)) {
+    const one = components[id];
+    if (!one) throw new Error(`storybook-static/manifests/components.json: there is no ${id}`);
+    one.summary = one.description?.split(/(?<=\.)\s/)[0];
+    one.description = text;
+  }
+});
+for (const [id, text] of Object.entries(elements)) {
+  change(`${CORE}${id}.json`, ({ components }) => {
+    // A link and a long text are not elements, so there is nothing about them here.
+    if (components[id]) components[id].apiDescription = text;
+  });
+}
+let guidesDone = 0;
+for (const file of globSync('storybook-static/services/addon-docs/mdx/*.json')) {
+  change(file, ({ components }) => {
+    for (const one of Object.values(components).flatMap(({ docs }) => Object.values(docs))) {
+      const from = one.content.match(/import \w+ from '([^']+\.md)\?raw'/)?.[1];
+      if (!from) continue;
+      const text = readFileSync(new URL(from, new URL(one.path, `file://${process.cwd()}/`)), 'utf8').replace(/<!--.*?-->\n?/g, '');
+      const rest = one.content.replace(/^import .*\n/gm, '').replace(/<Meta[^>]*>\n*/, '');
+      one.content = rest.replace(/<Text>\{[^\n]*\}<\/Text>/, () => text).trim();
+      if (!one.content.includes(text.trim().slice(0, 200))) throw new Error(`${file}: the text is not in it`);
+      guidesDone++;
+    }
+  });
+}
+if (guidesDone < 9) throw new Error('storybook-static/services/addon-docs: Storybook changed how it saves the guides');
+
 console.log(`✓ ${Object.keys(pages).length + 1} plain pages in storybook-static/docs`);

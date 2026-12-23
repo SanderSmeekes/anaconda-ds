@@ -270,6 +270,12 @@
               "when": "It is only one short explanation."
             }
           ],
+          "never": [
+            {
+              "what": "`variant=\"card\"` inside an `ana-card`",
+              "why": "That is a card in a card."
+            }
+          ],
           "usedIn": [
             {
               "kind": "Template",
@@ -1689,6 +1695,12 @@
               "when": "It needs a sentence, and not a word."
             }
           ],
+          "never": [
+            {
+              "what": "A badge inside a button or a link",
+              "why": "People think that they can press it by itself."
+            }
+          ],
           "usedIn": [
             {
               "kind": "Block",
@@ -1995,6 +2007,12 @@
             {
               "use": "ana-badge",
               "when": "One or two words are enough."
+            }
+          ],
+          "never": [
+            {
+              "what": "A button in it with another variant than `text`",
+              "why": "The colours do not fit."
             }
           ],
           "usedIn": [
@@ -2918,6 +2936,24 @@
               "when": "It turns something on or off, and stays like that."
             }
           ],
+          "never": [
+            {
+              "what": "`icon-only` without a text in the button",
+              "why": "The text is the name for a screen reader."
+            },
+            {
+              "what": "`icon-only` without `icon`",
+              "why": "Then the button is empty."
+            },
+            {
+              "what": "`done` without `done-label`",
+              "why": "Then nobody sees that it worked."
+            },
+            {
+              "what": "`type=\"submit\"` outside an `ana-button-group`",
+              "why": "On a phone it does not fill the line."
+            }
+          ],
           "usedIn": [
             {
               "kind": "Component",
@@ -3310,6 +3346,12 @@
             "The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary.",
             "A card MUST NOT get a red border or background for a dangerous action. Use a `critical` button, that asks first in a modal.",
             "A card fills the space it gets, so its place on the page MUST have a width."
+          ],
+          "never": [
+            {
+              "what": "An `ana-card` inside an `ana-card`",
+              "why": "Use `ana-list` or `ana-divider` to separate the parts."
+            }
           ],
           "usedIn": [
             {
@@ -3714,6 +3756,12 @@
             "It SHOULD have 3 to 8 slides. A `gallery` SHOULD have 2 to 6, so the small pictures fit on one line.",
             "`gallery` MUST only be for pictures of the same thing, like a product.",
             "The `label` MUST say what the row is, like \"The week in four drawings\"."
+          ],
+          "never": [
+            {
+              "what": "`variant=\"gallery\"` with cards",
+              "why": "It is only for pictures of the same thing."
+            }
           ],
           "usedIn": [
             {
@@ -4182,6 +4230,12 @@
             {
               "use": "ana-radio-group",
               "when": "People can only choose one of them."
+            }
+          ],
+          "never": [
+            {
+              "what": "`required` inside an `ana-checkbox-group`",
+              "why": "The group has `required`, and then one is enough."
             }
           ],
           "usedIn": [
@@ -5074,6 +5128,12 @@
               "when": "The rows have a link or a button."
             }
           ],
+          "never": [
+            {
+              "what": "`total` on more than one `ana-fact`",
+              "why": "Only the last row adds up the others."
+            }
+          ],
           "usedIn": [
             {
               "kind": "Block",
@@ -5600,6 +5660,12 @@
             "It MUST be the variant `button` if the page shows the file itself, like a new profile photo.",
             "It MUST NOT send the file by itself. While the form is on its way, use `loading` on the button of the form.",
             "In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark."
+          ],
+          "never": [
+            {
+              "what": "`required` and `optional`",
+              "why": "A field is one or the other."
+            }
           ],
           "usedIn": [
             {
@@ -7632,6 +7698,12 @@
               "when": "People can go on without an answer."
             }
           ],
+          "never": [
+            {
+              "what": "A modal that opens from a modal",
+              "why": "Put the question in the first one, or use a page."
+            }
+          ],
           "usedIn": [
             {
               "kind": "Block",
@@ -8302,6 +8374,16 @@
             {
               "use": "ana-checkbox",
               "when": "The only answers are yes and no."
+            }
+          ],
+          "never": [
+            {
+              "what": "`variant=\"tile\"` with `end` on a radio",
+              "why": "There is no room for a price in a small card."
+            },
+            {
+              "what": "`variant=\"card\"` inside an `ana-card`",
+              "why": "That is a card in a card."
             }
           ],
           "usedIn": [
@@ -9573,6 +9655,12 @@
               "when": "It makes a list on the page shorter."
             }
           ],
+          "never": [
+            {
+              "what": "`required` and `optional`",
+              "why": "A field is one or the other."
+            }
+          ],
           "usedIn": [
             {
               "kind": "Template",
@@ -10140,6 +10228,12 @@
               "when": "You know what is coming, like a list."
             }
           ],
+          "never": [
+            {
+              "what": "A spinner and `loading` on a button at the same time",
+              "why": "One of them is enough."
+            }
+          ],
           "usedIn": [
             {
               "kind": "Component",
@@ -10506,6 +10600,12 @@
             {
               "use": "ana-tabs",
               "when": "People can open the parts in any order."
+            }
+          ],
+          "never": [
+            {
+              "what": "`can-go-back` without a listener for `back`",
+              "why": "Then the step looks like a button and does nothing."
             }
           ],
           "usedIn": [
@@ -11706,6 +11806,12 @@
               "when": "The answer is one line."
             }
           ],
+          "never": [
+            {
+              "what": "`required` and `optional`",
+              "why": "A field is one or the other."
+            }
+          ],
           "usedIn": [
             {
               "kind": "Block",
@@ -12185,6 +12291,12 @@
             {
               "use": "ana-quantity",
               "when": "It is a small number of things."
+            }
+          ],
+          "never": [
+            {
+              "what": "`required` and `optional`",
+              "why": "A field is one or the other."
             }
           ],
           "usedIn": [
@@ -13351,6 +13463,12 @@
             {
               "use": "ana-toggletip",
               "when": "It is an explanation, or people on a phone need it too."
+            }
+          ],
+          "never": [
+            {
+              "what": "A tooltip with a link or a button in the hint",
+              "why": "Nobody can reach it. Use `ana-toggletip`."
             }
           ],
           "usedIn": [

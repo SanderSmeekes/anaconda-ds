@@ -111,6 +111,17 @@ color: var(--ana-color-text-muted);
 2. Run `npm run check`. It tests the format and the contrast.
 3. Run `npm run storybook` to see the result. The tables on this page update too.
 
+## The files
+
+The values on this page come from these files. They follow the format of the [Design Tokens Community Group](https://www.designtokens.org) (DTCG), so a tool can read them.
+
+| File | What is in it |
+| --- | --- |
+| [primitives.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/primitives.tokens.json) | The palette |
+| [structure.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/structure.tokens.json) | Space, size, radius, font and motion |
+| [color.light.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/color.light.tokens.json) and [color.dark.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/color.dark.tokens.json) | The colours by purpose, for light and for dark |
+| [theme.glossy.tokens.json](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.glossy.tokens.json), [basic](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.basic.tokens.json), [fern](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.fern.tokens.json) and [bubble](https://sandersmeekes.github.io/anaconda-ds/docs/tokens/theme.bubble.tokens.json) | What each theme chooses |
+
 ## Color
 
 Each colour has a value for light and for dark. The name stays the same, so a component does not need to know which mode is on. The values here are from the theme Glossy.

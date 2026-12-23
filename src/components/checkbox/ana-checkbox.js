@@ -15,6 +15,7 @@ import { choiceStyles } from '../choice-styles.js';
  * @rule Two or more that answer one question MUST be in an `ana-checkbox-group`.
  * @instead ana-switch - It works right away, without a button to save it.
  * @instead ana-radio-group - People can only choose one of them.
+ * @never `required` inside an `ana-checkbox-group` - The group has `required`, and then one is enough.
  * @keyboard Tab - Moves to the checkbox. A disabled checkbox is skipped.
  * @keyboard Space - Turns the checkbox on or off.
  * @keyboard Enter - Sends the form that the checkbox is in.

@@ -170,7 +170,8 @@ for (const [folder, names] of Object.entries(componentFolders).slice(1)) {
 
 // Two components that look like each other name each other.
 const all = manifest.modules.flatMap(({ declarations }) => declarations).filter(({ tagName }) => tagName);
-for (const { tagName, instead = [], rules } of all) {
+for (const { tagName, instead = [], never = [], rules } of all) {
+  for (const { what, why } of never) if (!what || !why) errors.push(`${tagName}: write @never like "@never \`required\` and \`optional\` - A field is one or the other."`);
   const isPart = all.some((one) => one !== undefined && tagName !== one.tagName && tagName.startsWith(`${one.tagName}-`)) || !globSync(`src/components/*/${tagName}.stories.js`).length;
   if (!rules && !isPart && tagName !== 'ana-icon') errors.push(`${tagName}: add at least one @rule`);
   for (const { use, when } of instead) {

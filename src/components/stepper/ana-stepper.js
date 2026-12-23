@@ -20,6 +20,7 @@ import './ana-step.js';
  * @instead ana-timeline - It already happened.
  * @instead ana-breadcrumb - It says where a page is on the site.
  * @instead ana-tabs - People can open the parts in any order.
+ * @never `can-go-back` without a listener for `back` - Then the step looks like a button and does nothing.
  * @keyboard Tab - With `can-go-back`, moves to the next step that is done. Without it, or on a narrow screen, the keyboard skips it.
  * @keyboard Enter or Space - Goes back to that step.
  */

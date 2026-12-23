@@ -21,6 +21,7 @@ const hasFiles = (event) => event.dataTransfer?.types.includes('Files');
  * @rule It MUST be the variant `button` if the page shows the file itself, like a new profile photo.
  * @rule It MUST NOT send the file by itself. While the form is on its way, use `loading` on the button of the form.
  * @rule In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.
+ * @never `required` and `optional` - A field is one or the other.
  * @keyboard Tab - Moves to the button, and then to the button to take out each file. Something disabled is skipped.
  * @keyboard Enter or Space - Opens the files of the computer, or takes out the file.
  */

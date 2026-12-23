@@ -11,6 +11,7 @@ import { ring, turn } from '../spinner-styles.js';
  * @rule It MUST NOT be next to a button that someone pressed. Use `loading` on the button.
  * @rule If it takes less than a second, you SHOULD show nothing. If it takes more than a few seconds, it SHOULD have `show-label`.
  * @instead ana-skeleton - You know what is coming, like a list.
+ * @never A spinner and `loading` on a button at the same time - One of them is enough.
  * @keyboard none - There is nothing to press, so the keyboard skips it.
  */
 export class AnaSpinner extends LitElement {

@@ -47,6 +47,21 @@ const instead = {
   },
 };
 
+// Adds our own @never tag, like: @never `required` and `optional` - A field is one or the other.
+const never = {
+  name: 'never',
+  analyzePhase({ ts, node, moduleDoc }) {
+    if (!ts.isClassDeclaration(node)) return;
+    const found = ts
+      .getJSDocTags(node)
+      .filter((tag) => tag.tagName.text === 'never')
+      .map((tag) => (ts.getTextOfJSDocComment(tag.comment) ?? '').replace(/\s+/g, ' ').trim().match(/^(.+?) - (.+)$/)?.slice(1) ?? [])
+      .map(([what, why]) => ({ what, why }));
+    const declaration = moduleDoc.declarations.find(({ name }) => name === node.name.text);
+    if (declaration && found.length) declaration.never = found;
+  },
+};
+
 // Looks in the code where every component is used, so nobody has to write that down.
 const usedIn = {
   name: 'used-in',
@@ -83,5 +98,5 @@ export default {
   globs: ['src/components/**/ana-*.js'],
   exclude: ['**/*.stories.js'],
   litelement: true,
-  plugins: [keyboard, rules, instead, usedIn, inside, order],
+  plugins: [keyboard, rules, instead, never, usedIn, inside, order],
 };

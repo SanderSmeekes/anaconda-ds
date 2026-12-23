@@ -19,6 +19,7 @@ const DOT = 8;
  * @rule It SHOULD have 3 to 8 slides. A `gallery` SHOULD have 2 to 6, so the small pictures fit on one line.
  * @rule `gallery` MUST only be for pictures of the same thing, like a product.
  * @rule The `label` MUST say what the row is, like "The week in four drawings".
+ * @never `variant="gallery"` with cards - It is only for pictures of the same thing.
  * @keyboard Tab - Moves to the controls in the slides, and then to the buttons for the previous and the next one.
  * @keyboard Enter or Space - On a button, goes to the previous or the next one. On a small picture, makes that one large.
  */

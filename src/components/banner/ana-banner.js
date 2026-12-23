@@ -10,6 +10,7 @@ import { LitElement, css, html } from 'lit';
  * @instead ana-toast - It says that something worked, and it can go away by itself.
  * @instead ana-modal - Someone has to answer before they can go on.
  * @instead ana-badge - One or two words are enough.
+ * @never A button in it with another variant than `text` - The colours do not fit.
  * @keyboard none - A banner is not a control, so the keyboard skips it. It only stops at the buttons in `actions`.
  * @rule The text MUST say what it means, not only the colour.
  * @rule It MUST NOT ask for an answer before someone can go on. Use ana-modal for that.

@@ -17,6 +17,7 @@ import { RequiredController } from '../required.js';
  * @instead ana-menu - Every option starts an action or opens a page.
  * @instead ana-radio-group - There are fewer than 7 options, or people want to compare them.
  * @instead ana-filter - It makes a list on the page shorter.
+ * @never `required` and `optional` - A field is one or the other.
  * @keyboard Tab - Moves to the select. A disabled select is skipped.
  * @keyboard Space or Alt + Arrow down - Opens the list.
  * @keyboard Arrow up or Arrow down - Moves to another option. In the open list, Enter chooses it.

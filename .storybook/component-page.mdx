@@ -76,6 +76,17 @@ export const Instead = () => {
   );
 };
 
+export const Never = () => {
+  const rows = useComponent()?.never;
+  if (!rows) return null;
+  return (
+    <>
+      <Heading>What you cannot combine</Heading>
+      <Text>{`| You MUST NOT combine | Why |\n| --- | --- |\n${rows.map(({ what, why }) => `| ${what} | ${why} |`).join('\n')}`}</Text>
+    </>
+  );
+};
+
 export const UsedIn = () => {
   const places = useComponent()?.usedIn;
   if (!places) return null;
@@ -116,6 +127,8 @@ export const UsedIn = () => {
 <Instead />
 
 <Rules />
+
+<Never />
 
 ## Keyboard
 

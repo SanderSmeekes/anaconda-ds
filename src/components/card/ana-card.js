@@ -17,6 +17,7 @@ import { LitElement, css, html } from 'lit';
  * @rule The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary.
  * @rule A card MUST NOT get a red border or background for a dangerous action. Use a `critical` button, that asks first in a modal.
  * @rule A card fills the space it gets, so its place on the page MUST have a width.
+ * @never An `ana-card` inside an `ana-card` - Use `ana-list` or `ana-divider` to separate the parts.
  * @keyboard none - A card is not a control, so the keyboard skips it. It only stops at the controls inside. A link over the whole card is one stop.
  */
 export class AnaCard extends LitElement {

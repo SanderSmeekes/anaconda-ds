@@ -21,6 +21,8 @@ import './ana-radio.js';
  * @instead ana-select - There are 7 or more options, and people know which one they want.
  * @instead ana-checkbox-group - People can choose more than one.
  * @instead ana-checkbox - The only answers are yes and no.
+ * @never `variant="tile"` with `end` on a radio - There is no room for a price in a small card.
+ * @never `variant="card"` inside an `ana-card` - That is a card in a card.
  * @keyboard Tab - Moves to the chosen option, or to the first one if nothing is chosen. The next Tab leaves the group.
  * @keyboard Arrow down or Arrow right - Chooses the next option.
  * @keyboard Arrow up or Arrow left - Chooses the previous option.

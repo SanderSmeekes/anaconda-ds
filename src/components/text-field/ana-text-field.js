@@ -20,6 +20,7 @@ import { currencyParts, readAmount } from './amount.js';
  * @instead ana-search - People look for something.
  * @instead ana-slider - The number does not have to be exact.
  * @instead ana-quantity - It is a small number of things.
+ * @never `required` and `optional` - A field is one or the other.
  * @keyboard Tab - Moves to the field. A disabled field is skipped.
  * @keyboard Enter - Sends the form that the field is in.
  * @keyboard Arrow keys, in a date - Change the day, the month or the year. Tab moves between them. The browser does this.

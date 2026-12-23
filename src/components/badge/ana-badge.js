@@ -12,6 +12,7 @@ import { LitElement, css, html } from 'lit';
  * @rule A row or a card SHOULD have only one, and only if it changes what someone does.
  * @instead ana-chip - It is something that someone chose, and can take out again.
  * @instead ana-banner - It needs a sentence, and not a word.
+ * @never A badge inside a button or a link - People think that they can press it by itself.
  * @keyboard none - A badge is not a control, so the keyboard skips it.
  */
 export class AnaBadge extends LitElement {

@@ -26,6 +26,10 @@ const allowPress = { handleEvent() {}, passive: true };
  * @rule After something is saved and people stay on the page, the button MUST say so with `done`. If something changed in another place, a message in that card MAY come with it.
  * @instead .ana-link - It goes to another page.
  * @instead ana-switch - It turns something on or off, and stays like that.
+ * @never `icon-only` without a text in the button - The text is the name for a screen reader.
+ * @never `icon-only` without `icon` - Then the button is empty.
+ * @never `done` without `done-label` - Then nobody sees that it worked.
+ * @never `type="submit"` outside an `ana-button-group` - On a phone it does not fill the line.
  * @keyboard Tab - Moves to the button. A disabled button is skipped.
  * @keyboard Enter - Starts the action.
  * @keyboard Space - Starts the action.

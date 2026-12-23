@@ -13,6 +13,7 @@ import './ana-fact.js';
  * @rule `total` MUST only be on the last fact.
  * @instead ana-table - You compare more things.
  * @instead ana-list - The rows have a link or a button.
+ * @never `total` on more than one `ana-fact` - Only the last row adds up the others.
  * @keyboard none - It is only something to read.
  */
 export class AnaFacts extends LitElement {

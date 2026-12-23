@@ -12,6 +12,7 @@ let current = null;
  * @rule A button with only an icon SHOULD have one with its name, because not everyone knows what an icon means.
  * @rule It MUST NOT hold something people need, because it does not open on touch.
  * @instead ana-toggletip - It is an explanation, or people on a phone need it too.
+ * @never A tooltip with a link or a button in the hint - Nobody can reach it. Use `ana-toggletip`.
  * @keyboard Tab - Moves to the control and opens the hint at once. The hint closes when you leave.
  * @keyboard Escape - Closes the hint. Focus stays on the control.
  */

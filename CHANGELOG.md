@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.84.5
+
+*23 December 2026, 23:16*
+
+- Every token has one name in the docs, the one from the CSS, like `--ana-color-action-primary-default`. The page Tokens used two ways to write it, and an AI gave three different answers to the same question.
+- On the plain pages, a component is always called by its own name, like `ana-badge`.
+
 ## 0.84.4
 
 *23 December 2026, 22:26*

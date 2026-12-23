@@ -108,9 +108,9 @@ const componentPage = (name) => {
   const parts = [...(code.match(/subcomponents: \{(.*)\}/)?.[1] ?? '').matchAll(/'(ana-[\w-]+)':/g)].map(([, tag]) => all.find(({ tagName }) => tagName === tag));
   const examples = storiesOf(id).map((story) => [story.name, clean(story.snippet), story.id]).filter(([, text]) => text);
   const used = main.usedIn?.filter(({ story }) => story) ?? [];
-  return `# ${name}
+  return `# ${main.tagName}
 
-The element is \`${main.tagName}\`.
+Its name is \`${main.tagName}\`. Always use that name, in code and when you talk about it.
 
 ## When to use it
 
@@ -146,6 +146,8 @@ ${used.length ? `\n## Where it is used\n\n${used.map(({ kind, name: place, story
 
 /* The pages */
 
+const tags = Object.fromEntries(folders.flatMap(([, names]) => names.map((name) => [`ana-${slug(name)}`, slug(name)])));
+
 const pages = Object.fromEntries([
   ...guides.map(([page, , file]) => [page, read(file).replace(/<img[^>]*>\n+/, '')]),
   ...folders.flatMap(([, names]) => names.map((name) => [slug(name), componentPage(name)])),
@@ -160,7 +162,7 @@ ${folders
       `## ${folder}\n\n${names
         .map((name) => {
           const about = all.find(({ tagName }) => tagName === `ana-${slug(name)}`)?.description ?? (name === 'Link' ? 'Goes to another page or place.' : 'Long text that people read from top to bottom.');
-          return `- [${name}](${link(slug(name))}): ${about.split(/(?<=\.)\s/)[0].replace(/\s+/g, ' ')}`;
+          return `- [${tags[`ana-${slug(name)}`] && all.some(({ tagName }) => tagName === `ana-${slug(name)}`) ? `ana-${slug(name)}` : name}](${link(slug(name))}): ${about.split(/(?<=\.)\s/)[0].replace(/\s+/g, ' ')}`;
         })
         .join('\n')}`,
   )
@@ -176,7 +178,6 @@ const intro = `Anaconda is a small library of web components, made with Lit. It 
 
 // A link to a file in the repo goes to the page here, if there is one.
 const pageOf = Object.fromEntries(guides.map(([page, , file]) => [file, page]));
-const tags = Object.fromEntries(folders.flatMap(([, names]) => names.map((name) => [`ana-${slug(name)}`, slug(name)])));
 const toHtml = (text, page) =>
   marked
     .parse(text)

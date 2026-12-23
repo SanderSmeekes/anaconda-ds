@@ -2,18 +2,20 @@
 
 A token is a design choice with a name. Components use the name, so you change a value in one place and it changes everywhere.
 
+**Every token has one name, and that is the name in the CSS**, like `--ana-color-action-primary-default`. Always use that one, also when you talk about it. In the token files and in Figma it is the same token, written in the way of that tool: with groups inside groups in the files, and with a slash in Figma.
+
 ## Primitive, semantic or component?
 
 Most design systems have three layers of tokens. We have the first two, with one extra in between, and we leave the third one out on purpose.
 
 | Layer | The question it answers | Ours | Can a component use it? |
 | --- | --- | --- | --- |
-| **Primitive** | What do we have? | `palette.*`, `space.*`, and `font.size`, `font.weight`, `font.line-height` and `font.letter-spacing` | The palette never. Space and font sizes yes |
-| **Theme** | What does this look choose? | `theme.*` | Never. It only feeds the layer below |
-| **Semantic** | What is it for? | `color.*`, `radius.*`, `size.*`, `shadow.*`, `border-width.*`, `opacity.*`, `motion.*` and `font.family.body` | Yes, always this one first |
+| **Primitive** | What do we have? | `--ana-palette-*`, `--ana-space-*`, and `--ana-font-size-*`, `--ana-font-weight-*`, `--ana-font-line-height-*` and `--ana-font-letter-spacing-*` | The palette never. Space and font sizes yes |
+| **Theme** | What does this look choose? | `--ana-theme-*` | Never. It only feeds the layer below |
+| **Semantic** | What is it for? | `--ana-color-*`, `--ana-radius-*`, `--ana-size-*`, `--ana-shadow-*`, `--ana-border-width-*`, `--ana-opacity-*`, `--ana-motion-*` and `--ana-font-family-body` | Yes, always this one first |
 | **Component** | What is it for in one component? | None | There are none, see below |
 
-You often see it in the name. `palette.cobalt.600` says which blue it is, and not where it goes. `color.action.primary.default` says where it goes, and not which blue it is.
+You often see it in the name. `--ana-palette-cobalt-600` says which blue it is, and not where it goes. `--ana-color-action-primary-default` says where it goes, and not which blue it is.
 
 ### From a blue to a button
 
@@ -21,24 +23,26 @@ A component asks for a job. The job points to the theme, and the theme points to
 
 | Layer | In light | In dark |
 | --- | --- | --- |
-| The component `ana-button` asks for | `color.action.primary.default` | `color.action.primary.default` |
-| Semantic, points to | `theme.main.600` | `theme.main.400` |
-| Theme, points to | `palette.cobalt.600` | `palette.cobalt.400` |
+| The component `ana-button` asks for | `--ana-color-action-primary-default` | `--ana-color-action-primary-default` |
+| Semantic, points to | `--ana-theme-main-600` | `--ana-theme-main-400` |
+| Theme, points to | `--ana-palette-cobalt-600` | `--ana-palette-cobalt-400` |
 | Primitive, holds the value | `#1f3ee2` | `#93a8ff` |
+
+So the token for the fill of the main button is `--ana-color-action-primary-default`. The other names are only the way to its value, and you never use them in a component.
 
 A token only points to a layer above it in the first table, and never to its own layer. You see this with real components in [Token examples](https://sandersmeekes.github.io/anaconda-ds/?path=/story/foundations-token-examples--layers).
 
 ### Three things that are a bit different here
 
-- **Space and font sizes have no semantic layer.** `space.4` is 16, and it has no job in its name. A component uses it straight away. A name like `space.card` would only be a second name for the same number.
-- **Radius has the names of a scale, but it is semantic.** `radius.md` is not "the middle one", it is "buttons and fields". The description says the job. In the theme Bubble it is fully round, and in Fern almost square.
+- **Space and font sizes have no semantic layer.** `--ana-space-4` is 16, and it has no job in its name. A component uses it straight away. A name like `--ana-space-card` would only be a second name for the same number.
+- **Radius has the names of a scale, but it is semantic.** `--ana-radius-md` is not "the middle one", it is "buttons and fields". The description says the job. In the theme Bubble it is fully round, and in Fern almost square.
 - **Red, green, yellow and the blue of a message skip the theme.** They go from semantic straight to the palette, because an error has to look like an error in every theme.
 
 ### Why no component tokens?
 
-A component token is a name like `button.background`. It is useful if you want to change only the button and nothing else, for a brand or a team. Nobody needs that here, and each one is one more name to keep up to date. A button and a selected switch may change together, and that is what we want.
+A component token is a name like `--ana-button-background`. It is useful if you want to change only the button and nothing else, for a brand or a team. Nobody needs that here, and each one is one more name to keep up to date. A button and a selected switch may change together, and that is what we want.
 
-Two tokens come close: `size.avatar-lg` and `size.control-lg`. They were made for one place, but they are about a size and not about one component.
+Two tokens come close: `--ana-size-avatar-lg` and `--ana-size-control-lg`. They were made for one place, but they are about a size and not about one component.
 
 Make a component token only if one component has to be different in a theme, and the semantic one cannot do it. Then write down why in [Decisions](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/decisions.md). Sometimes a component has a variable that does not start with `--ana-`, like `--fill`. That is for the inside of the component, so it is not a token and you MUST NOT use it.
 
@@ -62,43 +66,43 @@ This is what each theme chooses. **Layer:** Theme, between primitive and semanti
 
 | Token | Glossy | Basic | Fern | Bubble |
 | --- | --- | --- | --- | --- |
-| `theme.neutral.0` | `#ffffff` mist 0 | `#ffffff` neutral 0 | `#fffdf7` sand 0 | `#fffbfd` mauve 0 |
-| `theme.neutral.50` | `#f0f2f6` mist 50 | `#f7f7f8` neutral 50 | `#f8f5ec` sand 50 | `#fcf1f6` mauve 50 |
-| `theme.neutral.100` | `#eceef2` mist 100 | `#efeff1` neutral 100 | `#efebde` sand 100 | `#f6e5ed` mauve 100 |
-| `theme.neutral.200` | `#dadee6` mist 200 | `#e2e2e6` neutral 200 | `#dfd9c7` sand 200 | `#ebd0dd` mauve 200 |
-| `theme.neutral.300` | `#c0c6d2` mist 300 | `#c6c6cd` neutral 300 | `#c8c0aa` sand 300 | `#d3b3c3` mauve 300 |
-| `theme.neutral.500` | `#7a8396` mist 500 | `#7b7b86` neutral 500 | `#857d68` sand 500 | `#8e7080` mauve 500 |
-| `theme.neutral.600` | `#3f4655` mist 600 | `#4d4d57` neutral 600 | `#524c3d` sand 600 | `#5c4552` mauve 600 |
-| `theme.neutral.700` | `#353c4c` mist 700 | `#3f3f48` neutral 700 | `#464032` sand 700 | `#4b3542` mauve 700 |
-| `theme.neutral.800` | `#2b3140` mist 800 | `#29292f` neutral 800 | `#332e23` sand 800 | `#37262f` mauve 800 |
-| `theme.neutral.900` | `#181c26` mist 900 | `#17171b` neutral 900 | `#201d15` sand 900 | `#24181f` mauve 900 |
-| `theme.neutral.950` | `#0f121a` mist 950 | `#0d0d10` neutral 950 | `#14120c` sand 950 | `#170e13` mauve 950 |
-| `theme.main.300` | `#b3c2ff` cobalt 300 | `#e2e2e6` neutral 200 | `#a3d9b8` forest 300 | `#ffb0d3` pink 300 |
-| `theme.main.400` | `#93a8ff` cobalt 400 | `#f7f7f8` neutral 50 | `#7cc39a` forest 400 | `#ff8dc0` pink 400 |
-| `theme.main.600` | `#1f3ee2` cobalt 600 | `#17171b` neutral 900 | `#1c5f3d` forest 600 | `#9c1e5e` pink 600 |
-| `theme.main.700` | `#1630b0` cobalt 700 | `#3f3f48` neutral 700 | `#164a2f` forest 700 | `#7a1749` pink 700 |
-| `theme.accent.300` | `#b3c2ff` cobalt 300 | `#9db5ff` blue 300 | `#a3d9b8` forest 300 | `#ffb0d3` pink 300 |
-| `theme.accent.400` | `#93a8ff` cobalt 400 | `#8199ff` blue 400 | `#7cc39a` forest 400 | `#ff8dc0` pink 400 |
-| `theme.accent.600` | `#1f3ee2` cobalt 600 | `#2b4dff` blue 600 | `#1c5f3d` forest 600 | `#9c1e5e` pink 600 |
-| `theme.accent.700` | `#1630b0` cobalt 700 | `#1835a0` blue 700 | `#164a2f` forest 700 | `#7a1749` pink 700 |
-| `theme.radius.sm` | 6px | 4px | 2px | 8px |
-| `theme.radius.md` | 12px | 8px | 2px | 999px |
-| `theme.radius.lg` | 20px | 16px | 4px | 32px |
-| `theme.radius.tall` | 12px | 8px | 2px | 18px |
-| `theme.font.body` | Figtree Variable, Figtree, system-ui, sans-serif | Geist Variable, Geist, system-ui, sans-serif | Source Serif 4 Variable, Source Serif 4, Georgia, serif | Nunito Variable, Nunito, system-ui, sans-serif |
-| `theme.press.scale` | 1 | 0.97 | 0.98 | 0.95 |
-| `theme.gloss.shine.light` | 0.3 | 0 | 0 | 0 |
-| `theme.gloss.shine.dark` | 0.4 | 0 | 0 | 0 |
-| `theme.gloss.depth.light` | 0.16 | 0 | 0 | 0 |
-| `theme.gloss.depth.dark` | 0.12 | 0 | 0 | 0 |
-| `theme.gloss.glow.light` | 0.42 | 0 | 0 | 0 |
-| `theme.gloss.glow.dark` | 0.42 | 0 | 0 | 0 |
-| `theme.gloss.rim.light` | 0.75 | 0 | 0 | 0 |
-| `theme.gloss.rim.dark` | 0.14 | 0 | 0 | 0 |
-| `theme.gloss.clear.light` | 0.32 | 0 | 0 | 0 |
-| `theme.gloss.clear.dark` | 0.24 | 0 | 0 | 0 |
-| `theme.gloss.backdrop.light` | 0.2 | 0 | 0 | 0 |
-| `theme.gloss.backdrop.dark` | 0.26 | 0 | 0 | 0 |
+| `--ana-theme-neutral-0` | `#ffffff` mist 0 | `#ffffff` neutral 0 | `#fffdf7` sand 0 | `#fffbfd` mauve 0 |
+| `--ana-theme-neutral-50` | `#f0f2f6` mist 50 | `#f7f7f8` neutral 50 | `#f8f5ec` sand 50 | `#fcf1f6` mauve 50 |
+| `--ana-theme-neutral-100` | `#eceef2` mist 100 | `#efeff1` neutral 100 | `#efebde` sand 100 | `#f6e5ed` mauve 100 |
+| `--ana-theme-neutral-200` | `#dadee6` mist 200 | `#e2e2e6` neutral 200 | `#dfd9c7` sand 200 | `#ebd0dd` mauve 200 |
+| `--ana-theme-neutral-300` | `#c0c6d2` mist 300 | `#c6c6cd` neutral 300 | `#c8c0aa` sand 300 | `#d3b3c3` mauve 300 |
+| `--ana-theme-neutral-500` | `#7a8396` mist 500 | `#7b7b86` neutral 500 | `#857d68` sand 500 | `#8e7080` mauve 500 |
+| `--ana-theme-neutral-600` | `#3f4655` mist 600 | `#4d4d57` neutral 600 | `#524c3d` sand 600 | `#5c4552` mauve 600 |
+| `--ana-theme-neutral-700` | `#353c4c` mist 700 | `#3f3f48` neutral 700 | `#464032` sand 700 | `#4b3542` mauve 700 |
+| `--ana-theme-neutral-800` | `#2b3140` mist 800 | `#29292f` neutral 800 | `#332e23` sand 800 | `#37262f` mauve 800 |
+| `--ana-theme-neutral-900` | `#181c26` mist 900 | `#17171b` neutral 900 | `#201d15` sand 900 | `#24181f` mauve 900 |
+| `--ana-theme-neutral-950` | `#0f121a` mist 950 | `#0d0d10` neutral 950 | `#14120c` sand 950 | `#170e13` mauve 950 |
+| `--ana-theme-main-300` | `#b3c2ff` cobalt 300 | `#e2e2e6` neutral 200 | `#a3d9b8` forest 300 | `#ffb0d3` pink 300 |
+| `--ana-theme-main-400` | `#93a8ff` cobalt 400 | `#f7f7f8` neutral 50 | `#7cc39a` forest 400 | `#ff8dc0` pink 400 |
+| `--ana-theme-main-600` | `#1f3ee2` cobalt 600 | `#17171b` neutral 900 | `#1c5f3d` forest 600 | `#9c1e5e` pink 600 |
+| `--ana-theme-main-700` | `#1630b0` cobalt 700 | `#3f3f48` neutral 700 | `#164a2f` forest 700 | `#7a1749` pink 700 |
+| `--ana-theme-accent-300` | `#b3c2ff` cobalt 300 | `#9db5ff` blue 300 | `#a3d9b8` forest 300 | `#ffb0d3` pink 300 |
+| `--ana-theme-accent-400` | `#93a8ff` cobalt 400 | `#8199ff` blue 400 | `#7cc39a` forest 400 | `#ff8dc0` pink 400 |
+| `--ana-theme-accent-600` | `#1f3ee2` cobalt 600 | `#2b4dff` blue 600 | `#1c5f3d` forest 600 | `#9c1e5e` pink 600 |
+| `--ana-theme-accent-700` | `#1630b0` cobalt 700 | `#1835a0` blue 700 | `#164a2f` forest 700 | `#7a1749` pink 700 |
+| `--ana-theme-radius-sm` | 6px | 4px | 2px | 8px |
+| `--ana-theme-radius-md` | 12px | 8px | 2px | 999px |
+| `--ana-theme-radius-lg` | 20px | 16px | 4px | 32px |
+| `--ana-theme-radius-tall` | 12px | 8px | 2px | 18px |
+| `--ana-theme-font-body` | Figtree Variable, Figtree, system-ui, sans-serif | Geist Variable, Geist, system-ui, sans-serif | Source Serif 4 Variable, Source Serif 4, Georgia, serif | Nunito Variable, Nunito, system-ui, sans-serif |
+| `--ana-theme-press-scale` | 1 | 0.97 | 0.98 | 0.95 |
+| `--ana-theme-gloss-shine-light` | 0.3 | 0 | 0 | 0 |
+| `--ana-theme-gloss-shine-dark` | 0.4 | 0 | 0 | 0 |
+| `--ana-theme-gloss-depth-light` | 0.16 | 0 | 0 | 0 |
+| `--ana-theme-gloss-depth-dark` | 0.12 | 0 | 0 | 0 |
+| `--ana-theme-gloss-glow-light` | 0.42 | 0 | 0 | 0 |
+| `--ana-theme-gloss-glow-dark` | 0.42 | 0 | 0 | 0 |
+| `--ana-theme-gloss-rim-light` | 0.75 | 0 | 0 | 0 |
+| `--ana-theme-gloss-rim-dark` | 0.14 | 0 | 0 | 0 |
+| `--ana-theme-gloss-clear-light` | 0.32 | 0 | 0 | 0 |
+| `--ana-theme-gloss-clear-dark` | 0.24 | 0 | 0 | 0 |
+| `--ana-theme-gloss-backdrop-light` | 0.2 | 0 | 0 | 0 |
+| `--ana-theme-gloss-backdrop-dark` | 0.26 | 0 | 0 | 0 |
 
 <!-- end -->
 
@@ -114,7 +118,7 @@ Red, green, yellow and the blue of a message are not part of a theme. An error h
 
 ## How to pick one
 
-1. **Look for the job, not the look.** For an error message, pick `color.text.critical`, not "red".
+1. **Look for the job, not the look.** For an error message, pick `--ana-color-text-critical`, not "red".
 2. **Never use the palette in a component.** It only feeds the colours by purpose.
 3. **Nothing fits?** Use the closest one first. Add a new token only if the difference has a meaning.
 
@@ -155,7 +159,7 @@ Each colour has a value for light and for dark. The name stays the same, so a co
 | `--ana-color-surface-default` | `#ffffff` neutral 0 | `#0f121a` neutral 950 | Background of a page without cards, and of a field. |
 | `--ana-color-surface-subtle` | `#f0f2f6` neutral 50 | `#0f121a` neutral 950 | Background of a page with cards on it. |
 | `--ana-color-surface-muted` | `#eceef2` neutral 100 | `#2b3140` neutral 800 | A grey part in a page, like the top row of a table or a piece of code. In dark mode it is lighter than the page, so you still see it. Only for normal text, not for an error. |
-| `--ana-color-surface-backdrop` | `#0f121a` neutral 950 | `#0f121a` neutral 950 | The layer over the page behind a modal or a drawer. Always use it with `opacity.backdrop`. |
+| `--ana-color-surface-backdrop` | `#0f121a` neutral 950 | `#0f121a` neutral 950 | The layer over the page behind a modal or a drawer. Always use it with `--ana-opacity-backdrop`. |
 | `--ana-color-surface-raised` | `#ffffff` neutral 0 | `#181c26` neutral 900 | Cards that sit on top of the page. |
 | `--ana-color-surface-inverse` | `#181c26` neutral 900 | `#eceef2` neutral 100 | Small parts that must stand out from the page, like a tooltip. |
 | `--ana-color-text-default` | `#181c26` neutral 900 | `#f0f2f6` neutral 50 | Headings and body text. |

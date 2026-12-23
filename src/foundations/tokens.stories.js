@@ -69,7 +69,7 @@ const follow = (path, theme, mode) => {
 };
 const swatch = (name) => (name.startsWith('palette.') || name.startsWith('theme.main') ? html`<span class="swatch" style="background: var(--ana-${name.replaceAll('.', '-')})"></span>` : nothing);
 const step = (token, none) =>
-  token ? html`<div class="layer">${swatch(token.name)}<div><code>${token.name.split('.').map((word, index) => (index ? html`<wbr />.${word}` : word))}</code>${token.value ? html`<p>${token.value}</p>` : nothing}</div></div>` : html`<p>${none}</p>`;
+  token ? html`<div class="layer">${swatch(token.name)}<div><code>${`--ana-${token.name.replaceAll('.', '-')}`.split(/(?<=\w)(?=-)/).map((word, index) => (index ? html`<wbr />${word}` : word))}</code>${token.value ? html`<p>${token.value}</p>` : nothing}</div></div>` : html`<p>${none}</p>`;
 
 /** The same value in every layer, from what we have to what you see. Change the theme or the mode in the toolbar, and see which layers change. */
 export const Layers = {

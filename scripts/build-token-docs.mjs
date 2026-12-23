@@ -46,7 +46,7 @@ const tables = {
     table(
       ['Token', 'Glossy', 'Basic', 'Fern', 'Bubble'],
       glossy.map((token) => [
-        `\`${token.name}\``,
+        css(token),
         ...themes.map(([, tokens]) => {
           const own = tokens.find(({ name }) => name === token.name);
           return target(own) ? color(own) : text(own);

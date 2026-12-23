@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.79.4
+
+*23 December 2026, 13:29*
+
+- The token examples show what a token does now, and not a list of small squares: text as text, a border as a border, a button as a button, in light and dark next to each other.
+- On the page Motion, one button plays everything at the same time.
+
 ## 0.79.3
 
 *23 December 2026, 13:17*

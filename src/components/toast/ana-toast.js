@@ -19,6 +19,7 @@ const LONG = 10000;
  * @rule It MUST NOT be the only way to do something. Someone can miss it, so "Undo" also has to be possible in another way.
  * @rule There MUST be one on a page. A new message takes the place of the old one.
  * @rule The message SHOULD say what changed, like "Sam can now change everything", and not only "Success".
+ * @instead ana-banner - It is about something that went wrong, or that has to stay.
  * @keyboard Tab - Moves to the button and the cross in it. While you are there, it stays open.
  * @keyboard Enter or Space, on the cross - Closes it.
  * @keyboard Escape - Closes it if you are in it. Focus goes back to where you were.

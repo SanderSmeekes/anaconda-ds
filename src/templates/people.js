@@ -1,6 +1,6 @@
 import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import { page, photoFor } from './commonroom.js';
+import { me, myName, page, photoFor } from './commonroom.js';
 
 const roles = {
   owner: { name: 'Owner', help: 'Can do everything, and pays the bill.' },
@@ -26,7 +26,16 @@ const first = ({ name }) => name.split(' ')[0];
 
 // The team stays the same while you walk through the prototype.
 let kept = null;
-export const currentTeam = () => (kept ??= newTeam());
+export const currentTeam = () => {
+  kept ??= newTeam();
+  // Someone who just made an account is in the team too, and Mia is not here now.
+  if (me.isNew && !kept.people.some(({ id }) => id === 'me')) kept.people = [...kept.people, { id: 'me', role: 'editor', seen: 0 }];
+  kept.people = kept.people.map((person) => {
+    if (person.id === 'me') return { ...person, name: me.isNew ? myName() || me.email : person.name, email: me.isNew ? me.email : person.email, when: me.isNew ? 'Now' : 'Today' };
+    return person.id === 'mia' ? { ...person, ...(!me.isNew && { name: myName(), email: me.email }), when: me.isNew ? 'Today' : 'Now' } : person;
+  });
+  return kept;
+};
 
 /** Who can do what. Someone changes a role or takes someone out, and a toast says it worked, with a way back. */
 export const peoplePage = (team = newTeam()) => {
@@ -124,7 +133,7 @@ export const peoplePage = (team = newTeam()) => {
                 <td>${roles[person.role].name}</td>
                 <td>${person.invited ? html`<ana-badge tone="info">Invited</ana-badge>` : person.when}</td>
                 <td class="ana-table-actions">
-                  ${person.role === 'owner'
+                  ${person.role === 'owner' || person.id === 'me'
                     ? nothing
                     : html`
                         <ana-menu label=${`More for ${person.name}`}>

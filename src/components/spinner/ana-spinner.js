@@ -10,6 +10,7 @@ import { ring, turn } from '../spinner-styles.js';
  * @rule There MUST be only one on a page. More of them at the same time do not say more.
  * @rule It MUST NOT be next to a button that someone pressed. Use `loading` on the button.
  * @rule If it takes less than a second, you SHOULD show nothing. If it takes more than a few seconds, it SHOULD have `show-label`.
+ * @instead ana-skeleton - You know what is coming, like a list.
  * @keyboard none - There is nothing to press, so the keyboard skips it.
  */
 export class AnaSpinner extends LitElement {

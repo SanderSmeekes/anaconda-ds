@@ -17,6 +17,10 @@ import './ana-filter-option.js';
  * @rule With two options on, people MUST see everything that fits one of them. With none on, they see all of it.
  * @rule It MUST NOT be for something that you save. Use `ana-checkbox` for that.
  * @rule It SHOULD have 2 to 8 options. With more than 6, a phone MUST show one button instead, that says how many are on. It opens an `ana-drawer` with an `ana-checkbox-group`.
+ * @instead ana-tabs - Only one view can be open, and it is not a list that gets shorter.
+ * @instead ana-checkbox-group - The answer gets saved or sent.
+ * @instead ana-select - There are many options, and people choose one.
+ * @instead ana-chip - Someone chose it, and can take it out again.
  * @keyboard Tab - Moves to the next option.
  * @keyboard Space - Turns the option on or off. On the first one, it turns all the others off.
  */

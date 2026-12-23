@@ -14,6 +14,8 @@ import { DialogController, dialogStyles } from '../dialog.js';
  * @rule A form in it SHOULD have at most three fields. A longer form goes on its own page.
  * @rule It MUST NOT open from another modal.
  * @rule It MUST NOT open by itself when a page loads.
+ * @instead ana-drawer - People still want to see the page, or it is longer.
+ * @instead ana-banner - People can go on without an answer.
  * @keyboard Tab - Moves to the next control inside. It does not leave the modal.
  * @keyboard Shift + Tab - Moves to the previous control inside.
  * @keyboard Escape - Closes the modal. Focus goes back to the button that opened it.

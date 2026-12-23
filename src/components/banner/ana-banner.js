@@ -7,6 +7,9 @@ import { LitElement, css, html } from 'lit';
  * @element ana-banner
  * @slot - The message, in one or two short sentences.
  * @slot actions - At most one or two buttons or links that belong to the message.
+ * @instead ana-toast - It says that something worked, and it can go away by itself.
+ * @instead ana-modal - Someone has to answer before they can go on.
+ * @instead ana-badge - One or two words are enough.
  * @keyboard none - A banner is not a control, so the keyboard skips it. It only stops at the buttons in `actions`.
  * @rule The text MUST say what it means, not only the colour.
  * @rule It MUST NOT ask for an answer before someone can go on. Use ana-modal for that.

@@ -1,5 +1,7 @@
 // Reads the comments in the components and puts them in custom-elements.json.
 
+import { findPlaces } from './scripts/places.mjs';
+
 // Adds our own @keyboard tag, like: @keyboard Enter - Starts the action.
 const keyboard = {
   name: 'keyboard',
@@ -30,6 +32,32 @@ const rules = {
   },
 };
 
+// Adds our own @instead tag, like: @instead ana-menu - Every option starts an action.
+const instead = {
+  name: 'instead',
+  analyzePhase({ ts, node, moduleDoc }) {
+    if (!ts.isClassDeclaration(node)) return;
+    const found = ts
+      .getJSDocTags(node)
+      .filter((tag) => tag.tagName.text === 'instead')
+      .map((tag) => (ts.getTextOfJSDocComment(tag.comment) ?? '').replace(/\s+/g, ' ').trim().match(/^(\S+) - (.+)$/)?.slice(1) ?? [])
+      .map(([use, when]) => ({ use, when }));
+    const declaration = moduleDoc.declarations.find(({ name }) => name === node.name.text);
+    if (declaration && found.length) declaration.instead = found;
+  },
+};
+
+// Looks in the code where every component is used, so nobody has to write that down.
+const usedIn = {
+  name: 'used-in',
+  packageLinkPhase({ customElementsManifest }) {
+    const places = findPlaces();
+    for (const declaration of customElementsManifest.modules.flatMap(({ declarations = [] }) => declarations)) {
+      if (declaration.tagName) declaration.usedIn = places.filter(({ tags }) => tags.has(declaration.tagName)).map(({ kind, name, story }) => ({ kind, name, story }));
+    }
+  },
+};
+
 // A state that is only for the component itself has @ignore, so it stays out of the docs.
 const inside = {
   name: 'inside',
@@ -55,5 +83,5 @@ export default {
   globs: ['src/components/**/ana-*.js'],
   exclude: ['**/*.stories.js'],
   litelement: true,
-  plugins: [keyboard, rules, inside, order],
+  plugins: [keyboard, rules, instead, usedIn, inside, order],
 };

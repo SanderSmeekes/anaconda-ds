@@ -12,6 +12,8 @@ import { lessMotion, movement } from '../motion.js';
  * @rule It MUST be for a small number, up to about 20. Let people type a larger one in an `ana-text-field`.
  * @rule The `label` MUST say what it is about, like "How many: Notebook", because there can be more than one on a page.
  * @rule With `removable`, the page MUST offer a way to take it back, like Undo.
+ * @instead ana-slider - The number is big, and it does not have to be exact.
+ * @instead ana-text-field - People type the number.
  * @keyboard Tab - Moves to one less, and then to one more. Something disabled is skipped.
  * @keyboard Enter or Space - Makes the number lower or higher.
  */

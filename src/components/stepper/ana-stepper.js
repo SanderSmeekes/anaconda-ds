@@ -1,4 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
+import { focusRing } from '../focus-styles.js';
 import '../icon/ana-icon.js';
 import './ana-step.js';
 
@@ -10,16 +11,26 @@ import './ana-step.js';
  * @slot - The steps. Each one is an `ana-step`.
  * @rule It MUST be for steps in one order. For things that happened, like news, use another way to show it.
  * @rule It SHOULD have three to six steps. With two, a title like "Step 1 of 2" is enough.
- * @rule The page MUST have its own buttons to go on and back. You cannot press a step. They are buttons and not links, because all steps are one task.
+ * @fires back - When someone presses a step that is done. Read `detail`, the number of that step, and go there.
+ * @rule The page MUST have its own buttons to go on and back. They are buttons and not links, because all steps are one task.
+ * @rule With three steps or more, it SHOULD have `can-go-back`, so someone can repair step 1 without three times back.
+ * @rule Going back MUST keep everything that someone filled in, also in the steps after it.
  * @rule It MUST be above the title of the step, and start on the same line as that title. You MUST NOT centre it or give it a width.
  * @rule When someone goes to the next step, the focus MUST go to the title of that step.
- * @keyboard none - It only shows where you are, so the keyboard skips it.
+ * @instead ana-timeline - It already happened.
+ * @instead ana-breadcrumb - It says where a page is on the site.
+ * @instead ana-tabs - People can open the parts in any order.
+ * @keyboard Tab - With `can-go-back`, moves to the next step that is done. Without it, or on a narrow screen, the keyboard skips it.
+ * @keyboard Enter or Space - Goes back to that step.
  */
 export class AnaStepper extends LitElement {
   static properties = {
     label: {},
     current: { type: Number, reflect: true },
     orientation: { reflect: true },
+    canGoBack: { type: Boolean, attribute: 'can-go-back', reflect: true },
+    /** @ignore */
+    isShort: { state: true },
   };
 
   static styles = css`
@@ -49,6 +60,36 @@ export class AnaStepper extends LitElement {
       min-width: 0;
       color: var(--ana-color-text-muted);
     }
+    /* The circle and the name together. Of a step that is done, you can press both. */
+    .step {
+      display: flex;
+      align-items: center;
+      gap: inherit;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+    }
+    button.step {
+      border-radius: var(--ana-radius-sm);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button.step:focus-visible {
+      ${focusRing}
+    }
+    button.step .name span:first-child {
+      text-decoration: underline;
+      text-decoration-thickness: var(--ana-border-width-default);
+      text-underline-offset: var(--ana-space-1);
+    }
+    button.step:hover .name span:first-child {
+      text-decoration-thickness: calc(2 * var(--ana-border-width-default));
+    }
     .mark {
       display: grid;
       flex: none;
@@ -74,6 +115,10 @@ export class AnaStepper extends LitElement {
     }
     p {
       margin: 0;
+    }
+    .text,
+    .name {
+      display: block;
     }
     .name {
       font-size: var(--ana-font-size-sm);
@@ -115,6 +160,9 @@ export class AnaStepper extends LitElement {
       flex: none;
       align-items: start;
       gap: var(--ana-space-3);
+    }
+    :host([orientation='vertical']) .step {
+      align-items: start;
     }
     :host([orientation='vertical']) li:not(:last-child) {
       padding-block-end: var(--ana-space-6);
@@ -223,6 +271,38 @@ export class AnaStepper extends LitElement {
      * @type {'horizontal' | 'vertical'}
      */
     this.orientation = 'horizontal';
+    /** People can press a step that is done, to go back to it. Listen to `back`. On a narrow screen a horizontal one is too small for that, so there the button on the page does it. */
+    this.canGoBack = false;
+    /** @ignore */
+    this.isShort = false;
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    // The same width as in the styles. The steps are not in view then, so nobody should get there with Tab.
+    /** @ignore */
+    this.resize ??= new ResizeObserver(([{ contentRect }]) => (this.isShort = contentRect.width < 560));
+    this.resize.observe(this);
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    this.resize.disconnect();
+  }
+
+  /** @private */
+  renderStep({ label, help }, index, state) {
+    const content = html`
+      <span class="mark" aria-hidden="true">${state === 'done' ? html`<ana-icon icon="check" size="sm"></ana-icon>` : index + 1}</span>
+      <span class="text">
+        <span class="name"><span>${label}</span>${state === 'done' ? html`<span class="hidden">, done</span>` : nothing}</span>
+        ${help ? html`<span class="help">${help}</span>` : nothing}
+      </span>
+    `;
+    const isLink = state === 'done' && this.canGoBack && (this.orientation === 'vertical' || !this.isShort);
+    return isLink
+      ? html`<button type="button" class="step" @click=${() => this.dispatchEvent(new CustomEvent('back', { detail: index + 1 }))}>${content}</button>`
+      : html`<div class="step">${content}</div>`;
   }
 
   /** @private */
@@ -242,16 +322,8 @@ export class AnaStepper extends LitElement {
       </div>
       <ol role="list" aria-label=${this.label || nothing}>
         ${steps.map(
-          ({ label, help }, index) => html`
-            <li class=${state(index)} aria-current=${state(index) === 'now' ? 'step' : nothing}>
-              <span class="mark" aria-hidden="true"
-                >${state(index) === 'done' ? html`<ana-icon icon="check" size="sm"></ana-icon>` : index + 1}</span
-              >
-              <div class="text">
-                <p class="name">${label}${state(index) === 'done' ? html`<span class="hidden">, done</span>` : nothing}</p>
-                ${help ? html`<p class="help">${help}</p>` : nothing}
-              </div>
-            </li>
+          (step, index) => html`
+            <li class=${state(index)} aria-current=${state(index) === 'now' ? 'step' : nothing}>${this.renderStep(step, index, state(index))}</li>
           `,
         )}
       </ol>

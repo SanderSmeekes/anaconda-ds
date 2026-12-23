@@ -26,7 +26,7 @@ export const productCards = (ids, add, isMain = true) =>
         <ana-card>
           ${picture(products[id], 'media')}
           ${isMain ? html`<h2 slot="heading" class="ana-text-md-semibold">${link}</h2>` : html`<h3 slot="heading" class="ana-text-md-semibold">${link}</h3>`}
-          <ana-button slot="end" size="sm" variant="secondary" icon="add" icon-only @click=${add(id)}>Add ${name} to cart</ana-button>
+          <ana-tooltip slot="end" text="Add to cart"><ana-button size="sm" variant="secondary" icon="add" icon-only @click=${add(id)}>Add ${name} to cart</ana-button></ana-tooltip>
           <p class="ana-text-sm-regular muted">${text}</p>
           <p class="ana-text-md-regular">${money(price)}</p>
         </ana-card>

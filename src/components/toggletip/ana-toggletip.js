@@ -11,6 +11,8 @@ import { placeTip, tipStyles } from '../tip-styles.js';
  * @slot - The explanation, in one to three sentences. It can have a link.
  * @fires toggle - When it opens or closes. Read `open`.
  * @rule It MUST NOT hold something people need. Put that on the page.
+ * @instead ana-tooltip - It is only the name of a button, or one short hint about it.
+ * @instead ana-accordion - There is more to say, or there are more questions.
  * @keyboard Tab - Moves to the button. If it is open, the next Tab goes to a link in the text.
  * @keyboard Enter or Space - Opens or closes the text.
  * @keyboard Escape - Closes the text. Focus stays on the button.

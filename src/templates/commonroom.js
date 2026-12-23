@@ -65,6 +65,13 @@ const suggest = ({ currentTarget: search }) => {
 // Only the prototype uses this. In a story, the back button belongs to Storybook.
 let visited = null;
 
+// The title gets the focus, so a screen reader reads where you are.
+const focusTitle = (root) => {
+  // A title inside a new card is only there after the card is drawn.
+  const title = root.querySelector('h1');
+  Promise.resolve(title.closest('ana-card')?.updateComplete).then(() => title.isConnected && title.focus({ preventScroll: true }));
+};
+
 /** Lets the back button of the browser work, from the page that is in `root` now. */
 export const keepHistory = (root, draw) => {
   visited = [{ draw }];
@@ -75,6 +82,7 @@ export const keepHistory = (root, draw) => {
     const place = visited?.[state?.page];
     if (!place || !root.isConnected) return;
     render(place.draw(), root);
+    focusTitle(root);
     scrollTo(0, place.scroll ?? 0);
   };
 };
@@ -92,9 +100,7 @@ export const goTo = (element, draw, address) => {
   }
   render(make(), root);
   scrollTo(0, 0);
-  // A title inside a new card is only there after the card is drawn.
-  const title = root.querySelector('h1');
-  Promise.resolve(title.closest('ana-card')?.updateComplete).then(() => title.isConnected && title.focus({ preventScroll: true }));
+  focusTitle(root);
 };
 
 // The pages use this file, so it can only get them when someone goes there.
@@ -274,9 +280,16 @@ export const setPhoto = (element, address) => {
   if (avatar) avatar.src = address;
 };
 
+/** Without a photo you see the letters, so the name of the button starts with them. Someone who talks to the computer says what they see. */
+export const accountLabel = (name) => {
+  const words = name.split(' ').filter(Boolean);
+  const letters = [words[0], words.length > 1 ? words.at(-1) : ''].map((word) => word?.[0] ?? '').join('');
+  return me.photo || !letters ? `Your account, ${name}` : `${letters}, your account, ${name}`;
+};
+
 /** The menu below the avatar in the header, for someone who is logged in. */
 export const accountMenu = (name, email, team = false) => html`
-  <ana-menu slot="account" label=${`Your account, ${name}`} heading=${name} help=${email}>
+  <ana-menu slot="account" label=${accountLabel(name)} heading=${name} help=${email}>
     <ana-avatar slot="button" label=${name} src=${me.photo} size="sm"></ana-avatar>
     <ana-menu-item label="Account settings" icon="settings" href="#settings"></ana-menu-item>
     ${team ? html`<ana-menu-item label="People and roles" icon="user" href="#people"></ana-menu-item>` : nothing}
@@ -293,9 +306,9 @@ export const header = (asked = '', part = '') => html`
     <ana-nav-item slot="links" label="Projects" href="#projects" ?here=${part === 'projects'}></ana-nav-item>
     <ana-nav-item slot="links" label="Shop" href="#shop" ?here=${part === 'shop'}></ana-nav-item>
     <ana-search slot="search" label="Search" name="q" form="find" .value=${asked} @input=${suggest}></ana-search>
-    <ana-nav-icon slot="actions" data-part="bell" label="Notifications" icon="notifications" count=${unread()} @click=${openNotifications}></ana-nav-icon>
-    <ana-nav-icon slot="actions" data-part="cart" label="Cart" icon="cart" href="#cart" count=${inCart()}></ana-nav-icon>
-    ${accountMenu(myName(), me.email, !me.isNew)}
+    <ana-tooltip slot="actions" text="Notifications"><ana-nav-icon data-part="bell" label="Notifications" icon="notifications" count=${unread()} @click=${openNotifications}></ana-nav-icon></ana-tooltip>
+    <ana-tooltip slot="actions" text="Cart"><ana-nav-icon data-part="cart" label="Cart" icon="cart" href="#cart" count=${inCart()}></ana-nav-icon></ana-tooltip>
+    ${accountMenu(myName(), me.email, true)}
   </ana-app-header>
   <ana-drawer data-part="notifications" heading="Notifications">
     <div></div>

@@ -1,6 +1,6 @@
 {
   "name": "anaconda-ds",
-  "version": "0.83.0",
+  "version": "0.84.0",
   "private": true,
   "description": "A small web components library to practise design systems, AI and Figma.",
   "type": "module",
@@ -17,13 +17,14 @@
     "manifest": "cem analyze",
     "prepare-library": "npm run tokens && npm run manifest",
     "storybook": "npm run prepare-library && storybook dev -p 6006",
-    "build-storybook": "npm run prepare-library && storybook build",
+    "build-storybook": "npm run prepare-library && storybook build && node scripts/plain-docs.mjs",
     "check": "npm run prepare-library && node scripts/check.mjs",
     "exam": "node scripts/exam.mjs",
     "test:keyboard": "node tests/keyboard.mjs",
     "test:controls": "node tests/controls.mjs",
     "test:contrast": "node tests/contrast.mjs",
-    "test:high-contrast": "node tests/high-contrast.mjs"
+    "test:high-contrast": "node tests/high-contrast.mjs",
+    "test:accessibility": "node tests/accessibility.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
@@ -38,6 +39,8 @@
     "@storybook/addon-a11y": "^11.0.7",
     "@storybook/addon-docs": "^11.0.7",
     "@storybook/web-components-vite": "^11.0.7",
+    "axe-core": "^4.14.1",
+    "marked": "^18.4.4",
     "morphicons": "^2.0.2",
     "playwright": "^1.66.1",
     "storybook": "^11.0.7",

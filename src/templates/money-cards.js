@@ -45,6 +45,7 @@ export const cardsPage = (state = newMoney()) => {
             </ana-card>
             <ana-card>
               <h2 slot="heading">Limits</h2>
+              <ana-toggletip slot="end" label="What happens at a limit?">We stop the payment and send you a message. You can make the limit higher right away, and then pay again.</ana-toggletip>
               ${Object.entries(limits[kind]).map(
                 ([id, { label, min, max, step }]) => html`
                   <ana-slider

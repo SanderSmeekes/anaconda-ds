@@ -131,6 +131,53 @@
           "rules": [
             "The title MUST say what is inside, so people know it before they open it.",
             "The title, `start` and `end` MUST NOT hold a link or a button, because the whole title is already something you press."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            }
           ]
         }
       ],
@@ -212,6 +259,63 @@
             "It MUST NOT hide something everyone needs, like an error, a price or a field that someone must fill in.",
             "It SHOULD have two items or more. For one short explanation, use `ana-toggletip`.",
             "An accordion inside an `ana-card` MUST have the variant `inline`, so there is never a card in a card."
+          ],
+          "instead": [
+            {
+              "use": "ana-tabs",
+              "when": "The parts are views of the same thing, and one is enough."
+            },
+            {
+              "use": "ana-toggletip",
+              "when": "It is only one short explanation."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            }
           ]
         }
       ],
@@ -383,6 +487,219 @@
               "key": "Enter, on the logo and the name",
               "description": "Opens the link."
             }
+          ],
+          "rules": [
+            "There MUST be only one on a page, and it MUST be the first thing on it.",
+            "It MUST get the full width of the page. You MUST NOT put it in a card or a column.",
+            "`links` MUST only have the main parts of the site. A step, a filter or your own account does not belong there.",
+            "In one task with steps, like paying, it SHOULD NOT have `links` or `search`, so nobody leaves by accident."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -521,6 +838,168 @@
             "The `label` MUST say what it is, like \"Cart\". A screen reader reads the number after it.",
             "The number MUST be about something that waits for this person. It MUST NOT be there to get attention.",
             "There SHOULD be at most three in a header, with the avatar counted."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -639,6 +1118,168 @@
           "rules": [
             "The `label` MUST be one word, or two short ones.",
             "One item MUST have `here` if the page is in that part. A page that is in none of them, like the settings, has no item with `here`."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -762,6 +1403,203 @@
               "key": "none",
               "description": "An avatar is not a control, so the keyboard skips it."
             }
+          ],
+          "rules": [
+            "It MUST only be for a person. For a company or a thing, use an `ana-icon` or a picture.",
+            "Next to the written name it MUST have `aria-hidden=\"true\"`. Without the name next to it, it MUST have a `label`.",
+            "It MUST NOT be a button by itself. Put it in the slot `button` of an `ana-menu`.",
+            "Next to one line of text it SHOULD be `sm`, and in a row with two lines `md`. Only on the page of that person it is `lg`."
+          ],
+          "usedIn": [
+            {
+              "kind": "Component",
+              "name": "ana-app-header"
+            },
+            {
+              "kind": "Block",
+              "name": "Invite sent",
+              "story": "blocks-feedback--invite-sent"
+            },
+            {
+              "kind": "Block",
+              "name": "Person",
+              "story": "blocks-people--person"
+            },
+            {
+              "kind": "Block",
+              "name": "Team",
+              "story": "blocks-people--team"
+            },
+            {
+              "kind": "Block",
+              "name": "Comments",
+              "story": "blocks-people--comments"
+            },
+            {
+              "kind": "Block",
+              "name": "Project",
+              "story": "blocks-projects--project"
+            },
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -833,6 +1671,224 @@
             {
               "key": "none",
               "description": "A badge is not a control, so the keyboard skips it."
+            }
+          ],
+          "rules": [
+            "The text MUST say the status in one or two words. The colour MUST NOT be the only difference.",
+            "It MUST NOT be a button, a link or a filter.",
+            "The same status MUST have the same `tone` and the same word on every page.",
+            "A row or a card SHOULD have only one, and only if it changes what someone does."
+          ],
+          "instead": [
+            {
+              "use": "ana-chip",
+              "when": "It is something that someone chose, and can take out again."
+            },
+            {
+              "use": "ana-banner",
+              "when": "It needs a sentence, and not a word."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Pricing",
+              "story": "blocks-commerce--pricing"
+            },
+            {
+              "kind": "Block",
+              "name": "Invite sent",
+              "story": "blocks-feedback--invite-sent"
+            },
+            {
+              "kind": "Block",
+              "name": "Nothing found",
+              "story": "blocks-feedback--nothing-found"
+            },
+            {
+              "kind": "Block",
+              "name": "Project",
+              "story": "blocks-projects--project"
+            },
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
             }
           ]
         }
@@ -926,6 +1982,77 @@
             "It MUST NOT ask for an answer before someone can go on. Use ana-modal for that.",
             "A button in it MUST be `variant=\"text\"`, because another one does not fit with the colour of the message. To go to another page, use a link.",
             "A message about one card SHOULD be in that card. A message about the whole page goes at the top."
+          ],
+          "instead": [
+            {
+              "use": "ana-toast",
+              "when": "It says that something worked, and it can go away by itself."
+            },
+            {
+              "use": "ana-modal",
+              "when": "Someone has to answer before they can go on."
+            },
+            {
+              "use": "ana-badge",
+              "when": "One or two words are enough."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Not saved",
+              "story": "blocks-feedback--not-saved"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            }
           ]
         }
       ],
@@ -1022,6 +2149,48 @@
           ],
           "rules": [
             "The `label` MUST be the same as the title of that page. It MAY be shorter if the title is long."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -1109,6 +2278,54 @@
             "It MUST NOT be for steps that have an order, like paying. Use `ana-stepper` for that.",
             "It MUST NOT be on a page with an `ana-stepper`. Then there are two rows of names that both say where you are.",
             "It SHOULD NOT be on a page that is directly in the menu, because there is nothing above it."
+          ],
+          "instead": [
+            {
+              "use": "ana-stepper",
+              "when": "It is a task with an order."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -1210,6 +2427,198 @@
             "The button that finishes a form or a task MUST be in it, also if it is only one button. In an ana-modal or ana-drawer, the slot `actions` does the same.",
             "A button that only starts something, like \"Create project\", MUST NOT be in it, because it stays small on a phone.",
             "You MUST NOT make a button wider with your own styles."
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Order summary",
+              "story": "blocks-commerce--order-summary"
+            },
+            {
+              "kind": "Block",
+              "name": "Newsletter",
+              "story": "blocks-content--newsletter"
+            },
+            {
+              "kind": "Block",
+              "name": "First time",
+              "story": "blocks-feedback--first-time"
+            },
+            {
+              "kind": "Block",
+              "name": "Comments",
+              "story": "blocks-people--comments"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -1498,6 +2907,302 @@
             "A button with `icon-only` MUST still have a text. It SHOULD be in an ana-tooltip.",
             "If the action takes time, the button SHOULD use `loading`.",
             "After something is saved and people stay on the page, the button MUST say so with `done`. If something changed in another place, a message in that card MAY come with it."
+          ],
+          "instead": [
+            {
+              "use": ".ana-link",
+              "when": "It goes to another page."
+            },
+            {
+              "use": "ana-switch",
+              "when": "It turns something on or off, and stays like that."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Component",
+              "name": "ana-carousel"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-drawer"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-embed"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-file-upload"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-modal"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-quantity"
+            },
+            {
+              "kind": "Block",
+              "name": "Pricing",
+              "story": "blocks-commerce--pricing"
+            },
+            {
+              "kind": "Block",
+              "name": "Cart",
+              "story": "blocks-commerce--cart"
+            },
+            {
+              "kind": "Block",
+              "name": "Order summary",
+              "story": "blocks-commerce--order-summary"
+            },
+            {
+              "kind": "Block",
+              "name": "Newsletter",
+              "story": "blocks-content--newsletter"
+            },
+            {
+              "kind": "Block",
+              "name": "First time",
+              "story": "blocks-feedback--first-time"
+            },
+            {
+              "kind": "Block",
+              "name": "Invite sent",
+              "story": "blocks-feedback--invite-sent"
+            },
+            {
+              "kind": "Block",
+              "name": "Not saved",
+              "story": "blocks-feedback--not-saved"
+            },
+            {
+              "kind": "Block",
+              "name": "Person",
+              "story": "blocks-people--person"
+            },
+            {
+              "kind": "Block",
+              "name": "Team",
+              "story": "blocks-people--team"
+            },
+            {
+              "kind": "Block",
+              "name": "Comments",
+              "story": "blocks-people--comments"
+            },
+            {
+              "kind": "Block",
+              "name": "Delete account",
+              "story": "blocks-settings--delete-account"
+            },
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -1605,6 +3310,253 @@
             "The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary.",
             "A card MUST NOT get a red border or background for a dangerous action. Use a `critical` button, that asks first in a modal.",
             "A card fills the space it gets, so its place on the page MUST have a width."
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Pricing",
+              "story": "blocks-commerce--pricing"
+            },
+            {
+              "kind": "Block",
+              "name": "Order summary",
+              "story": "blocks-commerce--order-summary"
+            },
+            {
+              "kind": "Block",
+              "name": "Article",
+              "story": "blocks-content--article"
+            },
+            {
+              "kind": "Block",
+              "name": "Articles",
+              "story": "blocks-content--articles"
+            },
+            {
+              "kind": "Block",
+              "name": "Newsletter",
+              "story": "blocks-content--newsletter"
+            },
+            {
+              "kind": "Block",
+              "name": "Invite sent",
+              "story": "blocks-feedback--invite-sent"
+            },
+            {
+              "kind": "Block",
+              "name": "Person",
+              "story": "blocks-people--person"
+            },
+            {
+              "kind": "Block",
+              "name": "Team",
+              "story": "blocks-people--team"
+            },
+            {
+              "kind": "Block",
+              "name": "Project",
+              "story": "blocks-projects--project"
+            },
+            {
+              "kind": "Block",
+              "name": "Which emails you get",
+              "story": "blocks-settings--notifications"
+            },
+            {
+              "kind": "Block",
+              "name": "Delete account",
+              "story": "blocks-settings--delete-account"
+            },
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -1762,6 +3714,18 @@
             "It SHOULD have 3 to 8 slides. A `gallery` SHOULD have 2 to 6, so the small pictures fit on one line.",
             "`gallery` MUST only be for pictures of the same thing, like a product.",
             "The `label` MUST say what the row is, like \"The week in four drawings\"."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            }
           ]
         }
       ],
@@ -1935,6 +3899,23 @@
             "It MUST be for answers to one question. A checkbox that says yes to something else, like the conditions, MUST be outside it.",
             "The checkboxes in it MUST NOT have `required`. The group has it, and then one is enough.",
             "It SHOULD have at most 10 checkboxes."
+          ],
+          "instead": [
+            {
+              "use": "ana-radio-group",
+              "when": "People can only choose one."
+            },
+            {
+              "use": "ana-filter",
+              "when": "It makes a list shorter right away, and nothing is saved."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            }
           ]
         }
       ],
@@ -2187,6 +4168,43 @@
               "key": "Enter",
               "description": "Sends the form that the checkbox is in."
             }
+          ],
+          "rules": [
+            "The `label` MUST say what happens if it is on, like \"Send me the newsletter\". You MUST NOT write it with \"not\".",
+            "It MUST NOT be on already if it costs money or shares something about someone.",
+            "Two or more that answer one question MUST be in an `ana-checkbox-group`."
+          ],
+          "instead": [
+            {
+              "use": "ana-switch",
+              "when": "It works right away, without a button to save it."
+            },
+            {
+              "use": "ana-radio-group",
+              "when": "People can only choose one of them."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            }
           ]
         }
       ],
@@ -2286,7 +4304,18 @@
             "It MUST be for something that someone chose. To see fewer things in a list, use `ana-filter`. For a status, use `ana-badge`.",
             "After `close`, the page MUST move the focus to the next chip, or to the place where people choose.",
             "It MUST be possible to choose the same thing again, so the page does not have to ask first."
-          ]
+          ],
+          "instead": [
+            {
+              "use": "ana-badge",
+              "when": "It is a status, and nobody can take it out."
+            },
+            {
+              "use": "ana-filter",
+              "when": "It makes a list shorter."
+            }
+          ],
+          "usedIn": []
         }
       ],
       "exports": [
@@ -2420,6 +4449,194 @@
           ],
           "rules": [
             "A form in it SHOULD have at most three fields. A longer form goes on its own page."
+          ],
+          "instead": [
+            {
+              "use": "ana-modal",
+              "when": "It is one question that needs an answer first."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -2589,6 +4806,13 @@
             "It MUST have `site`, so people know who can see them.",
             "It MUST NOT be `open` from the start, unless someone chose that before.",
             "The text next to it SHOULD also be clear without it. Not everyone presses the button."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            }
           ]
         }
       ],
@@ -2681,6 +4905,103 @@
               "key": "none",
               "description": "It is only something to read."
             }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Order summary",
+              "story": "blocks-commerce--order-summary"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -2742,6 +5063,113 @@
             "The `label` of a fact SHOULD be one to three words. The fact itself SHOULD fit on one or two lines.",
             "A fact MUST NOT have a button or a link in it. For rows that someone can change, use `ana-list` with a link in `end`.",
             "`total` MUST only be on the last fact."
+          ],
+          "instead": [
+            {
+              "use": "ana-table",
+              "when": "You compare more things."
+            },
+            {
+              "use": "ana-list",
+              "when": "The rows have a link or a button."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Order summary",
+              "story": "blocks-commerce--order-summary"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -3172,6 +5600,28 @@
             "It MUST be the variant `button` if the page shows the file itself, like a new profile photo.",
             "It MUST NOT send the file by itself. While the form is on its way, use `loading` on the button of the form.",
             "In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -3280,6 +5730,28 @@
           ],
           "rules": [
             "The `label` MUST be one or two words."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            }
           ]
         }
       ],
@@ -3452,6 +5924,46 @@
             "With two options on, people MUST see everything that fits one of them. With none on, they see all of it.",
             "It MUST NOT be for something that you save. Use `ana-checkbox` for that.",
             "It SHOULD have 2 to 8 options. With more than 6, a phone MUST show one button instead, that says how many are on. It opens an `ana-drawer` with an `ana-checkbox-group`."
+          ],
+          "instead": [
+            {
+              "use": "ana-tabs",
+              "when": "Only one view can be open, and it is not a list that gets shorter."
+            },
+            {
+              "use": "ana-checkbox-group",
+              "when": "The answer gets saved or sent."
+            },
+            {
+              "use": "ana-select",
+              "when": "There are many options, and people choose one."
+            },
+            {
+              "use": "ana-chip",
+              "when": "Someone chose it, and can take it out again."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            }
           ]
         }
       ],
@@ -3579,6 +6091,106 @@
             "An icon without text next to it MUST have a `label`.",
             "It SHOULD only be there if it helps people find something faster.",
             "It MUST NOT be on every button or in front of every title."
+          ],
+          "usedIn": [
+            {
+              "kind": "Component",
+              "name": "ana-accordion-item"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-nav-icon"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-breadcrumb-item"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-button"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-chip"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-file-upload"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-menu-item"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-menu"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-meter"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-search"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-select"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-stepper"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-table-sort"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-tabs"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-text-field"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-toast"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-toggletip"
+            },
+            {
+              "kind": "Block",
+              "name": "Pricing",
+              "story": "blocks-commerce--pricing"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            }
           ]
         }
       ],
@@ -3650,6 +6262,138 @@
           "rules": [
             "The whole row MUST NOT be something you can press. Put a button or a link in `end`.",
             "It SHOULD have at most one button in `end`."
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Cart",
+              "story": "blocks-commerce--cart"
+            },
+            {
+              "kind": "Block",
+              "name": "Invite sent",
+              "story": "blocks-feedback--invite-sent"
+            },
+            {
+              "kind": "Block",
+              "name": "Nothing found",
+              "story": "blocks-feedback--nothing-found"
+            },
+            {
+              "kind": "Block",
+              "name": "Team",
+              "story": "blocks-people--team"
+            },
+            {
+              "kind": "Block",
+              "name": "Comments",
+              "story": "blocks-people--comments"
+            },
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -3702,6 +6446,138 @@
           "rules": [
             "It SHOULD hold rows of the same kind, like settings or people.",
             "It MUST NOT get your own lines or space between the rows. To separate two parts that are not rows, use `<hr class=\"ana-divider\">`."
+          ],
+          "instead": [
+            {
+              "use": "ana-table",
+              "when": "People compare the rows, or each row has three or more facts."
+            },
+            {
+              "use": "ana-facts",
+              "when": "It is about one thing, with a name and a fact in each row."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Cart",
+              "story": "blocks-commerce--cart"
+            },
+            {
+              "kind": "Block",
+              "name": "Nothing found",
+              "story": "blocks-feedback--nothing-found"
+            },
+            {
+              "kind": "Block",
+              "name": "Team",
+              "story": "blocks-people--team"
+            },
+            {
+              "kind": "Block",
+              "name": "Comments",
+              "story": "blocks-people--comments"
+            },
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -3798,6 +6674,13 @@
             "An image MUST have an `alt` that says what you see. If it adds nothing to the text, use `alt=\"\"`. The caption does not replace it.",
             "A video MUST have `controls` and MUST NOT play by itself. A video with speech MUST have subtitles, with a `track`.",
             "It MUST NOT be in an `ana-card`. A card has its own slot `media`."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            }
           ]
         }
       ],
@@ -3941,6 +6824,148 @@
             "The `label` MUST say what happens or where it goes, like \"Log out\" or \"Account settings\".",
             "Something you cannot undo MUST be the last row, with `separate`, and MUST ask first in an `ana-modal`.",
             "Rows in one menu SHOULD all have an icon, or none of them."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -4166,9 +7191,162 @@
             }
           ],
           "rules": [
+            "If you see letters in the button, like the initials in an avatar, the `label` MUST start with them. Someone who talks to the computer says what they see.",
             "It SHOULD have 2 to 7 rows. For more, make a page.",
             "It MUST NOT hide the most important thing on a page. Give that its own button.",
             "It MUST NOT be used to choose a value in a form. Use `ana-select` for that."
+          ],
+          "instead": [
+            {
+              "use": "ana-select",
+              "when": "People choose a value in a form."
+            },
+            {
+              "use": "ana-tabs",
+              "when": "People go back and forth between views of the same thing."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -4321,6 +7499,13 @@
             "Meters below each other MUST be parts of the same whole, so people can compare the bars.",
             "Meters below each other MUST keep the same order, also if the numbers change. A choice above them MAY let people change the order.",
             "All bars MUST have the same colour. The name tells them apart, and an `icon` MAY help."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            }
           ]
         }
       ],
@@ -4436,6 +7621,68 @@
             "A form in it SHOULD have at most three fields. A longer form goes on its own page.",
             "It MUST NOT open from another modal.",
             "It MUST NOT open by itself when a page loads."
+          ],
+          "instead": [
+            {
+              "use": "ana-drawer",
+              "when": "People still want to see the page, or it is longer."
+            },
+            {
+              "use": "ana-banner",
+              "when": "People can go on without an answer."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Delete account",
+              "story": "blocks-settings--delete-account"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            }
           ]
         }
       ],
@@ -4696,6 +7943,58 @@
             "It MUST be for a small number, up to about 20. Let people type a larger one in an `ana-text-field`.",
             "The `label` MUST say what it is about, like \"How many: Notebook\", because there can be more than one on a page.",
             "With `removable`, the page MUST offer a way to take it back, like Undo."
+          ],
+          "instead": [
+            {
+              "use": "ana-slider",
+              "when": "The number is big, and it does not have to be exact."
+            },
+            {
+              "use": "ana-text-field",
+              "when": "People type the number."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            }
           ]
         }
       ],
@@ -4990,6 +8289,107 @@
             "The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card.",
             "The variant `tile` MUST only have a `label` of one or two words, and a `help` that is just as short. It MAY have up to 20 options, and it MAY be inside an `ana-card`.",
             "With `tile`, an option that is full or sold out SHOULD stay, with `disabled`, so people see that it exists."
+          ],
+          "instead": [
+            {
+              "use": "ana-select",
+              "when": "There are 7 or more options, and people know which one they want."
+            },
+            {
+              "use": "ana-checkbox-group",
+              "when": "People can choose more than one."
+            },
+            {
+              "use": "ana-checkbox",
+              "when": "The only answers are yes and no."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Choose an address",
+              "story": "blocks-commerce--choose-address"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            }
           ]
         }
       ],
@@ -5135,6 +8535,93 @@
             {
               "key": "none",
               "description": "The keys belong to the group. A disabled option is skipped."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Choose an address",
+              "story": "blocks-commerce--choose-address"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
             }
           ]
         }
@@ -5285,6 +8772,143 @@
           "rules": [
             "The `label` MUST be the title of what it opens, and nothing else.",
             "Results of the same `group` MUST come after each other."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -5524,6 +9148,154 @@
             "It MUST NOT be a field in a form with other fields. Use `ana-text-field` for that.",
             "The `label` MUST say what someone can find, like \"Search stories\".",
             "It SHOULD show at most seven results. More is for a page with all results, that opens with Enter."
+          ],
+          "instead": [
+            {
+              "use": "ana-text-field",
+              "when": "The answer gets saved or sent."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Nothing found",
+              "story": "blocks-feedback--nothing-found"
+            },
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -5786,6 +9558,32 @@
             "It SHOULD have 7 or more options. For fewer, use ana-radio-group, so people see all options at once.",
             "It MUST NOT open another page or start an action when someone chooses an option.",
             "In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark."
+          ],
+          "instead": [
+            {
+              "use": "ana-menu",
+              "when": "Every option starts an action or opens a page."
+            },
+            {
+              "use": "ana-radio-group",
+              "when": "There are fewer than 7 options, or people want to compare them."
+            },
+            {
+              "use": "ana-filter",
+              "when": "It makes a list on the page shorter."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            }
           ]
         }
       ],
@@ -5899,6 +9697,19 @@
             "It MUST look like what is coming. Choose the `variant`, and about as many `rows` as there will be.",
             "What the page already knows, like a title, MUST be there right away and not be a grey shape.",
             "It MUST NOT be for an action of someone, like saving. Use `loading` on the button."
+          ],
+          "instead": [
+            {
+              "use": "ana-spinner",
+              "when": "You do not know what is coming."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            }
           ]
         }
       ],
@@ -6192,6 +10003,23 @@
             "If the number is more than a number, like money or a time, it MUST have `end`, and the page MUST change it on every `input`.",
             "Close to the slider, people MUST be able to read what the number means. That is the `label`, and `end` if it has a unit.",
             "The `step` SHOULD be big enough to get to a round number with a finger."
+          ],
+          "instead": [
+            {
+              "use": "ana-quantity",
+              "when": "It is a small number of things, like products."
+            },
+            {
+              "use": "ana-text-field",
+              "when": "The number has to be exact."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            }
           ]
         }
       ],
@@ -6305,6 +10133,18 @@
             "There MUST be only one on a page. More of them at the same time do not say more.",
             "It MUST NOT be next to a button that someone pressed. Use `loading` on the button.",
             "If it takes less than a second, you SHOULD show nothing. If it takes more than a few seconds, it SHOULD have `show-label`."
+          ],
+          "instead": [
+            {
+              "use": "ana-skeleton",
+              "when": "You know what is coming, like a list."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Component",
+              "name": "ana-embed"
+            }
           ]
         }
       ],
@@ -6388,11 +10228,93 @@
           "keyboard": [
             {
               "key": "none",
-              "description": "A step only shows where you are, so the keyboard skips it."
+              "description": "It does nothing on its own. The stepper has the keys."
             }
           ],
           "rules": [
             "The `label` MUST say what someone does in this step, in one to three words."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            }
           ]
         }
       ],
@@ -6430,6 +10352,22 @@
             }
           ],
           "members": [
+            {
+              "kind": "method",
+              "name": "renderStep",
+              "parameters": [
+                {
+                  "name": "{ label, help }"
+                },
+                {
+                  "name": "index"
+                },
+                {
+                  "name": "state"
+                }
+              ],
+              "privacy": "private"
+            },
             {
               "kind": "field",
               "name": "steps",
@@ -6470,6 +10408,27 @@
               "default": "'horizontal'",
               "attribute": "orientation",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "canGoBack",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "People can press a step that is done, to go back to it. Listen to `back`. On a narrow screen a horizontal one is too small for that, so there the button on the page does it.",
+              "default": "false",
+              "attribute": "can-go-back",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "back",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "When someone presses a step that is done. Read `detail`, the number of that step, and go there."
             }
           ],
           "attributes": [
@@ -6499,6 +10458,15 @@
               "description": "Next to each other, or below each other with room for `help`.",
               "default": "'horizontal'",
               "fieldName": "orientation"
+            },
+            {
+              "name": "can-go-back",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "People can press a step that is done, to go back to it. Listen to `back`. On a narrow screen a horizontal one is too small for that, so there the button on the page does it.",
+              "default": "false",
+              "fieldName": "canGoBack"
             }
           ],
           "superclass": {
@@ -6509,16 +10477,118 @@
           "customElement": true,
           "keyboard": [
             {
-              "key": "none",
-              "description": "It only shows where you are, so the keyboard skips it."
+              "key": "Tab",
+              "description": "With `can-go-back`, moves to the next step that is done. Without it, or on a narrow screen, the keyboard skips it."
+            },
+            {
+              "key": "Enter or Space",
+              "description": "Goes back to that step."
             }
           ],
           "rules": [
             "It MUST be for steps in one order. For things that happened, like news, use another way to show it.",
             "It SHOULD have three to six steps. With two, a title like \"Step 1 of 2\" is enough.",
-            "The page MUST have its own buttons to go on and back. You cannot press a step. They are buttons and not links, because all steps are one task.",
+            "The page MUST have its own buttons to go on and back. They are buttons and not links, because all steps are one task.",
+            "With three steps or more, it SHOULD have `can-go-back`, so someone can repair step 1 without three times back.",
+            "Going back MUST keep everything that someone filled in, also in the steps after it.",
             "It MUST be above the title of the step, and start on the same line as that title. You MUST NOT centre it or give it a width.",
             "When someone goes to the next step, the focus MUST go to the title of that step."
+          ],
+          "instead": [
+            {
+              "use": "ana-timeline",
+              "when": "It already happened."
+            },
+            {
+              "use": "ana-breadcrumb",
+              "when": "It says where a page is on the site."
+            },
+            {
+              "use": "ana-tabs",
+              "when": "People can open the parts in any order."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            }
           ]
         }
       ],
@@ -6721,6 +10791,43 @@
             "A page with switches MUST NOT have one save button for the whole page.",
             "An explanation SHOULD be in `help`, not in loose text next to it.",
             "In a list of settings, it SHOULD have `placement=\"end\"`."
+          ],
+          "instead": [
+            {
+              "use": "ana-checkbox",
+              "when": "It only counts when someone saves the form."
+            },
+            {
+              "use": "ana-button",
+              "when": "It does something once."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Which emails you get",
+              "story": "blocks-settings--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            }
           ]
         }
       ],
@@ -6828,6 +10935,13 @@
           ],
           "rules": [
             "Only a column that people want to sort by SHOULD have it, like a name, a date or a price."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            }
           ]
         }
       ],
@@ -6962,6 +11076,23 @@
             "A cell with a number MUST have the class `ana-table-number`. The cell with the buttons MUST be the last one, with `ana-table-actions`.",
             "It SHOULD have at most one button and one `ana-menu` in a row.",
             "It SHOULD have 3 to 6 columns. Leave out what nobody asks for."
+          ],
+          "instead": [
+            {
+              "use": "ana-list",
+              "when": "Each row has one main thing, and people do not compare."
+            },
+            {
+              "use": "ana-facts",
+              "when": "It is about one thing."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            }
           ]
         }
       ],
@@ -7065,6 +11196,38 @@
           ],
           "rules": [
             "The `label` MUST be one or two words, or a short date."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            }
           ]
         }
       ],
@@ -7234,6 +11397,56 @@
             "The views MUST be about the same thing, like one year each. To go to another page, use links.",
             "It MUST NOT be for steps that have an order, or for views that people need to compare.",
             "It MUST have a `label`, because screen readers read it before the tabs."
+          ],
+          "instead": [
+            {
+              "use": "ana-accordion",
+              "when": "People want more than one part open, or read them below each other."
+            },
+            {
+              "use": "ana-filter",
+              "when": "It is one list that gets shorter."
+            },
+            {
+              "use": "ana-stepper",
+              "when": "The views have an order."
+            },
+            {
+              "use": "ana-menu",
+              "when": "It starts an action."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            }
           ]
         }
       ],
@@ -7486,6 +11699,54 @@
             "It MUST NOT be for something short, like a name, an email or a number.",
             "It MUST NOT get a placeholder. Use `help`.",
             "In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark."
+          ],
+          "instead": [
+            {
+              "use": "ana-text-field",
+              "when": "The answer is one line."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Not saved",
+              "story": "blocks-feedback--not-saved"
+            },
+            {
+              "kind": "Block",
+              "name": "Comments",
+              "story": "blocks-people--comments"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -7907,6 +12168,136 @@
             "An amount of money MUST have the type `amount`, with the currency in `currency` and not in the label or the help.",
             "A number that is not money, like a number of people or a phone number, MUST NOT have the type `amount`.",
             "In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark."
+          ],
+          "instead": [
+            {
+              "use": "ana-text-area",
+              "when": "The answer is longer than one line."
+            },
+            {
+              "use": "ana-search",
+              "when": "People look for something."
+            },
+            {
+              "use": "ana-slider",
+              "when": "The number does not have to be exact."
+            },
+            {
+              "use": "ana-quantity",
+              "when": "It is a small number of things."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Block",
+              "name": "Newsletter",
+              "story": "blocks-content--newsletter"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            }
           ]
         }
       ],
@@ -8034,6 +12425,158 @@
           "rules": [
             "The `heading` MUST say what happened, so people do not have to open it to understand it.",
             "With `href`, all of the item is one link. Then the text in it MUST NOT have another link or a button."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -8110,6 +12653,164 @@
             "It MUST have one order: the newest first for news, or the oldest first for a history.",
             "It MUST NOT be for steps that someone still has to do. Use `ana-stepper` for that.",
             "It SHOULD have 3 to 8 items. For more, link to a page with all of them."
+          ],
+          "instead": [
+            {
+              "use": "ana-stepper",
+              "when": "Someone still has to do it, in one order."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],
@@ -8240,6 +12941,79 @@
             "It MUST NOT be the only way to do something. Someone can miss it, so \"Undo\" also has to be possible in another way.",
             "There MUST be one on a page. A new message takes the place of the old one.",
             "The message SHOULD say what changed, like \"Sam can now change everything\", and not only \"Success\"."
+          ],
+          "instead": [
+            {
+              "use": "ana-banner",
+              "when": "It is about something that went wrong, or that has to stay."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Template",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Template",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            }
           ]
         }
       ],
@@ -8393,6 +13167,23 @@
           ],
           "rules": [
             "It MUST NOT hold something people need. Put that on the page."
+          ],
+          "instead": [
+            {
+              "use": "ana-tooltip",
+              "when": "It is only the name of a button, or one short hint about it."
+            },
+            {
+              "use": "ana-accordion",
+              "when": "There is more to say, or there are more questions."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            }
           ]
         }
       ],
@@ -8553,7 +13344,151 @@
             }
           ],
           "rules": [
+            "A button with only an icon SHOULD have one with its name, because not everyone knows what an icon means.",
             "It MUST NOT hold something people need, because it does not open on touch."
+          ],
+          "instead": [
+            {
+              "use": "ana-toggletip",
+              "when": "It is an explanation, or people on a phone need it too."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "Notifications",
+              "story": "templates-account--notifications"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings",
+              "story": "templates-account--account-settings"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
+            },
+            {
+              "kind": "Template",
+              "name": "Settings after cancelling",
+              "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "All products",
+              "story": "templates-checkout--shop"
+            },
+            {
+              "kind": "Template",
+              "name": "Product",
+              "story": "templates-checkout--product"
+            },
+            {
+              "kind": "Template",
+              "name": "Cart",
+              "story": "templates-checkout--cart"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address",
+              "story": "templates-checkout--address"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: address as a guest",
+              "story": "templates-checkout--address-as-guest"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: delivery",
+              "story": "templates-checkout--delivery"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: payment",
+              "story": "templates-checkout--payment"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: thank you",
+              "story": "templates-checkout--thank-you"
+            },
+            {
+              "kind": "Template",
+              "name": "All stories",
+              "story": "templates-content--article-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Story",
+              "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "Search results",
+              "story": "templates-content--search-results"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-log-in--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in with errors",
+              "story": "templates-log-in--log-in-with-errors"
+            },
+            {
+              "kind": "Template",
+              "name": "Forgot password",
+              "story": "templates-log-in--forgot-password"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up",
+              "story": "templates-log-in--sign-up"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your name",
+              "story": "templates-log-in--your-name"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your work",
+              "story": "templates-log-in--your-work"
+            },
+            {
+              "kind": "Template",
+              "name": "Sign up: your topics",
+              "story": "templates-log-in--your-topics"
+            },
+            {
+              "kind": "Template",
+              "name": "First page",
+              "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "People and roles",
+              "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All projects",
+              "story": "templates-projects--project-overview"
+            },
+            {
+              "kind": "Template",
+              "name": "Project",
+              "story": "templates-projects--project-detail"
+            }
           ]
         }
       ],

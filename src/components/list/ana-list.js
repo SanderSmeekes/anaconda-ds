@@ -8,6 +8,8 @@ import './ana-list-item.js';
  * @slot - The rows.
  * @rule It SHOULD hold rows of the same kind, like settings or people.
  * @rule It MUST NOT get your own lines or space between the rows. To separate two parts that are not rows, use `<hr class="ana-divider">`.
+ * @instead ana-table - People compare the rows, or each row has three or more facts.
+ * @instead ana-facts - It is about one thing, with a name and a fact in each row.
  * @keyboard none - A list is not a control. The keyboard only stops at the controls in the rows.
  */
 export class AnaList extends LitElement {

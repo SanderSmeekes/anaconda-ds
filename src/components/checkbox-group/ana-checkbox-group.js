@@ -12,6 +12,8 @@ import '../checkbox/ana-checkbox.js';
  * @rule It MUST be for answers to one question. A checkbox that says yes to something else, like the conditions, MUST be outside it.
  * @rule The checkboxes in it MUST NOT have `required`. The group has it, and then one is enough.
  * @rule It SHOULD have at most 10 checkboxes.
+ * @instead ana-radio-group - People can only choose one.
+ * @instead ana-filter - It makes a list shorter right away, and nothing is saved.
  * @keyboard Tab - Moves to the next checkbox. Every checkbox is its own stop.
  * @keyboard Space - Turns the checkbox on or off.
  * @keyboard Enter - Sends the form that the group is in.

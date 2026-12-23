@@ -16,6 +16,10 @@ import { currencyParts, readAmount } from './amount.js';
  * @rule An amount of money MUST have the type `amount`, with the currency in `currency` and not in the label or the help.
  * @rule A number that is not money, like a number of people or a phone number, MUST NOT have the type `amount`.
  * @rule In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.
+ * @instead ana-text-area - The answer is longer than one line.
+ * @instead ana-search - People look for something.
+ * @instead ana-slider - The number does not have to be exact.
+ * @instead ana-quantity - It is a small number of things.
  * @keyboard Tab - Moves to the field. A disabled field is skipped.
  * @keyboard Enter - Sends the form that the field is in.
  * @keyboard Arrow keys, in a date - Change the day, the month or the year. Tab moves between them. The browser does this.

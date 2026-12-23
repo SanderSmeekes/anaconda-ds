@@ -15,6 +15,8 @@ const roles = { TABLE: 'table', THEAD: 'rowgroup', TBODY: 'rowgroup', TR: 'row',
  * @rule A cell with a number MUST have the class `ana-table-number`. The cell with the buttons MUST be the last one, with `ana-table-actions`.
  * @rule It SHOULD have at most one button and one `ana-menu` in a row.
  * @rule It SHOULD have 3 to 6 columns. Leave out what nobody asks for.
+ * @instead ana-list - Each row has one main thing, and people do not compare.
+ * @instead ana-facts - It is about one thing.
  * @keyboard Tab - Moves to the titles you can sort by, and to the buttons in the rows. If the table is wider than its place, Tab also stops at the table.
  * @keyboard Arrow left or Arrow right - Scrolls a table that is wider than its place.
  */

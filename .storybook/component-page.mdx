@@ -46,6 +46,63 @@ export const Keyboard = () => {
   );
 };
 
+export const Instead = () => {
+  const rows = useComponent()?.instead;
+  if (!rows) return null;
+  return (
+    <>
+      <Heading>Or another one?</Heading>
+      <Table>
+        <thead>
+          <tr>
+            <th>If</th>
+            <th>Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ use, when }) => (
+            <tr key={use}>
+              <td>{when}</td>
+              <td>
+                <a className="ana-link" href={`?path=/docs/components-${use.replace(/^\W|^ana-/g, '').replace('ana-', '')}--docs`} target="_top">
+                  {use.replace(/^\W?ana-/, '').replace('-', ' ').replace(/^./, (letter) => letter.toUpperCase())}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </>
+  );
+};
+
+export const UsedIn = () => {
+  const places = useComponent()?.usedIn;
+  if (!places) return null;
+  const pages = places.filter(({ story }) => story);
+  const inside = places.filter(({ story }) => !story);
+  return (
+    <>
+      <Heading>Where it is used</Heading>
+      {pages.length ? (
+        <ul>
+          {pages.map(({ kind, name, story }) => (
+            <li key={story}>
+              <a className="ana-link" href={`?path=/story/${story}`} target="_top">
+                {name}
+              </a>
+              {kind === 'Block' ? ', a block' : ''}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No page or block uses it yet.</p>
+      )}
+      {inside.length > 0 && <p>It is also inside {inside.map(({ name }) => name).join(', ')}.</p>}
+    </>
+  );
+};
+
 <Title />
 
 <Description />
@@ -56,8 +113,12 @@ export const Keyboard = () => {
 
 <Rules />
 
+<Instead />
+
 ## Keyboard
 
 <Keyboard />
+
+<UsedIn />
 
 <Stories />

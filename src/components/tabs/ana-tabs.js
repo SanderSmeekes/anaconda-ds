@@ -14,6 +14,10 @@ import './ana-tab.js';
  * @rule The views MUST be about the same thing, like one year each. To go to another page, use links.
  * @rule It MUST NOT be for steps that have an order, or for views that people need to compare.
  * @rule It MUST have a `label`, because screen readers read it before the tabs.
+ * @instead ana-accordion - People want more than one part open, or read them below each other.
+ * @instead ana-filter - It is one list that gets shorter.
+ * @instead ana-stepper - The views have an order.
+ * @instead ana-menu - It starts an action.
  * @keyboard Tab - Moves to the open tab. The next Tab goes to the controls in the view.
  * @keyboard Arrow left or Arrow right - Opens the previous or the next tab. After the last one comes the first.
  * @keyboard Home or End - Opens the first or the last tab.

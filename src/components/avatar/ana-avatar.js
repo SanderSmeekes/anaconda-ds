@@ -7,6 +7,10 @@ import { lessMotion, movement } from '../motion.js';
  * If the name is written next to it, add aria-hidden="true" so it is not read twice.
  *
  * @element ana-avatar
+ * @rule It MUST only be for a person. For a company or a thing, use an `ana-icon` or a picture.
+ * @rule Next to the written name it MUST have `aria-hidden="true"`. Without the name next to it, it MUST have a `label`.
+ * @rule It MUST NOT be a button by itself. Put it in the slot `button` of an `ana-menu`.
+ * @rule Next to one line of text it SHOULD be `sm`, and in a row with two lines `md`. Only on the page of that person it is `lg`.
  * @keyboard none - An avatar is not a control, so the keyboard skips it.
  */
 export class AnaAvatar extends LitElement {

@@ -60,7 +60,7 @@ const step = (visit, number, title, content) => shell(html`
   ${visit.booked
     ? nothing
     : html`
-        <ana-stepper label="Your appointment" current=${number}>
+        <ana-stepper label="Your appointment" current=${number} can-go-back @back=${({ currentTarget, detail }) => goTo(currentTarget, () => [treatmentPage, whenPage][detail - 1](visit))}>
           <ana-step label="Treatment"></ana-step>
           <ana-step label="Day and time"></ana-step>
           <ana-step label="Your details"></ana-step>

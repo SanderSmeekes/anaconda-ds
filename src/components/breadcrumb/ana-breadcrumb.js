@@ -12,6 +12,7 @@ import './ana-breadcrumb-item.js';
  * @rule It MUST NOT be for steps that have an order, like paying. Use `ana-stepper` for that.
  * @rule It MUST NOT be on a page with an `ana-stepper`. Then there are two rows of names that both say where you are.
  * @rule It SHOULD NOT be on a page that is directly in the menu, because there is nothing above it.
+ * @instead ana-stepper - It is a task with an order.
  * @keyboard Tab - Moves to the next link. The page you are on is not a link, so it is skipped.
  * @keyboard Enter - Opens the link.
  */

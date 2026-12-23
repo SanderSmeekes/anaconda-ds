@@ -11,6 +11,7 @@ import { solidGlass, topLight } from '../gloss-styles.js';
  * @rule It MUST look like what is coming. Choose the `variant`, and about as many `rows` as there will be.
  * @rule What the page already knows, like a title, MUST be there right away and not be a grey shape.
  * @rule It MUST NOT be for an action of someone, like saving. Use `loading` on the button.
+ * @instead ana-spinner - You do not know what is coming.
  * @keyboard none - There is nothing to press yet, so the keyboard skips it.
  */
 export class AnaSkeleton extends LitElement {

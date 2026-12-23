@@ -1,0 +1,84 @@
+
+/* The plain pages. They only use the tokens, so they look like the rest. */
+:root {
+  color-scheme: light;
+}
+[data-mode='dark'] {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--ana-color-surface-default);
+  color: var(--ana-color-text-default);
+  font: var(--ana-font-weight-regular) var(--ana-font-size-md) / 1.6 system-ui, sans-serif;
+}
+header,
+main,
+footer {
+  box-sizing: border-box;
+  max-width: 880px;
+  margin-inline: auto;
+  padding: var(--ana-space-6) var(--ana-space-4);
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ana-space-2) var(--ana-space-6);
+}
+nav a:first-child {
+  font-weight: var(--ana-font-weight-semibold);
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  margin: var(--ana-space-12) 0 var(--ana-space-3);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+h1 {
+  margin-block-start: 0;
+}
+h3 {
+  margin-block-start: var(--ana-space-8);
+}
+main > ul {
+  display: grid;
+  gap: var(--ana-space-2);
+  padding-inline-start: var(--ana-space-6);
+}
+.table {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ana-font-size-sm);
+}
+th,
+td {
+  padding: var(--ana-space-2) var(--ana-space-3);
+  border: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  text-align: start;
+  vertical-align: top;
+}
+th {
+  background: var(--ana-color-surface-muted);
+}
+code {
+  font-size: 0.9em;
+}
+:not(pre) > code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--ana-color-surface-muted);
+}
+pre {
+  overflow-x: auto;
+  padding: var(--ana-space-4);
+  border-radius: var(--ana-radius-md);
+  background: var(--ana-color-surface-muted);
+}

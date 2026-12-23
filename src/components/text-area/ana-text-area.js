@@ -13,6 +13,7 @@ import { fieldStyles, labelText } from '../field-styles.js';
  * @rule It MUST NOT be for something short, like a name, an email or a number.
  * @rule It MUST NOT get a placeholder. Use `help`.
  * @rule In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.
+ * @instead ana-text-field - The answer is one line.
  * @keyboard Tab - Moves to the field, and out of it again. A disabled field is skipped.
  * @keyboard Enter - Starts a new line. It does not send the form.
  */

@@ -15,6 +15,8 @@ import { lift, shine, well } from '../gloss-styles.js';
  * @rule If the number is more than a number, like money or a time, it MUST have `end`, and the page MUST change it on every `input`.
  * @rule Close to the slider, people MUST be able to read what the number means. That is the `label`, and `end` if it has a unit.
  * @rule The `step` SHOULD be big enough to get to a round number with a finger.
+ * @instead ana-quantity - It is a small number of things, like products.
+ * @instead ana-text-field - The number has to be exact.
  * @keyboard Tab - Moves to the slider. A disabled slider is skipped.
  * @keyboard Arrow right or Arrow up - One step more.
  * @keyboard Arrow left or Arrow down - One step less.

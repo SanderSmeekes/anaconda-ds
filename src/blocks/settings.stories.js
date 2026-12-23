@@ -15,9 +15,10 @@ export default {
  * <a href="https://www.figma.com/design/DmGQUQxDJgnOhqhzgy2rjn/Anaconda-DS?node-id=10-14" target="_blank" rel="noreferrer">Open Notifications in Figma</a>
  */
 export const Notifications = {
+  name: 'Which emails you get',
   render: () => html`
     <ana-card style="max-width: 400px">
-      <h2 slot="heading">Notifications</h2>
+      <h2 slot="heading">Email notifications</h2>
       <p>Choose what we send you.</p>
       <div style="display: grid">
         <ana-switch label="Comments on your work" checked></ana-switch>

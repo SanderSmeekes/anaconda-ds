@@ -7,13 +7,13 @@ export default {
   component: 'ana-stepper',
   subcomponents: { 'ana-step': 'ana-step' },
   tags: ['draft'],
-  args: { label: 'Your order', current: 2, orientation: 'horizontal' },
+  args: { label: 'Your order', current: 2, orientation: 'horizontal', 'can-go-back': false },
   argTypes: {
     current: { control: { type: 'number', min: 1, max: 5 } },
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
   },
-  render: ({ label, current, orientation }) => html`
-    <ana-stepper label=${label} current=${current} orientation=${orientation} style="max-width: 640px">
+  render: ({ label, current, orientation, 'can-go-back': canGoBack }) => html`
+    <ana-stepper label=${label} current=${current} orientation=${orientation} ?can-go-back=${canGoBack} style="max-width: 640px">
       <ana-step label="Your details" help="Name and address."></ana-step>
       <ana-step label="Delivery" help="Choose a day that works for you."></ana-step>
       <ana-step label="Payment" help="By bank account or card."></ana-step>
@@ -26,6 +26,27 @@ export const Default = {};
 
 /** Below each other, with a line of help. Good next to a form, or when the names are long. */
 export const Vertical = { args: { orientation: 'vertical', current: 3 } };
+
+/** You can press a step that is done, to repair something. Everything after it stays. */
+export const CanGoBack = {
+  name: 'Go back to a step',
+  args: { current: 3, 'can-go-back': true },
+  render: ({ label, current, orientation, 'can-go-back': canGoBack }) => html`
+    <ana-stepper
+      label=${label}
+      current=${current}
+      orientation=${orientation}
+      ?can-go-back=${canGoBack}
+      style="max-width: 640px"
+      @back=${({ currentTarget, detail }) => (currentTarget.current = detail)}
+    >
+      <ana-step label="Your details"></ana-step>
+      <ana-step label="Delivery"></ana-step>
+      <ana-step label="Payment"></ana-step>
+      <ana-step label="Check and order"></ana-step>
+    </ana-stepper>
+  `,
+};
 
 /** All steps are done, so nothing is "now" anymore. */
 export const AllDone = { name: 'All done', args: { current: 5 } };

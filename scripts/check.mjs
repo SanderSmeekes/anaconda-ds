@@ -14,6 +14,8 @@
 // 12. A link in a story has the class ana-link and an href.
 // 13. Every card of Hiss or Kiss is in one round, or it is settled.
 // 14. Every block is in a folder from docs/how-it-works.md and has a link to Figma.
+// 16. Every component has a rule, and components that look like each other name each other.
+// 17. The page All components has all of them.
 // 15. The page Component API lists the right components for every property that is shared.
 import { globSync, readFileSync } from 'node:fs';
 import { rules as gameRules, settled } from '../src/experiments/hiss-or-kiss/settled.js';
@@ -158,6 +160,26 @@ for (const { tagName, keyboard } of manifest.modules.flatMap(({ declarations }) 
 
 for (const { tagName, rules = [] } of manifest.modules.flatMap(({ declarations }) => declarations)) {
   for (const rule of rules) if (!/\b(MUST|SHOULD)\b/.test(rule)) errors.push(`${tagName}: use MUST or SHOULD in the rule "${rule}"`);
+}
+
+const overview = read('src/overview.stories.js');
+for (const [folder, names] of Object.entries(componentFolders).slice(1)) {
+  const part = overview.split(`\n  ${folder}: {`)[1]?.split('\n  },')[0] ?? '';
+  for (const name of names) if (!new RegExp(`^ {4}'?${name}'?: html`, 'mi').test(part)) errors.push(`src/overview.stories.js: ${name} is not in the folder ${folder}`);
+}
+
+// Two components that look like each other name each other.
+const all = manifest.modules.flatMap(({ declarations }) => declarations).filter(({ tagName }) => tagName);
+for (const { tagName, instead = [], rules } of all) {
+  const isPart = all.some((one) => one !== undefined && tagName !== one.tagName && tagName.startsWith(`${one.tagName}-`)) || !globSync(`src/components/*/${tagName}.stories.js`).length;
+  if (!rules && !isPart && tagName !== 'ana-icon') errors.push(`${tagName}: add at least one @rule`);
+  for (const { use, when } of instead) {
+    if (!when) errors.push(`${tagName}: write @instead like "@instead ana-menu - Every option starts an action."`);
+    if (use === '.ana-link') continue;
+    const other = all.find((one) => one.tagName === use);
+    if (!other) errors.push(`${tagName}: @instead has a component that does not exist: ${use}`);
+    else if (!other.instead?.some((one) => one.use === tagName)) errors.push(`${use}: it should also say when to use ${tagName} with @instead`);
+  }
 }
 
 const readme = read('README.md');

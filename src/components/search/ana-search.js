@@ -22,6 +22,7 @@ const plain = (text) => [...text].map((letter) => letter.normalize('NFD')[0].toL
  * @rule It MUST NOT be a field in a form with other fields. Use `ana-text-field` for that.
  * @rule The `label` MUST say what someone can find, like "Search stories".
  * @rule It SHOULD show at most seven results. More is for a page with all results, that opens with Enter.
+ * @instead ana-text-field - The answer gets saved or sent.
  * @keyboard Tab - Moves to the field, or to the icon if there is no room. With text in it, the next Tab goes to the button that clears it.
  * @keyboard Arrow down or Arrow up - Goes through the results. The focus stays in the field, so you can go on typing.
  * @keyboard Enter - Opens the result you are on. Without one, it sends the form around it, for a page with all results.

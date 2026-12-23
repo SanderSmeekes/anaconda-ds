@@ -14,9 +14,12 @@ const GAP = 8;
  * @slot - The rows, each an `ana-menu-item`.
  * @slot button - What you see in the button, like an `ana-avatar`. It MUST NOT be a control itself. Without it, you see three dots.
  * @fires toggle - When it opens or closes. Read `open`.
+ * @rule If you see letters in the button, like the initials in an avatar, the `label` MUST start with them. Someone who talks to the computer says what they see.
  * @rule It SHOULD have 2 to 7 rows. For more, make a page.
  * @rule It MUST NOT hide the most important thing on a page. Give that its own button.
  * @rule It MUST NOT be used to choose a value in a form. Use `ana-select` for that.
+ * @instead ana-select - People choose a value in a form.
+ * @instead ana-tabs - People go back and forth between views of the same thing.
  * @keyboard Tab - Moves to the button. If it is open, the next Tab goes to the first row. After the last row, it closes.
  * @keyboard Enter or Space - Opens or closes it.
  * @keyboard Arrow down or Arrow up - Opens it, and goes to the next or the previous row.

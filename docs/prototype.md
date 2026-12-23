@@ -12,6 +12,15 @@ All templates as one site, to try with people. Every page is made with the same 
 - To start on another page, put its name at the end of the address: `#stories`, `#projects`, `#website`, `#shop`, `#cart`, `#people`, `#notifications`, `#settings` or `#sign-up`.
 - To see another theme, add `&globals=theme:fern` or `&globals=mode:dark` to the address, before the `#`.
 
+## Two other sites
+
+They are not part of Commonroom, so they have their own address. You can test them in the same way.
+
+| Site | Open it |
+| --- | --- |
+| The Good Cut, where you book a hairdresser | [Start with the treatment](https://sandersmeekes.github.io/anaconda-ds/iframe.html?viewMode=story&id=templates-appointments--treatment) |
+| Doormat, for all your parcels | [Open the overview](https://sandersmeekes.github.io/anaconda-ds/iframe.html?viewMode=story&id=templates-parcels--overview) |
+
 ## Tasks you can give someone
 
 Read the task out loud, and then only watch. Do not name a button or a page.
@@ -25,6 +34,8 @@ Read the task out loud, and then only watch. Do not name a button or a page.
 | "Buy a print and two sets of postcards, and send them to your work." | Where do people slow down between the cart and the payment? |
 | "You are new here. Make an account, and start your first project." | Which questions do people skip? Do they know what to do on the first page? |
 | "What did your team do last week?" | Do people find the page with all notifications? |
+| "Your hair needs a cut and a new colour. Go next Tuesday, in the afternoon." (The Good Cut) | Do people see the free days, and do they know what "Another day" does? |
+| "You are ill on that day. Move it to the week after." (The Good Cut) | Do people find Change, and are they sure that the old day is gone? |
 | "In the middle of paying, you want one set less." | Do people find Change, and do they get back to where they were? |
 
 ## After every task

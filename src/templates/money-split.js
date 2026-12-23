@@ -14,8 +14,8 @@ const everyone = ({ people }) => [me.id, ...people];
 const names = (ids) => ids.map((id) => contact(id).name);
 const plain = (text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
-const stepper = (current) => html`
-  <ana-stepper label="Split a bill" current=${current}>
+const stepper = (current, state) => html`
+  <ana-stepper label="Split a bill" current=${current} can-go-back @back=${({ currentTarget, detail }) => open(currentTarget, state, [billPage, peoplePage][detail - 1])}>
     <ana-step label="Bill"></ana-step>
     <ana-step label="People"></ana-step>
     <ana-step label="Parts"></ana-step>
@@ -30,7 +30,7 @@ const step = (state, page, number, title, content) => {
     page,
     html`
       <div class=${number > 1 ? 'checkout with-order' : 'checkout task'}>
-        <div class="wide">${stepper(number)}</div>
+        <div class="wide">${stepper(number, state)}</div>
         <h1 class="wide ana-text-3xl-semibold" tabindex="-1">${title}</h1>
         <div class="steps">${content}</div>
         ${number > 1

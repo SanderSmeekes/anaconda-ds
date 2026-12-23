@@ -11,6 +11,8 @@ import './ana-accordion-item.js';
  * @rule It MUST NOT hide something everyone needs, like an error, a price or a field that someone must fill in.
  * @rule It SHOULD have two items or more. For one short explanation, use `ana-toggletip`.
  * @rule An accordion inside an `ana-card` MUST have the variant `inline`, so there is never a card in a card.
+ * @instead ana-tabs - The parts are views of the same thing, and one is enough.
+ * @instead ana-toggletip - It is only one short explanation.
  * @keyboard Tab - Moves to the next title. If an item is open, it first goes to the controls in it.
  * @keyboard Enter or Space - Opens or closes the item.
  */

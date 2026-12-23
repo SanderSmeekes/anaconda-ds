@@ -14,6 +14,9 @@ import { RequiredController } from '../required.js';
  * @rule It SHOULD have 7 or more options. For fewer, use ana-radio-group, so people see all options at once.
  * @rule It MUST NOT open another page or start an action when someone chooses an option.
  * @rule In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.
+ * @instead ana-menu - Every option starts an action or opens a page.
+ * @instead ana-radio-group - There are fewer than 7 options, or people want to compare them.
+ * @instead ana-filter - It makes a list on the page shorter.
  * @keyboard Tab - Moves to the select. A disabled select is skipped.
  * @keyboard Space or Alt + Arrow down - Opens the list.
  * @keyboard Arrow up or Arrow down - Moves to another option. In the open list, Enter chooses it.

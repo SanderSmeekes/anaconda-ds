@@ -2,6 +2,22 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 93. A step that is done is a button, with a line below it
+
+You can press a step that is done, to repair something. It has a line below its name all the time, and not only when you point at it, because on a touch screen you cannot point. It is a button and not a link, because all steps are one task. The page listens to `back`.
+
+On a phone the stepper is only a short bar, so you cannot press it there. The button to go back is still on the page.
+
+## 92. The spinner stays a component
+
+No page uses it by itself. It is inside a busy button and the embed. We keep it, because a file that opens or a payment that is checked needs it, and its rules say when not to use it. A component that no page uses says so on its own page now.
+
+## 91. The docs are also plain pages
+
+A tool that checks if AI can read a design system found nothing on our site: 0 letters of text. Storybook makes every page with JavaScript, and an AI that only asks for the address does not run that.
+
+So after every build, a script makes the same docs as plain HTML and as Markdown, from the files that we already have. Nobody writes them by hand, so they are never old. We did not choose another tool for docs, because Storybook is still the best place to see and try a component.
+
 ## 90. Hiss or Kiss is this or that
 
 The cards had one picture, and you said if it was right. Many answers were "it depends", "weird example" or "I do not understand", in the issues [61](https://github.com/SanderSmeekes/anaconda-ds/issues/61), [66](https://github.com/SanderSmeekes/anaconda-ds/issues/66) and [67](https://github.com/SanderSmeekes/anaconda-ds/issues/67). It is hard to say if something is right when you do not see what else it could be. And a small part without a page does not say where you are.

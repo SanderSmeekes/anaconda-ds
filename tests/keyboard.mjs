@@ -429,6 +429,26 @@ const tests = {
   },
   'ana-modal': async () => dialogTest('ana-modal'),
   'ana-drawer': async () => dialogTest('ana-drawer'),
+  'ana-stepper': async () => {
+    const steps = '<ana-step label="One"></ana-step><ana-step label="Two"></ana-step><ana-step label="Three"></ana-step>';
+    await show(`<ana-stepper id="x" label="Order" current="3" style="width: 640px">${steps}</ana-stepper>`);
+    await isSkipped();
+    await show(`<ana-stepper id="x" label="Order" current="3" can-go-back style="width: 640px">${steps}</ana-stepper>`);
+    await page.evaluate(() => document.getElementById('x').addEventListener('back', ({ detail }) => (window.wentTo = detail)));
+    const now = () => page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.querySelector('.name span')?.textContent);
+    await press('Tab');
+    expect('Tab moves to the first step that is done', (await now()) === 'One');
+    expect('it shows a focus ring', await hasFocusRing('x'));
+    await press('Tab');
+    expect('Tab moves to the next one', (await now()) === 'Two');
+    await press('Enter');
+    expect('Enter goes back to that step', (await page.evaluate(() => window.wentTo)) === 2);
+    await press('Tab');
+    expect('the step that you are in is skipped', (await focused()) === 'after');
+    await show(`<ana-stepper label="Order" current="3" can-go-back style="width: 320px">${steps}</ana-stepper>`);
+    await page.waitForTimeout(50);
+    await isSkipped();
+  },
   'ana-checkbox-group': async () => {
     await show('<form id="form"><ana-checkbox-group id="x" label="Pick" required><ana-checkbox id="a" name="n" value="a" label="A"></ana-checkbox><ana-checkbox id="b" name="n" value="b" label="B"></ana-checkbox></ana-checkbox-group></form>');
     await press('Tab');
@@ -935,7 +955,6 @@ const notControls = {
   'ana-icon': '<ana-icon icon="info"></ana-icon>',
   'ana-media': '<ana-media caption="Text"><img src="data:," alt=""></ana-media>',
   'ana-card': '<ana-card><p>Text</p></ana-card>',
-  'ana-stepper': '<ana-stepper label="Order" current="2"><ana-step label="One"></ana-step><ana-step label="Two"></ana-step></ana-stepper>',
   'ana-search-result': '<ana-search-result label="One"></ana-search-result>',
   'ana-meter': '<ana-meter label="Food" end="€10" percent="40"></ana-meter>',
   'ana-skeleton': '<ana-skeleton label="Loading"></ana-skeleton>',

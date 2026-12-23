@@ -14,6 +14,10 @@ import './ana-nav-item.js';
  * @slot search - An `ana-search`. It is an icon, and the field opens over the header when someone presses it.
  * @slot actions - One or two `ana-nav-icon` elements, like a cart. If nobody is logged in, one button, like "Log in".
  * @slot account - An `ana-menu` with an `ana-avatar`, so someone can go to their settings and log out. It replaces the avatar that you get with the property `account`.
+ * @rule There MUST be only one on a page, and it MUST be the first thing on it.
+ * @rule It MUST get the full width of the page. You MUST NOT put it in a card or a column.
+ * @rule `links` MUST only have the main parts of the site. A step, a filter or your own account does not belong there.
+ * @rule In one task with steps, like paying, it SHOULD NOT have `links` or `search`, so nobody leaves by accident.
  * @keyboard Tab - Moves to the logo and the name if they are a link, then to the main parts of the site, and then to the search, the icons or the button, and the menu in it. The rest is skipped.
  * @keyboard Enter, on the logo and the name - Opens the link.
  */

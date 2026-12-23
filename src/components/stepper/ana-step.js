@@ -5,7 +5,7 @@ import { LitElement, css, nothing } from 'lit';
  *
  * @element ana-step
  * @rule The `label` MUST say what someone does in this step, in one to three words.
- * @keyboard none - A step only shows where you are, so the keyboard skips it.
+ * @keyboard none - It does nothing on its own. The stepper has the keys.
  */
 export class AnaStep extends LitElement {
   static properties = {

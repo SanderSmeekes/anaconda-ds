@@ -11,6 +11,8 @@ import '../icon/ana-icon.js';
  * @rule It MUST be for something that someone chose. To see fewer things in a list, use `ana-filter`. For a status, use `ana-badge`.
  * @rule After `close`, the page MUST move the focus to the next chip, or to the place where people choose.
  * @rule It MUST be possible to choose the same thing again, so the page does not have to ask first.
+ * @instead ana-badge - It is a status, and nobody can take it out.
+ * @instead ana-filter - It makes a list shorter.
  * @keyboard Tab - Moves to the cross.
  * @keyboard Enter or Space - Takes it out.
  */

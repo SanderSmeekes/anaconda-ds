@@ -25,6 +25,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 | `custom-elements.json` | The API and the rules of every component, made from the code comments | You use a component |
 | `docs/how-it-works.md` | Where something belongs, and what the statuses mean | You add something |
 | `docs/which-component.md` | Which component to choose | You choose between two components |
+| `docs/patterns.md` | How components work together: a task in steps, changing a choice, and what happens after you save | You make a page where someone does something |
 | `docs/component-api.md` | The choices about properties, slots and events. `npm run check` compares its table of shared names with the code | You add a component or a property |
 | `docs/tokens.md` | All tokens with their value and use | You need a token |
 | `docs/decisions.md` | Why things are the way they are | You want to change the setup |
@@ -72,6 +73,9 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 - The first story MUST have a control that works for every property. Put each one in `args` and use it in `render`. A property with a few options gets `inline-radio`. `npm run test:controls` checks this.
 - A surface or a fill MUST use the styles in `gloss-styles.js`, like `solidGlass` for a card, `glass` only for navigation that stays in place and `shine` for a fill with a colour. In a theme without gloss they do nothing. Something that floats over text MUST use `solidGlass`. `npm run test:contrast` checks if the text is still easy to read.
 - Add a test for those keys in `tests/keyboard.mjs`. Run `npm run build-storybook` and then `npm run test:keyboard`.
+- If another component looks like it, both MUST say when to use the other one, like `@instead ana-menu - Every option starts an action.`
+- A new component MUST be on the page All components, in `src/overview.stories.js`.
+- You SHOULD only make a component for something that is on three pages or more. On one or two, leave it on the page.
 - A rule for only one component goes in its comment, like `@rule It MUST NOT open by itself when a page loads.` This becomes the Rules list in Storybook. You MUST NOT put it in this file.
 - Every public property, slot and event MUST have a short comment.
 - Every option of a property MUST have a story.

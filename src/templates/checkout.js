@@ -108,9 +108,16 @@ const go = (page, order) => (event) => {
   goTo(event.currentTarget, () => page(order));
 };
 
-const stepper = (current) => html`
-  <ana-stepper label="Your order" current=${current}>
-    <ana-step label="Contact"></ana-step>
+// Someone who is logged in never had the step with the email, so it is not there.
+const isKnown = ({ who }) => ['member', 'new'].includes(who);
+const stepper = (current, order) => html`
+  <ana-stepper
+    label="Your order"
+    current=${isKnown(order) ? current - 1 : current}
+    can-go-back
+    @back=${({ currentTarget, detail }) => goTo(currentTarget, () => stepPages[isKnown(order) ? detail + 1 : detail](order))}
+  >
+    ${isKnown(order) ? nothing : html`<ana-step label="Contact"></ana-step>`}
     <ana-step label="Address"></ana-step>
     <ana-step label="Delivery"></ana-step>
     <ana-step label="Payment"></ana-step>
@@ -131,7 +138,7 @@ const step = (order, number, title, content) =>
     order,
     html`
       <div class="checkout with-order">
-        <div class="wide">${stepper(number)}</div>
+        <div class="wide">${stepper(number, order)}</div>
         <h1 class="wide ana-text-3xl-semibold" tabindex="-1">${title}</h1>
         <div class="steps">${content}</div>
         ${orderLine(order, stepPages[number], { delivery: number > 2 })}
@@ -397,7 +404,7 @@ export const addressPage = (order) => {
   const remember = ({ target }) => {
     if (target.name in order.typed) order.typed[target.name] = target.value;
   };
-  const known = ['member', 'new'].includes(order.who);
+  const known = isKnown(order);
   const field = (label, name, autocomplete, more = {}) => html`
     <ana-text-field label=${label} name=${name} autocomplete=${autocomplete} type=${more.type ?? 'text'} help=${more.help ?? ''} .value=${order.typed[name]} ?required=${!more.optional}></ana-text-field>
   `;

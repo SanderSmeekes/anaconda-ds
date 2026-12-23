@@ -11,6 +11,8 @@ import './ana-fact.js';
  * @rule The `label` of a fact SHOULD be one to three words. The fact itself SHOULD fit on one or two lines.
  * @rule A fact MUST NOT have a button or a link in it. For rows that someone can change, use `ana-list` with a link in `end`.
  * @rule `total` MUST only be on the last fact.
+ * @instead ana-table - You compare more things.
+ * @instead ana-list - The rows have a link or a button.
  * @keyboard none - It is only something to read.
  */
 export class AnaFacts extends LitElement {

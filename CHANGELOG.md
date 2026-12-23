@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.84.0
+
+*23 December 2026, 20:11*
+
+**For AI**
+
+- All docs are also plain pages now, on [docs](https://sandersmeekes.github.io/anaconda-ds/docs/). They work without JavaScript, so an AI or a search engine can read them. The list for an AI is `llms.txt`.
+- New page: Patterns. How components work together in a task with steps, when someone changes a choice, and after they save.
+- Components that look like each other name each other, with one sentence about when to use the other one. `npm run check` looks if both sides say it.
+- Every component page shows on which pages and blocks it is used. A script finds that in the code.
+- The app header, avatar, badge and checkbox have rules now.
+
+**Components and pages**
+
+- `ana-stepper` has `can-go-back`: people can press a step that is done. The checkout, booking a hairdresser and splitting a bill use it.
+- Someone who is logged in does not see the step Contact in the checkout anymore, because they never had it.
+- The page All components has all of them, in the same folders as the menu.
+- The select, the toggletip and the tooltip are on real pages now: the time zone in the settings, the limits of a card, and the buttons with only an icon.
+- `ana-tooltip` does not repeat the name of a button to a screen reader.
+- In the prototype: Change plan works, someone with a new account is in the team, and the back button of the browser moves the focus to the title.
+- The name of the button with your account starts with your initials if you see those, for people who talk to their computer.
+
+**Tests**
+
+- New test: `npm run test:accessibility` looks at every example with axe, in light and dark, before every publish.
+
 ## 0.83.0
 
 *23 December 2026, 19:00*

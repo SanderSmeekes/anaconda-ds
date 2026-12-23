@@ -24,6 +24,8 @@ const allowPress = { handleEvent() {}, passive: true };
  * @rule A button with `icon-only` MUST still have a text. It SHOULD be in an ana-tooltip.
  * @rule If the action takes time, the button SHOULD use `loading`.
  * @rule After something is saved and people stay on the page, the button MUST say so with `done`. If something changed in another place, a message in that card MAY come with it.
+ * @instead .ana-link - It goes to another page.
+ * @instead ana-switch - It turns something on or off, and stays like that.
  * @keyboard Tab - Moves to the button. A disabled button is skipped.
  * @keyboard Enter - Starts the action.
  * @keyboard Space - Starts the action.

@@ -10,6 +10,11 @@ import { choiceStyles } from '../choice-styles.js';
  *
  * @element ana-checkbox
  * @fires change - When the checkbox is turned on or off. Read `checked`.
+ * @rule The `label` MUST say what happens if it is on, like "Send me the newsletter". You MUST NOT write it with "not".
+ * @rule It MUST NOT be on already if it costs money or shares something about someone.
+ * @rule Two or more that answer one question MUST be in an `ana-checkbox-group`.
+ * @instead ana-switch - It works right away, without a button to save it.
+ * @instead ana-radio-group - People can only choose one of them.
  * @keyboard Tab - Moves to the checkbox. A disabled checkbox is skipped.
  * @keyboard Space - Turns the checkbox on or off.
  * @keyboard Enter - Sends the form that the checkbox is in.

@@ -6,6 +6,12 @@ import { LitElement, css, html } from 'lit';
  *
  * @element ana-badge
  * @slot - The status, in one or two words.
+ * @rule The text MUST say the status in one or two words. The colour MUST NOT be the only difference.
+ * @rule It MUST NOT be a button, a link or a filter.
+ * @rule The same status MUST have the same `tone` and the same word on every page.
+ * @rule A row or a card SHOULD have only one, and only if it changes what someone does.
+ * @instead ana-chip - It is something that someone chose, and can take out again.
+ * @instead ana-banner - It needs a sentence, and not a word.
  * @keyboard none - A badge is not a control, so the keyboard skips it.
  */
 export class AnaBadge extends LitElement {

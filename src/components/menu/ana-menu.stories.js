@@ -10,7 +10,7 @@ export default {
   component: 'ana-menu',
   subcomponents: { 'ana-menu-item': 'ana-menu-item' },
   tags: ['draft'],
-  args: { label: 'Your account, Mia Chen', heading: 'Mia Chen', help: 'mia.chen@example.com', placement: 'start' },
+  args: { label: 'MC, your account, Mia Chen', heading: 'Mia Chen', help: 'mia.chen@example.com', placement: 'start' },
   render: ({ label, heading, help, placement }) => html`
     <ana-menu label=${label} heading=${heading} help=${help} placement=${placement} @click=${stay}>
       <ana-avatar slot="button" label="Mia Chen" size="sm"></ana-avatar>

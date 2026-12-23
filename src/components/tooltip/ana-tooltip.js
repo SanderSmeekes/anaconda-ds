@@ -9,7 +9,9 @@ let current = null;
  *
  * @element ana-tooltip
  * @slot - The control that the hint is about, like an ana-button.
+ * @rule A button with only an icon SHOULD have one with its name, because not everyone knows what an icon means.
  * @rule It MUST NOT hold something people need, because it does not open on touch.
+ * @instead ana-toggletip - It is an explanation, or people on a phone need it too.
  * @keyboard Tab - Moves to the control and opens the hint at once. The hint closes when you leave.
  * @keyboard Escape - Closes the hint. Focus stays on the control.
  */
@@ -112,8 +114,10 @@ export class AnaTooltip extends LitElement {
     // Screen readers cannot follow an id into a shadow root, so pass the text itself.
     const [control] = this.renderRoot.querySelector('slot').assignedElements();
     if (!control) return;
-    if (control.localName === 'ana-button') control.description = this.text;
-    else control.ariaDescription = this.text;
+    // The hint is often the name of a button with only an icon. Then a screen reader would say it twice.
+    const isName = [control.label, control.textContent.trim()].includes(this.text);
+    if (control.localName === 'ana-button') control.description = isName ? '' : this.text;
+    else control.ariaDescription = isName ? null : this.text;
   }
 
   updated() {

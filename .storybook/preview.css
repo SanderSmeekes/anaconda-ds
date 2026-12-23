@@ -103,7 +103,8 @@ body,
   width: 55%;
 }
 /* Two columns where the first one is a name or a key. */
-.sbdocs .docs-table.docs-names th:first-child {
+.sbdocs .docs-table.docs-names th:first-child,
+.sbdocs .docs-table:has(td.docs-name:first-child) th:first-child:nth-last-child(2) {
   width: 30%;
 }
 /* Three columns: a name, and two sentences. */

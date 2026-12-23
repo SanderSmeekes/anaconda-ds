@@ -26,7 +26,7 @@ Work in this order: variables, then components, then the Overview page, then the
 | `tokens/color.light.tokens.json`, `tokens/color.dark.tokens.json` | Color | Light, Dark |
 
 - Keep the names, with a slash for each level: `color.action.primary.default` becomes `color/action/primary/default`.
-- Keep the links between the layers. A Color variable points to a Theme or Primitives variable, a Theme colour points to a Primitives variable, and some Structure variables point to a Theme variable.
+- A Color variable points to a Theme or Primitives variable, a Theme colour points to a Primitives variable, and some Structure variables point to a Theme variable.
 - Copy `$description` to the variable description.
 - In a component description, use curly quotes. Figma changes straight quotes to `&quot;`.
 - Set the code syntax for Web to the CSS name, like `var(--ana-color-action-primary-default)`.
@@ -36,11 +36,9 @@ Work in this order: variables, then components, then the Overview page, then the
 - Text in a component uses a text style. The label of `ana-button` and the initials of `ana-avatar` do not: they need the vertical trim to be in the middle, and a text style would switch that off. Connect those to the four font variables.
 - When you clone a component or a layer with the Plugin API, the copy loses its links to component properties. Link them again, and check in an instance that changing the property changes the layer.
 - Centre short text on its capitals: set the vertical trim of the text to cap height.
-- The fonts are Geist, Source Serif 4 and Nunito. Glossy uses Figtree. Figma does not know the names that end in "Variable".
+- Use the names of the fonts without "Variable", because Figma does not know those.
 
 ## Components
-
-Use the code names for components and properties, so both sides can be compared.
 
 | Component | Variant properties | Boolean | Text | Slots |
 | --- | --- | --- | --- | --- |
@@ -96,7 +94,8 @@ Only in code for now: `ana-carousel`, `ana-chip`, `ana-embed`, `ana-file-upload`
 
 These differences between Figma and code are on purpose:
 
-- `breakpoint` and the `show` properties of `ana-app-header` exist only in Figma. In code, the header changes with its own width, and a part disappears when it is empty. The button, the search and the logo are slots in code. In Figma, swap the logo with the property `logo`.
+- A property that starts with `show`, like `show help`, exists only in Figma. In code, a part disappears when it is empty.
+- `breakpoint` on `ana-app-header` exists only in Figma. In code, the header changes with its own width. The button, the search and the logo are slots in code. In Figma, swap the logo with the property `logo`.
 - `state` exists only in Figma. It covers hover, focus, disabled and loading. In code, hover and focus come from the browser, and `disabled` and `loading` are properties.
 - Each icon is a component in Figma, like `ana-icon/add`. The button has an instance swap `icon`, and the text field `password icon`. An icon is one filled shape there, so it keeps its colour when you swap it and it scales well.
 - `ana-button icon-only` is one component with `ana-button` in code. There, the property `icon-only` does this.
@@ -104,23 +103,21 @@ These differences between Figma and code are on purpose:
 - The narrow `ana-breadcrumb` is a variant in Figma. In code it goes by itself.
 - `open` on `ana-menu` exists only in Figma, to show the list. In code, its `placement` decides on which side the list lines up. `show line` on `ana-menu-item` is `separate` in code.
 - The glow of Glossy has a lower number in Figma than in code, 0.24 and not 0.42. Figma draws a stronger shadow, so this looks the same.
-- The text below the heading of `ana-timeline-item` is only in code for now. `show line` is only in Figma. In code, the last item has no line by itself.
+- The text below the heading of `ana-timeline-item` is only in code for now. In code, the last item has no line by itself.
 - In code, you put a normal HTML `table` in `ana-table`. Figma has no table, so there it is made of `ana-table row` and `ana-table cell`, and on a phone of `ana-table block` and `ana-table fact`.
 - `ana-toast` has one button in Figma, `show action`. In code that is the slot `actions`.
 - The slots `start` and `end` on `ana-accordion-item` are only in code for now, and so are the icons `bank`, `bills`, `card`, `entertainment`, `food`, `security` and `travel`.
 - The templates Project detail, Shop, Product and Money, and the slot `links` of `ana-app-header`, are only in code for now. The header, Article overview and Project overview look different in code (issue 40). The cart is white in Figma, and has the same background as the other steps in code.
 - `ana-filter` looks different in code: a first option "All", no icons, and a dark option if it is on. `show all` in Figma was the button that this replaces.
 - In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
-- `show help` on the text field and the switch exists only in Figma. In code, the help disappears when `help` is empty.
 - The type `amount` of `ana-text-field`, with the sign of the currency, is only in code for now.
 - `ana-text-field` also has the `error` state in Figma. In code, the error state starts when `error` has text.
 - `label` on the button and badge is the default slot in code. The default text of the button in Figma is "Button".
-- A field has no placeholder, on purpose. It disappears when you type, and people think that the field is already filled in. Use `help`. The type `password` exists only in code. In Figma, type dots in `value`.
+- A field has no placeholder on both sides. The type `password` exists only in code. In Figma, type dots in `value`.
 - The label of a loading button has no fill in Figma. It only keeps the width of the button.
 - The heading of `ana-card` is a text property in Figma, so it is easy to change. In code it is a slot.
 - `width` on `ana-card` exists only in Figma. Use `narrow` only on a phone. In code this goes by itself. Cards in one row MUST have the same `width`.
 - In the block Person, the avatar is next to the heading in code. In Figma it is in the content, because the heading is a text property.
-- `show actions`, `show end` and `show media` on `ana-card` exist only in Figma. In code, those parts disappear when they are empty.
 - `ana-search-panel` is a component in Figma, to put below the search. In code it is a part of `ana-search`.
 - The class `ana-link-card` is only in code. In Figma, nothing shows that you can press all of a card.
 - In Figma, a step gets its `status`, `number` and lines by hand. In code they come from `current` on `ana-stepper`. The width `narrow` goes by itself in code, and so does `more` on `ana-tabs`.
@@ -143,9 +140,8 @@ These differences between Figma and code are on purpose:
 - The options of `ana-select` are only in code. In Figma you see the chosen one in `value`.
 - The button in `ana-banner` is the variant `text` with the colour of the message as an override. In code it takes that colour by itself.
 - `ana-divider` is a component in Figma and a class on `<hr>` in code.
-- `show line` on `ana-list-item` exists only in Figma. In code, `ana-list` draws the lines between rows. In Figma, turn the line off on the first row, and put an `ana-divider` between rows that are not an `ana-list-item`, like switches.
+- In code, `ana-list` draws the lines between rows. In Figma, turn the line off on the first row, and put an `ana-divider` between rows that are not an `ana-list-item`, like switches.
 - In Figma the last `ana-list-item` has 12 pixels of space below it. In code the list takes it away from the last row. A Figma component cannot know which row is last.
-- `show start`, `show end` and `show help` on `ana-list-item` exist only in Figma. In code, a part disappears when it is empty.
 - The pressed state is not a variant in Figma. It is movement, not a new look.
 - `ana-tooltip` in Figma is only the hint. In code it also holds the control.
 - `type`, `name`, `autocomplete` and `description` on the button and the text field exist only in code. They do not change how anything looks.

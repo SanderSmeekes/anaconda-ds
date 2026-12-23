@@ -110,12 +110,13 @@ For when two components both look right. The parts have the same names as the fo
 
 ## Content
 
-### Raised or plain card?
+### Which card?
 
 | The card | Use |
 | --- | --- |
 | Holds something to do or to change, like a form, a price or a setting | `ana-card` |
 | Is one of a row to look through, like stories or products | `ana-card`, with `ana-link-card` on the link in the title |
+| Is one of a row like that, on a white surface | The same, with `variant="plain"` |
 
 ### List, accordion or toggletip?
 
@@ -125,13 +126,12 @@ For when two components both look right. The parts have the same names as the fo
 | Need the details of one or two items from a longer list | `ana-accordion`. In a card with `variant="inline"`, straight on the page with `variant="card"` if an item has more than text |
 | Want to know one small extra thing | `ana-toggletip` |
 
-### Chip, badge or filter?
+### Chip or badge?
 
 | It is | Use |
 | --- | --- |
 | Something that someone chose, and can take out again | `ana-chip` |
 | A short status that nobody can press | `ana-badge` |
-| A choice to see fewer things in a list | `ana-filter` |
 
 ## Feedback
 

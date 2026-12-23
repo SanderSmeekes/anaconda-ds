@@ -272,7 +272,7 @@ The font comes from the theme. Glossy uses [Figtree](https://fonts.google.com/sp
 | `--ana-font-size-md` | 16px | Text that people read, and the text in buttons and fields. |
 | `--ana-font-size-lg` | 18px | An introduction, or a small heading. |
 | `--ana-font-size-xl` | 20px | The heading of a card. |
-| `--ana-font-size-2xl` | 22px | The title of a page. |
+| `--ana-font-size-2xl` | 22px | The title of a part of a page, or a heading in a long text. |
 | `--ana-font-size-3xl` | 36px | The title of a page. |
 | `--ana-font-line-height-xs` | 16px |  |
 | `--ana-font-line-height-sm` | 20px |  |

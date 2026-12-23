@@ -39,10 +39,6 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 - `src/experiments/`: tests without rules.
 - `public/`: the logo. `snake.webp` and `snake-small.png` have no background, so they work in light and dark. `snake-icon.png` is a close-up of the head on pink, for the browser tab. `logo-square.jpg` is the blue version, for places that need a large square. You MUST NOT redraw, recolour or crop the logo. If you replace a picture, give the file a new name, because browsers keep the old one for a while.
 
-## Choosing
-
-The tables in `docs/which-component.md` say when to use a link or a button, a list or an accordion, tabs or a stepper, a switch, a checkbox or a radio, a radio group or a select, a text field or a text area, help text, a tooltip or a toggletip, and a modal, a drawer or a page.
-
 ## Making a page
 
 - A template MUST only set the layout, the background of the page and the look of loose text. If you need more than that, a component is missing something, so say so.

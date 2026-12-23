@@ -211,7 +211,7 @@ The search is an icon next to the other icons. Its field opens over the header, 
 
 The line below a title is for a link in a text, where you have to see which words you can press. On a card, all of it is the link, so a line below a few words says the wrong thing. Now the picture gets a bit larger and darker. A card without a picture gets a stronger edge. In a timeline, the dot gets a colour. With reduced motion, only the colours change.
 
-## 63. A number in the header is about something that waits
+## 63. A number in the header is about something that waits (partly replaced by 65)
 
 *22 December 2026*
 
@@ -219,7 +219,7 @@ The line below a title is for a link in a text, where you have to see which word
 
 The search is in the exact middle on a large screen, with the parts of the site on the left and what is yours on the right. Every side has one kind of thing. The open part has the same line as an open tab, so there is one sign for "you are here".
 
-## 62. A skeleton stands still
+## 62. A skeleton stands still (replaced by 68)
 
 *22 December 2026*
 
@@ -247,7 +247,7 @@ Your finger is not exact, so a slider is only for a number that has to be about 
 
 It is not a progress bar. For something that is loading, it does not say how long it takes.
 
-## 58. An amount field is its own component
+## 58. An amount field is its own component (replaced by 72)
 
 *22 December 2026*
 
@@ -388,7 +388,7 @@ This replaces the part about one shape in decision 43. The bar and the results a
 - **The results are a panel again,** a bit below the bar. They keep the same width as the bar, also while the bar gets wider. That was the real problem before.
 - **The line below a link is a bit lighter, and gets the full colour on hover.** It fades in 200 ms. Before, the line jumped from 1 to 2 pixels, and that felt hard. This changes decision 4 for lines and small icons. A button still answers at once.
 
-## 43. Glass needs something that moves behind it
+## 43. Glass needs something that moves behind it (partly replaced by 44)
 
 *22 December 2026*
 
@@ -408,7 +408,7 @@ The page to cancel a subscription stood on its own, without a header. Now the ac
 
 "Cancel subscription" is a ghost button in the settings, because there it only opens a page. It is a critical button on the page itself, because there it really ends something.
 
-## 41. Glossy is a theme, and gloss is a few numbers
+## 41. Glossy is a theme, and gloss is a few numbers (partly replaced by 43 and 49)
 
 *22 December 2026, the background is replaced by decision 43*
 
@@ -433,7 +433,7 @@ All pages of the made-up app Commonroom share one header, with a search that wor
 
 The page with all themes next to each other is gone. The toolbar shows a theme on every page, so you see it on real content.
 
-## 39. Stories have no frame, and you can press all of a card
+## 39. Stories have no frame, and you can press all of a card (partly replaced by 66)
 
 *22 December 2026*
 
@@ -442,7 +442,7 @@ Every story was a card with a border, so a page with stories looked like a page 
 - **`ana-card` has a `variant`.** `raised` is the card we had, for something to do or to change. `plain` has no frame, for things to look through. It is the same component, because the parts and their order are the same.
 - **The class `ana-link-card` makes the whole card one link.** The link in the title gets bigger, instead of a card that listens to clicks. So opening it in a new tab works, the keyboard stops once, and a screen reader reads only the title. The price: you cannot select the text of the card.
 
-## 38. Search is a bar, not a field
+## 38. Search is a bar, not a field (partly replaced by 65)
 
 *22 December 2026*
 
@@ -526,7 +526,7 @@ Inside is the HTML element `details`. The browser does the keyboard, and tells a
 
 The title is a slot, like on a card, so the page chooses the level of the heading. The arrow is a pair of icons that change into each other, `open` and `collapse`, like the other morphing icons.
 
-## 31. One place next to the title of a card, and less space on a phone
+## 31. One place next to the title of a card, and less space on a phone (partly replaced by 37)
 
 *22 December 2026*
 
@@ -721,13 +721,13 @@ This is a sandbox for one person, so there is nobody to agree with. Steps and re
 
 Rules make a system steady, but they also stop you from finding new things. `src/experiments` is not checked, and nothing in it is exported. What works can become a component later.
 
-## 6. No theme layer and no component tokens yet
+## 6. No theme layer and no component tokens yet (partly replaced by 10)
 
 *21 December 2026*
 
 There is one theme, and no component needs a value of its own. An extra layer would only add steps. Look at the "Three themes" experiment first. Add a layer when a second theme is real.
 
-## 5. The motion tokens stay in code
+## 5. The motion tokens stay in code (replaced by 11)
 
 *21 December 2026, replaced by decision 11*
 

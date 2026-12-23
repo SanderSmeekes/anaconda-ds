@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.79.2
+
+*23 December 2026, 13:07*
+
+- Start here: "What is where" and "Things to try" are tables now, and the steps that we already did are gone.
+- The docs say fewer things twice. Fixed: which card to use, and what the text size `2xl` is for.
+- A decision that was replaced later says so in its title.
+
 ## 0.79.1
 
 *23 December 2026, 12:22*

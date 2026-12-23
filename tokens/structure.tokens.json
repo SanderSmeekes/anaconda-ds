@@ -131,7 +131,7 @@
       },
       "2xl": {
         "$value": { "value": 22, "unit": "px" },
-        "$description": "The title of a page."
+        "$description": "The title of a part of a page, or a heading in a long text."
       },
       "3xl": {
         "$value": { "value": 36, "unit": "px" },

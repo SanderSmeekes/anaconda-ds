@@ -1,6 +1,7 @@
 import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { follow, header, stories } from './commonroom.js';
+import { photoOf } from '../blocks/images/people.js';
 import blocks from '../blocks/images/blocks.svg';
 import boat from '../blocks/images/boat.svg';
 import letters from '../blocks/images/letters.svg';
@@ -192,7 +193,7 @@ export const articlePage = (id = 'museum') => {
           <h1 class="ana-text-3xl-semibold" tabindex="-1">${title}</h1>
           <p class="ana-text-xl-regular muted">${introduction}</p>
           <div class="writer">
-            <ana-avatar label="Robin de Vries" aria-hidden="true"></ana-avatar>
+            <ana-avatar label="Robin de Vries" src=${photoOf('Robin de Vries')} aria-hidden="true"></ana-avatar>
             <div>
               <p class="ana-text-sm-semibold">Robin de Vries</p>
               <p class="ana-text-sm-regular muted">${story.when}</p>

@@ -1,6 +1,6 @@
 import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import { myName, page, projects } from './commonroom.js';
+import { myName, page, photoFor, projects } from './commonroom.js';
 import blocks from '../blocks/images/blocks.svg';
 import boat from '../blocks/images/boat.svg';
 import letters from '../blocks/images/letters.svg';
@@ -164,7 +164,7 @@ export const projectPage = (project = newProject()) => {
             ${project.comments.map(
               ({ who, when, text }) => html`
                 <ana-list-item style="align-items: start">
-                  <ana-avatar slot="start" label=${who} aria-hidden="true"></ana-avatar>
+                  <ana-avatar slot="start" label=${who} src=${photoFor(who)} aria-hidden="true"></ana-avatar>
                   <p class="ana-text-sm-semibold">${who}</p>
                   <p class="ana-text-sm-regular muted">${when}</p>
                   <p style="margin-block-start: var(--ana-space-1)">${text}</p>
@@ -188,7 +188,7 @@ export const projectPage = (project = newProject()) => {
             <ana-list-item><p>Started</p><span slot="end">${project.started}</span></ana-list-item>
             <ana-list-item>
               <p>People</p>
-              ${project.who.map((name) => html`<ana-avatar slot="end" size="sm" label=${name}></ana-avatar>`)}
+              ${project.who.map((name) => html`<ana-avatar slot="end" size="sm" label=${name} src=${photoFor(name)}></ana-avatar>`)}
             </ana-list-item>
           </ana-list>
         </ana-card>

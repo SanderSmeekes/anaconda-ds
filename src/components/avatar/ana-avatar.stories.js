@@ -1,7 +1,6 @@
 import { html } from 'lit';
 import './ana-avatar.js';
-// A drawing, so there is no photo of a real person in the repo.
-import robin from './robin.svg';
+import { photoOf } from '../../blocks/images/people.js';
 
 export default {
   title: 'Components/Content/Avatar',
@@ -17,12 +16,12 @@ export default {
 
 export const Initials = {};
 
-export const Photo = { args: { src: robin } };
+export const Photo = { args: { src: photoOf('Robin de Vries') } };
 
 export const Small = { args: { size: 'sm' } };
 
 /** For the top of a profile page. Next to text in a row, use `md` or `sm`. */
-export const Large = { args: { size: 'lg', src: robin } };
+export const Large = { args: { size: 'lg', src: photoOf('Robin de Vries') } };
 
 /** You do not know the name yet, for example in an empty form. */
 export const WithoutName = { name: 'Without a name', args: { label: '' } };

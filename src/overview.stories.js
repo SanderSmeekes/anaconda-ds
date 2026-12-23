@@ -1,6 +1,7 @@
 import { html } from 'lit';
 import './index.js';
 import { logo } from './blocks/images/commonroom.js';
+import { photoOf } from './blocks/images/people.js';
 
 export default {
   title: 'Components/All components',
@@ -19,7 +20,7 @@ export const AllComponents = {
     <div
       style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--ana-space-8); max-width: 880px"
     >
-      <ana-app-header brand="Commonroom" account="Robin de Vries" style="grid-column: 1 / -1">${logo}<ana-search slot="search" label="Search"></ana-search></ana-app-header>
+      <ana-app-header brand="Commonroom" account="Robin de Vries" photo=${photoOf('Robin de Vries')} style="grid-column: 1 / -1">${logo}<ana-search slot="search" label="Search"></ana-search></ana-app-header>
       <div style=${column}>
         <div style=${row}>
           <ana-button>Primary</ana-button>
@@ -35,8 +36,8 @@ export const AllComponents = {
           <ana-button size="sm" loading>Loading</ana-button>
         </div>
         <div style=${row}>
-          <ana-avatar label="Robin de Vries"></ana-avatar>
-          <ana-avatar label="Sam Bakker" size="sm"></ana-avatar>
+          <ana-avatar label="Robin de Vries" src=${photoOf('Robin de Vries')}></ana-avatar>
+          <ana-avatar label="Sam Bakker" src=${photoOf('Sam Bakker')} size="sm"></ana-avatar>
         </div>
         <div style=${row}>
           <ana-badge>Draft</ana-badge>
@@ -59,7 +60,7 @@ export const AllComponents = {
         <ana-meter label="Storage" end="6 of 10 GB" percent="60"></ana-meter>
         <div style=${row}>
           <ana-chip label="Amsterdam"></ana-chip>
-          <ana-chip label="Sam Bakker"><ana-avatar slot="start" size="sm" label="Sam Bakker" aria-hidden="true"></ana-avatar></ana-chip>
+          <ana-chip label="Sam Bakker"><ana-avatar slot="start" size="sm" label="Sam Bakker" src=${photoOf('Sam Bakker')} aria-hidden="true"></ana-avatar></ana-chip>
         </div>
         <ana-select label="Language"><option>English</option><option>Nederlands</option></ana-select>
       </div>

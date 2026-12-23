@@ -1,5 +1,6 @@
 import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
+import { photoOf } from '../blocks/images/people.js';
 import { goTo } from './commonroom.js';
 import { cardsPage } from './money-cards.js';
 import { billPage, newSplit } from './money-split.js';
@@ -58,7 +59,7 @@ const shell = (state, page, content) => {
 
   return html`
     <div class="commonroom money">
-      <ana-app-header brand="Kitty" href="#home" account=${me.name} @click=${home}>
+      <ana-app-header brand="Kitty" href="#home" account=${me.name} photo=${photoOf(me.name)} @click=${home}>
         <ana-nav-item slot="links" label="Money" href="#home" ?here=${page !== cardsPage} @click=${link(state, homePage)}></ana-nav-item>
         <ana-nav-item slot="links" label="Cards" href="#cards" ?here=${page === cardsPage} @click=${link(state, cardsPage)}></ana-nav-item>
         <ana-nav-icon slot="actions" label="Notifications" icon="notifications" count=${fresh} @click=${openInbox}></ana-nav-icon>
@@ -125,7 +126,7 @@ const inbox = (state, page) => {
   const row = (one) => html`
     <ana-list-item>
       ${one.who
-        ? html`<ana-avatar slot="start" label=${contact(one.who).name} aria-hidden="true"></ana-avatar>`
+        ? html`<ana-avatar slot="start" label=${contact(one.who).name} src=${photoOf(contact(one.who).name)} aria-hidden="true"></ana-avatar>`
         : html`<span slot="start" class="mark"><ana-icon icon=${one.kind === 'security' ? 'security' : 'card'}></ana-icon></span>`}
       <p class="ana-text-md-semibold" tabindex="-1">${one.title}</p>
       <p class="ana-text-sm-regular muted">${one.text}</p>
@@ -332,7 +333,7 @@ const activity = (state) => {
     return html`
       <ana-accordion-item data-transaction=${one.id} help=${`${how}, ${one.time}`}>
         ${one.who
-          ? html`<ana-avatar slot="start" label=${one.name} aria-hidden="true"></ana-avatar>`
+          ? html`<ana-avatar slot="start" label=${one.name} src=${photoOf(one.name)} aria-hidden="true"></ana-avatar>`
           : html`<span slot="start" class="mark"><ana-icon icon=${one.shares ? 'bills' : one.category}></ana-icon></span>`}
         <h4 slot="heading">${one.name}</h4>
         <div slot="end" class="result">

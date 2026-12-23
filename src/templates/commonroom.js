@@ -1,6 +1,7 @@
 import { html, nothing, render } from 'lit';
 import '../index.js';
 import { logo } from '../blocks/images/commonroom.js';
+import { photoOf } from '../blocks/images/people.js';
 import museum from '../blocks/images/museum.svg';
 import palette from '../blocks/images/palette.svg';
 import plant from '../blocks/images/plant.svg';
@@ -150,7 +151,7 @@ const mia = {
   first: 'Mia',
   last: 'Chen',
   email: 'mia.chen@example.com',
-  photo: '',
+  photo: photoOf('Mia Chen'),
   topics: [],
   // `to` is the page that opens. What is new comes first.
   notifications: [
@@ -165,6 +166,8 @@ const mia = {
 
 export let me = mia;
 export const myName = () => `${me.first} ${me.last}`.trim();
+/** Your own photo can change in the settings, so that one comes from there. */
+export const photoFor = (name) => (name === myName() ? me.photo : photoOf(name));
 let joined = null;
 /** Makes an account, and logs that person in. */
 export const join = (email) => {
@@ -313,7 +316,7 @@ export const page = (content, asked, part) => html`
 const kinds = {
   stories: ({ image }) => html`<img slot="start" class="small-image" src=${image} alt="" />`,
   projects: ({ tone, status }) => html`<ana-badge slot="end" tone=${tone}>${status}</ana-badge>`,
-  people: ({ title }) => html`<ana-avatar slot="start" label=${title} aria-hidden="true"></ana-avatar>`,
+  people: ({ title }) => html`<ana-avatar slot="start" label=${title} src=${photoFor(title)} aria-hidden="true"></ana-avatar>`,
 };
 
 /** All results for one question, in the same groups as below the search bar. */

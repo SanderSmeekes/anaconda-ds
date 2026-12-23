@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.79.7
+
+*23 December 2026, 15:49*
+
+- Mia, Sam, Robin and Noor have a photo on the example pages and in the blocks: drawings, in one style. Other people still show their initials.
+
 ## 0.79.6
 
 *23 December 2026, 13:55*

@@ -1,6 +1,7 @@
 import { html } from 'lit';
 import '../index.js';
 import { blocks } from '../../.storybook/blocks.js';
+import { photoOf } from './images/people.js';
 import plant from './images/plant.svg';
 
 export default {
@@ -42,7 +43,7 @@ export const InviteSent = {
     <ana-card style="max-width: 480px">
       <h2 slot="heading">Your invite is on its way</h2>
       <ana-list-item>
-        <ana-avatar slot="start" label="Noor Visser" aria-hidden="true"></ana-avatar>
+        <ana-avatar slot="start" label="Noor Visser" src=${photoOf('Noor Visser')} aria-hidden="true"></ana-avatar>
         <p class="ana-text-md-semibold">Noor Visser</p>
         <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">noor.visser@example.com</p>
         <ana-badge slot="end" tone="info">Invited</ana-badge>

@@ -1,6 +1,6 @@
 import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import { page } from './commonroom.js';
+import { page, photoFor } from './commonroom.js';
 
 const roles = {
   owner: { name: 'Owner', help: 'Can do everything, and pays the bill.' },
@@ -114,7 +114,7 @@ export const peoplePage = (team = newTeam()) => {
               <tr>
                 <th scope="row">
                   <div class="person">
-                    <ana-avatar label=${person.name} aria-hidden="true"></ana-avatar>
+                    <ana-avatar label=${person.name} src=${photoFor(person.name)} aria-hidden="true"></ana-avatar>
                     <div>
                       <p class="ana-text-md-semibold">${person.name}</p>
                       ${person.invited ? nothing : html`<p class="ana-text-sm-regular muted">${person.email}</p>`}

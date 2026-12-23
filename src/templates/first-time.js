@@ -1,5 +1,5 @@
 import { html, nothing } from 'lit';
-import { follow, goTo, join, me, myName, page, people, projects, setPhoto, simpleHeader, stories } from './commonroom.js';
+import { follow, goTo, join, me, myName, page, people, photoFor, projects, setPhoto, simpleHeader, stories } from './commonroom.js';
 import { newProjectForm, openForm } from './projects.js';
 import { card, topics } from './stories.js';
 
@@ -69,7 +69,7 @@ export const namePage = () =>
         <ana-text-field label="First name" name="first" autocomplete="given-name" .value=${me.isNew ? me.first : ''} required></ana-text-field>
         <ana-text-field label="Last name" name="last" autocomplete="family-name" .value=${me.isNew ? me.last : ''} required></ana-text-field>
         <ana-list-item>
-          <ana-avatar slot="start" size="lg" label=${me.isNew ? myName() : ''} src=${me.photo} aria-hidden="true"></ana-avatar>
+          <ana-avatar slot="start" size="lg" label=${me.isNew ? myName() : ''} src=${me.isNew ? me.photo : ''} aria-hidden="true"></ana-avatar>
           <ana-file-upload variant="button" label="Add a photo" help="You can also do this later." accept="image/jpeg, image/png" max-size="5" name="photo" @change=${showPhoto}></ana-file-upload>
         </ana-list-item>
         <ana-button type="submit">Next</ana-button>
@@ -154,7 +154,7 @@ export const startPage = (name = me.first, liked = me.topics, mine = projects.fi
             .map(
               ({ title, text }) => html`
                 <ana-list-item>
-                  <ana-avatar slot="start" label=${title} aria-hidden="true"></ana-avatar>
+                  <ana-avatar slot="start" label=${title} src=${photoFor(title)} aria-hidden="true"></ana-avatar>
                   <p class="ana-text-md-semibold">${title}</p>
                   <p class="ana-text-sm-regular muted">${text}</p>
                 </ana-list-item>

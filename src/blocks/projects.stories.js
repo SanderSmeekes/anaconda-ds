@@ -1,6 +1,7 @@
 import { html } from 'lit';
 import '../index.js';
 import { blocks } from '../../.storybook/blocks.js';
+import { photoOf } from './images/people.js';
 import museum from './images/museum.svg';
 
 export default {
@@ -22,8 +23,8 @@ export const Project = {
       <ana-badge slot="end" tone="info">In progress</ana-badge>
       <p>Goes online on 12 January</p>
       <div style="display: flex; align-items: center; gap: var(--ana-space-2)">
-        <ana-avatar size="sm" label="Noor Visser"></ana-avatar>
-        <ana-avatar size="sm" label="Mia Chen"></ana-avatar>
+        <ana-avatar size="sm" label="Noor Visser" src=${photoOf('Noor Visser')}></ana-avatar>
+        <ana-avatar size="sm" label="Mia Chen" src=${photoOf('Mia Chen')}></ana-avatar>
         <span class="ana-text-sm-regular" style="margin-inline-start: var(--ana-space-1); color: var(--ana-color-text-muted)">Changed today, 10:42</span>
       </div>
     </ana-card>

@@ -1,5 +1,6 @@
 import { html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
+import { photoOf } from '../blocks/images/people.js';
 import { add, homePage, open, say, shell, update } from './money.js';
 import { amountOf, cents, contact, contacts, divide, me, money, readPercent, wait } from './money-data.js';
 import './checkout.css';
@@ -168,7 +169,7 @@ export const peoplePage = (state) => {
             ? repeat(
                 split.people,
                 (id) => id,
-                (id) => html`<ana-chip label=${contact(id).name} @close=${takeOut(id)}><ana-avatar slot="start" size="sm" label=${contact(id).name} aria-hidden="true"></ana-avatar></ana-chip>`,
+                (id) => html`<ana-chip label=${contact(id).name} @close=${takeOut(id)}><ana-avatar slot="start" size="sm" label=${contact(id).name} src=${photoOf(contact(id).name)} aria-hidden="true"></ana-avatar></ana-chip>`,
               )
             : html`<p class="muted">Only you, for now.</p>`}
         </div>
@@ -184,7 +185,7 @@ export const peoplePage = (state) => {
             ({ id }) => id,
             ({ id, name, email }) => html`
               <ana-list-item>
-                <ana-avatar slot="start" label=${name} aria-hidden="true"></ana-avatar>
+                <ana-avatar slot="start" label=${name} src=${photoOf(name)} aria-hidden="true"></ana-avatar>
                 <p class="ana-text-md-semibold">${name}</p>
                 <p class="ana-text-sm-regular muted">${email}</p>
                 <ana-button slot="end" size="sm" variant="secondary" description=${name} @click=${choose(id)}>Add</ana-button>
@@ -277,7 +278,7 @@ export const partsPage = (state) => {
     const more = { error: split.errors[id] ?? '', value: split.typed[mode]?.[id] ?? '' };
     return html`
       <ana-list-item class="share">
-        <ana-avatar slot="start" label=${name} aria-hidden="true"></ana-avatar>
+        <ana-avatar slot="start" label=${name} src=${photoOf(name)} aria-hidden="true"></ana-avatar>
         ${mode === 'equal'
           ? html`<p class="ana-text-md-semibold">${label}</p><span slot="end" class="digits">${money(amounts[index])}</span>`
           : mode === 'exact'

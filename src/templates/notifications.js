@@ -1,9 +1,9 @@
 import { html, nothing, render } from 'lit';
-import { me, page, readAll } from './commonroom.js';
+import { me, page, photoFor, readAll } from './commonroom.js';
 
 const row = ({ to, who, time, text, isNew }) => html`
   <ana-list-item>
-    <ana-avatar slot="start" label=${who} aria-hidden="true"></ana-avatar>
+    <ana-avatar slot="start" label=${who} src=${photoFor(who)} aria-hidden="true"></ana-avatar>
     <p class=${isNew ? 'ana-text-md-semibold' : 'ana-text-md-regular'}><a class="ana-link" href=${`#${to}`}>${text}</a></p>
     <p class="ana-text-sm-regular muted">${time}</p>
     ${isNew ? html`<ana-badge slot="end" tone="info">New</ana-badge>` : nothing}

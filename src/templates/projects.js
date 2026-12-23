@@ -1,5 +1,5 @@
 import { html } from 'lit';
-import { goTo, page, pageFor, projects } from './commonroom.js';
+import { goTo, page, pageFor, photoFor, projects } from './commonroom.js';
 import { createProject, currentProject } from './project.js';
 
 export const openForm = ({ currentTarget }) => (currentTarget.closest('main').querySelector('ana-modal').open = true);
@@ -49,7 +49,7 @@ export const projectsPage = () => {
               <p>${online ? 'Online since' : 'Goes online on'} ${date}</p>
               <p class="ana-text-sm-regular muted">${count(items, 'photo')}, ${count(comments, 'comment').toLowerCase()}</p>
               <div class="people">
-                ${who.map((person) => html`<ana-avatar label=${person} size="sm"></ana-avatar>`)}
+                ${who.map((person) => html`<ana-avatar label=${person} src=${photoFor(person)} size="sm"></ana-avatar>`)}
                 <span class="ana-text-sm-regular muted">${who.length === 1 ? 'Only you' : `${who.length} people`}</span>
               </div>
             </ana-card>

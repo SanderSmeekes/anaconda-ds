@@ -4,7 +4,7 @@ import { FormControl } from '../form-control.js';
 import { fieldStyles, labelText } from '../field-styles.js';
 
 /**
- * Lets someone type a few lines of text, like a reason or a description. It grows with the text.
+ * Lets someone type a few lines of text, like a reason or a description. It starts with three lines and grows with the text.
  * For one line, use ana-text-field.
  *
  * @element ana-text-area
@@ -41,7 +41,7 @@ export class AnaTextArea extends FormControl {
         border-radius: var(--ana-radius-tall);
         display: block;
         height: auto;
-        min-height: calc(5 * var(--ana-font-line-height-md) + 2 * var(--ana-space-2) + 2 * var(--ana-border-width-default));
+        min-height: calc(3 * var(--ana-font-line-height-md) + 2 * var(--ana-space-2) + 2 * var(--ana-border-width-default));
         padding: var(--ana-space-2) var(--ana-space-3);
         resize: vertical;
         /* Grows with the text. In a browser that does not know this, people make it larger with the corner. */
@@ -104,7 +104,7 @@ export class AnaTextArea extends FormControl {
       <label for="input">${labelText(this)}</label>
       <textarea
         id="input"
-        rows="5"
+        rows="3"
         .value=${this.value}
         ?disabled=${this.isDisabled}
         ?required=${this.required}

@@ -868,6 +868,31 @@
             },
             {
               "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Template",
               "name": "All products",
               "story": "templates-checkout--shop"
             },
@@ -1145,6 +1170,31 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -1468,6 +1518,31 @@
             },
             {
               "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Template",
               "name": "All products",
               "story": "templates-checkout--shop"
             },
@@ -1741,6 +1816,31 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -3802,7 +3902,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Asks one question where people can choose more than one answer. Every answer is an `ana-checkbox`.",
+          "description": "Asks one question where people can choose more than one answer. Every answer is an `ana-checkbox`.\nWith `variant=\"card\"` every answer is a card, for things with a picture or a price, like what goes back to a shop.",
           "name": "AnaCheckboxGroup",
           "slots": [
             {
@@ -3877,6 +3977,18 @@
               "default": "false",
               "attribute": "required",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'inline' | 'card'"
+              },
+              "description": "Use `card` if the answers are the main thing on the page and need a picture, a price or a line of help.",
+              "default": "'inline'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "events": [
@@ -3921,6 +4033,15 @@
               "description": "Someone must choose at least one before the form is sent. If nothing is chosen, the form stops and shows an error below it.",
               "default": "false",
               "fieldName": "required"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'inline' | 'card'"
+              },
+              "description": "Use `card` if the answers are the main thing on the page and need a picture, a price or a line of help.",
+              "default": "'inline'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -3946,7 +4067,9 @@
           "rules": [
             "It MUST be for answers to one question. A checkbox that says yes to something else, like the conditions, MUST be outside it.",
             "The checkboxes in it MUST NOT have `required`. The group has it, and then one is enough.",
-            "It SHOULD have at most 10 checkboxes."
+            "It SHOULD have at most 10 checkboxes.",
+            "The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card.",
+            "A question about one of the answers MUST be below the group, and name that answer, like \"Why do you send back the print?\". You MUST NOT put it between the checkboxes."
           ],
           "instead": [
             {
@@ -3956,6 +4079,12 @@
             {
               "use": "ana-filter",
               "when": "It makes a list shorter right away, and nothing is saved."
+            }
+          ],
+          "never": [
+            {
+              "what": "`variant=\"card\"` inside an `ana-card`",
+              "why": "That is a card in a card."
             }
           ],
           "usedIn": [
@@ -3994,7 +4123,23 @@
           "kind": "class",
           "description": "Says yes or no to one thing, or chooses a few things from a list. It only counts when someone saves the form.\nIf the change works right away, use a switch.",
           "name": "AnaCheckbox",
+          "slots": [
+            {
+              "description": "A small picture before the text, only with `variant=\"card\"`. It has an empty `alt`, because the name is next to it.",
+              "name": "start"
+            }
+          ],
           "members": [
+            {
+              "kind": "method",
+              "name": "handleSlot",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
             {
               "kind": "method",
               "name": "formResetCallback",
@@ -4041,6 +4186,17 @@
               "description": "Extra help under the label.",
               "default": "''",
               "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "end",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A short text at the end of the card, like a price. You only see it with `variant=\"card\"`.",
+              "default": "''",
+              "attribute": "end"
             },
             {
               "kind": "field",
@@ -4112,6 +4268,18 @@
               "default": "false",
               "attribute": "required",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "'inline' | 'card'"
+              },
+              "description": "Use `card` if the options are the main thing on the page and need a picture, a price or a line of help.",
+              "default": "'inline'",
+              "attribute": "variant",
+              "reflects": true
             }
           ],
           "events": [
@@ -4141,6 +4309,15 @@
               "description": "Extra help under the label.",
               "default": "''",
               "fieldName": "help"
+            },
+            {
+              "name": "end",
+              "type": {
+                "text": "string"
+              },
+              "description": "A short text at the end of the card, like a price. You only see it with `variant=\"card\"`.",
+              "default": "''",
+              "fieldName": "end"
             },
             {
               "name": "error",
@@ -4195,6 +4372,15 @@
               "description": "What the form sends when it is on.",
               "default": "'on'",
               "fieldName": "value"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'inline' | 'card'"
+              },
+              "description": "Use `card` if the options are the main thing on the page and need a picture, a price or a line of help.",
+              "default": "'inline'",
+              "fieldName": "variant"
             }
           ],
           "superclass": {
@@ -4220,7 +4406,8 @@
           "rules": [
             "The `label` MUST say what happens if it is on, like \"Send me the newsletter\". You MUST NOT write it with \"not\".",
             "It MUST NOT be on already if it costs money or shares something about someone.",
-            "Two or more that answer one question MUST be in an `ana-checkbox-group`."
+            "Two or more that answer one question MUST be in an `ana-checkbox-group`.",
+            "The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card. In an `ana-checkbox-group`, set the `variant` on the group."
           ],
           "instead": [
             {
@@ -4236,6 +4423,10 @@
             {
               "what": "`required` inside an `ana-checkbox-group`",
               "why": "The group has `required`, and then one is enough."
+            },
+            {
+              "what": "`variant=\"card\"` inside an `ana-card`",
+              "why": "That is a card in a card."
             }
           ],
           "usedIn": [
@@ -4530,6 +4721,31 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -6293,7 +6509,7 @@
               "name": "start"
             },
             {
-              "description": "The text. Use one line, or two with the second line in `ana-text-sm-regular`.",
+              "description": "The text. Most of the time one line, or two with the second line in `ana-text-sm-regular`.",
               "name": ""
             },
             {
@@ -6327,7 +6543,8 @@
           ],
           "rules": [
             "The whole row MUST NOT be something you can press. Put a button or a link in `end`.",
-            "It SHOULD have at most one button in `end`."
+            "It SHOULD have at most one button in `end`.",
+            "More than two lines MUST be about the same thing, like what someone chose or how many are in the cart. Then the picture stays at the top."
           ],
           "usedIn": [
             {
@@ -6914,6 +7131,31 @@
             },
             {
               "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Template",
               "name": "All products",
               "story": "templates-checkout--shop"
             },
@@ -7016,6 +7258,11 @@
               "kind": "Template",
               "name": "Home",
               "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
             },
             {
               "kind": "Template",
@@ -7295,6 +7542,31 @@
             },
             {
               "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Template",
               "name": "All products",
               "story": "templates-checkout--shop"
             },
@@ -7397,6 +7669,11 @@
               "kind": "Template",
               "name": "Home",
               "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
             },
             {
               "kind": "Template",
@@ -8878,6 +9155,31 @@
             },
             {
               "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Template",
               "name": "All products",
               "story": "templates-checkout--shop"
             },
@@ -8975,6 +9277,11 @@
               "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
             },
             {
               "kind": "Template",
@@ -9265,6 +9572,31 @@
             },
             {
               "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Template",
               "name": "All products",
               "story": "templates-checkout--shop"
             },
@@ -9362,6 +9694,11 @@
               "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
             },
             {
               "kind": "Template",
@@ -10326,7 +10663,7 @@
             }
           ],
           "rules": [
-            "The `label` MUST say what someone does in this step, in one to three words."
+            "The `label` MUST say what the step is about, in one to three words, like \"Address\" or \"Day and time\". The title of the step is the question."
           ],
           "usedIn": [
             {
@@ -10581,6 +10918,7 @@
           ],
           "rules": [
             "It MUST be for steps in one order. For things that happened, like news, use another way to show it.",
+            "A vertical one MAY show what someone still has to do outside the site, like packing a parcel and bringing it to a shop. Then `current` MUST be what the site really knows, and the rules about buttons, the title and `can-go-back` do not count. If the site cannot know it, use a normal list with numbers in `ana-prose`.",
             "It SHOULD have three to six steps. With two, a title like \"Step 1 of 2\" is enough.",
             "The page MUST have its own buttons to go on and back. They are buttons and not links, because all steps are one task.",
             "With three steps or more, it SHOULD have `can-go-back`, so someone can repair step 1 without three times back.",
@@ -11575,7 +11913,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Lets someone type a few lines of text, like a reason or a description. It grows with the text.\nFor one line, use ana-text-field.",
+          "description": "Lets someone type a few lines of text, like a reason or a description. It starts with three lines and grows with the text.\nFor one line, use ana-text-field.",
           "name": "AnaTextArea",
           "members": [
             {
@@ -12561,6 +12899,31 @@
             },
             {
               "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Template",
               "name": "All products",
               "story": "templates-checkout--shop"
             },
@@ -12658,6 +13021,11 @@
               "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
             },
             {
               "kind": "Template",
@@ -12763,7 +13131,7 @@
           ],
           "rules": [
             "It MUST have one order: the newest first for news, or the oldest first for a history.",
-            "It MUST NOT be for steps that someone still has to do. Use `ana-stepper` for that.",
+            "It MUST NOT be for steps that someone still has to do. Use a vertical `ana-stepper` for that.",
             "It SHOULD have 3 to 8 items. For more, link to a page with all of them."
           ],
           "instead": [
@@ -12792,6 +13160,31 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -12892,6 +13285,11 @@
               "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
             },
             {
               "kind": "Template",
@@ -13494,6 +13892,31 @@
             },
             {
               "kind": "Template",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Template",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Template",
               "name": "All products",
               "story": "templates-checkout--shop"
             },
@@ -13591,6 +14014,11 @@
               "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
+            },
+            {
+              "kind": "Template",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
             },
             {
               "kind": "Template",

@@ -10,6 +10,8 @@ For when two components both look right. The parts have the same names as the fo
 | --- | --- |
 | Goes to another page or place | `<a class="ana-link" href="…">` |
 | Does something | `ana-button`. In a message, with `variant="text"` |
+| Says "Change", and opens a page where people change it | `<a class="ana-link" href="…">`. It only goes to that page. Nothing changes until people save |
+| Says "Change", and opens a modal, a drawer or a menu | `ana-button` |
 
 ### Menu, select or buttons?
 
@@ -39,11 +41,20 @@ Start at the top, and take the first one that fits.
 | --- | --- | --- |
 | Are short, and people compare them: one or two words, up to 20 | `ana-radio-group` with `variant="tile"` | A day, a time, a size |
 | Are the main thing on the page, and need a line of help or a price: 2 to 6 | `ana-radio-group` with `variant="card"` | An address, a treatment, a way to pay |
+| Are the same for a few things below each other, like a reason for each thing that goes back: 3 or more | `ana-select`, so the page stays short | Why do you send back the print? |
 | Are only a few words, next to other fields: 2 to 6 | `ana-radio-group` | A role, a reason |
 | Are 7 or more, and people already know which one they want | `ana-select` | A country, a language |
 | Are only yes and no | `ana-checkbox`, or `ana-switch` if it works right away | Save this address |
 
 The number of options can change, like the free times on a day. Choose the look for the longest list, so it does not change while someone uses it.
+
+### Which look for more than one choice?
+
+| The options | Use | Example |
+| --- | --- | --- |
+| Are the main thing on the page, and have a picture, a price or a line of help | `ana-checkbox-group` with `variant="card"` | Things that go back to a shop |
+| Are only a few words | `ana-checkbox-group` | Topics that you like |
+| Are in a long list that people look through, and it works right away | `ana-list` with a button that says Add and then Added | People to share a bill with |
 
 ### Slider, quantity or text field?
 
@@ -77,6 +88,8 @@ The number of options can change, like the free times on a day. Choose the look 
 | Read a few titles and open one or more | `ana-accordion` |
 | Go through three to six steps with an order | `ana-stepper` above the step, with your own buttons to go on and back |
 | See what happened, and when | `ana-timeline` |
+| See what they still have to do outside the site, and the site knows how far it is | A vertical `ana-stepper` in a card |
+| See what they still have to do, and the site cannot know what is done | A list with numbers in `ana-prose` |
 | Go to one of the main parts of the site | `ana-nav-item`, in the slot `links` of `ana-app-header` |
 | Go to their cart or new messages, and see how many there are | `ana-nav-icon`, in the slot `actions` of `ana-app-header` |
 | Go to another page | Links |

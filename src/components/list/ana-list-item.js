@@ -5,10 +5,11 @@ import { LitElement, css, html } from 'lit';
  *
  * @element ana-list-item
  * @slot start - Something small before the text, like an `ana-avatar` or an `ana-icon`.
- * @slot - The text. Use one line, or two with the second line in `ana-text-sm-regular`.
+ * @slot - The text. Most of the time one line, or two with the second line in `ana-text-sm-regular`.
  * @slot end - A button, a link, a badge or a number, after the text.
  * @rule The whole row MUST NOT be something you can press. Put a button or a link in `end`.
  * @rule It SHOULD have at most one button in `end`.
+ * @rule More than two lines MUST be about the same thing, like what someone chose or how many are in the cart. Then the picture stays at the top.
  * @keyboard none - A row is not a control. The keyboard only stops at the controls in it.
  */
 export class AnaListItem extends LitElement {
@@ -35,6 +36,12 @@ export class AnaListItem extends LitElement {
       flex: none;
       align-items: center;
       gap: var(--ana-space-2);
+    }
+    /* In the middle of a low row, and next to the first two lines of a high one. */
+    slot[name='start'] {
+      align-self: stretch;
+      min-height: min-content;
+      max-height: calc(var(--ana-font-line-height-md) + var(--ana-font-line-height-sm));
     }
     slot[name][hidden] {
       display: none;

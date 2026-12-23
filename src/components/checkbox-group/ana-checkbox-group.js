@@ -5,6 +5,7 @@ import '../checkbox/ana-checkbox.js';
 
 /**
  * Asks one question where people can choose more than one answer. Every answer is an `ana-checkbox`.
+ * With `variant="card"` every answer is a card, for things with a picture or a price, like what goes back to a shop.
  *
  * @element ana-checkbox-group
  * @slot - Two or more `ana-checkbox` elements with the same `name`, and each with its own `value`.
@@ -12,8 +13,11 @@ import '../checkbox/ana-checkbox.js';
  * @rule It MUST be for answers to one question. A checkbox that says yes to something else, like the conditions, MUST be outside it.
  * @rule The checkboxes in it MUST NOT have `required`. The group has it, and then one is enough.
  * @rule It SHOULD have at most 10 checkboxes.
+ * @rule The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card.
+ * @rule A question about one of the answers MUST be below the group, and name that answer, like "Why do you send back the print?". You MUST NOT put it between the checkboxes.
  * @instead ana-radio-group - People can only choose one.
  * @instead ana-filter - It makes a list shorter right away, and nothing is saved.
+ * @never `variant="card"` inside an `ana-card` - That is a card in a card.
  * @keyboard Tab - Moves to the next checkbox. Every checkbox is its own stop.
  * @keyboard Space - Turns the checkbox on or off.
  * @keyboard Enter - Sends the form that the group is in.
@@ -24,6 +28,7 @@ export class AnaCheckboxGroup extends FormControl {
     help: {},
     error: { reflect: true },
     required: { type: Boolean, reflect: true },
+    variant: { reflect: true },
   };
 
   static styles = css`
@@ -43,6 +48,12 @@ export class AnaCheckboxGroup extends FormControl {
     legend {
       padding: 0;
       font-weight: var(--ana-font-weight-semibold);
+    }
+    :host([variant='card']) fieldset {
+      gap: var(--ana-space-2);
+    }
+    :host([variant='card']) legend {
+      margin-block-end: var(--ana-space-2);
     }
     .message {
       color: var(--ana-color-text-muted);
@@ -71,6 +82,11 @@ export class AnaCheckboxGroup extends FormControl {
     this.error = '';
     /** Someone must choose at least one before the form is sent. If nothing is chosen, the form stops and shows an error below it. */
     this.required = false;
+    /**
+     * Use `card` if the answers are the main thing on the page and need a picture, a price or a line of help.
+     * @type {'inline' | 'card'}
+     */
+    this.variant = 'inline';
     // A checkbox changes itself, so the group only has to look again if one is chosen.
     this.addEventListener('change', () => this.requestUpdate());
   }
@@ -89,6 +105,11 @@ export class AnaCheckboxGroup extends FormControl {
   async formResetCallback() {
     await Promise.all(this.boxes.map(({ updateComplete }) => updateComplete));
     this.requestUpdate();
+  }
+
+  // Every checkbox gets the look of the group, so nobody has to write it on each one.
+  updated() {
+    for (const box of this.boxes) box.variant = this.variant;
   }
 
   render() {

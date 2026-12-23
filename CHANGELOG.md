@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.85.0
+
+*24 December 2026, 00:23*
+
+A new Claude built a page to send something back, with only our docs. This is what it could not find, or found in two ways ([#71](https://github.com/SanderSmeekes/anaconda-ds/issues/71)).
+
+- **Checkbox and checkbox group** have `variant="card"`, with a picture and a price.
+- **While a page sends something, nothing else on it works.** In the checkout you could press "Change" while it was paying, and then the payment stopped without a message.
+- **Making a page** is a new page in the docs: what the example pages share, which header to use, the layout classes, and which day it is.
+- **Patterns** has a new one: choose a few things, and say something about each.
+- The docs say when "Change" is a link and when it is a button, how to call a step, and how to show what someone still has to do.
+- In a high row of a list, the picture stays next to the first two lines.
+- A text area starts with three lines and not five. It still grows.
+
 ## 0.84.5
 
 *23 December 2026, 23:16*

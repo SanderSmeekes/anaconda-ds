@@ -1,9 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { FormControl } from '../form-control.js';
 import { live } from 'lit/directives/live.js';
-import { focusRing } from '../focus-styles.js';
-import { solidGlass, topLight } from '../gloss-styles.js';
-import { choiceStyles } from '../choice-styles.js';
+import { choiceCard, choiceStyles } from '../choice-styles.js';
 import { RequiredController } from '../required.js';
 import './ana-radio.js';
 
@@ -46,6 +44,7 @@ export class AnaRadioGroup extends FormControl {
 
   static styles = [
     choiceStyles,
+    choiceCard(css`:is([variant='card'], [variant='tile'])`),
     css`
       fieldset {
         display: grid;
@@ -64,66 +63,11 @@ export class AnaRadioGroup extends FormControl {
       slot {
         display: none;
       }
-      .end {
-        grid-area: 1 / 3;
-        color: var(--ana-color-text-default);
-        font: var(--ana-font-weight-semibold) var(--ana-font-size-md) / var(--ana-font-line-height-md)
-          var(--ana-font-family-body);
-        font-variant-numeric: tabular-nums;
-      }
-      label:has(input:disabled) .end {
-        color: inherit;
-      }
-
-      /* Every option is a card that you can press everywhere. */
       :host(:is([variant='card'], [variant='tile'])) fieldset {
         gap: var(--ana-space-2);
       }
       :host(:is([variant='card'], [variant='tile'])) legend {
         margin-block-end: var(--ana-space-2);
-      }
-      :host(:is([variant='card'], [variant='tile'])) label {
-        position: relative;
-        --ring: var(--ana-color-border-default);
-        justify-self: stretch;
-        grid-template-columns: auto 1fr auto;
-        padding: var(--ana-space-4);
-        border: var(--ana-border-width-default) solid;
-        border-radius: var(--ana-radius-tall);
-        ${solidGlass}
-        border-color: var(--ring);
-        box-shadow: ${topLight}, var(--halo, 0 0 transparent);
-      }
-      :host(:is([variant='card'], [variant='tile'])) label:hover:not(:has(input:disabled)) {
-        --ring: var(--ana-color-border-strong);
-      }
-      /* It lies over the edge of the option, so the line gets thicker and nothing moves. */
-      :host(:is([variant='card'], [variant='tile'])) label:has(input:checked) {
-        z-index: 1;
-      }
-      :host(:is([variant='card'], [variant='tile'])) label:has(input:checked)::after {
-        content: '';
-        position: absolute;
-        inset: calc(-1 * var(--ana-border-width-default));
-        border: var(--ana-border-width-focus) solid var(--ana-color-selected-default);
-        border-radius: inherit;
-        pointer-events: none;
-      }
-      :host(:is([variant='card'], [variant='tile'])[error]:not([error=''])) label:not(:has(input:checked)) {
-        --ring: var(--ana-color-border-critical);
-      }
-      /* The focus is around the whole card. */
-      :host(:is([variant='card'], [variant='tile'])) input:focus-visible {
-        outline: none;
-        --halo: 0 0 transparent;
-      }
-      :host(:is([variant='card'], [variant='tile'])) label:has(input:focus-visible) {
-        ${focusRing}
-      }
-      @media (forced-colors: active) {
-        :host(:is([variant='card'], [variant='tile'])) label:has(input:checked)::after {
-          border-color: Highlight;
-        }
       }
 
       /* Small cards next to each other, all as wide. There is no circle, because the edge already shows what is chosen. */
@@ -147,6 +91,7 @@ export class AnaRadioGroup extends FormControl {
         inset: 0;
         width: auto;
         height: auto;
+        margin: 0;
         opacity: 0;
       }
       :host([variant='tile']) label .message {

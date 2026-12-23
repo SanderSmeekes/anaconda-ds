@@ -6,6 +6,7 @@ import { preview } from 'vite';
 // What is on, and the same part when it is off.
 const pairs = {
   checkbox: ['<ana-checkbox label="A" checked></ana-checkbox>', '<ana-checkbox label="A"></ana-checkbox>'],
+  'checkbox card': ['<ana-checkbox variant="card" label="A" checked></ana-checkbox>', '<ana-checkbox variant="card" label="A"></ana-checkbox>'],
   radio: ['<ana-radio-group label="A" value="a"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>', '<ana-radio-group label="A"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>'],
   'radio card': ['<ana-radio-group variant="card" label="A" value="a"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>', '<ana-radio-group variant="card" label="A"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>'],
   'radio tile': ['<ana-radio-group variant="tile" label="A" value="a"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>', '<ana-radio-group variant="tile" label="A"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>'],

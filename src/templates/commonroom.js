@@ -103,6 +103,27 @@ export const goTo = (element, draw, address) => {
   focusTitle(root);
 };
 
+/**
+ * Shows that a button is busy, for something that counts, like a payment. Until it is done, nothing else on the page works,
+ * so nobody stops it without knowing. It says if you can go on: not if it was already busy, or if the page is gone.
+ */
+export const send = async (button, ms = 900) => {
+  if (button.loading) return false;
+  const root = button.closest('.commonroom, .stories');
+  const stop = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  button.loading = true;
+  root.setAttribute('aria-busy', 'true');
+  root.addEventListener('click', stop, true);
+  await new Promise((resolve) => setTimeout(resolve, ms));
+  root.removeEventListener('click', stop, true);
+  root.removeAttribute('aria-busy');
+  button.loading = false;
+  return button.isConnected;
+};
+
 // The pages use this file, so it can only get them when someone goes there.
 const places = {
   'log-in': async () => {
@@ -319,6 +340,15 @@ export const header = (asked = '', part = '') => html`
 /** The header for someone who is not logged in yet. */
 export const simpleHeader = html`<ana-app-header brand="Commonroom">${logo}</ana-app-header>`;
 
+/** The page of a task. The header only has the logo and the account, so nobody leaves by accident. */
+export const taskPage = (content, account = accountMenu(myName(), me.email)) => html`
+  <div class="commonroom" @click=${follow}>
+    <ana-app-header brand="Commonroom" href="#stories">${logo}${account}</ana-app-header>
+    <main>${content}</main>
+  </div>
+`;
+
+/** A normal page, with the whole header. */
 export const page = (content, asked, part) => html`
   <div class="commonroom" @click=${follow}>
     ${header(asked, part)}

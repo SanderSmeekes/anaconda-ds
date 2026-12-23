@@ -2,6 +2,24 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 97. A step is called by what it is about
+
+The rule said that the name of a step is what someone does, but all our own pages say "Address" and "Payment". Those are shorter, and the title of the step already asks the question. So the rule changes, and not the pages.
+
+A vertical stepper can also show what someone still has to do outside the site, but only if the site knows how far it is. Otherwise it stays on step 1 forever, and that is not true.
+
+## 96. Nothing else works while a page sends something
+
+You could press "Change" while the checkout was paying. Then the payment stopped, and nothing told you. Now nothing else on the page works until it is done, with `send` in `src/templates/commonroom.js`. The back button of the browser and Escape still work, because nobody can take those away.
+
+## 95. A question about one thing in a list is below the list
+
+If you send back three things, we want to know why for each one. A new Claude put that question inside the row, between the things. It worked, but the list moved every time, and it did not look calm. Now the things are cards that stay in their place, and the questions are below them. Each one names its thing, and it is a select, so three questions fit on a phone.
+
+## 94. A checkbox can be a card
+
+A radio could already be a card with a price, and a checkbox could not. So everyone who wanted to choose more than one thing with a picture had to build it. It has the same look as the radio, and it can have a small picture too, because there it is mostly about things and not about words.
+
 ## 93. A step that is done is a button, with a line below it
 
 You can press a step that is done, to repair something. It has a line below its name all the time, and not only when you point at it, because on a touch screen you cannot point. It is a button and not a link, because all steps are one task. The page listens to `back`.

@@ -1,6 +1,6 @@
 import { html, nothing, render } from 'lit';
 import '../index.js';
-import { goTo } from './commonroom.js';
+import { goTo, send } from './commonroom.js';
 import { date, dayName, firstDay, howLong, inWords, isBookable, isClosed, lastDay, money, nextDays, salon, timesOn, treatments } from './appointments-data.js';
 import './appointments.css';
 
@@ -8,7 +8,6 @@ import './appointments.css';
 // Every page is a function that draws the same object, `visit`. There is no server, so `visit.booked` is what the hairdresser knows:
 // while someone changes something, that stays the same until they save.
 
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const rootOf = (element) => element.closest('.appointments').parentElement;
 
 const choices = ({ treatment, day, time, other, name, email, phone, note }) => ({ treatment, day, time, other, name, email, phone, note });
@@ -28,15 +27,6 @@ const redraw = (element, page, visit) => {
   return root;
 };
 const go = (page, visit) => ({ currentTarget }) => goTo(currentTarget, () => page(visit));
-
-/** Shows that a button is busy, and says if someone is still there after that. */
-const busy = async (button) => {
-  if (button.loading) return false;
-  button.loading = true;
-  await wait(900);
-  button.loading = false;
-  return button.isConnected;
-};
 
 const when = ({ day, time }) => `${inWords(day)}, ${time}`;
 
@@ -96,7 +86,7 @@ const buttons = (visit, next, back, page) => {
 
 /** Saves the change, goes back to the appointment, and says what changed. */
 const save = async (form, visit) => {
-  if (!(await busy(form.querySelector('[type="submit"]')))) return;
+  if (!(await send(form.querySelector('[type="submit"]')))) return;
   const { booked } = visit;
   const now = choices(visit);
   const changed = Object.keys(now).some((key) => key !== 'other' && now[key] !== booked[key]);
@@ -239,7 +229,7 @@ export const detailsPage = (visit) => {
     event.preventDefault();
     const form = event.currentTarget;
     if (visit.booked) return void save(form, visit);
-    if (!(await busy(form.querySelector('[type="submit"]')))) return;
+    if (!(await send(form.querySelector('[type="submit"]')))) return;
     Object.assign(visit, { booked: choices(visit), message: '' });
     goTo(form, () => appointmentPage(visit));
   };
@@ -287,8 +277,8 @@ export const appointmentPage = (visit) => {
   const keep = ({ currentTarget }) => (modal(currentTarget).open = false);
   const cancel = async ({ currentTarget }) => {
     const dialog = modal(currentTarget);
-    // Someone can close it in the meantime, and then the appointment stays.
-    if (!(await busy(currentTarget)) || !dialog.open) return;
+    // Escape still closes it in the meantime, and then the appointment stays.
+    if (!(await send(currentTarget)) || !dialog.open) return;
     dialog.open = false;
     // The modal first gives the focus back to its button. After that, it can go to the new title.
     await dialog.updateComplete;

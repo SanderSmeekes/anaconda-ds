@@ -10,7 +10,7 @@ export default {
     {
       order: [
         'About',
-        ['Start here', 'How it works', 'Which component', 'Patterns', 'Component API', 'Decisions', 'Changelog'],
+        ['Start here', 'How it works', 'Which component', 'Patterns', 'Making a page', 'Component API', 'Decisions', 'Changelog'],
         'Foundations',
         ['Themes', 'Tokens', 'Token examples', 'Type scale'],
         'Components',

@@ -10,6 +10,7 @@ import './ana-step.js';
  * @element ana-stepper
  * @slot - The steps. Each one is an `ana-step`.
  * @rule It MUST be for steps in one order. For things that happened, like news, use another way to show it.
+ * @rule A vertical one MAY show what someone still has to do outside the site, like packing a parcel and bringing it to a shop. Then `current` MUST be what the site really knows, and the rules about buttons, the title and `can-go-back` do not count. If the site cannot know it, use a normal list with numbers in `ana-prose`.
  * @rule It SHOULD have three to six steps. With two, a title like "Step 1 of 2" is enough.
  * @fires back - When someone presses a step that is done. Read `detail`, the number of that step, and go there.
  * @rule The page MUST have its own buttons to go on and back. They are buttons and not links, because all steps are one task.

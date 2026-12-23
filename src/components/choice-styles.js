@@ -1,4 +1,4 @@
-import { shine, well } from './gloss-styles.js';
+import { shine, solidGlass, topLight, well } from './gloss-styles.js';
 import { css } from 'lit';
 import { focusRing } from './focus-styles.js';
 
@@ -73,6 +73,16 @@ export const choiceStyles = css`
   label .message {
     grid-column: 2;
   }
+  .end {
+    grid-area: 1 / 3;
+    color: var(--ana-color-text-default);
+    font: var(--ana-font-weight-semibold) var(--ana-font-size-md) / var(--ana-font-line-height-md)
+      var(--ana-font-family-body);
+    font-variant-numeric: tabular-nums;
+  }
+  label:has(input:disabled) .end {
+    color: inherit;
+  }
   label:has(input:disabled) {
     color: var(--ana-color-action-disabled-text);
     cursor: not-allowed;
@@ -112,6 +122,60 @@ export const choiceStyles = css`
     input:disabled + .mark,
     label:has(input:disabled) {
       color: GrayText;
+    }
+  }
+`;
+
+/** Every option is a card that you can press everywhere. `when` is the variant that has it, like `[variant='card']`. */
+export const choiceCard = (when) => css`
+  :host(${when}) label {
+    position: relative;
+    --ring: var(--ana-color-border-default);
+    justify-self: stretch;
+    grid-template-columns: auto 1fr auto;
+    padding: var(--ana-space-4);
+    border: var(--ana-border-width-default) solid;
+    border-radius: var(--ana-radius-tall);
+    ${solidGlass}
+    border-color: var(--ring);
+    box-shadow: ${topLight}, var(--halo, 0 0 transparent);
+  }
+  /* Next to the first line, also if the name needs two. */
+  :host(${when}) :is(.control, .end) {
+    align-self: start;
+  }
+  :host(${when}) .control {
+    margin-block: calc((var(--ana-font-line-height-md) - 20px) / 2);
+  }
+  :host(${when}) label:hover:not(:has(input:disabled)) {
+    --ring: var(--ana-color-border-strong);
+  }
+  /* It lies over the edge of the option, so the line gets thicker and nothing moves. */
+  :host(${when}) label:has(input:checked) {
+    z-index: 1;
+  }
+  :host(${when}) label:has(input:checked)::after {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--ana-border-width-default));
+    border: var(--ana-border-width-focus) solid var(--ana-color-selected-default);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  :host(${when}[error]:not([error=''])) label:not(:has(input:checked)) {
+    --ring: var(--ana-color-border-critical);
+  }
+  /* The focus is around the whole card. */
+  :host(${when}) input:focus-visible {
+    outline: none;
+    --halo: 0 0 transparent;
+  }
+  :host(${when}) label:has(input:focus-visible) {
+    ${focusRing}
+  }
+  @media (forced-colors: active) {
+    :host(${when}) label:has(input:checked)::after {
+      border-color: Highlight;
     }
   }
 `;

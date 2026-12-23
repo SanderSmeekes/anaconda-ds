@@ -58,6 +58,7 @@ The class `ana-backdrop` gives a page some colour in Glossy, so the glass has so
 | [How it works](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/how-it-works.md) | Where something belongs, and how to add it |
 | [Which component?](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/which-component.md) | What to use when two components both look right |
 | [Patterns](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/patterns.md) | How components work together in a task, a change, and after you save |
+| [Making a page](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/making-a-page.md) | How the example pages work, and what they share |
 | [Component API](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/component-api.md) | How properties, slots and events work in all components |
 | [Tokens](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/tokens.md) | Every token, its value and when to use it |
 | [Themes](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/themes.md) | The looks we have, and their known issues |

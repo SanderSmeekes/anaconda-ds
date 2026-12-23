@@ -2,6 +2,7 @@ import { html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { photoOf } from '../blocks/images/people.js';
 import { add, homePage, open, say, shell, update } from './money.js';
+import { send } from './commonroom.js';
 import { amountOf, cents, contact, contacts, divide, me, money, readPercent, wait } from './money-data.js';
 import './checkout.css';
 
@@ -241,12 +242,8 @@ export const partsPage = (state) => {
       return form.querySelector(`[data-person="${id}"]`).focus();
     }
     const button = form.querySelector('[type="submit"]');
-    if (button.loading) return;
-    button.loading = true;
-    await wait(1300);
-    // Someone can go back in the meantime.
-    if (!button.isConnected) return;
-    button.loading = false;
+    // The back button of the browser still works in the meantime.
+    if (!(await send(button, 1300))) return;
     const shares = Object.fromEntries(ids.map((id, index) => [id, amounts[index]]).filter(([id, amount]) => id !== me.id && amount));
     const back = Object.values(shares).reduce((sum, amount) => sum + amount, 0);
     Object.assign(state, add(state, { name: split.title, shares, amount: back, status: 'pending' }), { split: null });

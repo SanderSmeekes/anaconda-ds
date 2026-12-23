@@ -30,6 +30,8 @@ What happens:
 What goes wrong:
 
 - The header still has all its links, so people leave by accident. In a task, it only has the logo and the account.
+- People only see a price or a last day after they sent it. Everything that helps them decide is on the page before the button.
+- While the page sends something, "Change" still works, and it stops without a message. Nothing else works until it is done.
 - An answer in step 1 makes an answer in step 3 impossible, and the page keeps both. Take away what does not count anymore, and say so.
 
 ## Choose something, and change it later
@@ -40,7 +42,7 @@ What goes wrong:
 
 | It is | Use |
 | --- | --- |
-| A few things about one choice, that people can each change | One card with an `ana-list`. Every row has the name, the choice and a link "Change" |
+| A few things about one choice, that people can each change | One card with an `ana-list`. Every row has the name, the choice and "Change". It is a link if it opens a page, and a button if it opens a modal or a drawer |
 | Things that nobody can change here | `ana-facts` in a card |
 | One to three fields to change | An `ana-modal` or `ana-drawer` |
 | More fields, or a list to choose from | Its own page, with only that one question |
@@ -57,6 +59,29 @@ What goes wrong:
 
 - Three small cards below each other for one choice. That is one card with three rows.
 - If someone chooses more than one thing from a list, the chosen ones move to the top. Everything stays in its place, and the control shows a check.
+
+## Choose a few things, and say something about each
+
+**When:** someone chooses one or more things from a short list, and you need to know something about each one. Like what goes back to a shop, and why.
+
+**Look at:** [the example of the checkbox group](https://sandersmeekes.github.io/anaconda-ds/?path=/story/components-checkbox-group--with-a-question-for-each).
+
+| Part | What it is | Rule |
+| --- | --- | --- |
+| The things | `ana-checkbox-group` with `variant="card"` | They stay together and in the same order. Nothing opens between them |
+| The questions | One `ana-select` for each thing, below the group | Only for what is chosen. The label names the thing, like "Why do you send back the print?" |
+| What it means | One line above the button, like "You get €24.00 back" | It has `role="status"`, so a screen reader hears it when it changes |
+
+What happens:
+
+1. Someone chooses a thing. Its question comes below the group, in the order of the list. The focus stays on the checkbox.
+2. If they take the thing away, its question goes away, and the answer does not count anymore.
+3. If something is missing, the error is below that field.
+
+What goes wrong:
+
+- The question opens inside the list. Then all things after it move down, and people do not see that there is more to choose.
+- The question says "Why?" three times. With a screen reader, nobody knows which one it is about.
 
 ## What happens after you save
 

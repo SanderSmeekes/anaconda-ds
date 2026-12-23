@@ -4,7 +4,7 @@ import { LitElement, css, nothing } from 'lit';
  * One step in an `ana-stepper`. The stepper draws it, and knows if it is done.
  *
  * @element ana-step
- * @rule The `label` MUST say what someone does in this step, in one to three words.
+ * @rule The `label` MUST say what the step is about, in one to three words, like "Address" or "Day and time". The title of the step is the question.
  * @keyboard none - It does nothing on its own. The stepper has the keys.
  */
 export class AnaStep extends LitElement {

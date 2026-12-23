@@ -21,6 +21,7 @@ const guides = [
   ['start', 'Start here', 'README.md', 'What it is, and how to install and use it'],
   ['which-component', 'Which component?', 'docs/which-component.md', 'What to use when two components both look right'],
   ['patterns', 'Patterns', 'docs/patterns.md', 'How components work together in a task, a change, and after you save'],
+  ['making-a-page', 'Making a page', 'docs/making-a-page.md', 'How the example pages work, and what they share'],
   ['tokens', 'Tokens', 'docs/tokens.md', 'Every token with its name, its value and when to use it'],
   ['themes', 'Themes', 'docs/themes.md', 'The four looks, each in light and dark'],
   ['component-api', 'Component API', 'docs/component-api.md', 'How properties, slots and events work in all components'],

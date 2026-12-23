@@ -15,6 +15,8 @@ It is the normal link of the browser with a class: `<a class="ana-link">`. There
 | Goes somewhere, like "Forgot your password?" | `<a class="ana-link" href="…">` |
 | Does something, like "Get 50% off" | `ana-button`. In a message, with `variant="text"` |
 
+A link "Change" is fine, if it opens a page where people change something. It only goes there, and nothing changes until they save. If "Change" opens a modal, a drawer or a menu, it is an `ana-button`.
+
 In a message they look the same, but a screen reader says which one it is. People can also open a link in a new tab, or copy it.
 
 ## A card that goes somewhere

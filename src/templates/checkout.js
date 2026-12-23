@@ -1,14 +1,13 @@
 import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import '../index.js';
-import { logo } from '../blocks/images/commonroom.js';
 import boat from '../blocks/images/boat.svg';
 import letters from '../blocks/images/letters.svg';
 import mail from '../blocks/images/mail.svg';
 import museum from '../blocks/images/museum.svg';
 import palette from '../blocks/images/palette.svg';
 import plant from '../blocks/images/plant.svg';
-import { accountMenu, follow, goTo, me, myName, setCart } from './commonroom.js';
+import { accountMenu, goTo, me, myName, send, setCart, taskPage } from './commonroom.js';
 import './checkout.css';
 
 // The whole way from the cart to the thank you page. There is no server, so everything lives in one object, `order`,
@@ -89,12 +88,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /* The frame of every page */
 
-const shell = (order, content) => html`
-  <div class="commonroom" @click=${follow}>
-    <ana-app-header brand="Commonroom" href="#stories">${logo}${['member', 'new'].includes(order.who) ? accountMenu(order.name, order.email) : nothing}</ana-app-header>
-    <main>${content}</main>
-  </div>
-`;
+const shell = (order, content) => taskPage(content, isKnown(order) ? accountMenu(order.name, order.email) : nothing);
 
 // Draws the same page again, after a choice that changes something on it.
 const redraw = (element, page, order) => {
@@ -510,11 +504,8 @@ export const paymentPage = (order) => {
     event.preventDefault();
     const form = event.currentTarget;
     const submit = form.querySelector('[type="submit"]');
-    if (submit.loading) return;
-    submit.loading = true;
-    await wait(1500);
-    // Someone can go back in the meantime.
-    if (!submit.isConnected) return;
+    // The back button of the browser still works in the meantime.
+    if (!(await send(submit, 1500))) return;
     if (order === kept) kept = null;
     goTo(form, () => thanksPage(order));
   };

@@ -22,7 +22,7 @@ export default {
   `,
 };
 
-/** Type a few lines. After five lines, the field grows. */
+/** Type a few lines. After three lines, the field grows. */
 export const Default = {};
 
 export const Filled = {

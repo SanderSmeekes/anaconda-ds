@@ -26,6 +26,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 | `docs/how-it-works.md` | Where something belongs, and what the statuses mean | You add something |
 | `docs/which-component.md` | Which component to choose | You choose between two components |
 | `docs/patterns.md` | How components work together: a task in steps, changing a choice, and what happens after you save | You make a page where someone does something |
+| `docs/making-a-page.md` | What the example pages share, like `goTo`, `send` and the layout classes, and which day it is in them | You make or change a template |
 | `docs/component-api.md` | The choices about properties, slots and events. `npm run check` compares its table of shared names with the code | You add a component or a property |
 | `docs/tokens.md` | All tokens with their value and use | You need a token |
 | `docs/decisions.md` | Why things are the way they are | You want to change the setup |
@@ -44,7 +45,9 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 
 - A template MUST only set the layout, the background of the page and the look of loose text. If you need more than that, a component is missing something, so say so.
 - Rows with a line between them MUST be an `ana-list`. A loose line MUST be `<hr class="ana-divider">`. You MUST NOT draw your own lines with a border.
+- While a page sends something that counts, like an order or a payment, nothing else on it MUST work. Use `send` in `src/templates/commonroom.js`. If someone stops it, the page MUST say that it was not sent.
 - To go to another page, you MUST use `<a class="ana-link" href="…">`. To start an action, you MUST use `ana-button`. The rules are in `src/components/link/link.md`.
+- Something that someone has to know before they decide, like what it costs or the last day, MUST be on the page before the button that sends it.
 - Loose text MUST use a text class, like `class="ana-text-3xl-semibold"` for the title of a page. Long text to read, like an article, MUST be in the class `ana-prose`. The rules are in `src/components/prose/prose.md`.
 - A page with cards MUST have `--ana-color-surface-subtle` as background. One card next to the content, like what you pay, does not count. A page without cards has `--ana-color-surface-default`.
 - All cards on a page MUST have the same space between them, next to each other and below each other: `--ana-space-6`, or `--ana-space-4` on a phone. If two things need less space because they belong together, they belong in one card.

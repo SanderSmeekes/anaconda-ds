@@ -1,3 +1,9 @@
+## When to use it
+
+Use a link when someone goes to another page or another place on the page, like "Forgot your password?". To start an action, use `ana-button`.
+
+It is the normal link of the browser with a class: `<a class="ana-link">`. There is no element called `ana-link`.
+
 ```html
 <a class="ana-link" href="/privacy">Read how we keep it safe</a>
 ```

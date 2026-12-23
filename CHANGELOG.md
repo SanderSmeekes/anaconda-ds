@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.84.1
+
+*23 December 2026, 20:25*
+
+- Every component page starts with "When to use it" and "When to use another one", before how it works. A test with an AI could not find this quickly.
+- Link and Prose say that they are a class and not an element. In that test, the AI gave the link three different names.
+- The plain pages of Link and Prose have a title.
+
 ## 0.84.0
 
 *23 December 2026, 20:11*

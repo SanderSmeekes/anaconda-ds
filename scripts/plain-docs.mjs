@@ -100,7 +100,7 @@ const componentPage = (name) => {
   const id = `components-${slug(name)}`;
   const main = all.find(({ tagName }) => tagName === `ana-${slug(name)}`);
   // A link and a long text are not elements, so they have their own text.
-  if (!main) return read(`src/components/${slug(name)}/${slug(name)}.md`);
+  if (!main) return `# ${name}\n\n` + read(`src/components/${slug(name)}/${slug(name)}.md`);
   const code = read(`src/components/${slug(name)}/${main.tagName}.stories.js`);
   const parts = [...(code.match(/subcomponents: \{(.*)\}/)?.[1] ?? '').matchAll(/'(ana-[\w-]+)':/g)].map(([, tag]) => all.find(({ tagName }) => tagName === tag));
   const examples = storiesOf(id).map((story) => [story.name, clean(story.snippet), story.id]).filter(([, text]) => text);
@@ -109,8 +109,10 @@ const componentPage = (name) => {
 
 The element is \`${main.tagName}\`.
 
-${main.description}
+## When to use it
 
+${main.description}
+${main.instead ? `\n## When to use another one\n\n${table(['If', 'Use'], main.instead.map(({ use, when }) => [when, use === '.ana-link' ? 'Link: `<a class="ana-link">`' : `\`${use}\``]))}\n` : ''}
 ## Examples
 
 ### Short
@@ -122,7 +124,6 @@ ${short(name)}
 ${examples.slice(0, 4).map(([title, text]) => `### ${title}\n\n\`\`\`html\n${text}\n\`\`\``).join('\n\n')}
 
 See [every example of ${name} in Storybook](${SITE}?path=/docs/${id}--docs).
-${main.instead ? `\n## Or another component?\n\n${table(['If', 'Use'], main.instead.map(({ use, when }) => [when, use === '.ana-link' ? 'A link: `<a class="ana-link">`' : `\`${use}\``]))}\n` : ''}
 ## How to use it
 
 ${[main, ...parts].map(describe).join('\n\n')}
@@ -157,7 +158,7 @@ ${folders
 ${globSync('tokens/*.json').sort().map((file) => `- [${file.slice(7)}](${SITE}docs/${file}): tokens in the Design Tokens format.`).join('\n')}
 - [llms.txt](${SITE}llms.txt): this list, for an AI.
 `;
-const intro = `Anaconda is a small library of web components, made with Lit. It has ${all.filter(({ tagName }) => globSync(`src/components/*/${tagName}.stories.js`).length).length} elements with their own page, and 4 themes that each work in light and dark. This is version ${version}.`;
+const intro = `Anaconda is a small library of web components, made with Lit. It has ${folders.reduce((sum, [, names]) => sum + names.length, 0)} parts with their own page: ${all.filter(({ tagName }) => globSync(`src/components/*/${tagName}.stories.js`).length).length} elements that start with \`ana-\`, the link and long text, and 4 themes that each work in light and dark. This is version ${version}.`;
 
 // A link to a file in the repo goes to the page here, if there is one.
 const pageOf = Object.fromEntries(guides.map(([page, , file]) => [file, page]));

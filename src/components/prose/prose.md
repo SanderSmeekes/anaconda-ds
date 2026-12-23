@@ -1,3 +1,9 @@
+## When to use it
+
+Use it for long text that people read from top to bottom, like an article or the conditions. For a few lines in a card or a form, use the text classes.
+
+It is a class on a normal element: `<div class="ana-prose">`. There is no element called `ana-prose`.
+
 ```html
 <div class="ana-prose">
   <h2>The form asked too much</h2>

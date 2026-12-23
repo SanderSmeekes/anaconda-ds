@@ -9,7 +9,7 @@ import '../icon/ana-icon.js';
 const allowPress = { handleEvent() {}, passive: true };
 
 /**
- * Starts an action.
+ * Starts an action, like saving, sending or deleting. Use it when someone does something, and not when they go to another page.
  *
  * @element ana-button
  * @slot - The label. Start with a verb, like "Save changes".

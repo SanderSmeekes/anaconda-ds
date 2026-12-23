@@ -2647,7 +2647,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Starts an action.",
+          "description": "Starts an action, like saving, sending or deleting. Use it when someone does something, and not when they go to another page.",
           "name": "AnaButton",
           "slots": [
             {

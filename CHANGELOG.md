@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.79.6
+
+*23 December 2026, 13:55*
+
+- The avatar has a nicer example photo: a drawing of a person with a face, and not only a shape.
+
 ## 0.79.5
 
 *23 December 2026, 13:41*

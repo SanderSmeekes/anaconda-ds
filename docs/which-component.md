@@ -110,6 +110,14 @@ For when two components both look right. The parts have the same names as the fo
 
 ## Content
 
+### Which button is wide on a phone?
+
+| The button | Use |
+| --- | --- |
+| Finishes what someone is doing, like "Add to cart", "Pay" or "Send" | `ana-button-group`. On a phone, the button in it fills the line |
+| Finishes something in a modal or a drawer | The slot `actions`, or a group in the form. It does the same |
+| Starts something, like "Create project" or "Invite" | Only `ana-button`. It stays small |
+
 ### Which card?
 
 | The card | Use |

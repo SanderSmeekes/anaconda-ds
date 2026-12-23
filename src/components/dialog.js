@@ -1,3 +1,4 @@
+import { finish } from './finish-styles.js';
 import { css } from 'lit';
 
 // What ana-modal and ana-drawer share: the look, the movement, and how they open and close.
@@ -66,6 +67,14 @@ export const dialogStyles = css`
     flex-wrap: wrap;
     gap: var(--ana-space-2);
     padding: 0 var(--ana-space-6) var(--ana-space-6);
+  }
+  @media (max-width: 599px) {
+    slot[name='actions'] {
+      ${finish}
+    }
+    ::slotted(ana-button[slot='actions']) {
+      flex: 1 0 51%;
+    }
   }
   /* If the text goes on behind the actions, a line shows that. */
   .content[tabindex] + slot[name='actions'] {

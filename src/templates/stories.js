@@ -84,7 +84,7 @@ export const storiesPage = (chosen = [], count = FIRST) => {
               <h2 slot="heading">Every Monday in your mail</h2>
               <form style="display: grid; gap: var(--ana-space-4)" @submit=${signUp}>
                 <ana-text-field label="Email" name="email" type="email" autocomplete="email" help="You can stop at any time." required></ana-text-field>
-                <div><ana-button type="submit" variant="secondary">Sign up</ana-button></div>
+                <ana-button-group label="Weekly summary"><ana-button type="submit" variant="secondary">Sign up</ana-button></ana-button-group>
               </form>
               <p tabindex="-1" hidden>You are signed up. The first email comes on Monday.</p>
             </ana-card>

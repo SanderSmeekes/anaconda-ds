@@ -38,6 +38,10 @@
       "$value": { "value": 36, "unit": "px" },
       "$description": "Height of default controls."
     },
+    "control-lg": {
+      "$value": { "value": 44, "unit": "px" },
+      "$description": "Height of the button that finishes a task, only on a phone."
+    },
     "avatar-lg": {
       "$value": { "value": 64, "unit": "px" },
       "$description": "A large avatar, like at the top of a profile page. It is not the height of a control."

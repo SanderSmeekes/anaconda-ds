@@ -98,12 +98,6 @@
   align-content: start;
   gap: var(--ana-space-6);
 }
-.commonroom .product .many {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ana-space-4);
-}
 .commonroom .also {
   display: grid;
   gap: var(--ana-space-6);

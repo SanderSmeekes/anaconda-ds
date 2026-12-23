@@ -19,7 +19,7 @@ export const newProjectForm = html`
       <ana-text-field label="Name" name="title" required></ana-text-field>
       <ana-text-field label="Goes online" name="date" type="date" min="2026-12-22" help="You can change this later." required></ana-text-field>
       <ana-text-area label="What is it for?" name="about" optional></ana-text-area>
-      <div><ana-button type="submit">Create project</ana-button></div>
+      <ana-button-group label="New project"><ana-button type="submit">Create project</ana-button></ana-button-group>
     </form>
   </ana-modal>
 `;

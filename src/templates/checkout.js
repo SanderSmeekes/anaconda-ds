@@ -294,7 +294,7 @@ export const cartPage = (order) => {
                   <h2 slot="heading">What you pay</h2>
                   <ana-list>${rows(order, false)}</ana-list>
                   <p class="ana-text-sm-regular muted">Prices include VAT.</p>
-                  <ana-button slot="actions" @click=${go(order.who ? addressPage : contactPage, order)}>Go to checkout</ana-button>
+                  <ana-button-group slot="actions" label="Your order"><ana-button @click=${go(order.who ? addressPage : contactPage, order)}>Go to checkout</ana-button></ana-button-group>
                 </ana-card>
               </div>
             `
@@ -372,7 +372,7 @@ export const contactPage = (order) => {
             <form @submit=${enter('member')}>
               <ana-text-field label="Email" name="email" type="email" autocomplete="username" required></ana-text-field>
               <ana-text-field label="Password" name="password" type="password" autocomplete="current-password" required></ana-text-field>
-              <ana-button type="submit">Log in</ana-button>
+              <ana-button-group label="Log in"><ana-button type="submit">Log in</ana-button></ana-button-group>
             </form>
           </ana-tab>
           <ana-tab label="Sign up" data-tab="up">
@@ -380,7 +380,7 @@ export const contactPage = (order) => {
               <ana-text-field label="Name" name="name" autocomplete="name" required></ana-text-field>
               <ana-text-field label="Email" name="email" type="email" autocomplete="username" required></ana-text-field>
               <ana-text-field label="Password" name="password" type="password" autocomplete="new-password" min-length="8" help="At least 8 characters." required></ana-text-field>
-              <ana-button type="submit">Sign up</ana-button>
+              <ana-button-group label="Sign up"><ana-button type="submit">Sign up</ana-button></ana-button-group>
             </form>
           </ana-tab>
         </ana-tabs>

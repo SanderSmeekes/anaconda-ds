@@ -123,6 +123,9 @@ export class AnaCard extends LitElement {
       /* A bit more than between the parts of the content, because this is what you do after reading. */
       padding-block-start: var(--ana-space-2);
     }
+    ::slotted(ana-button-group[slot='actions']) {
+      flex: 1;
+    }
     /* These stay above a link over the whole card. */
     slot:is([name='end'], [name='actions']) {
       position: relative;

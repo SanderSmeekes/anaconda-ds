@@ -174,7 +174,7 @@ export const projectPage = (project = newProject()) => {
           </ana-list>
           <form @submit=${post}>
             <ana-text-area label="Your comment" name="comment" required></ana-text-area>
-            <div><ana-button type="submit" variant="secondary">Post comment</ana-button></div>
+            <ana-button-group label="Your comment"><ana-button type="submit" variant="secondary">Post comment</ana-button></ana-button-group>
           </form>
         </ana-card>
         ${project.items.length ? adding : nothing}

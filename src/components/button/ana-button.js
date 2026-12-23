@@ -59,14 +59,15 @@ export class AnaButton extends FormControl {
       place-items: center;
       box-sizing: border-box;
       width: 100%;
-      min-height: var(--ana-size-control-md);
+      /* On a phone, the button that finishes a task is higher. See finish-styles.js. */
+      min-height: var(--finish-height, var(--ana-size-control-md));
       padding: 0 var(--ana-space-3);
       border: 0;
       border-radius: var(--ana-radius-md);
       --fill: var(--ana-color-action-primary-default);
       ${shine}
       color: var(--ana-color-action-primary-text);
-      font: var(--ana-font-weight-semibold) var(--ana-font-size-sm) / var(--ana-font-line-height-sm)
+      font: var(--ana-font-weight-semibold) var(--finish-text, var(--ana-font-size-sm)) / var(--finish-line, var(--ana-font-line-height-sm))
         var(--ana-font-family-body);
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
@@ -104,7 +105,7 @@ export class AnaButton extends FormControl {
     }
     /* A square. The text is still there for screen readers. */
     :host([icon-only]) button {
-      width: var(--ana-size-control-md);
+      width: var(--finish-height, var(--ana-size-control-md));
       padding: 0;
     }
     :host([icon-only][size='sm']) button {

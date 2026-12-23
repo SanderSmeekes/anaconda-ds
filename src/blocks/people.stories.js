@@ -83,9 +83,9 @@ export const Comments = {
           <p style="margin-block-start: var(--ana-space-1)">Done. The photo is a bit smaller now, so the button fits.</p>
         </ana-list-item>
       </ana-list>
-      <form style="display: grid; justify-items: start; gap: var(--ana-space-3)" onsubmit="return false">
-        <ana-text-area label="Your comment" name="comment" required style="width: 100%"></ana-text-area>
-        <ana-button type="submit">Post comment</ana-button>
+      <form style="display: grid; gap: var(--ana-space-3)" onsubmit="return false">
+        <ana-text-area label="Your comment" name="comment" required></ana-text-area>
+        <ana-button-group label="Your comment"><ana-button type="submit">Post comment</ana-button></ana-button-group>
       </form>
     </div>
   `,

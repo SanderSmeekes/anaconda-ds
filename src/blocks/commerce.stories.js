@@ -129,7 +129,7 @@ export const OrderSummary = {
           <ana-list-item><p class="ana-text-md-semibold">To pay now</p><span slot="end" class="ana-text-md-semibold">€4.00</span></ana-list-item>
         </ana-list>
         <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">After 3 months you pay €8.00 a month. You can stop at any time.</p>
-        <ana-button slot="actions">Pay €4.00</ana-button>
+        <ana-button-group slot="actions" label="Pay"><ana-button>Pay €4.00</ana-button></ana-button-group>
       </ana-card>
     </div>
   `,

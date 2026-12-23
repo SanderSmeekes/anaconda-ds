@@ -102,6 +102,17 @@ for (const file of globSync('src/components/**/*.stories.js')) {
 
 const folders = [...read('docs/how-it-works.md').split('## Which folder is a block or a page in?')[1].split('\n## ')[0].matchAll(/^\| ([A-Z][\w ]+) \| .* \| (Yes)? ?\| (Yes)? ?\|$/gm)];
 const foldersFor = (place) => folders.filter((row) => row[place]).map(([, name]) => name);
+// The button that finishes a form is in a button group, so it is right on a phone.
+for (const file of globSync('src/{blocks,templates}/**/*.js')) {
+  const text = readFileSync(file, 'utf8');
+  for (const { index } of text.matchAll(/<ana-button\b[^>]*type="submit"/g)) {
+    const before = text.slice(0, index);
+    if (before.lastIndexOf('<ana-button-group') <= before.lastIndexOf('</ana-button-group>')) {
+      errors.push(`${file}: line ${before.split('\n').length}: a submit button MUST be in ana-button-group`);
+    }
+  }
+}
+
 for (const file of globSync('src/blocks/*.stories.js')) {
   const code = read(file);
   const folder = code.match(/title: 'Blocks\/([\w ]+)'/)?.[1];

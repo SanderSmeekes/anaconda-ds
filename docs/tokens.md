@@ -194,6 +194,7 @@ Buttons, fields and avatars share these, so they line up next to each other.
 | --- | --- | --- |
 | `--ana-size-control-sm` | 28px | Height of small controls. |
 | `--ana-size-control-md` | 36px | Height of default controls. |
+| `--ana-size-control-lg` | 44px | Height of the button that finishes a task, only on a phone. |
 | `--ana-size-avatar-lg` | 64px | A large avatar, like at the top of a profile page. It is not the height of a control. |
 | `--ana-size-page` | 1120px | The most a page and the header can be wide, without the space at the sides. |
 | `--ana-size-page-text` | 640px | The most a text or a form can be wide. A longer line is hard to read. |

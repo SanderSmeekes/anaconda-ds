@@ -88,7 +88,7 @@ const helperDrawer = (state, page) => {
           ${friends.map((friend) => html`<ana-radio label=${friend.name} help=${friend.help} value=${friend.name}></ana-radio>`)}
         </ana-radio-group>
         <p class="muted">Waits until: ${until}</p>
-        <div><ana-button type="submit">Send the code</ana-button></div>
+        <ana-button-group label="Someone else"><ana-button type="submit">Send the code</ana-button></ana-button-group>
       </form>
     </ana-drawer>
   `;
@@ -109,7 +109,7 @@ const placeDrawer = (state, page) => {
         <ana-radio-group variant="card" name="place" label="Place and time" .value=${choice ?? ''}>
           ${choices.map(({ value, label, help }) => html`<ana-radio label=${label} help=${help} value=${value}></ana-radio>`)}
         </ana-radio-group>
-        <div><ana-button type="submit">Save</ana-button></div>
+        <ana-button-group label="Place and time"><ana-button type="submit">Save</ana-button></ana-button-group>
       </form>
     </ana-drawer>
   `;
@@ -287,7 +287,7 @@ const missedCard = (state, page, { id, price }) => {
           <ana-radio value="again" label="Send it again" help="To Corner Books, on Tuesday 19 January" end="Free"></ana-radio>
           <ana-radio value="money" label="Get my money back" help="Within 5 days after the shop has it" end=${price}></ana-radio>
         </ana-radio-group>
-        <div><ana-button type="submit">Confirm</ana-button></div>
+        <ana-button-group label="Your choice"><ana-button type="submit">Confirm</ana-button></ana-button-group>
       </form>
     </ana-card>
   `;

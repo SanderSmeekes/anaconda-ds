@@ -46,8 +46,8 @@ export const logInPage = ({ email = '', emailError = '', passwordError = '' } = 
             error=${passwordError}
             required
           ></ana-text-field>
-          <ana-button type="submit">Log in</ana-button>
-          <a class="ana-link ana-text-sm-semibold" href="#reset" style="justify-self: center">Forgot your password?</a>
+          <ana-button-group label="Log in"><ana-button type="submit">Log in</ana-button></ana-button-group>
+          <a class="ana-link ana-text-sm-semibold" href="#reset" style="justify-self: start">Forgot your password?</a>
         </form>
       </ana-card>
       <p class="ana-text-sm-regular other">New here? <a class="ana-link" href="#sign-up">Make an account</a></p>
@@ -72,7 +72,7 @@ export const resetPage = (sent = '') => html`
               <form style="display: grid; gap: var(--ana-space-4)" @submit=${send}>
                 <p class="ana-text-md-regular">We send you a link to make a new one.</p>
                 <ana-text-field label="Email" name="email" type="email" autocomplete="username" required></ana-text-field>
-                <ana-button type="submit">Send the link</ana-button>
+                <ana-button-group label="New password"><ana-button type="submit">Send the link</ana-button></ana-button-group>
               </form>
             `}
       </ana-card>

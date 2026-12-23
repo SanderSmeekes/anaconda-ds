@@ -1137,11 +1137,11 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Keeps buttons that belong together in one place, with the same space between them.\nPut the most important button first.",
+          "description": "Holds the button that finishes what someone is doing, like \"Add to cart\" or \"Send\", with what belongs to it next to it, like \"Cancel\".\nOn a phone, every button in it fills the line and is higher. Put the most important button first.",
           "name": "AnaButtonGroup",
           "slots": [
             {
-              "description": "Two or more ana-button elements.",
+              "description": "One or more ana-button elements. An ana-quantity can come before the button, and stays on the same line.",
               "name": ""
             }
           ],
@@ -1205,6 +1205,11 @@
               "key": "Shift + Tab",
               "description": "Moves to the previous button in the group."
             }
+          ],
+          "rules": [
+            "The button that finishes a form or a task MUST be in it, also if it is only one button. In an ana-modal or ana-drawer, the slot `actions` does the same.",
+            "A button that only starts something, like \"Create project\", MUST NOT be in it, because it stays small on a phone.",
+            "You MUST NOT make a button wider with your own styles."
           ]
         }
       ],

@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 86. On a phone, the button that finishes fills the line
+
+"Add to cart" looked small on a phone, and "Create project" did not. The difference: the first one finishes what you came for, and the second one is an option on a page that you look at. So a button that finishes fills the line, and a button that starts something stays small.
+
+Full width with the same height looked like a bar. So it is also higher, 44 with a text of 16. For that there is one new token, `size.control-lg`. On a large screen nothing changes.
+
+It is in `ana-button-group` and in the actions of a modal and a drawer, and not a property of the button. The place of the button already says what it is for. `npm run check` looks if every submit button is in a group. We try this for a while, and see if it stays.
+
 ## 85. Doormat sorts by what you have to do
 
 Doormat is a prototype for all your parcels. It could have had one list per delivery company, or one long list by date. It has groups for what someone has to do: something today, something this week, or nothing. The company only shows in the details, because it does not change what you do.

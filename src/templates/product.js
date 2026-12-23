@@ -47,10 +47,10 @@ export const productPage = (order, id, { count = 1, added = '' } = {}) => {
           </div>
           <p class="ana-text-2xl-semibold">${money(price)}</p>
           <p class="ana-text-md-regular">${about}</p>
-          <div class="many">
+          <ana-button-group label="Add to cart">
             <ana-quantity label="How many" .value=${count} @change=${change}></ana-quantity>
             <ana-button @click=${put(id, count)}>Add to cart</ana-button>
-          </div>
+          </ana-button-group>
           <ana-accordion variant="inline">
             <ana-accordion-item><h2 slot="heading">What it is made of</h2><p>${madeOf[kind]}</p></ana-accordion-item>
             <ana-accordion-item><h2 slot="heading">Delivery</h2><p>Order before 22:00, and it comes on Thursday 24 December. Sending costs €3.95, or nothing if you pick it up.</p></ana-accordion-item>

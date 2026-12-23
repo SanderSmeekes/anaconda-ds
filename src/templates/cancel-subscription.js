@@ -64,8 +64,10 @@ export const cancelPage = (settings) => {
               help="Turn this off to stop them. We still send bills and messages about your account."
               checked
             ></ana-checkbox>
-            <ana-button slot="actions" type="submit" variant="critical">Cancel subscription</ana-button>
-            <ana-button slot="actions" variant="ghost" @click=${({ currentTarget }) => back(currentTarget, 'pro')}>Keep Pro</ana-button>
+            <ana-button-group slot="actions" label="Cancel or keep">
+              <ana-button type="submit" variant="critical">Cancel subscription</ana-button>
+              <ana-button variant="ghost" @click=${({ currentTarget }) => back(currentTarget, 'pro')}>Keep Pro</ana-button>
+            </ana-button-group>
           </ana-card>
         </form>
 

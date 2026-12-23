@@ -36,7 +36,7 @@ export const signUpPage = () =>
         <form class="step" @submit=${next((data) => join(data.get('email')), () => namePage())}>
           <ana-text-field label="Email" name="email" type="email" autocomplete="username" required></ana-text-field>
           <ana-text-field label="Password" name="password" type="password" autocomplete="new-password" min-length="8" help="At least 8 characters." required></ana-text-field>
-          <ana-button type="submit">Make an account</ana-button>
+          <ana-button-group label="Make an account"><ana-button type="submit">Make an account</ana-button></ana-button-group>
         </form>
       </ana-card>
     `,
@@ -72,7 +72,7 @@ export const namePage = () =>
           <ana-avatar slot="start" size="lg" label=${me.isNew ? myName() : ''} src=${me.isNew ? me.photo : ''} aria-hidden="true"></ana-avatar>
           <ana-file-upload variant="button" label="Add a photo" help="You can also do this later." accept="image/jpeg, image/png" max-size="5" name="photo" @change=${showPhoto}></ana-file-upload>
         </ana-list-item>
-        <ana-button type="submit">Next</ana-button>
+        <ana-button-group label="Go on"><ana-button type="submit">Next</ana-button></ana-button-group>
       </form>
     </ana-card>
   `);

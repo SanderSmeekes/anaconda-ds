@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.81.0
+
+*23 December 2026, 16:48*
+
+- On a phone, the button that finishes what you are doing fills the line and is 44 high, like "Add to cart". A button that starts something stays small.
+- `ana-button-group`, `ana-modal` and `ana-drawer` do this by themselves. A group can also hold an `ana-quantity`.
+- New token: `size.control-lg`.
+- All forms use the group, so on a large screen their buttons have the same width too.
+
 ## 0.80.0
 
 *23 December 2026, 16:35*

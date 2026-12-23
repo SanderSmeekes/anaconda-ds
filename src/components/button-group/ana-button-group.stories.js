@@ -19,6 +19,19 @@ export default {
   `,
 };
 
+/** Choose a phone in the toolbar: every button fills the line, and is higher. */
 export const Horizontal = {};
 
 export const Vertical = { args: { orientation: 'vertical' } };
+
+/** On a phone, the number keeps its place and the button takes the rest of the line. */
+export const WithQuantity = {
+  name: 'With a number',
+  args: { label: 'Add to cart' },
+  render: ({ label, orientation }) => html`
+    <ana-button-group label=${label} orientation=${orientation} style="max-width: 360px">
+      <ana-quantity label="How many: Notebook"></ana-quantity>
+      <ana-button>Add to cart</ana-button>
+    </ana-button-group>
+  `,
+};

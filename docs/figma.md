@@ -132,6 +132,7 @@ These differences between Figma and code are on purpose:
 - The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `label`, and the initials come from `label`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
+- On a phone, the buttons in `ana-button-group` and in the actions of a modal or drawer fill the line. That is only in code for now.
 - The class `ana-prose` is only in code. The template Article shows how it looks in Figma.
 - The class `ana-link` is only in code. A link is text, not a component.
 - `screen` on `ana-drawer` exists only in Figma. In code the drawer comes from the bottom below 600 pixels.

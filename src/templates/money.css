@@ -20,7 +20,7 @@
 .money p {
   margin: 0;
 }
-.money :is(.digits, .fact) {
+.money .digits {
   font-variant-numeric: tabular-nums;
 }
 /* An icon takes the same place as an avatar, so the text of all rows starts on one line. */
@@ -34,11 +34,6 @@
   display: grid;
   justify-items: end;
   gap: var(--ana-space-1);
-}
-/* A long fact goes over more lines, and leaves room for its name. */
-.money .fact {
-  max-width: 220px;
-  text-align: end;
 }
 .money .below {
   margin-block-start: var(--ana-space-1);

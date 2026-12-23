@@ -1,0 +1,13 @@
+/* The Good Cut: only what the frame in commonroom.css does not have. */
+.appointments p {
+  margin: 0;
+}
+/* A date is short, so the field is not wider than the cards above it. */
+.appointments .short {
+  max-width: 320px;
+}
+@media (max-width: 599px) {
+  .appointments .names {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

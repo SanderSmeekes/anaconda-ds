@@ -46,6 +46,12 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 - To go to another page, you MUST use `<a class="ana-link" href="…">`. To start an action, you MUST use `ana-button`. The rules are in `src/components/link/link.md`.
 - Loose text MUST use a text class, like `class="ana-text-3xl-semibold"` for the title of a page. Long text to read, like an article, MUST be in the class `ana-prose`. The rules are in `src/components/prose/prose.md`.
 - A page with cards MUST have `--ana-color-surface-subtle` as background. One card next to the content, like what you pay, does not count. A page without cards has `--ana-color-surface-default`.
+- All cards on a page MUST have the same space between them, next to each other and below each other: `--ana-space-6`, or `--ana-space-4` on a phone. If two things need less space because they belong together, they belong in one card.
+- One task, like a form or one step, MUST be in one column, not wider than `--ana-size-page-text`. Everything in it starts on the same line: the stepper, the title, the fields and the button. A second column is only for something to look at while someone does the task, like what they pay.
+- What someone already chose in a step before SHOULD be one line of text below the title. Only if it is more than one line, it gets a card in the second column. On a phone, that card becomes one line that opens, like in the checkout.
+- If someone saves something and goes to another page, the title of that page SHOULD say what happened. If it does not, an `ana-toast` MUST say it.
+- A page MUST be in an element with the class `commonroom`, also if it is another site, because `goTo` and the frame of the page need it. Its own class comes after it, like `class="commonroom parcels"`.
+- A page is what has its own `h1`.
 - A page MUST have one story. You MUST NOT make extra stories for a screen size, a theme or a mode, because the toolbar in Storybook switches those.
 - A field that someone must fill in MUST have `required`, and a field that they can skip MUST have `optional`. Do not check it with your own script, because the component already stops the form and shows the error. The same counts for an email address (`type="email"`) and the length of a password (`min-length`). A check that only the page can do, like "this person is already in the team", goes in `error`.
 - An error MUST be below the field that is wrong. A banner at the top MAY come with it, but it MUST NOT be the only message.
@@ -73,7 +79,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 - A new icon MUST come from [Lucide](https://lucide.dev). It goes in `src/components/icon/icons.js`.
 - A new component MUST be in the number in `README.md`, and in the table or in the list "Only in code for now" in `docs/figma.md`. `npm run check` looks at both.
 - A part that can be more than one line high MUST use `--ana-radius-tall`, not `--ana-radius-md`, because `md` can be a full round end.
-- If you had to choose and no rule helped you, you SHOULD add a card about it to Hiss or Kiss. A new component SHOULD bring two. Read `docs/hiss-or-kiss.md` first.
+- If you had to choose and no rule helped you, you SHOULD add a card about it to Hiss or Kiss. This is also for a page. A new component SHOULD bring two. Read `docs/hiss-or-kiss.md` first.
 - A new component gets the tag `draft`. Only the owner changes it to `stable`.
 
 ## Changing a token
@@ -85,6 +91,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 
 ## Finishing a change
 
+- A new template also needs: its folder in `docs/how-it-works.md` and in `folders` in `.storybook/main.js` if that is new, a line in `docs/figma.md` as only in code, and its most complete page in `tests/contrast.mjs`. If you had to choose something that others will copy, write a decision in `docs/decisions.md`.
 - Add a line to `CHANGELOG.md`, with the date and the time in Amsterdam, like `*22 December 2026, 14:05*`. Raise the version with `npm version minor --no-git-tag-version`, so it changes in both package files. Use the same version in the changelog.
 - A mode is light or dark. A theme is a different look, like other colours and corners. Do not mix up the words.
 - You MUST NOT add a contribution model, a review step or another process. This is a sandbox for one person.

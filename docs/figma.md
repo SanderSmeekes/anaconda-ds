@@ -90,7 +90,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-carousel`, `ana-chip`, `ana-embed`, `ana-file-upload`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-quantity`, `ana-skeleton`, `ana-slider`, `ana-spinner`. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: `ana-carousel`, `ana-checkbox-group`, `ana-chip`, `ana-embed`, `ana-fact`, `ana-facts`, `ana-file-upload`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-quantity`, `ana-skeleton`, `ana-slider`, `ana-spinner`. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 
@@ -107,7 +107,7 @@ These differences between Figma and code are on purpose:
 - In code, you put a normal HTML `table` in `ana-table`. Figma has no table, so there it is made of `ana-table row` and `ana-table cell`, and on a phone of `ana-table block` and `ana-table fact`.
 - `ana-toast` has one button in Figma, `show action`. In code that is the slot `actions`.
 - The slots `start` and `end` on `ana-accordion-item` are only in code for now, and so are the icons `bank`, `bills`, `card`, `entertainment`, `food`, `security` and `travel`.
-- The templates Project detail, Shop, Product, Money and Parcels, and the slot `links` of `ana-app-header`, are only in code for now. The header, Article overview and Project overview look different in code (issue 40). The cart is white in Figma, and has the same background as the other steps in code.
+- The templates Project detail, Shop, Product, Money, Parcels and Appointments, and the slot `links` of `ana-app-header`, are only in code for now. The header, Article overview and Project overview look different in code (issue 40). The cart is white in Figma, and has the same background as the other steps in code.
 - `ana-filter` looks different in code: a first option "All", no icons, and a dark option if it is on. `show all` in Figma was the button that this replaces.
 - In the theme Bubble, a checkbox is a bit rounder in Figma. In code the corners stop at 5 pixels, so it never looks like a radio.
 - The type `amount` of `ana-text-field`, with the sign of the currency, is only in code for now.

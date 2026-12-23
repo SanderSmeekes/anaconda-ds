@@ -37,9 +37,9 @@ Look here before you add a property. These names are in two or more components.
 
 | Property | What it means | Components |
 | --- | --- | --- |
-| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-carousel`, `ana-checkbox`, `ana-chip`, `ana-embed`, `ana-file-upload`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-skeleton`, `ana-slider`, `ana-spinner`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
-| `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-checkbox`, `ana-file-upload`, `ana-menu`, `ana-meter`, `ana-radio`, `ana-radio-group`, `ana-search-result`, `ana-select`, `ana-slider`, `ana-step`, `ana-switch`, `ana-text-area`, `ana-text-field` |
-| `error` | What went wrong and how to fix it. Replaces the help | `ana-checkbox`, `ana-file-upload`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
+| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-carousel`, `ana-checkbox`, `ana-checkbox-group`, `ana-chip`, `ana-embed`, `ana-fact`, `ana-file-upload`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-skeleton`, `ana-slider`, `ana-spinner`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
+| `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-checkbox`, `ana-checkbox-group`, `ana-file-upload`, `ana-menu`, `ana-meter`, `ana-radio`, `ana-radio-group`, `ana-search-result`, `ana-select`, `ana-slider`, `ana-step`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `error` | What went wrong and how to fix it. Replaces the help | `ana-checkbox`, `ana-checkbox-group`, `ana-file-upload`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `end` | A short text at the end of the row, like a price | `ana-meter`, `ana-radio`, `ana-slider` |
 | `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-filter-option`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-text-area`, `ana-text-field` |
 | `checked` | Whether it is on | `ana-checkbox`, `ana-switch` |
@@ -53,7 +53,7 @@ Look here before you add a property. These names are in two or more components.
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes. The text field also has `amount`, and its `date` is the one of the browser | `ana-button`, `ana-text-field` |
 | `variant` | Which of its looks it has. The component works the same in all of them | `ana-accordion`, `ana-button`, `ana-card`, `ana-carousel`, `ana-file-upload`, `ana-radio-group`, `ana-skeleton` |
 | `tone` | What a message or status means: `neutral`, `info`, `positive`, `warning` or `critical` | `ana-badge`, `ana-banner` |
-| `required` | Someone must fill it in before the form is sent | `ana-checkbox`, `ana-file-upload`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
+| `required` | Someone must fill it in before the form is sent | `ana-checkbox`, `ana-checkbox-group`, `ana-file-upload`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `optional` | People can skip it, and it says so | `ana-file-upload`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `size` | `sm` or `md`. The avatar and the spinner also have `lg` | `ana-avatar`, `ana-button`, `ana-icon`, `ana-quantity`, `ana-spinner` |
 | `icon` | Which icon you see | `ana-button`, `ana-icon`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-toggletip` |

@@ -24,9 +24,9 @@ Ask the questions from top to bottom, and stop at the first yes.
 | Folder | The question | Components |
 | --- | --- | --- |
 | Actions | Do you press it to do something or to go somewhere? | Button, button group, link, menu |
-| Forms | Do you fill it in, and does it get saved or sent? | Checkbox, file upload, quantity, radio group, select, slider, switch, text area, text field |
+| Forms | Do you fill it in, and does it get saved or sent? | Checkbox, checkbox group, file upload, quantity, radio group, select, slider, switch, text area, text field |
 | Navigation | Does it help you find your way on the site? | App header, breadcrumb, search, stepper, tabs |
-| Data | Does it show or change a set of things or numbers? | Filter, list, meter, table, timeline |
+| Data | Does it show or change a set of things or numbers? | Facts, filter, list, meter, table, timeline |
 | Content | Is it a part of what you read or look at? | Accordion, avatar, badge, card, carousel, chip, embed, icon, media, prose |
 | Feedback | Does the site tell you how it is going? | Banner, skeleton, spinner, toast |
 | Overlays | Does it open on top of the page? | Drawer, modal, toggletip, tooltip |
@@ -57,9 +57,12 @@ Blocks and templates share these folders, so a block is next to the page that it
 | Account | Your own settings, messages and plan | Yes | Yes |
 | Money | Splitting costs with friends. This is another site, so it has its own name | | Yes |
 | Parcels | Doormat, all your parcels in one place. This is another site too | | Yes |
+| Appointments | The Good Cut, where you book a hairdresser. Also another site | | Yes |
 | Feedback | The moments that are easy to forget: the first time, nothing found, something went wrong, and it worked | Yes | |
 
 A block MUST show a real situation, with content that only fits there (decision 50). A block has the name of its job, like "Pricing", and not of its look, like "Three cards". If it fits in two folders, choose the one where someone would look first.
+
+A page gets a new folder only if it is another site, with its own name and its own people, like Money. A new page of Commonroom always goes in a folder that is already here.
 
 ## Status
 

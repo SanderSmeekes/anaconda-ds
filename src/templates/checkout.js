@@ -141,15 +141,11 @@ const step = (order, number, title, content) =>
   );
 
 const rows = (order, delivery) => html`
-  <ana-list-item><p>Products</p><span slot="end" class="price">${money(subtotal(order))}</span></ana-list-item>
-  <ana-list-item>
-    <p>Delivery</p>
-    <span slot="end" class="price">${delivery ? money(methods[order.method].price) : 'Not chosen yet'}</span>
-  </ana-list-item>
-  <ana-list-item>
-    <p class="ana-text-md-semibold">${delivery ? 'Total' : 'So far'}</p>
-    <span slot="end" class="price ana-text-md-semibold" role="status">${money(delivery ? total(order) : subtotal(order))}</span>
-  </ana-list-item>
+  <ana-facts>
+    <ana-fact label="Products">${money(subtotal(order))}</ana-fact>
+    <ana-fact label="Delivery">${delivery ? money(methods[order.method].price) : 'Not chosen yet'}</ana-fact>
+    <ana-fact label=${delivery ? 'Total' : 'So far'} total><span role="status">${money(delivery ? total(order) : subtotal(order))}</span></ana-fact>
+  </ana-facts>
 `;
 
 /** The rows of the cart. `page` is the page they are on, so it can draw itself again. */
@@ -219,8 +215,8 @@ const bought = (order, delivery) => html`
         </ana-list-item>
       `,
     )}
-    ${rows(order, delivery)}
   </ana-list>
+  ${rows(order, delivery)}
 `;
 
 /** The same on a phone: one line at the top that opens. It stays in view, so you always see what you pay. */
@@ -292,7 +288,7 @@ export const cartPage = (order) => {
               <div class="aside">
                 <ana-card>
                   <h2 slot="heading">What you pay</h2>
-                  <ana-list>${rows(order, false)}</ana-list>
+                  ${rows(order, false)}
                   <p class="ana-text-sm-regular muted">Prices include VAT.</p>
                   <ana-button-group slot="actions" label="Your order"><ana-button @click=${go(order.who ? addressPage : contactPage, order)}>Go to checkout</ana-button></ana-button-group>
                 </ana-card>

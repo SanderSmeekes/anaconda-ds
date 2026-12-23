@@ -33,6 +33,9 @@ const pages = {
   'templates-money--home': ['h1', 'ana-card h2', '.muted', '.digits', 'ana-accordion-item h4', 'ana-accordion-item .help', 'ana-meter label'],
   'templates-money--split-parts': ['h1', '.muted', '.digits', 'ana-radio-group .text'],
   'templates-money--cards': ['h1', '.digits', 'ana-switch .help', 'ana-slider label', 'ana-slider output'],
+  'templates-parcels--overview': ['h1', '.muted', 'ana-card p', 'ana-switch .help'],
+  'templates-appointments--day-and-time': ['h1', '.muted', 'ana-radio-group legend', 'ana-radio-group .text', 'ana-radio-group .message'],
+  'components-facts--total': ['ana-facts dt', 'ana-fact'],
   'prototype-commonroom--prototype': ['ana-card h1', 'ana-text-field label'],
   'templates-log-in--log-in': ['ana-card h1', 'ana-text-field label'],
 };

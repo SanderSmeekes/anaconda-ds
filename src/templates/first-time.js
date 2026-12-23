@@ -106,9 +106,9 @@ export const topicsPage = () =>
       <h1 slot="heading" tabindex="-1">What do you like to read about?</h1>
       <form class="step" @submit=${next((data) => (me.topics = data.getAll('topic')), () => startPage())}>
         <p class="ana-text-md-regular">These stories are on your first page. You can still find all the others.</p>
-        <div class="step" role="group" aria-label="Topics">
+        <ana-checkbox-group label="Topics" required>
           ${topics.map((topic) => html`<ana-checkbox label=${topic} name="topic" value=${topic} ?checked=${me.topics.includes(topic)}></ana-checkbox>`)}
-        </div>
+        </ana-checkbox-group>
         <ana-button-group label="Finish or skip">
           <ana-button type="submit">Finish</ana-button>
           ${skip(() => startPage())}

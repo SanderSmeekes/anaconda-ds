@@ -38,11 +38,11 @@ const step = (state, page, number, title, content) => {
               <div class="aside">
                 <ana-card>
                   <h2 slot="heading">${split.title}</h2>
-                  <ana-list>
-                    <ana-list-item><p>You paid</p><span slot="end" class="ana-text-md-semibold digits">${money(cents(split.amount))}</span></ana-list-item>
-                    <ana-list-item><p>People, with you</p><span slot="end" class="digits">${split.people.length + 1}</span></ana-list-item>
-                    ${split.receipt ? html`<ana-list-item><p>Receipt</p><span slot="end">Added</span></ana-list-item>` : nothing}
-                  </ana-list>
+                  <ana-facts>
+                    <ana-fact label="You paid">${money(cents(split.amount))}</ana-fact>
+                    <ana-fact label="People, with you">${split.people.length + 1}</ana-fact>
+                    ${split.receipt ? html`<ana-fact label="Receipt">Added</ana-fact>` : nothing}
+                  </ana-facts>
                 </ana-card>
               </div>
             `
@@ -103,7 +103,7 @@ export const billPage = (state) => {
           ${split.receipt
             ? html`
                 <p class="ana-text-sm-regular muted">${receipt.file}</p>
-                <ana-list>${receipt.lines.map(([what, amount]) => html`<ana-list-item><p>${what}</p><span slot="end" class="digits">${money(amount)}</span></ana-list-item>`)}</ana-list>
+                <ana-facts>${receipt.lines.map(([what, amount]) => html`<ana-fact label=${what}>${money(amount)}</ana-fact>`)}</ana-facts>
                 <ana-button slot="actions" variant="secondary" @click=${takeOut}>Take out receipt</ana-button>
               `
             : html`

@@ -123,11 +123,11 @@ export const OrderSummary = {
     <div style="max-width: 400px">
       <ana-card>
         <h2 slot="heading">Your order</h2>
-        <ana-list>
-          <ana-list-item><p>Pro, monthly</p><span slot="end">€8.00</span></ana-list-item>
-          <ana-list-item><p>Discount for 3 months</p><span slot="end">−€4.00</span></ana-list-item>
-          <ana-list-item><p class="ana-text-md-semibold">To pay now</p><span slot="end" class="ana-text-md-semibold">€4.00</span></ana-list-item>
-        </ana-list>
+        <ana-facts>
+          <ana-fact label="Pro, monthly">€8.00</ana-fact>
+          <ana-fact label="Discount for 3 months">−€4.00</ana-fact>
+          <ana-fact label="To pay now" total>€4.00</ana-fact>
+        </ana-facts>
         <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">After 3 months you pay €8.00 a month. You can stop at any time.</p>
         <ana-button-group slot="actions" label="Pay"><ana-button>Pay €4.00</ana-button></ana-button-group>
       </ana-card>

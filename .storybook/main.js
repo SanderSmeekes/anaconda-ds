@@ -1,5 +1,5 @@
 // Blocks and templates share these, in the order in which someone meets them. docs/how-it-works.md says what is in each one.
-const folders = ['Log in', 'Content', 'Shop', 'Projects', 'People', 'Account', 'Money', 'Parcels', 'Feedback'];
+const folders = ['Log in', 'Content', 'Shop', 'Projects', 'People', 'Account', 'Money', 'Parcels', 'Appointments', 'Feedback'];
 
 export default {
   framework: '@storybook/web-components-vite',
@@ -19,11 +19,11 @@ export default {
           'Actions',
           ['Button', 'Button group', 'Link', 'Menu'],
           'Forms',
-          ['Checkbox', 'File upload', 'Quantity', 'Radio group', 'Select', 'Slider', 'Switch', 'Text area', 'Text field'],
+          ['Checkbox', 'Checkbox group', 'File upload', 'Quantity', 'Radio group', 'Select', 'Slider', 'Switch', 'Text area', 'Text field'],
           'Navigation',
           ['App header', 'Breadcrumb', 'Search', 'Stepper', 'Tabs'],
           'Data',
-          ['Filter', 'List', 'Meter', 'Table', 'Timeline'],
+          ['Facts', 'Filter', 'List', 'Meter', 'Table', 'Timeline'],
           'Content',
           ['Accordion', 'Avatar', 'Badge', 'Card', 'Carousel', 'Chip', 'Embed', 'Icon', 'Media', 'Prose'],
           'Feedback',

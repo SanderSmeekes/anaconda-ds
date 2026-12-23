@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 88. Things that belong together are in one card, and all cards have the same space
+
+The page of an appointment had three small cards below each other: the day, the treatment and your details. They had less space between them than the card next to it, to show that they belong together. It looked like a mistake. Now it is one card with three rows, and all cards on a page have the same space between them.
+
+The stepper had its names below the circles, so the first circle was somewhere above the title and not on its line. Now the name is next to the circle, and the stepper, the title and the fields all start on the same line.
+
+## 87. You see the free days first, and the calendar second
+
+Someone who books a hairdresser wants the first day that works. So the page shows the five first free days, and a calendar only behind "Another day". The calendar is the one of the browser.
+
+A day and a time are small cards next to each other, a new look of the radio group called `tile`. Before, the times were a radio group, or a select from seven times on. So it changed while you used it, only because one day has more free times than another. You choose the look for the longest list now.
+
 ## 86. On a phone, the button that finishes fills the line
 
 "Add to cart" looked small on a phone, and "Create project" did not. The difference: the first one finishes what you came for, and the second one is an option on a page that you look at. So a button that finishes fills the line, and a button that starts something stays small.

@@ -8,6 +8,7 @@ const pairs = {
   checkbox: ['<ana-checkbox label="A" checked></ana-checkbox>', '<ana-checkbox label="A"></ana-checkbox>'],
   radio: ['<ana-radio-group label="A" value="a"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>', '<ana-radio-group label="A"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>'],
   'radio card': ['<ana-radio-group variant="card" label="A" value="a"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>', '<ana-radio-group variant="card" label="A"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>'],
+  'radio tile': ['<ana-radio-group variant="tile" label="A" value="a"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>', '<ana-radio-group variant="tile" label="A"><ana-radio label="A" value="a"></ana-radio></ana-radio-group>'],
   switch: ['<ana-switch label="A" checked></ana-switch>', '<ana-switch label="A"></ana-switch>'],
   slider: ['<ana-slider label="A" value="80"></ana-slider>', '<ana-slider label="A" value="0"></ana-slider>'],
   meter: ['<ana-meter label="A" end="8" percent="80"></ana-meter>', '<ana-meter label="A" end="0" percent="0"></ana-meter>'],

@@ -317,7 +317,7 @@ const cardsCard = (state) => html`
 
 /* The activity */
 
-const fact = (name, value) => html`<ana-list-item><p class="muted">${name}</p><span slot="end" class="fact">${value}</span></ana-list-item>`;
+const fact = (name, value) => html`<ana-fact label=${name}>${value}</ana-fact>`;
 
 const activity = (state) => {
   const report = ({ id }) => ({ currentTarget }) => {
@@ -343,14 +343,14 @@ const activity = (state) => {
         ${one.shares
           ? html`
               <p>You paid the whole bill. These people still pay you back.</p>
-              <ana-list>${Object.entries(one.shares).map(([id, amount]) => fact(contact(id).name, money(amount)))}</ana-list>
+              <ana-facts>${Object.entries(one.shares).map(([id, amount]) => fact(contact(id).name, money(amount)))}</ana-facts>
             `
           : html`
-              <ana-list>
+              <ana-facts>
                 ${one.note ? fact(one.status === 'declined' ? 'Why' : 'For', one.note) : nothing}
                 ${fact(one.amount < 0 ? 'Paid from' : 'Goes to', 'Everyday')} ${one.with ? fact('Paid with', state.cards[one.with].name) : nothing}
                 ${fact('Date', `${dayName(one.day)}, ${one.time}`)}
-              </ana-list>
+              </ana-facts>
               ${one.status === 'pending' ? html`<p class="ana-text-sm-regular muted">This can take up to two days.</p>` : nothing}
             `}
         ${one.reported

@@ -61,11 +61,11 @@ const codeDrawer = (state, page) => {
               <p class="ana-text-3xl-semibold" aria-label=${[...code.replace(' ', '')].join(' ')}>${code}</p>
               <p class="muted">Show or say this at ${place.name}.</p>
             </div>
-            <ana-list>
-              <ana-list-item><p>Address</p><span slot="end" class="fact">${place.address}</span></ana-list-item>
-              <ana-list-item><p>Open</p><span slot="end" class="fact">${place.open}</span></ana-list-item>
-              <ana-list-item><p>Waits until</p><span slot="end" class="fact">${until}</span></ana-list-item>
-            </ana-list>
+            <ana-facts>
+              <ana-fact label="Address">${place.address}</ana-fact>
+              <ana-fact label="Open">${place.open}</ana-fact>
+              <ana-fact label="Waits until">${until}</ana-fact>
+            </ana-facts>
             ${helper ? html`<p class="muted">${helper} has this code too.</p>` : nothing}
           `
         : nothing}
@@ -247,11 +247,11 @@ const readyCard = (state, page, parcel) => {
   return html`
     <ana-card>
       <h2 slot="heading">${helper ? `${helper} picks it up` : 'Pick it up'}</h2>
-      <ana-list>
-        <ana-list-item><p>Place</p><span slot="end" class="fact">${place.name}<br />${place.address}</span></ana-list-item>
-        <ana-list-item><p>Open</p><span slot="end" class="fact">${place.open}</span></ana-list-item>
-        <ana-list-item><p>Waits until</p><span slot="end" class="fact ana-text-md-semibold">${until}</span></ana-list-item>
-      </ana-list>
+      <ana-facts>
+        <ana-fact label="Place">${place.name}<br />${place.address}</ana-fact>
+        <ana-fact label="Open">${place.open}</ana-fact>
+        <ana-fact label="Waits until">${until}</ana-fact>
+      </ana-facts>
       <ana-button slot="actions" @click=${openPart(state, page, 'code', id)}>Show code</ana-button>
       ${helper
         ? html`<ana-button slot="actions" variant="secondary" @click=${takeBack}>Pick it up myself</ana-button>`
@@ -348,11 +348,11 @@ export const parcelPage = (id) =>
             </ana-card>
             <ana-card>
               <h2 slot="heading">About</h2>
-              <ana-list>
-                <ana-list-item><p>Shop</p><span slot="end" class="fact">${parcel.shop}</span></ana-list-item>
-                <ana-list-item><p>Brought by</p><span slot="end" class="fact">${parcel.company}</span></ana-list-item>
-                <ana-list-item><p>Number</p><span slot="end" class="fact">${parcel.number}</span></ana-list-item>
-              </ana-list>
+              <ana-facts>
+                <ana-fact label="Shop">${parcel.shop}</ana-fact>
+                <ana-fact label="Brought by">${parcel.company}</ana-fact>
+                <ana-fact label="Number">${parcel.number}</ana-fact>
+              </ana-facts>
             </ana-card>
           </div>
         </div>

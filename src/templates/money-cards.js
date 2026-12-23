@@ -34,11 +34,11 @@ export const cardsPage = (state = newMoney()) => {
             <ana-card>
               <h2 slot="heading">${card.name}</h2>
               <ana-badge slot="end" tone=${card.frozen ? 'info' : 'positive'}>${card.frozen ? 'Frozen' : 'Active'}</ana-badge>
-              <ana-list>
-                <ana-list-item><p>Number</p><span slot="end" class="digits">${card.shown ? card.number : `•••• ${card.number.slice(-4)}`}</span></ana-list-item>
-                <ana-list-item><p>Valid until</p><span slot="end" class="digits">${card.shown ? card.until : '••/••'}</span></ana-list-item>
-                <ana-list-item><p>Security code</p><span slot="end" class="digits">${card.shown ? card.code : '•••'}</span></ana-list-item>
-              </ana-list>
+              <ana-facts>
+                <ana-fact label="Number">${card.shown ? card.number : `•••• ${card.number.slice(-4)}`}</ana-fact>
+                <ana-fact label="Valid until">${card.shown ? card.until : '••/••'}</ana-fact>
+                <ana-fact label="Security code">${card.shown ? card.code : '•••'}</ana-fact>
+              </ana-facts>
               <ana-button slot="actions" variant="secondary" icon=${card.shown ? 'hide' : 'show'} @click=${({ currentTarget }) => change(currentTarget, kind, { shown: !card.shown })}>
                 ${card.shown ? 'Hide details' : 'Show details'}
               </ana-button>
@@ -91,9 +91,9 @@ export const cardsPage = (state = newMoney()) => {
         ${resetting
           ? html`
               <p>These are the normal limits for your ${state.cards[resetting].name.toLowerCase()}:</p>
-              <ana-list>
-                ${Object.values(limits[resetting]).map(({ label, normal: amount }) => html`<ana-list-item><p>${label}</p><span slot="end" class="digits">${wholeMoney(amount)}</span></ana-list-item>`)}
-              </ana-list>
+              <ana-facts>
+                ${Object.values(limits[resetting]).map(({ label, normal: amount }) => html`<ana-fact label=${label}>${wholeMoney(amount)}</ana-fact>`)}
+              </ana-facts>
             `
           : nothing}
         <ana-button slot="actions" @click=${reset}>Reset limits</ana-button>

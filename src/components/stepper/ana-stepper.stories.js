@@ -35,7 +35,7 @@ const step = ({ currentTarget }, change) => {
   stepper.current = Math.min(Math.max(stepper.current + change, 1), 5);
 };
 
-/** Under 480 pixels, it becomes a short line. A screen reader still reads all steps. */
+/** Under 560 pixels, it becomes a short line. A screen reader still reads all steps. */
 export const Narrow = {
   name: 'On a phone',
   render: ({ label, current }) => html`

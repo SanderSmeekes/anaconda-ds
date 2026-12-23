@@ -429,6 +429,24 @@ const tests = {
   },
   'ana-modal': async () => dialogTest('ana-modal'),
   'ana-drawer': async () => dialogTest('ana-drawer'),
+  'ana-checkbox-group': async () => {
+    await show('<form id="form"><ana-checkbox-group id="x" label="Pick" required><ana-checkbox id="a" name="n" value="a" label="A"></ana-checkbox><ana-checkbox id="b" name="n" value="b" label="B"></ana-checkbox></ana-checkbox-group></form>');
+    await press('Tab');
+    expect('Tab moves to the first checkbox', (await focused()) === 'a');
+    await press('Enter');
+    await page.waitForTimeout(50);
+    expect('without a choice, the form stops', (await count('submit form')) === 0 && (await get('x', 'error')) === 'Choose at least one.');
+    expect('and the focus stays on the first one', (await focused()) === 'a');
+    await press('Tab');
+    expect('Tab moves to the next one', (await focused()) === 'b');
+    await press('Space');
+    await page.waitForTimeout(50);
+    expect('one is enough, and the error goes away', (await get('x', 'error')) === '');
+    await press('Enter');
+    expect('Enter sends the form', (await count('submit form')) === 1);
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
+  },
   'ana-radio-group': async () => {
     // Not a key, but it went wrong before: the first option is above the screen, and someone presses the last one.
     await show('<ana-radio-group id="x" label="Pick" value="a"><ana-radio value="a" label="A"></ana-radio><ana-radio value="b" label="B"></ana-radio><ana-radio value="c" label="C"></ana-radio></ana-radio-group><div id="space" style="height: 3000px"></div>');
@@ -467,6 +485,11 @@ const tests = {
     await canTabThrough('x');
     await press('ArrowDown');
     expect('as cards, the keys do the same', (await get('x', 'value')) === 'b');
+
+    await show(`<ana-radio-group id="x" label="Pick" value="a" variant="tile">${options}</ana-radio-group>`);
+    await canTabThrough('x');
+    await press('ArrowRight');
+    expect('as small cards, the keys do the same', (await get('x', 'value')) === 'b');
 
     await show(`<ana-radio-group label="Pick" disabled>${options}</ana-radio-group>`);
     await isSkipped();
@@ -904,6 +927,8 @@ tests.fieldset = async () => {
 const notControls = {
   'ana-list': '<ana-list><ana-list-item>Row</ana-list-item></ana-list>',
   'ana-list-item': '<ana-list-item>Row</ana-list-item>',
+  'ana-facts': '<ana-facts><ana-fact label="Open">Today</ana-fact></ana-facts>',
+  'ana-fact': '<ana-facts><ana-fact label="Open">Today</ana-fact></ana-facts>',
   'ana-avatar': '<ana-avatar label="Robin de Vries"></ana-avatar>',
   'ana-badge': '<ana-badge>Draft</ana-badge>',
   'ana-banner': '<ana-banner tone="info"><p>Text</p></ana-banner>',

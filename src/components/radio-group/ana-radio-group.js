@@ -9,12 +9,15 @@ import './ana-radio.js';
 
 /**
  * Chooses one option from a short list, where people see all options at once.
- * Use it for 2 to 6 options. With `variant="card"` every option is a card, for a choice with a bit more to say, like an address or a way to send something.
+ * Use it for 2 to 6 options, or more with `tile`. With `variant="card"` every option is a card, for a choice with a bit more to say, like an address or a way to send something.
+ * With `variant="tile"` the options are small cards next to each other, for short things that people compare, like a day, a time or a size.
  *
  * @element ana-radio-group
  * @slot - Two or more `ana-radio` elements. Each one has a `label`, a `value`, and if you need them `help`, `end` and `disabled`.
  * @fires change - When someone chooses another option. Read `value`.
  * @rule The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card.
+ * @rule The variant `tile` MUST only have a `label` of one or two words, and a `help` that is just as short. It MAY have up to 20 options, and it MAY be inside an `ana-card`.
+ * @rule With `tile`, an option that is full or sold out SHOULD stay, with `disabled`, so people see that it exists.
  * @keyboard Tab - Moves to the chosen option, or to the first one if nothing is chosen. The next Tab leaves the group.
  * @keyboard Arrow down or Arrow right - Chooses the next option.
  * @keyboard Arrow up or Arrow left - Chooses the previous option.
@@ -68,13 +71,13 @@ export class AnaRadioGroup extends FormControl {
       }
 
       /* Every option is a card that you can press everywhere. */
-      :host([variant='card']) fieldset {
+      :host(:is([variant='card'], [variant='tile'])) fieldset {
         gap: var(--ana-space-2);
       }
-      :host([variant='card']) legend {
+      :host(:is([variant='card'], [variant='tile'])) legend {
         margin-block-end: var(--ana-space-2);
       }
-      :host([variant='card']) label {
+      :host(:is([variant='card'], [variant='tile'])) label {
         position: relative;
         --ring: var(--ana-color-border-default);
         justify-self: stretch;
@@ -86,14 +89,14 @@ export class AnaRadioGroup extends FormControl {
         border-color: var(--ring);
         box-shadow: ${topLight}, var(--halo, 0 0 transparent);
       }
-      :host([variant='card']) label:hover:not(:has(input:disabled)) {
+      :host(:is([variant='card'], [variant='tile'])) label:hover:not(:has(input:disabled)) {
         --ring: var(--ana-color-border-strong);
       }
       /* It lies over the edge of the option, so the line gets thicker and nothing moves. */
-      :host([variant='card']) label:has(input:checked) {
+      :host(:is([variant='card'], [variant='tile'])) label:has(input:checked) {
         z-index: 1;
       }
-      :host([variant='card']) label:has(input:checked)::after {
+      :host(:is([variant='card'], [variant='tile'])) label:has(input:checked)::after {
         content: '';
         position: absolute;
         inset: calc(-1 * var(--ana-border-width-default));
@@ -101,21 +104,57 @@ export class AnaRadioGroup extends FormControl {
         border-radius: inherit;
         pointer-events: none;
       }
-      :host([variant='card'][error]:not([error=''])) label:not(:has(input:checked)) {
+      :host(:is([variant='card'], [variant='tile'])[error]:not([error=''])) label:not(:has(input:checked)) {
         --ring: var(--ana-color-border-critical);
       }
       /* The focus is around the whole card. */
-      :host([variant='card']) input:focus-visible {
+      :host(:is([variant='card'], [variant='tile'])) input:focus-visible {
         outline: none;
         --halo: 0 0 transparent;
       }
-      :host([variant='card']) label:has(input:focus-visible) {
+      :host(:is([variant='card'], [variant='tile'])) label:has(input:focus-visible) {
         ${focusRing}
       }
       @media (forced-colors: active) {
-        :host([variant='card']) label:has(input:checked)::after {
+        :host(:is([variant='card'], [variant='tile'])) label:has(input:checked)::after {
           border-color: Highlight;
         }
+      }
+
+      /* Small cards next to each other, all as wide. There is no circle, because the edge already shows what is chosen. */
+      :host([variant='tile']) fieldset {
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      }
+      :host([variant='tile']) :is(legend, fieldset > .message) {
+        grid-column: 1 / -1;
+      }
+      :host([variant='tile']) label {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        justify-items: center;
+        padding: var(--ana-space-2) var(--ana-space-1);
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      /* It is still there for the keyboard and for a screen reader. */
+      :host([variant='tile']) .control {
+        position: absolute;
+        inset: 0;
+        width: auto;
+        height: auto;
+        opacity: 0;
+      }
+      :host([variant='tile']) label .message {
+        grid-column: 1;
+      }
+      :host([variant='tile']) label:has(input:checked) .text {
+        font-weight: var(--ana-font-weight-semibold);
+      }
+      :host([variant='tile']) label:has(input:disabled) .text {
+        text-decoration: line-through;
+      }
+      :host([variant='tile']) label:has(input:disabled) .message {
+        color: inherit;
       }
     `,
   ];
@@ -146,7 +185,8 @@ export class AnaRadioGroup extends FormControl {
     this.required = false;
     /**
      * Use `card` if an option needs more than a few words, like an address with a price. The options MUST then be the main thing on the page.
-     * @type {'inline' | 'card'}
+     * Use `tile` for short options next to each other, like a time.
+     * @type {'inline' | 'card' | 'tile'}
      */
     this.variant = 'inline';
   }

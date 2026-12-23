@@ -48,9 +48,6 @@
 .commonroom .checkout .short {
   max-width: 360px;
 }
-.commonroom .checkout ana-stepper {
-  max-width: var(--ana-size-page-text);
-}
 /* The place where a message comes. It is always there for a screen reader, but takes no space. */
 .commonroom .checkout [role='status']:empty {
   position: absolute;
@@ -120,7 +117,6 @@
   }
   .commonroom .checkout.with-order {
     grid-template-columns: minmax(0, 1fr) 360px;
-    column-gap: var(--ana-space-8);
   }
   .commonroom .checkout .wide {
     grid-column: 1 / -1;

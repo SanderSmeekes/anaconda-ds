@@ -183,14 +183,11 @@ export const projectPage = (project = newProject()) => {
       <div class="part">
         <ana-card>
           <h2 slot="heading">About</h2>
-          <ana-list>
-            <ana-list-item><p>${project.online ? 'Online since' : 'Goes online'}</p><span slot="end">${project.date}</span></ana-list-item>
-            <ana-list-item><p>Started</p><span slot="end">${project.started}</span></ana-list-item>
-            <ana-list-item>
-              <p>People</p>
-              ${project.who.map((name) => html`<ana-avatar slot="end" size="sm" label=${name} src=${photoFor(name)}></ana-avatar>`)}
-            </ana-list-item>
-          </ana-list>
+          <ana-facts>
+            <ana-fact label=${project.online ? 'Online since' : 'Goes online'}>${project.date}</ana-fact>
+            <ana-fact label="Started">${project.started}</ana-fact>
+            <ana-fact label="People">${project.who.map((name) => html`<ana-avatar size="sm" label=${name} src=${photoFor(name)}></ana-avatar> `)}</ana-fact>
+          </ana-facts>
         </ana-card>
         <ana-card>
           <h2 slot="heading">What happened</h2>

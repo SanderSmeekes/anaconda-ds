@@ -73,7 +73,7 @@ html:has(.commonroom, .stories) {
     --side: var(--ana-space-6);
   }
   .commonroom main {
-    gap: var(--ana-space-8);
+    gap: var(--ana-space-6);
     padding-block: var(--ana-space-8);
   }
   .commonroom .panels {
@@ -195,9 +195,6 @@ html:has(.commonroom, .stories) {
 .commonroom .items {
   display: grid;
   gap: var(--ana-space-4);
-}
-.commonroom .photos {
-  margin-block-end: var(--ana-space-4);
 }
 .commonroom .photos[hidden] {
   display: none;

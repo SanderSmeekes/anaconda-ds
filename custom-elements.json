@@ -1493,7 +1493,7 @@
             "It MUST NOT be `disabled` because a form is not complete. Let people press it, and show what is missing.",
             "The text of a `critical` button MUST say exactly what happens, like \"Delete account\".",
             "A `critical` button MUST NOT be next to a primary button.",
-            "It MUST start an action. To go to another page, use a link: `<a class=\"ana-link\" href=\"…\">`.",
+            "It MUST start an action. To go to another page, use a link: `<a class=\"ana-link\" href=\"…\">`. The next or the last step of one task is not another page, so that is a button.",
             "A `text` button MUST NOT be the only button of a form or a card, because people do not see it well enough.",
             "A button with `icon-only` MUST still have a text. It SHOULD be in an ana-tooltip.",
             "If the action takes time, the button SHOULD use `loading`.",
@@ -1779,6 +1779,179 @@
           "declaration": {
             "name": "AnaCarousel",
             "module": "src/components/carousel/ana-carousel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/checkbox-group/ana-checkbox-group.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Asks one question where people can choose more than one answer. Every answer is an `ana-checkbox`.",
+          "name": "AnaCheckboxGroup",
+          "slots": [
+            {
+              "description": "Two or more `ana-checkbox` elements with the same `name`, and each with its own `value`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "boxes",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "parameters": [
+                {
+                  "name": "options"
+                }
+              ],
+              "description": "Moves to the first checkbox."
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The question. Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the checkboxes.",
+              "default": "''",
+              "attribute": "help"
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text.",
+              "default": "''",
+              "attribute": "error",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must choose at least one before the form is sent. If nothing is chosen, the form stops and shows an error below it.",
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "description": "When someone turns one of the checkboxes on or off. It comes from the checkbox itself.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The question. Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "Extra help under the checkboxes.",
+              "default": "''",
+              "fieldName": "help"
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "description": "What went wrong and how to fix it. Replaces the help text.",
+              "default": "''",
+              "fieldName": "error"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Someone must choose at least one before the form is sent. If nothing is chosen, the form stops and shows an error below it.",
+              "default": "false",
+              "fieldName": "required"
+            }
+          ],
+          "superclass": {
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
+          },
+          "tagName": "ana-checkbox-group",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the next checkbox. Every checkbox is its own stop."
+            },
+            {
+              "key": "Space",
+              "description": "Turns the checkbox on or off."
+            },
+            {
+              "key": "Enter",
+              "description": "Sends the form that the group is in."
+            }
+          ],
+          "rules": [
+            "It MUST be for answers to one question. A checkbox that says yes to something else, like the conditions, MUST be outside it.",
+            "The checkboxes in it MUST NOT have `required`. The group has it, and then one is enough.",
+            "It SHOULD have at most 10 checkboxes."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaCheckboxGroup",
+          "declaration": {
+            "name": "AnaCheckboxGroup",
+            "module": "src/components/checkbox-group/ana-checkbox-group.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-checkbox-group",
+          "declaration": {
+            "name": "AnaCheckboxGroup",
+            "module": "src/components/checkbox-group/ana-checkbox-group.js"
           }
         }
       ]
@@ -2433,6 +2606,159 @@
           "declaration": {
             "name": "AnaEmbed",
             "module": "src/components/embed/ana-embed.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/facts/ana-fact.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One name with its fact, in `ana-facts`. It does nothing on its own.",
+          "name": "AnaFact",
+          "slots": [
+            {
+              "description": "The fact, like a time or an amount.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the fact, like \"Open\". Always needed.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "total",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The last row, that adds up the others, like what someone pays.",
+              "default": "false",
+              "attribute": "total",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name of the fact, like \"Open\". Always needed.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "The last row, that adds up the others, like what someone pays.",
+              "default": "false",
+              "fieldName": "total"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-fact",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "It is only something to read."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaFact",
+          "declaration": {
+            "name": "AnaFact",
+            "module": "src/components/facts/ana-fact.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-fact",
+          "declaration": {
+            "name": "AnaFact",
+            "module": "src/components/facts/ana-fact.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/facts/ana-facts.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A few facts about one thing, with the name on the left and the fact on the right, like an address, a date or what someone pays.\nA screen reader says the name and the fact together.",
+          "name": "AnaFacts",
+          "slots": [
+            {
+              "description": "The facts. Each one is an `ana-fact`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "facts",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-facts",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "It is only something to read."
+            }
+          ],
+          "rules": [
+            "It MUST be about one thing. To compare more things, use `ana-table`.",
+            "The `label` of a fact SHOULD be one to three words. The fact itself SHOULD fit on one or two lines.",
+            "A fact MUST NOT have a button or a link in it. For rows that someone can change, use `ana-list` with a link in `end`.",
+            "`total` MUST only be on the last fact."
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaFacts",
+          "declaration": {
+            "name": "AnaFacts",
+            "module": "src/components/facts/ana-facts.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-facts",
+          "declaration": {
+            "name": "AnaFacts",
+            "module": "src/components/facts/ana-facts.js"
           }
         }
       ]
@@ -4392,7 +4718,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Chooses one option from a short list, where people see all options at once.\nUse it for 2 to 6 options. With `variant=\"card\"` every option is a card, for a choice with a bit more to say, like an address or a way to send something.",
+          "description": "Chooses one option from a short list, where people see all options at once.\nUse it for 2 to 6 options, or more with `tile`. With `variant=\"card\"` every option is a card, for a choice with a bit more to say, like an address or a way to send something.\nWith `variant=\"tile\"` the options are small cards next to each other, for short things that people compare, like a day, a time or a size.",
           "name": "AnaRadioGroup",
           "slots": [
             {
@@ -4535,9 +4861,9 @@
               "name": "variant",
               "privacy": "public",
               "type": {
-                "text": "'inline' | 'card'"
+                "text": "'inline' | 'card' | 'tile'"
               },
-              "description": "Use `card` if an option needs more than a few words, like an address with a price. The options MUST then be the main thing on the page.",
+              "description": "Use `card` if an option needs more than a few words, like an address with a price. The options MUST then be the main thing on the page.\nUse `tile` for short options next to each other, like a time.",
               "default": "'inline'",
               "attribute": "variant",
               "reflects": true
@@ -4619,9 +4945,9 @@
             {
               "name": "variant",
               "type": {
-                "text": "'inline' | 'card'"
+                "text": "'inline' | 'card' | 'tile'"
               },
-              "description": "Use `card` if an option needs more than a few words, like an address with a price. The options MUST then be the main thing on the page.",
+              "description": "Use `card` if an option needs more than a few words, like an address with a price. The options MUST then be the main thing on the page.\nUse `tile` for short options next to each other, like a time.",
               "default": "'inline'",
               "fieldName": "variant"
             }
@@ -4655,7 +4981,9 @@
             }
           ],
           "rules": [
-            "The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card."
+            "The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card.",
+            "The variant `tile` MUST only have a `label` of one or two words, and a `help` that is just as short. It MAY have up to 20 options, and it MAY be inside an `ana-card`.",
+            "With `tile`, an option that is full or sold out SHOULD stay, with `disabled`, so people see that it exists."
           ]
         }
       ],
@@ -6182,7 +6510,8 @@
           "rules": [
             "It MUST be for steps in one order. For things that happened, like news, use another way to show it.",
             "It SHOULD have three to six steps. With two, a title like \"Step 1 of 2\" is enough.",
-            "The page MUST have its own buttons to go on and back. You cannot press a step.",
+            "The page MUST have its own buttons to go on and back. You cannot press a step. They are buttons and not links, because all steps are one task.",
+            "It MUST be above the title of the step, and start on the same line as that title. You MUST NOT centre it or give it a width.",
             "When someone goes to the next step, the focus MUST go to the title of that step."
           ]
         }

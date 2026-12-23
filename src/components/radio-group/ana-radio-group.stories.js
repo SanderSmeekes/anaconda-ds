@@ -9,7 +9,7 @@ export default {
   args: { label: 'Who can see your profile?', help: '', error: '', value: 'team', disabled: false, required: false, name: '', variant: 'inline' },
   argTypes: {
     value: { control: 'inline-radio', options: ['', 'everyone', 'team', 'nobody'] },
-    variant: { control: 'inline-radio', options: ['inline', 'card'] },
+    variant: { control: 'inline-radio', options: ['inline', 'card', 'tile'] },
   },
   render: ({ label, help, error, value, disabled, required, name, variant }) => html`
     <ana-radio-group label=${label} help=${help} error=${error} value=${value} ?disabled=${disabled} ?required=${required} name=${name} variant=${variant}>
@@ -42,6 +42,28 @@ export const Card = {
       <ana-radio value="standard" label="Standard" help="Thursday 24 December, during the day." end="€3.95"></ana-radio>
       <ana-radio value="evening" label="Evening" help="Wednesday 23 December, between 18:00 and 22:00." end="€6.95"></ana-radio>
       <ana-radio value="shop" label="Pick it up" help="At a shop near you, from Thursday 24 December." end="Free"></ana-radio>
+    </ana-radio-group>
+  `,
+};
+
+/** Small cards next to each other, for something short like a time. A time that is full stays, so people see that it exists. */
+export const Tile = {
+  name: 'As small cards',
+  args: { variant: 'tile', label: 'Time', value: '14:30' },
+  argTypes: { value: { control: 'inline-radio', options: ['', '14:00', '14:30', '15:00', '16:00'] } },
+  render: ({ label, help, error, value, disabled, required, name, variant }) => html`
+    <ana-radio-group
+      label=${label}
+      help=${help}
+      error=${error}
+      value=${value}
+      ?disabled=${disabled}
+      ?required=${required}
+      name=${name}
+      variant=${variant}
+      style="width: 480px; max-width: 100%"
+    >
+      ${['14:00', '14:30', '15:00', '15:30', '16:00', '16:30'].map((time) => html`<ana-radio value=${time} label=${time} ?disabled=${time === '15:30'}></ana-radio>`)}
     </ana-radio-group>
   `,
 };

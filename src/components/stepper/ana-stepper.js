@@ -10,7 +10,8 @@ import './ana-step.js';
  * @slot - The steps. Each one is an `ana-step`.
  * @rule It MUST be for steps in one order. For things that happened, like news, use another way to show it.
  * @rule It SHOULD have three to six steps. With two, a title like "Step 1 of 2" is enough.
- * @rule The page MUST have its own buttons to go on and back. You cannot press a step.
+ * @rule The page MUST have its own buttons to go on and back. You cannot press a step. They are buttons and not links, because all steps are one task.
+ * @rule It MUST be above the title of the step, and start on the same line as that title. You MUST NOT centre it or give it a width.
  * @rule When someone goes to the next step, the focus MUST go to the title of that step.
  * @keyboard none - It only shows where you are, so the keyboard skips it.
  */
@@ -35,24 +36,22 @@ export class AnaStepper extends LitElement {
       padding: 0;
       list-style: none;
     }
-    /* The line and the circles are as thick as each other, and they touch. So it is one thing, and not loose parts. */
+    /* The name is next to its circle, and the first circle is at the start of the line. So it lines up with the title below it. */
     li {
       --thick: calc(2 * var(--ana-border-width-default));
       --circle: var(--ana-size-control-sm);
       --color: var(--ana-color-border-default);
       position: relative;
-      display: grid;
-      flex: 1;
-      align-content: start;
-      justify-items: center;
-      gap: var(--ana-space-1);
+      display: flex;
+      flex: 0 1 auto;
+      align-items: center;
+      gap: var(--ana-space-2);
       min-width: 0;
-      padding-inline: var(--ana-space-1);
       color: var(--ana-color-text-muted);
-      text-align: center;
     }
     .mark {
       display: grid;
+      flex: none;
       box-sizing: border-box;
       place-items: center;
       width: var(--circle);
@@ -63,14 +62,14 @@ export class AnaStepper extends LitElement {
       font-variant-numeric: tabular-nums;
       text-box: trim-both cap alphabetic;
     }
-    /* From the edge of this circle to the edge of the next one. */
-    li:not(:last-child)::before {
+    /* The line to the next step. All of them are as long as each other, also if one name is longer. */
+    li:not(:last-child)::after {
       content: '';
-      position: absolute;
-      top: calc((var(--circle) - var(--thick)) / 2);
-      inset-inline-start: calc(50% + var(--circle) / 2);
-      width: calc(100% - var(--circle));
+      flex: none;
+      width: var(--ana-space-8);
       height: var(--thick);
+      margin-inline-end: var(--ana-space-2);
+      border-radius: var(--ana-radius-full);
       background: var(--color);
     }
     p {
@@ -114,21 +113,21 @@ export class AnaStepper extends LitElement {
     }
     :host([orientation='vertical']) li {
       flex: none;
-      grid-template-columns: auto minmax(0, 1fr);
-      justify-items: start;
+      align-items: start;
       gap: var(--ana-space-3);
-      padding: 0;
-      text-align: start;
     }
     :host([orientation='vertical']) li:not(:last-child) {
       padding-block-end: var(--ana-space-6);
     }
-    :host([orientation='vertical']) li:not(:last-child)::before {
+    :host([orientation='vertical']) li:not(:last-child)::after {
+      position: absolute;
       top: var(--circle);
       bottom: 0;
       inset-inline-start: calc((var(--circle) - var(--thick)) / 2);
       width: var(--thick);
       height: auto;
+      margin: 0;
+      border-radius: 0;
     }
     :host([orientation='vertical']) .name,
     .short .name {
@@ -167,7 +166,7 @@ export class AnaStepper extends LitElement {
       --fill: var(--ana-color-selected-default);
       background: var(--fill);
     }
-    @container (max-width: 479px) {
+    @container (max-width: 559px) {
       :host(:not([orientation='vertical'])) .short {
         display: block;
       }
@@ -190,7 +189,7 @@ export class AnaStepper extends LitElement {
     }
     /* High contrast: the browser takes our colours away, so what is on gets a colour of the system. */
     @media (forced-colors: active) {
-      li:not(:last-child)::before {
+      li:not(:last-child)::after {
         background: CanvasText;
       }
       .done .mark {

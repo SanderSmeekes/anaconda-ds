@@ -19,7 +19,7 @@ const allowPress = { handleEvent() {}, passive: true };
  * @rule It MUST NOT be `disabled` because a form is not complete. Let people press it, and show what is missing.
  * @rule The text of a `critical` button MUST say exactly what happens, like "Delete account".
  * @rule A `critical` button MUST NOT be next to a primary button.
- * @rule It MUST start an action. To go to another page, use a link: `<a class="ana-link" href="…">`.
+ * @rule It MUST start an action. To go to another page, use a link: `<a class="ana-link" href="…">`. The next or the last step of one task is not another page, so that is a button.
  * @rule A `text` button MUST NOT be the only button of a form or a card, because people do not see it well enough.
  * @rule A button with `icon-only` MUST still have a text. It SHOULD be in an ana-tooltip.
  * @rule If the action takes time, the button SHOULD use `loading`.

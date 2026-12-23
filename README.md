@@ -2,7 +2,7 @@
 
 <img src="public/snake.webp" alt="The logo of Anaconda: a snake with a green eye and its mouth wide open, in front of a pink circle" width="360" height="303" />
 
-A small web components library to practise with design systems, AI and Figma. It has 39 components, a few example pages, and 4 themes that each work in light and dark.
+A small web components library to practise with design systems, AI and Figma. It has 41 components, a few example pages, and 4 themes that each work in light and dark.
 
 This is a practice project, so things will change and break.
 
@@ -31,7 +31,7 @@ Storybook opens at http://localhost:6006. Change the theme and the mode in the t
 | `npm run test:high-contrast` | Checks that you can see what is on in the high contrast mode of Windows. |
 | `npm run build-storybook` | Makes a version of Storybook you can put online. |
 
-The four tests with `test:` in the name need a real browser. Run `npm run build-storybook` first, and `npx playwright install chromium` once.
+The four tests with `test:` in the name need a real browser. Run `npm run build-storybook` first, and `npx playwright install chromium` once. If you already have Chrome, put its path in `CHROME_PATH`. The tests start their own server, on the ports 6007 and 6014 to 6016.
 
 ## Use it on a page
 

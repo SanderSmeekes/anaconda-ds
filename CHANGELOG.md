@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.82.0
+
+*23 December 2026, 18:29*
+
+- New component: `ana-facts`, a few facts about one thing, with the name on the left and the fact on the right. Eight pages made these rows by themselves. Now they all use this one.
+- New component: `ana-checkbox-group`, one question where people can choose more than one answer. With `required`, one is enough.
+- The radio group has a third look, `tile`: small cards next to each other, for a day, a time or a size.
+- The stepper starts on the same line as the title below it. The name is next to its circle, and all lines are as long as each other.
+- New example site: The Good Cut, where you book a hairdresser. A new AI built the first version with only our docs, as a test. After that we changed the layout.
+- All cards on a page have the same space between them.
+- New in the docs: which look to use for one choice, when to use one card or more cards, and everything that a new page needs. These answer what was not clear in the AI test.
+- `npm run check` also looks if the folders in Storybook are the same as in the docs.
+
 ## 0.81.0
 
 *23 December 2026, 16:48*

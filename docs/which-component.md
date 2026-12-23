@@ -28,16 +28,22 @@ For when two components both look right. The parts have the same names as the fo
 | --- | --- |
 | Turns one thing on or off, and it works right away | `ana-switch` |
 | Says yes or no to one thing, and then saves the form | `ana-checkbox` |
-| Chooses as many things as they want from a list | A few times `ana-checkbox` |
+| Chooses as many things as they want from a list | `ana-checkbox-group` |
 | Chooses one thing from 2 to 6 options | `ana-radio-group` |
 
-### Radio group or select?
+### Which look for one choice?
 
-| There are | Use |
-| --- | --- |
-| 2 to 6 options, and people should see them all | `ana-radio-group` |
-| 2 to 6 options that are the main thing on the page, and need a line of help or a price, like an address | `ana-radio-group` with `variant="card"` |
-| 7 or more options, like a language or a time zone | `ana-select` |
+Start at the top, and take the first one that fits.
+
+| The options | Use | Example |
+| --- | --- | --- |
+| Are short, and people compare them: one or two words, up to 20 | `ana-radio-group` with `variant="tile"` | A day, a time, a size |
+| Are the main thing on the page, and need a line of help or a price: 2 to 6 | `ana-radio-group` with `variant="card"` | An address, a treatment, a way to pay |
+| Are only a few words, next to other fields: 2 to 6 | `ana-radio-group` | A role, a reason |
+| Are 7 or more, and people already know which one they want | `ana-select` | A country, a language |
+| Are only yes and no | `ana-checkbox`, or `ana-switch` if it works right away | Save this address |
+
+The number of options can change, like the free times on a day. Choose the look for the longest list, so it does not change while someone uses it.
 
 ### Slider, quantity or text field?
 
@@ -117,6 +123,15 @@ For when two components both look right. The parts have the same names as the fo
 | Finishes what someone is doing, like "Add to cart", "Pay" or "Send" | `ana-button-group`. On a phone, the button in it fills the line |
 | Finishes something in a modal or a drawer | The slot `actions`, or a group in the form. It does the same |
 | Starts something, like "Create project" or "Invite" | Only `ana-button`. It stays small |
+
+### One card or more cards?
+
+| The parts | Use |
+| --- | --- |
+| Are about the same thing, like the day, the treatment and the name of one appointment | One card, with rows in `ana-list` or `ana-facts` |
+| Are about something else, or someone does something else with them | A card for each |
+| Belong to one question in a form, and the second one depends on the first, like a day and then a time | No cards. Put them below each other in the form |
+| Have only one or two lines | No card for each. Put them together |
 
 ### Which card?
 

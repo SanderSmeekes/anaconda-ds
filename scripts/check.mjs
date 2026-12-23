@@ -122,6 +122,9 @@ for (const file of globSync('src/blocks/*.stories.js')) {
   if (links !== stories) errors.push(`${file}: ${stories} blocks, but ${links} links to Figma`);
 }
 
+const inMenu = read('.storybook/main.js').match(/const folders = \[(.+)\]/)[1].replaceAll("'", '').split(', ');
+if (inMenu.join() !== folders.map(([, name]) => name).join()) errors.push('.storybook/main.js: folders is not the same as the table in docs/how-it-works.md');
+
 for (const file of globSync('src/templates/*.stories.js')) {
   const folder = read(file).match(/title: 'Templates\/([\w ]+)'/)?.[1];
   if (!foldersFor(3).includes(folder)) errors.push(`${file}: there is no folder for templates called ${folder} in docs/how-it-works.md`);

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.93.0
+
+*24 December 2026, 13:14*
+
+- **Bento** is a new experiment: a grid of tiles in four sizes, where every tile shows its own subject. You see it on two sites with another job, one to read and one for a service. It is not a component. It is there to find out if the system needs it.
+
 ## 0.92.0
 
 *24 December 2026, 13:11*

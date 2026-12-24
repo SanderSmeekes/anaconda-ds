@@ -90,7 +90,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-carousel`, `ana-checkbox-group`, `ana-chip`, `ana-embed`, `ana-fact`, `ana-facts`, `ana-file-upload`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-prompt`, `ana-quantity`, `ana-skeleton`, `ana-slider`, `ana-spinner`. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: `ana-carousel`, `ana-checkbox-group`, `ana-chip`, `ana-embed`, `ana-fact`, `ana-facts`, `ana-file-upload`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-prompt`, `ana-quantity`, `ana-sidebar`, `ana-sidebar-group`, `ana-sidebar-item`, `ana-skeleton`, `ana-slider`, `ana-spinner`. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 
@@ -106,8 +106,8 @@ These differences between Figma and code are on purpose:
 - The text below the heading of `ana-timeline-item` is only in code for now. In code, the last item has no line by itself.
 - In code, you put a normal HTML `table` in `ana-table`. Figma has no table, so there it is made of `ana-table row` and `ana-table cell`, and on a phone of `ana-table block` and `ana-table fact`.
 - `ana-toast` has one button in Figma, `show action`. In code that is the slot `actions`.
-- The slots `start` and `end` on `ana-accordion-item` are only in code for now, and so are the icons `bank`, `bills`, `card`, `entertainment`, `food`, `security`, `send`, `stop` and `travel`.
-- The templates Project detail, Shop, Product, Money, Parcels, Appointments and Repairs, and the slot `links` of `ana-app-header`, are only in code for now. The header, Article overview and Project overview look different in code (issue 40). The cart is white in Figma, and has the same background as the other steps in code.
+- The slots `start` and `end` on `ana-accordion-item` are only in code for now, and so are the icons `bank`, `bills`, `card`, `entertainment`, `food`, `menu`, `security`, `send`, `stop` and `travel`.
+- The templates Project detail, Shop, Product, Money, Parcels, Appointments, Repairs and Portfolio, and the slot `links` of `ana-app-header`, are only in code for now. The header, Article overview and Project overview look different in code (issue 40). The cart is white in Figma, and has the same background as the other steps in code.
 - `ana-filter` looks different in code: a first option "All", no icons, and a dark option if it is on. `show all` in Figma was the button that this replaces.
 - A checkbox with `variant="card"` is only in code for now.
 - An empty text area has room for three lines in code, and for five in Figma.

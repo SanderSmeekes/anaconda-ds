@@ -23,6 +23,17 @@
 html:has(.commonroom, .stories) {
   scroll-padding-top: 112px;
 }
+/* A page with an `ana-sidebar`. On a small screen the sidebar is a bar at the top, so there is only one column. */
+@media (min-width: 960px) {
+  .commonroom.with-sidebar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .commonroom.with-sidebar main {
+    align-content: start;
+    width: 100%;
+  }
+}
 .commonroom .muted {
   color: var(--ana-color-text-muted);
 }

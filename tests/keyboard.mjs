@@ -429,6 +429,61 @@ const tests = {
     await press('Enter');
     expect('Enter opens the page', (await page.evaluate(() => location.hash)) === '#projects');
   },
+  'ana-sidebar-item': async () => {
+    await show('<ana-sidebar brand="App"><ana-sidebar-item id="x" label="Files" href="#files" here></ana-sidebar-item></ana-sidebar>');
+    await canTabThrough('x');
+    await press('Enter');
+    expect('Enter opens the page', (await page.evaluate(() => location.hash)) === '#files');
+    expect('a screen reader hears where you are', (await page.evaluate(() => document.getElementById('x').shadowRoot.activeElement.getAttribute('aria-current'))) === 'page');
+  },
+  'ana-sidebar': async () => {
+    const size = page.viewportSize();
+    const sidebar =
+      '<ana-sidebar id="x" brand="App" href="#start"><ana-sidebar-item id="one" label="One" href="#one"></ana-sidebar-item><ana-sidebar-group label="More"><ana-sidebar-item id="two" label="Two" href="#two"></ana-sidebar-item></ana-sidebar-group><ana-button id="last" slot="end">Last</ana-button></ana-sidebar>';
+    const inside = () => page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.localName);
+    const isMenuOpen = () => page.evaluate(() => document.getElementById('x').shadowRoot.querySelector('ana-drawer')?.open);
+    await show(sidebar);
+    const order = [];
+    for (let i = 0; i < 5; i++) {
+      await press('Tab');
+      order.push(await focused());
+    }
+    expect('Tab goes to the name, the links and the end', order.join() === 'x,one,two,last,after');
+
+    await page.setViewportSize({ width: 390, height: 700 });
+    await show(sidebar);
+    await press('Tab');
+    expect('on a phone, Tab goes to the name', (await inside()) === 'a');
+    await press('Tab');
+    expect('and then to the button of the menu', (await inside()) === 'ana-button');
+    await press('Tab');
+    expect('and then out of it, because the links are in the menu', (await focused()) === 'after');
+    await press('Shift+Tab');
+    for (const key of ['Enter', 'Space']) {
+      await press(key);
+      await page.waitForTimeout(50);
+      expect(`${key} opens the menu`, await isMenuOpen());
+      await press('Tab');
+      expect('Tab goes to the first link in it', (await focused()) === 'one');
+      await press('Escape');
+      await page.waitForTimeout(50);
+      expect('Escape closes the menu', !(await isMenuOpen()));
+      expect('the focus goes back to its button', (await inside()) === 'ana-button');
+    }
+    await press('Enter');
+    await page.waitForTimeout(50);
+    await press('Tab');
+    await press('Tab');
+    await press('Enter');
+    await page.waitForTimeout(50);
+    expect('Enter on a link opens the page and closes the menu', (await page.evaluate(() => location.hash)) === '#two' && !(await isMenuOpen()));
+
+    await press('Enter');
+    await page.waitForTimeout(50);
+    await page.setViewportSize(size);
+    await page.waitForTimeout(100);
+    expect('on a larger screen, the links are on the page again', (await isMenuOpen()) === undefined && (await page.evaluate(() => document.documentElement.style.overflow !== 'hidden')));
+  },
   'ana-modal': async () => dialogTest('ana-modal'),
   'ana-drawer': async () => dialogTest('ana-drawer'),
   'ana-stepper': async () => {
@@ -1044,6 +1099,7 @@ const notControls = {
   'ana-meter': '<ana-meter label="Food" end="€10" percent="40"></ana-meter>',
   'ana-skeleton': '<ana-skeleton label="Loading"></ana-skeleton>',
   'ana-spinner': '<ana-spinner label="Loading"></ana-spinner>',
+  'ana-sidebar-group': '<ana-sidebar brand="App"><ana-sidebar-group label="More"></ana-sidebar-group></ana-sidebar>',
   'ana-step': '<ana-step label="One"></ana-step>',
 };
 for (const [name, html] of Object.entries(notControls)) {

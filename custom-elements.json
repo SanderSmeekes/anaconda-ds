@@ -500,6 +500,12 @@
             "`links` MUST only have the main parts of the site. A step, a filter or your own account does not belong there.",
             "In one task with steps, like paying, it SHOULD NOT have `links` or `search`, so nobody leaves by accident."
           ],
+          "instead": [
+            {
+              "use": "ana-sidebar",
+              "when": "The site has more than five parts, or groups of pages."
+            }
+          ],
           "usedIn": [
             {
               "kind": "Template",
@@ -1880,6 +1886,11 @@
               "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "About",
+              "story": "templates-portfolio--about"
             },
             {
               "kind": "Template",
@@ -3434,6 +3445,10 @@
               "name": "ana-quantity"
             },
             {
+              "kind": "Component",
+              "name": "ana-sidebar"
+            },
+            {
               "kind": "Block",
               "name": "Pricing",
               "story": "blocks-commerce--pricing"
@@ -4112,6 +4127,11 @@
               "kind": "Template",
               "name": "Too late",
               "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "All work",
+              "story": "templates-portfolio--work"
             },
             {
               "kind": "Template",
@@ -5127,6 +5147,10 @@
           ],
           "usedIn": [
             {
+              "kind": "Component",
+              "name": "ana-sidebar"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -5763,6 +5787,11 @@
             },
             {
               "kind": "Template",
+              "name": "One project",
+              "story": "templates-portfolio--project"
+            },
+            {
+              "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
             }
@@ -5934,6 +5963,11 @@
               "kind": "Template",
               "name": "Too late",
               "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Template",
+              "name": "One project",
+              "story": "templates-portfolio--project"
             },
             {
               "kind": "Template",
@@ -6791,7 +6825,7 @@
               "name": "icon",
               "privacy": "public",
               "type": {
-                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'menu' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -6826,7 +6860,7 @@
             {
               "name": "icon",
               "type": {
-                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'menu' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -6912,6 +6946,10 @@
             {
               "kind": "Component",
               "name": "ana-select"
+            },
+            {
+              "kind": "Component",
+              "name": "ana-sidebar-item"
             },
             {
               "kind": "Component",
@@ -7457,6 +7495,16 @@
               "kind": "Template",
               "name": "Story",
               "story": "templates-content--article"
+            },
+            {
+              "kind": "Template",
+              "name": "One project",
+              "story": "templates-portfolio--project"
+            },
+            {
+              "kind": "Template",
+              "name": "About",
+              "story": "templates-portfolio--about"
             }
           ]
         }
@@ -11050,6 +11098,444 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/sidebar/ana-sidebar-group.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A few links in an `ana-sidebar` that belong together, with a name above them.",
+          "name": "AnaSidebarGroup",
+          "slots": [
+            {
+              "description": "Two or more `ana-sidebar-item` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name above the links, like \"Drawings\".",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "role",
+              "type": {
+                "text": "string"
+              },
+              "default": "'listitem'"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "The name above the links, like \"Drawings\".",
+              "default": "''",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-sidebar-group",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "The name is only text. The keyboard goes to the links in the group."
+            }
+          ],
+          "rules": [
+            "The `label` MUST say what the links have in common, in one to three words.",
+            "It MUST NOT be in another group. If a site needs that, a page SHOULD show the deeper links."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "All work",
+              "story": "templates-portfolio--work"
+            },
+            {
+              "kind": "Template",
+              "name": "One project",
+              "story": "templates-portfolio--project"
+            },
+            {
+              "kind": "Template",
+              "name": "About",
+              "story": "templates-portfolio--about"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaSidebarGroup",
+          "declaration": {
+            "name": "AnaSidebarGroup",
+            "module": "src/components/sidebar/ana-sidebar-group.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-sidebar-group",
+          "declaration": {
+            "name": "AnaSidebarGroup",
+            "module": "src/components/sidebar/ana-sidebar-group.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/sidebar/ana-sidebar-item.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A link to one page, in an `ana-sidebar` or an `ana-sidebar-group`.",
+          "name": "AnaSidebarItem",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the page.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page.",
+              "default": "''",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A small icon before the label. The names are on the page of `ana-icon`.",
+              "default": "''",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "here",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether this is the page that someone is on.",
+              "default": "false",
+              "attribute": "here",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "end",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A short text at the end of the row, like a year.",
+              "default": "''",
+              "attribute": "end"
+            },
+            {
+              "kind": "field",
+              "name": "role",
+              "type": {
+                "text": "string"
+              },
+              "default": "'listitem'"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the page.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Address of the page.",
+              "default": "''",
+              "fieldName": "href"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "description": "A small icon before the label. The names are on the page of `ana-icon`.",
+              "default": "''",
+              "fieldName": "icon"
+            },
+            {
+              "name": "here",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether this is the page that someone is on.",
+              "default": "false",
+              "fieldName": "here"
+            },
+            {
+              "name": "end",
+              "type": {
+                "text": "string"
+              },
+              "description": "A short text at the end of the row, like a year.",
+              "default": "''",
+              "fieldName": "end"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-sidebar-item",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Enter",
+              "description": "Opens the page."
+            }
+          ],
+          "rules": [
+            "The `label` MUST be the name of the page, and SHOULD fit on one line.",
+            "The page that someone is on MUST have `here`. Only one item MUST have it.",
+            "Items in one sidebar SHOULD all have an icon, or none of them.",
+            "`end` MUST be something short that helps to choose, like a year or a number. It MUST NOT be there to get attention."
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "All work",
+              "story": "templates-portfolio--work"
+            },
+            {
+              "kind": "Template",
+              "name": "One project",
+              "story": "templates-portfolio--project"
+            },
+            {
+              "kind": "Template",
+              "name": "About",
+              "story": "templates-portfolio--about"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaSidebarItem",
+          "declaration": {
+            "name": "AnaSidebarItem",
+            "module": "src/components/sidebar/ana-sidebar-item.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-sidebar-item",
+          "declaration": {
+            "name": "AnaSidebarItem",
+            "module": "src/components/sidebar/ana-sidebar-item.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/sidebar/ana-sidebar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The parts of a site below each other, next to the page. It stays in place while the page scrolls, and scrolls by itself if it is long.\nOn a small screen it is a bar at the top, with the name and a button that opens the same links in a drawer.",
+          "name": "AnaSidebar",
+          "slots": [
+            {
+              "description": "The links: `ana-sidebar-item` elements, and `ana-sidebar-group` elements with more of them.",
+              "name": ""
+            },
+            {
+              "description": "A small logo before the name: an `svg`, or an `img` with `alt=\"\"`. An `svg` with `fill=\"currentColor\"` follows light and dark by itself.",
+              "name": "logo"
+            },
+            {
+              "description": "One small thing below the links, like a switch for light and dark or a link to write to you. It stays in view while the links scroll.",
+              "name": "end"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "brand",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the site, or of the person it is about.",
+              "default": "''",
+              "attribute": "brand"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where the logo and the name go, like the start page. Without it, they are only text.",
+              "default": "''",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "A short line below the name, like what someone does.",
+              "default": "''",
+              "attribute": "help"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "brand",
+              "type": {
+                "text": "string"
+              },
+              "description": "Name of the site, or of the person it is about.",
+              "default": "''",
+              "fieldName": "brand"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Where the logo and the name go, like the start page. Without it, they are only text.",
+              "default": "''",
+              "fieldName": "href"
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "A short line below the name, like what someone does.",
+              "default": "''",
+              "fieldName": "help"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-sidebar",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the name if it is a link, then to each link, and then to what is in `end`. On a small screen it moves to the name and then to the button of the menu."
+            },
+            {
+              "key": "Enter",
+              "description": "Opens the link, or the menu on a small screen. A link in the menu also closes it."
+            },
+            {
+              "key": "Space",
+              "description": "Opens the menu on a small screen."
+            },
+            {
+              "key": "Escape",
+              "description": "Closes the menu on a small screen. The focus goes back to its button."
+            }
+          ],
+          "rules": [
+            "There MUST be only one on a page. It MUST be the first thing on it, straight before `main`.",
+            "It MUST NOT be on a page with an `ana-app-header`, because both show the name and the parts of the site.",
+            "Links without a group SHOULD come before the groups.",
+            "It MUST only have links to pages. A filter or a button that does something belongs on the page.",
+            "In one task with steps, like paying, a page SHOULD have an `ana-app-header` without `links`, so nobody leaves by accident."
+          ],
+          "instead": [
+            {
+              "use": "ana-app-header",
+              "when": "The site has two to five parts, and they fit next to each other."
+            }
+          ],
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "All work",
+              "story": "templates-portfolio--work"
+            },
+            {
+              "kind": "Template",
+              "name": "One project",
+              "story": "templates-portfolio--project"
+            },
+            {
+              "kind": "Template",
+              "name": "About",
+              "story": "templates-portfolio--about"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaSidebar",
+          "declaration": {
+            "name": "AnaSidebar",
+            "module": "src/components/sidebar/ana-sidebar.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-sidebar",
+          "declaration": {
+            "name": "AnaSidebar",
+            "module": "src/components/sidebar/ana-sidebar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/skeleton/ana-skeleton.js",
       "declarations": [
         {
@@ -12282,6 +12768,21 @@
               "kind": "Template",
               "name": "All parcels",
               "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Template",
+              "name": "All work",
+              "story": "templates-portfolio--work"
+            },
+            {
+              "kind": "Template",
+              "name": "One project",
+              "story": "templates-portfolio--project"
+            },
+            {
+              "kind": "Template",
+              "name": "About",
+              "story": "templates-portfolio--about"
             }
           ]
         }

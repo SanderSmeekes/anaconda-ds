@@ -19,6 +19,7 @@ import { Language } from '../words.js';
  * @rule It MUST get the full width of the page. You MUST NOT put it in a card or a column.
  * @rule `links` MUST only have the main parts of the site. A step, a filter or your own account does not belong there.
  * @rule In one task with steps, like paying, it SHOULD NOT have `links` or `search`, so nobody leaves by accident.
+ * @instead ana-sidebar - The site has more than five parts, or groups of pages.
  * @keyboard Tab - Moves to the logo and the name if they are a link, then to the main parts of the site, and then to the search, the icons or the button, and the menu in it. The rest is skipped.
  * @keyboard Enter, on the logo and the name - Opens the link.
  */

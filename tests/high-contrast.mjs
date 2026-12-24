@@ -15,6 +15,7 @@ const pairs = {
   meter: ['<ana-meter label="A" end="8" percent="80"></ana-meter>', '<ana-meter label="A" end="0" percent="0"></ana-meter>'],
   tabs: ['<ana-tabs label="A"><ana-tab label="A" open>A</ana-tab></ana-tabs>', ''],
   filter: ['<ana-filter label="A"><ana-filter-option label="A" value="a"></ana-filter-option></ana-filter>', ''],
+  'sidebar item': ['<ana-sidebar-item label="A" href="#a" here></ana-sidebar-item>', '<ana-sidebar-item label="A" href="#a"></ana-sidebar-item>'],
   stepper: ['<ana-stepper orientation="vertical" label="A" current="3"><ana-step label="A"></ana-step><ana-step label="B"></ana-step></ana-stepper>', '<ana-stepper orientation="vertical" label="A" current="0"><ana-step label="A"></ana-step><ana-step label="B"></ana-step></ana-stepper>'],
 };
 

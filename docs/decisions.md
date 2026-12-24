@@ -2,6 +2,19 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 103. A sidebar for more pages than fit in the header
+
+The header has room for two to five parts. A site with more pages, like a portfolio with all its projects, needs them below each other and in groups. `ana-sidebar` does that. It has the name of the site too, so a page has a sidebar or a header, and never both.
+
+- **On a phone it is a bar with a menu.** The parts in the header are always in view there, so nobody has to look for them. That does not work for ten links, because the content would start halfway down the screen. The menu is an `ana-drawer`, so it comes from the bottom and has the same keys as every drawer.
+- **It changes at 960 pixels,** and it looks at the screen and not at its own width. It is always narrow, so its own width says nothing. At 960 there is still room for two cards next to each other.
+- **The page that you are on is bold with a dot,** the same as in the header. It also has a background, because in a long list a small dot is easy to miss.
+- **`ana-sidebar-item` is not `ana-nav-item`.** It can have an icon and a short text at the end, and its name can be a few words.
+- **The groups do not close.** If you can see everything, you do not have to remember where something was. If a list gets too long for that, a page can show the deeper links.
+- **It does not fold to only icons.** No page needs it, and an icon without a word is hard to understand.
+
+It is on one site now, and not on three. We make it anyway, because the menu, the focus and the scrolling have to be right every time.
+
 ## 102. A prompt sends right away, and can stop
 
 `ana-prompt` is the first part of a talk with an agent that is in the system ([issue #70](https://github.com/SanderSmeekes/anaconda-ds/issues/70)). It is not only for AI, so it has no `ai` in its name. It is not on three pages yet. We make it anyway, because the keys and the button have to be right every time.

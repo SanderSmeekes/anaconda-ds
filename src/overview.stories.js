@@ -17,6 +17,9 @@ export default {
 const open = ({ currentTarget }) => (currentTarget.nextElementSibling.open = true);
 const close = ({ currentTarget }) => (currentTarget.closest('ana-modal, ana-drawer').open = false);
 
+// The form of an example sends nothing, so the page does not load again.
+const stay = (event) => event.preventDefault();
+
 // The same folders as in the menu. `npm run check` looks if every component is here.
 const all = {
   Actions: {
@@ -29,6 +32,7 @@ const all = {
     Checkbox: html`<ana-checkbox label="Send me the newsletter" checked></ana-checkbox>`,
     'Checkbox group': html`<ana-checkbox-group label="Topics"><ana-checkbox label="Design" name="topic" value="design" checked></ana-checkbox><ana-checkbox label="People" name="topic" value="people"></ana-checkbox></ana-checkbox-group>`,
     'File upload': html`<ana-file-upload label="Photos" help="JPG or PNG, up to 5 MB."></ana-file-upload>`,
+    Prompt: html`<form @submit=${stay}><ana-prompt label="Ask about your parcels"></ana-prompt></form>`,
     Quantity: html`<ana-quantity label="How many" value="2"></ana-quantity>`,
     'Radio group': html`<ana-radio-group label="Who can see this?" value="team"><ana-radio value="all" label="Everyone"></ana-radio><ana-radio value="team" label="Only my team"></ana-radio></ana-radio-group>`,
     Select: html`<ana-select label="Language"><option>English</option><option>Nederlands</option></ana-select>`,

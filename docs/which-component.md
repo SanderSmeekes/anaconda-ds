@@ -64,12 +64,13 @@ The number of options can change, like the free times on a day. Choose the look 
 | How many of something, like two notebooks | `ana-quantity` |
 | A number that has to be exact, like an amount to pay | `ana-text-field`, with `type="amount"` if it is money |
 
-### Text field or text area?
+### Text field, text area or prompt?
 
 | Someone types | Use |
 | --- | --- |
 | One line, like a name, an email or a password | `ana-text-field` |
 | A few lines, like a reason or a description | `ana-text-area` |
+| A message that they send right away, like a question for an assistant or a comment | `ana-prompt` |
 
 ### Which file upload?
 

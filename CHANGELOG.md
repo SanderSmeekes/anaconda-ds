@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.90.0
+
+*24 December 2026, 11:56*
+
+- **Prompt** is a new component, `ana-prompt`: where someone types a message and sends it right away, like a question for an assistant or a comment. It grows with the text, sends with Enter, and its button is Stop while something is running (decision 102). It is the first part of [#70](https://github.com/SanderSmeekes/anaconda-ds/issues/70) in the system.
+- **Icons:** `send` and `stop`.
+
 ## 0.89.0
 
 *24 December 2026, 11:35*

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.92.0
+
+*24 December 2026, 13:11*
+
+- **New rule:** something only goes in Anaconda if a completely different site would need it too. If only one project needs it, it stays in that project or is left out. The rule is in `CLAUDE.md`.
+
 ## 0.91.0
 
 *24 December 2026, 12:58*

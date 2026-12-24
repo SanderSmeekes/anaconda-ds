@@ -17,6 +17,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 9. You MUST run `npm run check` after each change, and it MUST pass. You MUST NOT change the check to make it pass.
 10. You MUST read `docs/figma.md` before you do anything in Figma.
 11. If you leave out or change a part of the request, you MUST say which part and why, in your last message and in the pull request.
+12. Before you add something to Anaconda, like a component, a property or a block, you MUST ask: would a completely different site need this too? If only one project needs it, it MUST NOT go in Anaconda. It stays in that project, or it is left out. You MUST say that to the owner before you build it, also if the owner asked for it. If you are not sure, try it in `src/experiments/` first, with made-up content.
 
 ## Where things live
 

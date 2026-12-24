@@ -1,11 +1,11 @@
 // Small guard rails, useful for you and for an AI agent working in this repo.
 // 0. The token files follow the Design Tokens format.
 // 1. Light and dark have the same colour tokens.
-// 2. Components, blocks and templates only use tokens that exist, and never the palette, the theme or a raw colour.
+// 2. Components, blocks, templates and prototypes only use tokens that exist, and never the palette, the theme or a raw colour.
 // 3. Motion uses the motion tokens, all of them are used, and nothing is slower than 300ms.
 // 4. Text and control colours have enough contrast in every theme and mode.
 // 5. A card stands out from the page behind it in every theme and mode.
-// 6. Blocks and templates use the text classes, and never style text by hand.
+// 6. Blocks, templates and prototypes use the text classes, and never style text by hand.
 // 7. The version is the same in package.json, package-lock.json and the changelog.
 // 8. Every icon that is used exists, and the list of names is complete.
 // 9. Every component has a status, and says how it works with a keyboard.
@@ -17,11 +17,12 @@
 // 16. Every component has a rule, and components that look like each other name each other.
 // 17. The page All components has all of them.
 // 15. The page Component API lists the right components for every property that is shared.
+// 19. Templates, prototypes and experiments are each in their own part of the menu, and a template does not use a prototype.
 // 18. A component has no words of its own in its code. They are in src/components/words.js, in every language.
 import { globSync, readFileSync } from 'node:fs';
-import { rules as gameRules, settled } from '../src/experiments/hiss-or-kiss/settled.js';
-import { pairs as cards, rounds } from '../src/experiments/hiss-or-kiss/pairs.js';
-import { situations, topics } from '../src/experiments/hiss-or-kiss/situations.js';
+import { rules as gameRules, settled } from '../src/hiss-or-kiss/settled.js';
+import { pairs as cards, rounds } from '../src/hiss-or-kiss/pairs.js';
+import { situations, topics } from '../src/hiss-or-kiss/situations.js';
 import { languages } from '../src/components/words.js';
 import { checkTokenFormat } from './token-format.mjs';
 
@@ -46,7 +47,7 @@ for (const [a, b] of [['light', 'dark'], ['dark', 'light']]) {
 }
 
 const known = { ...core, ...modes.light };
-const strict = [...globSync('src/components/**/{ana-*,*-styles,dialog}.js'), ...globSync('src/{blocks,templates}/**/*.js')];
+const strict = [...globSync('src/components/**/{ana-*,*-styles,dialog}.js'), ...globSync('src/{blocks,templates,prototypes}/**/*.js')];
 for (const file of strict.filter((name) => !/components.*stories/.test(name))) {
   const code = read(file);
   for (const [, name] of code.matchAll(/var\((--ana-[\w-]+)/g)) {
@@ -78,7 +79,7 @@ for (const file of globSync('src/**/*.js')) {
 }
 
 const textClasses = [...read('src/tokens/text.css').matchAll(/\.(ana-text-[\w-]+)/g)].map(([, name]) => name);
-for (const file of globSync('src/{blocks,templates}/**/*.js')) {
+for (const file of globSync('src/{blocks,templates,prototypes}/**/*.js')) {
   const code = read(file);
   for (const [, name] of code.matchAll(/\b(ana-text-(?!field|area)[\w-]+)/g)) {
     if (!textClasses.includes(name)) errors.push(`${file}: the class ${name} does not exist`);
@@ -108,7 +109,7 @@ for (const file of globSync('src/components/**/*.stories.js')) {
 const folders = [...read('docs/how-it-works.md').split('## Which folder is a block or a page in?')[1].split('\n## ')[0].matchAll(/^\| ([A-Z][\w ]+) \| .* \| (Yes)? ?\| (Yes)? ?\|$/gm)];
 const foldersFor = (place) => folders.filter((row) => row[place]).map(([, name]) => name);
 // The button that finishes a form is in a button group, so it is right on a phone.
-for (const file of globSync('src/{blocks,templates}/**/*.js')) {
+for (const file of globSync('src/{blocks,templates,prototypes}/**/*.js')) {
   const text = readFileSync(file, 'utf8');
   for (const { index } of text.matchAll(/<ana-button\b[^>]*type="submit"/g)) {
     const before = text.slice(0, index);
@@ -133,6 +134,17 @@ if (inMenu.join() !== folders.map(([, name]) => name).join()) errors.push('.stor
 for (const file of globSync('src/templates/*.stories.js')) {
   const folder = read(file).match(/title: 'Templates\/([\w ]+)'/)?.[1];
   if (!foldersFor(3).includes(folder)) errors.push(`${file}: there is no folder for templates called ${folder} in docs/how-it-works.md`);
+}
+
+// A template is a page to copy, a prototype is a site to walk through, and an experiment is an open question. docs/how-it-works.md says how to choose.
+for (const [folder, part] of Object.entries({ templates: 'Templates', prototypes: 'Prototypes', experiments: 'Experiments' })) {
+  for (const file of globSync(`src/${folder}/**/*.{stories.js,mdx}`)) {
+    const title = read(file).match(/title(?:: '|=")([^'"]+)/)?.[1];
+    if (title && !title.startsWith(`${part}/`)) errors.push(`${file}: the title should start with ${part}/, and it is ${title}`);
+  }
+}
+for (const file of globSync('src/{components,blocks,patterns,templates}/**/*.js')) {
+  if (/(?:from|import) ?\(?'[^']*\/(?:prototypes|experiments)\//.test(read(file))) errors.push(`${file}: it MUST NOT use something from a prototype or an experiment`);
 }
 
 const { version } = JSON.parse(read('package.json'));

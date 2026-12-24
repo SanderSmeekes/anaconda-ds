@@ -2,6 +2,18 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 107. A template is to copy, a prototype is to walk through
+
+Templates had 58 pages, and 28 of them were from four sites with their own story: Money, Doormat, The Good Cut and Noor Mends. The rule was that every new site got a folder in Templates. So someone who looked for a page to copy found a hairdresser and a parcel. This replaces decision 99, and the part of decision 85 about the folder.
+
+- **A template** is one page to copy. Change the words and the pictures, and it is still useful.
+- **A prototype** is a whole made-up site, to see if an idea works for people. It follows all the rules, and an experiment does not. That is why it is not in Experiments anymore.
+- **An experiment** is an open question about the system. When it has an answer, it becomes a part of the system or it goes away. The bento has its answer (decision 104), so its two pages are templates now.
+- **Portfolio stays a template.** It is a small site, but it is the only example of a page with a sidebar.
+- **Hiss or Kiss is a tool,** so it is in About. Its cards are still not to copy.
+
+The addresses of the pages have the old names in them, like `templates-parcels`. That looks strange, but every link still works.
+
 ## 106. A task is in the middle of the page
 
 A form or a step is 640 pixels wide, and it started at the left side of a page of 1120. So if you went from a normal page to the first step, everything seemed to move to the left, with nothing next to it. Now the whole column is in the middle, also the stepper and the title. The text in it still starts on one line (decision 88).

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.98.0
+
+*24 December 2026, 16:28*
+
+- **Prototypes** are their own part of the menu, between Templates and Experiments. Commonroom as one site, Doormat, Money, Noor Mends and The Good Cut are there now. The case of Doormat is next to its pages (decision 107).
+- **How it works** says how to choose between a template, a prototype and an experiment.
+- **Home** is a new folder in Templates, with the two pages from the experiment with a bento. The page for a service is its own site now, Loose Threads, so nobody mixes it up with Noor Mends. The quotes have a normal text size.
+- **Hiss or Kiss** is in About, because it is a tool and not an experiment. Its code is in `src/hiss-or-kiss`.
+- Every page keeps its address, so old links still work. Only the text about Doormat has a new one.
+- `npm run check` looks if everything is in the right part of the menu, and if a template does not use a prototype. It also checks the code of the prototypes.
+
 ## 0.97.0
 
 *24 December 2026, 14:37*

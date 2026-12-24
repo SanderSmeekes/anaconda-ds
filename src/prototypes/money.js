@@ -1,7 +1,7 @@
 import { html, nothing, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { photoOf } from '../blocks/images/people.js';
-import { goTo } from './commonroom.js';
+import { goTo } from '../templates/commonroom.js';
 import { cardsPage } from './money-cards.js';
 import { billPage, newSplit } from './money-split.js';
 import { categories, cents, change, contact, contacts, dayName, me, money, newMoney, periods, statuses, today, wait } from './money-data.js';

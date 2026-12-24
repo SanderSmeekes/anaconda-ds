@@ -134,6 +134,11 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
               "kind": "Template",
               "name": "Product",
               "story": "templates-checkout--product"
@@ -172,11 +177,6 @@
               "kind": "Template",
               "name": "Checkout: thank you",
               "story": "templates-checkout--thank-you"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
             }
           ]
         }
@@ -278,6 +278,11 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
               "kind": "Template",
               "name": "Product",
               "story": "templates-checkout--product"
@@ -316,11 +321,6 @@
               "kind": "Template",
               "name": "Checkout: thank you",
               "story": "templates-checkout--thank-you"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
             }
           ]
         }
@@ -508,6 +508,146 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -526,31 +666,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -654,51 +769,6 @@
             },
             {
               "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -711,76 +781,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -923,6 +923,126 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -941,31 +1061,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -1069,31 +1164,6 @@
             },
             {
               "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -1106,76 +1176,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -1298,6 +1298,126 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -1316,31 +1436,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -1444,31 +1539,6 @@
             },
             {
               "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -1481,76 +1551,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -1713,6 +1713,126 @@
               "story": "blocks-projects--project"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -1731,31 +1851,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -1859,31 +1954,6 @@
             },
             {
               "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -1901,76 +1971,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -2089,6 +2089,146 @@
               "story": "blocks-projects--project"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -2107,31 +2247,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -2235,51 +2350,6 @@
             },
             {
               "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -2292,76 +2362,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -2483,14 +2483,19 @@
               "story": "blocks-feedback--not-saved"
             },
             {
-              "kind": "Template",
-              "name": "Cancel subscription",
-              "story": "templates-account--cancel-subscription"
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
             },
             {
               "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
+              "name": "Cancel subscription",
+              "story": "templates-account--cancel-subscription"
             },
             {
               "kind": "Template",
@@ -2526,11 +2531,6 @@
               "kind": "Template",
               "name": "Checkout: thank you",
               "story": "templates-checkout--thank-you"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
             }
           ]
         }
@@ -2627,7 +2627,18 @@
               "why": "The tiles are cards already."
             }
           ],
-          "usedIn": []
+          "usedIn": [
+            {
+              "kind": "Template",
+              "name": "A content site",
+              "story": "experiments-bento--a-content-site"
+            },
+            {
+              "kind": "Template",
+              "name": "A site for a service",
+              "story": "experiments-bento--a-site-for-a-service"
+            }
+          ]
         }
       ],
       "exports": [
@@ -2726,6 +2737,21 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
               "kind": "Template",
               "name": "Cancel subscription",
               "story": "templates-account--cancel-subscription"
@@ -2744,21 +2770,6 @@
               "kind": "Template",
               "name": "Story",
               "story": "templates-content--article"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -2861,6 +2872,21 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
               "kind": "Template",
               "name": "Cancel subscription",
               "story": "templates-account--cancel-subscription"
@@ -2879,21 +2905,6 @@
               "kind": "Template",
               "name": "Story",
               "story": "templates-content--article"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -3024,6 +3035,61 @@
               "story": "blocks-people--comments"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
               "kind": "Template",
               "name": "Settings",
               "story": "templates-account--account-settings"
@@ -3037,21 +3103,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
             },
             {
               "kind": "Template",
@@ -3137,46 +3188,6 @@
               "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -3599,6 +3610,146 @@
               "story": "blocks-settings--delete-account"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -3617,31 +3768,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -3745,51 +3871,6 @@
             },
             {
               "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -3817,76 +3898,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -4068,6 +4079,71 @@
               "story": "blocks-settings--delete-account"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -4086,26 +4162,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -4169,6 +4225,16 @@
             },
             {
               "kind": "Template",
+              "name": "A content site",
+              "story": "experiments-bento--a-content-site"
+            },
+            {
+              "kind": "Template",
+              "name": "A site for a service",
+              "story": "experiments-bento--a-site-for-a-service"
+            },
+            {
+              "kind": "Template",
               "name": "Log in",
               "story": "templates-log-in--log-in"
             },
@@ -4206,51 +4272,6 @@
               "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -5275,6 +5296,146 @@
               "name": "ana-sidebar"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -5293,31 +5454,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -5421,51 +5557,6 @@
             },
             {
               "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -5478,76 +5569,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -5825,9 +5846,44 @@
               "story": "blocks-commerce--order-summary"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Your appointment",
               "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -5863,41 +5919,6 @@
               "kind": "Template",
               "name": "Checkout: thank you",
               "story": "templates-checkout--thank-you"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -5994,9 +6015,44 @@
               "story": "blocks-commerce--order-summary"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Your appointment",
               "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -6032,41 +6088,6 @@
               "kind": "Template",
               "name": "Checkout: thank you",
               "story": "templates-checkout--thank-you"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -7085,27 +7106,27 @@
               "story": "blocks-commerce--pricing"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Home",
               "story": "templates-money--home"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Split: the bill",
               "story": "templates-money--split-the-bill"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Split: the people",
               "story": "templates-money--split-people"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Split: the parts",
               "story": "templates-money--split-parts"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Cards",
               "story": "templates-money--cards"
             }
@@ -7209,6 +7230,41 @@
               "story": "blocks-people--comments"
             },
             {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -7222,11 +7278,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
             },
             {
               "kind": "Template",
@@ -7270,6 +7321,16 @@
             },
             {
               "kind": "Template",
+              "name": "A content site",
+              "story": "experiments-bento--a-content-site"
+            },
+            {
+              "kind": "Template",
+              "name": "A site for a service",
+              "story": "experiments-bento--a-site-for-a-service"
+            },
+            {
+              "kind": "Template",
               "name": "Sign up: your name",
               "story": "templates-log-in--your-name"
             },
@@ -7277,36 +7338,6 @@
               "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
             },
             {
               "kind": "Template",
@@ -7402,6 +7433,41 @@
               "story": "blocks-people--comments"
             },
             {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -7415,11 +7481,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
             },
             {
               "kind": "Template",
@@ -7463,38 +7524,18 @@
             },
             {
               "kind": "Template",
+              "name": "A content site",
+              "story": "experiments-bento--a-content-site"
+            },
+            {
+              "kind": "Template",
+              "name": "A site for a service",
+              "story": "experiments-bento--a-site-for-a-service"
+            },
+            {
+              "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
             },
             {
               "kind": "Template",
@@ -7760,6 +7801,111 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -7778,31 +7924,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -7906,16 +8027,6 @@
             },
             {
               "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -7928,76 +8039,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -8241,6 +8282,111 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -8259,31 +8405,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -8387,16 +8508,6 @@
             },
             {
               "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -8409,76 +8520,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -8635,9 +8676,14 @@
           ],
           "usedIn": [
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Home",
               "story": "templates-money--home"
+            },
+            {
+              "kind": "Template",
+              "name": "A site for a service",
+              "story": "experiments-bento--a-site-for-a-service"
             }
           ]
         }
@@ -8778,6 +8824,16 @@
               "story": "blocks-settings--delete-account"
             },
             {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
               "kind": "Template",
               "name": "Settings",
               "story": "templates-account--account-settings"
@@ -8794,11 +8850,6 @@
             },
             {
               "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
               "name": "Checkout: contact",
               "story": "templates-checkout--contact"
             },
@@ -8806,11 +8857,6 @@
               "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
             },
             {
               "kind": "Template",
@@ -9703,6 +9749,46 @@
               "story": "blocks-commerce--choose-address"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
               "kind": "Template",
               "name": "Settings",
               "story": "templates-account--account-settings"
@@ -9711,16 +9797,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
             },
             {
               "kind": "Template",
@@ -9746,36 +9822,6 @@
               "kind": "Template",
               "name": "Sign up: your work",
               "story": "templates-log-in--your-work"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -9936,6 +9982,46 @@
               "story": "blocks-commerce--choose-address"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
               "kind": "Template",
               "name": "Settings",
               "story": "templates-account--account-settings"
@@ -9944,16 +10030,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
             },
             {
               "kind": "Template",
@@ -9979,36 +10055,6 @@
               "kind": "Template",
               "name": "Sign up: your work",
               "story": "templates-log-in--your-work"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -10167,6 +10213,106 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -10185,31 +10331,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -10313,11 +10434,6 @@
             },
             {
               "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -10330,76 +10446,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -10654,6 +10700,106 @@
               "story": "blocks-feedback--nothing-found"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -10672,31 +10818,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -10800,11 +10921,6 @@
             },
             {
               "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -10817,76 +10933,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -11742,7 +11788,7 @@
           ],
           "usedIn": [
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Home",
               "story": "templates-money--home"
             }
@@ -12052,7 +12098,7 @@
           ],
           "usedIn": [
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Cards",
               "story": "templates-money--cards"
             }
@@ -12278,19 +12324,34 @@
           ],
           "usedIn": [
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Book: treatment",
               "story": "templates-appointments--treatment"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Book: day and time",
               "story": "templates-appointments--day-and-time"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Book: your details",
               "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
             },
             {
               "kind": "Template",
@@ -12341,21 +12402,6 @@
               "kind": "Template",
               "name": "Sign up: your topics",
               "story": "templates-log-in--your-topics"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
             }
           ]
         }
@@ -12559,19 +12605,34 @@
           ],
           "usedIn": [
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Book: treatment",
               "story": "templates-appointments--treatment"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Book: day and time",
               "story": "templates-appointments--day-and-time"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Book: your details",
               "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
             },
             {
               "kind": "Template",
@@ -12622,21 +12683,6 @@
               "kind": "Template",
               "name": "Sign up: your topics",
               "story": "templates-log-in--your-topics"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
             }
           ]
         }
@@ -12858,6 +12904,16 @@
               "story": "blocks-settings--notifications"
             },
             {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
               "kind": "Template",
               "name": "Settings",
               "story": "templates-account--account-settings"
@@ -12866,16 +12922,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
             }
           ]
         }
@@ -13254,34 +13300,34 @@
           ],
           "usedIn": [
             {
-              "kind": "Template",
-              "name": "Checkout: contact",
-              "story": "templates-checkout--contact"
-            },
-            {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Home",
               "story": "templates-money--home"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Split: the bill",
               "story": "templates-money--split-the-bill"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Split: the people",
               "story": "templates-money--split-people"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Split: the parts",
               "story": "templates-money--split-parts"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Cards",
               "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
             }
           ]
         }
@@ -13473,34 +13519,34 @@
           ],
           "usedIn": [
             {
-              "kind": "Template",
-              "name": "Checkout: contact",
-              "story": "templates-checkout--contact"
-            },
-            {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Home",
               "story": "templates-money--home"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Split: the bill",
               "story": "templates-money--split-the-bill"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Split: the people",
               "story": "templates-money--split-people"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Split: the parts",
               "story": "templates-money--split-parts"
             },
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Cards",
               "story": "templates-money--cards"
+            },
+            {
+              "kind": "Template",
+              "name": "Checkout: contact",
+              "story": "templates-checkout--contact"
             }
           ]
         }
@@ -13783,24 +13829,24 @@
               "story": "blocks-people--comments"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
               "kind": "Template",
               "name": "Cancel subscription",
               "story": "templates-account--cancel-subscription"
             },
             {
               "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
             },
             {
               "kind": "Template",
@@ -14265,6 +14311,36 @@
               "story": "blocks-content--newsletter"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
               "kind": "Template",
               "name": "Settings",
               "story": "templates-account--account-settings"
@@ -14273,16 +14349,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
             },
             {
               "kind": "Template",
@@ -14338,26 +14404,6 @@
               "kind": "Template",
               "name": "First page",
               "story": "templates-log-in--first-page"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
             },
             {
               "kind": "Template",
@@ -14499,6 +14545,121 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -14517,31 +14678,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -14645,26 +14781,6 @@
             },
             {
               "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -14677,76 +14793,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -14833,6 +14879,121 @@
           ],
           "usedIn": [
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -14851,31 +15012,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -14979,26 +15115,6 @@
             },
             {
               "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -15011,76 +15127,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -15221,9 +15267,54 @@
           ],
           "usedIn": [
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Your appointment",
               "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-money--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the bill",
+              "story": "templates-money--split-the-bill"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the people",
+              "story": "templates-money--split-people"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cards",
+              "story": "templates-money--cards"
+            },
+            {
+              "kind": "Prototype",
+              "name": "All parcels",
+              "story": "templates-parcels--overview"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Ready to pick up",
+              "story": "templates-parcels--ready"
+            },
+            {
+              "kind": "Prototype",
+              "name": "On its way",
+              "story": "templates-parcels--coming"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Too late",
+              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -15234,51 +15325,6 @@
               "kind": "Template",
               "name": "Product",
               "story": "templates-checkout--product"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-money--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the bill",
-              "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
-              "name": "Cards",
-              "story": "templates-money--cards"
-            },
-            {
-              "kind": "Template",
-              "name": "All parcels",
-              "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "Ready to pick up",
-              "story": "templates-parcels--ready"
-            },
-            {
-              "kind": "Template",
-              "name": "On its way",
-              "story": "templates-parcels--coming"
-            },
-            {
-              "kind": "Template",
-              "name": "Too late",
-              "story": "templates-parcels--missed"
             },
             {
               "kind": "Template",
@@ -15451,7 +15497,7 @@
           ],
           "usedIn": [
             {
-              "kind": "Template",
+              "kind": "Prototype",
               "name": "Cards",
               "story": "templates-money--cards"
             }
@@ -15636,6 +15682,106 @@
               "name": "ana-prompt"
             },
             {
+              "kind": "Prototype",
+              "name": "Book: treatment",
+              "story": "templates-appointments--treatment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-appointments--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your appointment",
+              "story": "templates-appointments--appointment"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Cancelled",
+              "story": "templates-appointments--cancelled"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Split: the parts",
+              "story": "templates-money--split-parts"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Prototype",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Prototype",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Prototype",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Prototype",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -15654,31 +15800,6 @@
               "kind": "Template",
               "name": "Settings after cancelling",
               "story": "templates-account--account-settings-cancelled"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: treatment",
-              "story": "templates-appointments--treatment"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: day and time",
-              "story": "templates-appointments--day-and-time"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-appointments--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your appointment",
-              "story": "templates-appointments--appointment"
-            },
-            {
-              "kind": "Template",
-              "name": "Cancelled",
-              "story": "templates-appointments--cancelled"
             },
             {
               "kind": "Template",
@@ -15782,11 +15903,6 @@
             },
             {
               "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
             },
@@ -15814,76 +15930,6 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
-            },
-            {
-              "kind": "Template",
-              "name": "Home",
-              "story": "templates-repairs--home"
-            },
-            {
-              "kind": "Template",
-              "name": "Prices",
-              "story": "templates-repairs--prices"
-            },
-            {
-              "kind": "Template",
-              "name": "How it works",
-              "story": "templates-repairs--how-it-works"
-            },
-            {
-              "kind": "Template",
-              "name": "About Noor",
-              "story": "templates-repairs--about"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your knit",
-              "story": "templates-repairs--knit"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the damage",
-              "story": "templates-repairs--damage"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: the week",
-              "story": "templates-repairs--week"
-            },
-            {
-              "kind": "Template",
-              "name": "Book: your details",
-              "story": "templates-repairs--details"
-            },
-            {
-              "kind": "Template",
-              "name": "Your repair",
-              "story": "templates-repairs--booked"
-            },
-            {
-              "kind": "Template",
-              "name": "Report",
-              "story": "templates-repairs--report"
-            },
-            {
-              "kind": "Template",
-              "name": "My repairs",
-              "story": "templates-repairs--my-repairs"
-            },
-            {
-              "kind": "Template",
-              "name": "Contact",
-              "story": "templates-repairs--contact"
-            },
-            {
-              "kind": "Template",
-              "name": "Log in",
-              "story": "templates-repairs--log-in"
-            },
-            {
-              "kind": "Template",
-              "name": "Make an account",
-              "story": "templates-repairs--sign-up"
             }
           ]
         }

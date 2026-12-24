@@ -39,7 +39,7 @@ That is fine. Play the settled cards again, and the game shows which answers are
 
 ## The files
 
-- `src/experiments/hiss-or-kiss/pairs.js`: the cards with two versions, and the rounds with the open ones.
-- `src/experiments/hiss-or-kiss/situations.js`: the first cards, with one picture each. They all have a rule, and there are no new ones.
-- `src/experiments/hiss-or-kiss/settled.js`: the cards that have a rule, with the answer.
+- `src/hiss-or-kiss/pairs.js`: the cards with two versions, and the rounds with the open ones.
+- `src/hiss-or-kiss/situations.js`: the first cards, with one picture each. They all have a rule, and there are no new ones.
+- `src/hiss-or-kiss/settled.js`: the cards that have a rule, with the answer.
 - `scripts/exam.mjs`: the test for agents.

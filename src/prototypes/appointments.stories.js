@@ -1,7 +1,9 @@
 import { appointmentPage, bookedVisit, cancelledPage, detailsPage, newVisit, treatmentPage, whenPage } from './appointments.js';
 
 export default {
-  title: 'Templates/Appointments',
+  title: 'Prototypes/The Good Cut',
+  // The address stays the same, so old links still work.
+  id: 'templates-appointments',
   tags: ['!autodocs', 'draft'],
   parameters: { layout: 'fullscreen' },
 };

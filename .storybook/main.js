@@ -1,5 +1,5 @@
 // Blocks and templates share these, in the order in which someone meets them. docs/how-it-works.md says what is in each one.
-const folders = ['Log in', 'Content', 'Shop', 'Projects', 'People', 'Account', 'Money', 'Parcels', 'Appointments', 'Repairs', 'Portfolio', 'Feedback'];
+const folders = ['Home', 'Log in', 'Content', 'Shop', 'Projects', 'People', 'Account', 'Portfolio', 'Feedback'];
 
 export default {
   framework: '@storybook/web-components-vite',
@@ -10,7 +10,7 @@ export default {
     {
       order: [
         'About',
-        ['Start here', 'How it works', 'Which component', 'Making a page', 'Component API', 'Decisions', 'Changelog'],
+        ['Start here', 'How it works', 'Which component', 'Making a page', 'Component API', 'Decisions', 'Hiss or Kiss', 'Changelog'],
         'Foundations',
         ['Themes', 'Tokens', 'Token examples', 'Type scale'],
         'Components',
@@ -37,8 +37,10 @@ export default {
         folders,
         'Templates',
         folders,
+        'Prototypes',
+        ['Tasks for a test', 'Commonroom', 'Doormat', 'Money', 'Noor Mends', 'The Good Cut'],
         'Experiments',
-        ['Prototypes', ['Commonroom', 'Tasks for a test', 'Doormat: the case'], 'Assistant', ['The proposal', 'Examples'], 'Hiss or Kiss', 'Bento'],
+        ['Assistant', ['The proposal', 'Examples'], 'Morphing icons', 'Small movements'],
       ],
     },
   ],

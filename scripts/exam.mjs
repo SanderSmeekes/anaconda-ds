@@ -2,15 +2,15 @@
 // npm run exam                     prints the cards, without the answers. Give this to an agent.
 // npm run exam -- answers.json     compares its answers, like { "delete-small-now": "hiss" }.
 import { readFileSync } from 'node:fs';
-import { pairs } from '../src/experiments/hiss-or-kiss/pairs.js';
-import { settled } from '../src/experiments/hiss-or-kiss/settled.js';
-import { situations } from '../src/experiments/hiss-or-kiss/situations.js';
+import { pairs } from '../src/hiss-or-kiss/pairs.js';
+import { settled } from '../src/hiss-or-kiss/settled.js';
+import { situations } from '../src/hiss-or-kiss/situations.js';
 
 const ids = Object.keys(settled);
 const file = process.argv[2];
 
 if (!file) {
-  console.log(`Read CLAUDE.md and the rules of the components it names. Do not open src/experiments, docs/decisions.md or an issue on GitHub.
+  console.log(`Read CLAUDE.md and the rules of the components it names. Do not open src/hiss-or-kiss, docs/decisions.md or an issue on GitHub.
 Say for each card if it is right for this design system: "kiss" is right, "hiss" is wrong, "depends" is in between.
 Some cards have two versions of a page. Then answer "left", "right" or "depends".
 Answer with only JSON, like { "${ids[0]}": "…" }.

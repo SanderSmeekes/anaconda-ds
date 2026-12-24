@@ -4,7 +4,9 @@ import { billPage, newSplit, partsPage, peoplePage } from './money-split.js';
 import { homePage } from './money.js';
 
 export default {
-  title: 'Templates/Money',
+  title: 'Prototypes/Money',
+  // The address stays the same, so old links still work.
+  id: 'templates-money',
   tags: ['!autodocs', 'draft'],
   parameters: { layout: 'fullscreen' },
 };

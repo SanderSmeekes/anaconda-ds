@@ -1,6 +1,6 @@
 import { LitElement, html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
-import { version } from '../../../package.json';
+import { version } from '../../package.json';
 import { pairs, roundNames, rounds } from './pairs.js';
 import { dates, rules, settled } from './settled.js';
 import { places, situations, topics } from './situations.js';
@@ -38,7 +38,7 @@ const inWords = (id, answer) => (pairs[id] && answer !== 'depends' ? pairs[id][a
 // Pairs are a question each, and old cards about the same thing are together.
 const group = (id) => (pairs[id] ? id : situations[id].topic);
 
-// An experiment: swipe through situations, and turn the answers into rules.
+// A game to make rules: swipe through situations, and turn the answers into rules.
 class HissOrKiss extends LitElement {
   static properties = {
     deck: {},

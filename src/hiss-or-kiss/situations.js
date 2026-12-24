@@ -19,10 +19,10 @@ const moments = (...parts) => html`<div class="hk-moments">${parts.map(([title, 
 const fiveFields = ['Name', 'Company', 'Street and number', 'Postcode', 'City'].map((label) => field(label));
 
 // Not an import, because the scripts in Node read this file too.
-const museum = new URL('../../blocks/images/museum.svg', import.meta.url).href;
-const boat = new URL('../../blocks/images/boat.svg', import.meta.url).href;
-const plant = new URL('../../blocks/images/plant.svg', import.meta.url).href;
-const letters = new URL('../../blocks/images/letters.svg', import.meta.url).href;
+const museum = new URL('../blocks/images/museum.svg', import.meta.url).href;
+const boat = new URL('../blocks/images/boat.svg', import.meta.url).href;
+const plant = new URL('../blocks/images/plant.svg', import.meta.url).href;
+const letters = new URL('../blocks/images/letters.svg', import.meta.url).href;
 
 // Parts that more than one card uses.
 const phone = (content) => html`

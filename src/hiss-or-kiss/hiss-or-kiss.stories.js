@@ -1,14 +1,16 @@
 import { html } from 'lit';
-import '../../index.js';
-import '../../templates/commonroom.css';
+import '../index.js';
+import '../templates/commonroom.css';
 import './hiss-or-kiss.css';
 import './hiss-or-kiss.js';
 import { pairs } from './pairs.js';
 import { situations } from './situations.js';
 
 export default {
-  title: 'Experiments/Hiss or Kiss',
-  tags: ['!autodocs', 'experiment'],
+  title: 'About/Hiss or Kiss',
+  // The address stays the same, so old links still work.
+  id: 'experiments-hiss-or-kiss',
+  tags: ['!autodocs', 'draft'],
   parameters: { layout: 'fullscreen' },
 };
 

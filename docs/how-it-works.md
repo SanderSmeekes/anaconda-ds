@@ -9,11 +9,21 @@ This is a sandbox for one person. It has just enough structure to learn from, an
 | A component | One part with one job, useful in many places | `src/components` | All of them |
 | A pattern | How a few components work together, so someone can finish something | A story in `src/patterns`, with its text in `docs/patterns` | Only uses components and text classes, and only sets the layout |
 | A block | Components filled in for one job, like comparing plans | A story in `src/blocks` | Only uses components and text classes, and only sets the layout |
-| A template | A whole page, built from components and blocks | A story in `src/templates`, in one of the same folders as the blocks | Only uses components and text classes, and only sets the layout |
-| A prototype | You want to try pages with people | A story in `src/prototype`. In the menu it is in Experiments, in the folder Prototypes | The same as a template, because it uses the templates |
-| An experiment | You want to find something out | A story in `src/experiments` | None. It may be ugly and it may break rules |
+| A template | One page to copy as a start for your own | A story in `src/templates`, in one of the same folders as the blocks | Only uses components and text classes, and only sets the layout |
+| A prototype | A whole made-up site to walk through, to see if an idea works for people | A story in `src/prototypes`, in a folder with the name of the site | The same as a template |
+| An experiment | An open question about the system | A story in `src/experiments` | None. It may be ugly and it may break rules |
 
 Start with an experiment if you are not sure. Blocks and templates are examples to look at and copy, so they are never components that you import. The blocks are also on the page Blocks in the Figma file, to copy. They are not components there either. If a block or a template needs something that does not exist, add it to a component first.
+
+### A template, a prototype or an experiment?
+
+Ask the questions from top to bottom, and stop at the first yes.
+
+1. Are you trying something that the system does not have, or may never get? It is an **experiment**. When it has an answer, it becomes a part of the system or it goes away.
+2. Is it a site with its own story, where you go from page to page? It is a **prototype**. Change the words and the pictures, and the idea is gone.
+3. Is it a page that another site can use too? It is a **template**. Change the words and the pictures, and it is still useful.
+
+A prototype can use a template, like Commonroom, which is made of the templates. A template MUST NOT use something from a prototype or an experiment.
 
 Not sure which component to use? Look in [Which component?](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/which-component.md)
 
@@ -51,22 +61,19 @@ Blocks and templates share these folders, so a block is next to the page that it
 
 | Folder | For | Blocks | Templates |
 | --- | --- | --- | --- |
+| Home | The first page of a site | | Yes |
 | Log in | Getting in, and the first time | | Yes |
 | Content | Reading, following and finding | Yes | Yes |
 | Shop | Choosing, buying and paying, from the first look to the thank you | Yes | Yes |
 | Projects | The things people work on | Yes | Yes |
 | People | Who someone is, and who works together | Yes | Yes |
 | Account | Your own settings, messages and plan | Yes | Yes |
-| Money | Splitting costs with friends. This is another site, so it has its own name | | Yes |
-| Parcels | Doormat, all your parcels in one place. This is another site too | | Yes |
-| Appointments | The Good Cut, where you book a hairdresser. Also another site | | Yes |
-| Repairs | Noor Mends, where you book a repair for something knitted. Another site, in English and Dutch | | Yes |
-| Portfolio | Sam Bakker, an illustrator who shows their work. Another site, with a sidebar | | Yes |
+| Portfolio | Showing your work, on a page with a sidebar | | Yes |
 | Feedback | The moments that are easy to forget: the first time, nothing found, something went wrong, and it worked | Yes | |
 
 A block MUST show a real situation, with content that only fits there (decision 50). A block has the name of its job, like "Pricing", and not of its look, like "Three cards". If it fits in two folders, choose the one where someone would look first.
 
-A page gets a new folder only if it is another site, with its own name and its own people, like Money. A new page of Commonroom always goes in a folder that is already here.
+A folder is for one kind of page, and never for one site. A new site with its own name and its own people goes in Prototypes.
 
 ## Status
 

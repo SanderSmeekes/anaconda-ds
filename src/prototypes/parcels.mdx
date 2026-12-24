@@ -1,7 +1,8 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 import { Text } from '../../.storybook/text.jsx';
 import text from '../../docs/parcels.md?raw';
+import * as stories from './parcels.stories.js';
 
-<Meta title="Experiments/Prototypes/Doormat: the case" />
+<Meta of={stories} name="The case" />
 
 <Text>{text}</Text>

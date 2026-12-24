@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.94.0
+
+*24 December 2026, 13:30*
+
+- **A task is in the middle of the page** and not at the left side: booking at Noor Mends and The Good Cut, splitting a bill, cancelling a subscription and asking Noor something. The checkout stays the same, because what you pay is next to it (decision 104).
+- **Splitting a bill** shows the bill in one line below the title, and not in a card next to it.
+- **New rule:** the column of a task is in the middle of the page. It is in `CLAUDE.md`.
+
 ## 0.93.0
 
 *24 December 2026, 13:14*

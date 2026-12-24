@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 104. A task is in the middle of the page
+
+A form or a step is 640 pixels wide, and it started at the left side of a page of 1120. So if you went from a normal page to the first step, everything seemed to move to the left, with nothing next to it. Now the whole column is in the middle, also the stepper and the title. The text in it still starts on one line (decision 88).
+
+- **It is one rule in `commonroom.css`,** for every page with the class `task`. So a new page gets it too.
+- **The checkout stays the same.** What you pay is next to the step, so the two columns already fill the page.
+- **Splitting a bill has no card next to it anymore.** Its first step had no card and the others did, so the page would jump. What was in the card is short, so it is one line below the title, the same as when you book.
+
 ## 103. A sidebar for more pages than fit in the header
 
 The header has room for two to five parts. A site with more pages, like a portfolio with all its projects, needs them below each other and in groups. `ana-sidebar` does that. It has the name of the site too, so a page has a sidebar or a header, and never both.

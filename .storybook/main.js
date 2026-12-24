@@ -38,7 +38,7 @@ export default {
         'Templates',
         folders,
         'Experiments',
-        ['Prototypes', ['Commonroom', 'Tasks for a test', 'Doormat: the case'], 'Assistant', ['The proposal', 'Examples'], 'Hiss or Kiss'],
+        ['Prototypes', ['Commonroom', 'Tasks for a test', 'Doormat: the case'], 'Assistant', ['The proposal', 'Examples'], 'Hiss or Kiss', 'Bento'],
       ],
     },
   ],

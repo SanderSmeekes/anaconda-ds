@@ -52,7 +52,7 @@ export const AContentSite = {
           ${tide({ now: 10.75 })}
         </ana-card>
         <ana-card>
-          <p class="big">6.4 <small>m</small></p>
+          <p class="ana-text-4xl-semibold">6.4 <span class="ana-text-3xl-semibold">m</span></p>
           <p class="muted at-the-end">between high and low water today. That is a house with two floors.</p>
         </ana-card>
         <ana-card>
@@ -88,7 +88,7 @@ export const AContentSite = {
 /**
  * The same grid on a site with another job. Noor repairs knitted things, so the tiles are about trust, price and waiting.
  *
- * This was the question for the system: does a completely different site need it too? It does, so now there is an `ana-bento`, and both sites use it. The drawings and the large numbers are only here.
+ * This was the question for the system: does a completely different site need it too? It does, so now there is an `ana-bento`, and both sites use it. The drawings are only here.
  */
 export const ASiteForAService = {
   name: 'A site for a service',
@@ -101,11 +101,11 @@ export const ASiteForAService = {
       layout: 'end',
       tiles: html`
         <ana-card>
-          <p class="big">212</p>
+          <p class="ana-text-4xl-semibold">212</p>
           <p class="muted at-the-end">holes closed last year. Most of them were elbows.</p>
         </ana-card>
         <ana-card>
-          <p class="big">1 <small>week</small></p>
+          <p class="ana-text-4xl-semibold">1 <span class="ana-text-3xl-semibold">week</span></p>
           <p class="muted at-the-end">for a small repair, from the day that I get it.</p>
         </ana-card>
         <ana-card>

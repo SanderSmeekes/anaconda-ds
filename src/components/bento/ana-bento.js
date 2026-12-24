@@ -12,6 +12,7 @@ import { layoutFor } from './layouts.js';
  * @rule The most important tile SHOULD be the large one. In `start` that is the first tile. In `middle` it is the second, and in `end` the third, or the second if there are three tiles.
  * @rule If only some of the tiles go somewhere, those MUST have `<ana-icon slot="end" icon="next">`, because all tiles look the same.
  * @rule A tile MUST NOT get its own width, height or place in the grid. To give a tile another size, change the order or the `layout`.
+ * @rule A big number in a tile SHOULD have the class `ana-text-4xl-semibold`, and MUST NOT be longer than five characters, or it does not fit in a small tile. A word after it, like "week", SHOULD have `ana-text-3xl-semibold`.
  * @rule A drawing in a tile SHOULD go in the slot `media-end` of the card, because that fills the tile in every size.
  * @rule It MUST NOT be for things that people compare or look for, like products or search results. Those need the same size.
  * @instead ana-list - The things are of the same kind, and people look for one of them.

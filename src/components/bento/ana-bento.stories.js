@@ -30,7 +30,7 @@ const tiles = {
   `,
   visitors: html`
     <ana-card>
-      <p class="ana-text-3xl-semibold">1,240</p>
+      <p class="ana-text-4xl-semibold">1,240</p>
       <p style=${muted}>people bought a ticket on the first day.</p>
     </ana-card>
   `,

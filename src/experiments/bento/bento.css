@@ -2,17 +2,6 @@
 .bento .muted {
   color: var(--ana-color-text-muted);
 }
-/* The system stops at 36 pixels, and one number in a tile needs more. */
-.bento .big {
-  font: var(--ana-font-weight-semibold) calc(2 * var(--ana-font-size-3xl)) / 1 var(--ana-font-family-body);
-  letter-spacing: -0.04em;
-  /* A large number has more space on its left side than the small text below it. */
-  margin-inline-start: -0.04em;
-}
-.bento .big small {
-  font-size: 0.5em;
-  letter-spacing: -0.02em;
-}
 .bento .at-the-end {
   margin-block-start: auto;
 }

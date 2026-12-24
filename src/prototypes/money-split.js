@@ -2,9 +2,9 @@ import { html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { photoOf } from '../blocks/images/people.js';
 import { add, homePage, open, say, shell, update } from './money.js';
-import { send } from './commonroom.js';
+import { send } from '../templates/commonroom.js';
 import { amountOf, cents, contact, contacts, divide, me, money, readPercent, wait } from './money-data.js';
-import './checkout.css';
+import '../templates/checkout.css';
 
 // Splitting a bill, in three steps. It uses the fields of Checkout, but the bill is short, so it is one line below the title and not a card.
 

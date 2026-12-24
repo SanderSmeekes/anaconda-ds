@@ -4,7 +4,7 @@ import after from '../blocks/images/knit-after.svg';
 import before from '../blocks/images/knit-before.svg';
 import mended from '../blocks/images/knit-mended.svg';
 import { photoOf } from '../blocks/images/people.js';
-import { goTo, send } from './commonroom.js';
+import { goTo, send } from '../templates/commonroom.js';
 import { cardiganRepair, damages, date, fineWool, howLong, inWords, items, looks, materials, mender, mia, money, plan, postage, questions, sizes, weeks } from './repairs-data.js';
 import './repairs.css';
 

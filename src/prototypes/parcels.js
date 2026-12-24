@@ -1,7 +1,7 @@
 import { html, nothing, render } from 'lit';
 import '../index.js';
 import { photoOf } from '../blocks/images/people.js';
-import { goTo } from './commonroom.js';
+import { goTo } from '../templates/commonroom.js';
 import { friends, me, newParcels, today } from './parcels-data.js';
 import './parcels.css';
 

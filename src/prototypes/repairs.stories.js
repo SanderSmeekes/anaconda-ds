@@ -1,7 +1,9 @@
 import { bookedState, bookingState, draw, miaState, newState } from './repairs.js';
 
 export default {
-  title: 'Templates/Repairs',
+  title: 'Prototypes/Noor Mends',
+  // The address stays the same, so old links still work.
+  id: 'templates-repairs',
   tags: ['!autodocs', 'draft'],
   parameters: { layout: 'fullscreen' },
 };

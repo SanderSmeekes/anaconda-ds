@@ -1,7 +1,7 @@
 import { startPrototype } from './prototype.js';
 
 export default {
-  title: 'Experiments/Prototypes/Commonroom',
+  title: 'Prototypes/Commonroom',
   // The address stays the same, so old links still work.
   id: 'prototype-commonroom',
   tags: ['!autodocs', 'draft'],

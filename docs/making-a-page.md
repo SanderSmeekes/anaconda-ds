@@ -1,6 +1,6 @@
 # Making a page
 
-How the example pages in `src/templates` work, so you can make a new one without reading all the others first. The rules for what is on a page are in [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md), and [Patterns](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/patterns.md) says how it works.
+How the example pages in `src/templates` and `src/prototypes` work, so you can make a new one without reading all the others first. The rules for what is on a page are in [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md), and [Patterns](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/patterns.md) says how it works.
 
 ## The short version
 
@@ -54,7 +54,7 @@ These are in `src/templates/commonroom.js`.
 | Is one that people come back to, like their appointment or a project | `page` |
 | Is for someone who is not logged in yet | `simpleHeader` |
 
-Another site, like The Good Cut, has its own header with its own name.
+Another site, like The Good Cut, has its own header with its own name. It goes in `src/prototypes`.
 
 ## Layout classes
 
@@ -73,7 +73,7 @@ These are in `src/templates/commonroom.css`. A page MUST use them before it make
 
 ## Changing something that is already sent
 
-Keep two versions: what is saved, and what someone changes now. In `appointments.js` these are `visit.booked` and `visit`.
+Keep two versions: what is saved, and what someone changes now. In `src/prototypes/appointments.js` these are `visit.booked` and `visit`.
 
 1. When someone presses Change, start from what is saved.
 2. While they change it, do not touch what is saved.
@@ -84,5 +84,5 @@ Keep two versions: what is saved, and what someone changes now. In `appointments
 
 - Use names and photos from `src/blocks/images/people.js`. You MUST NOT use a real person, a real address or a real brand.
 - An email address ends in `example.com`.
-- Time stands still, so every date is right. On Commonroom it is 23 December 2026, in Money 22 December 2026, at The Good Cut 14 January 2027, at Noor Mends 11 January 2027, and in the portfolio of Sam Bakker 11 January 2027. A new site picks one day, and says so at the top of its data.
+- Time stands still, so every date is right. On Commonroom it is 23 December 2026, in Money 22 December 2026, at The Good Cut 14 January 2027, at Noor Mends 11 January 2027, and in the portfolio of Sam Bakker 11 January 2027. The two home pages say it in their story. A new site picks one day, and says so at the top of its data.
 - An amount is in cents. `money()` writes it as €24.00.

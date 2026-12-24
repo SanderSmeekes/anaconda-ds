@@ -1,7 +1,9 @@
 import { parcelPage, parcelsPage } from './parcels.js';
 
 export default {
-  title: 'Templates/Parcels',
+  title: 'Prototypes/Doormat',
+  // The address stays the same, so old links still work.
+  id: 'templates-parcels',
   tags: ['!autodocs', 'draft'],
   parameters: { layout: 'fullscreen' },
 };

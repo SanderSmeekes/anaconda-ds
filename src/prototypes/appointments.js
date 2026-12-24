@@ -1,6 +1,6 @@
 import { html, nothing, render } from 'lit';
 import '../index.js';
-import { goTo, send } from './commonroom.js';
+import { goTo, send } from '../templates/commonroom.js';
 import { date, dayName, firstDay, howLong, inWords, isBookable, isClosed, lastDay, money, nextDays, salon, timesOn, treatments } from './appointments-data.js';
 import './appointments.css';
 

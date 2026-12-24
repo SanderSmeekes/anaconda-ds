@@ -39,8 +39,10 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 - `src/components/<name>/`: one component and its stories.
 - `src/blocks/`: components filled in for one job, like pricing. One file is one folder in Storybook, and `docs/how-it-works.md` says which one. Look here before you make something new. Storybook is the source. The same blocks are in Figma, so change a block in both places.
 - `src/patterns/`: a small example that works for each pattern. The text is in `docs/patterns/`. If a story needs other components to make sense, it is a pattern and MUST NOT be on the page of a component.
-- `src/templates/`: whole pages built from the components, in the same folders as the blocks.
-- `src/experiments/`: tests without rules.
+- `src/templates/`: pages to copy, built from the components, in the same folders as the blocks. A template MUST NOT use something from a prototype.
+- `src/prototypes/`: whole made-up sites to walk through, with the same rules as a template. `docs/how-it-works.md` says how to choose between a template, a prototype and an experiment.
+- `src/hiss-or-kiss/`: the game that makes rules. You MUST NOT copy its cards, because some of them are wrong on purpose.
+- `src/experiments/`: open questions about the system, without rules.
 - `public/`: the logo. `snake.webp` and `snake-small.png` have no background, so they work in light and dark. `snake-icon.png` is a close-up of the head on pink, for the browser tab. `logo-square.jpg` is the blue version, for places that need a large square. You MUST NOT redraw, recolour or crop the logo. If you replace a picture, give the file a new name, because browsers keep the old one for a while.
 
 ## Making a page

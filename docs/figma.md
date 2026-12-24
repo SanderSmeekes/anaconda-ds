@@ -90,7 +90,7 @@ Next to every component is a native Figma spec, called `ana-button spec` for the
 
 The page `Blocks` has the same blocks as `src/blocks/` in Storybook, in the same folders, as filled instances. If you add, rename or change a block, change it in both places, and keep the Figma link in the description of the story correct.
 
-Only in code for now: `ana-carousel`, `ana-checkbox-group`, `ana-chip`, `ana-embed`, `ana-fact`, `ana-facts`, `ana-file-upload`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-prompt`, `ana-quantity`, `ana-sidebar`, `ana-sidebar-group`, `ana-sidebar-item`, `ana-skeleton`, `ana-slider`, `ana-spinner`. If you add a component in code, put it in the table above, or in this line.
+Only in code for now: `ana-bento`, `ana-carousel`, `ana-checkbox-group`, `ana-chip`, `ana-embed`, `ana-fact`, `ana-facts`, `ana-file-upload`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-prompt`, `ana-quantity`, `ana-sidebar`, `ana-sidebar-group`, `ana-sidebar-item`, `ana-skeleton`, `ana-slider`, `ana-spinner`. If you add a component in code, put it in the table above, or in this line.
 
 These differences between Figma and code are on purpose:
 
@@ -131,7 +131,7 @@ These differences between Figma and code are on purpose:
 - `radius/focus/sm`, `md` and `tall` exist only in Figma. They are the radius plus 2, for the focus ring. In code the browser adds that by itself. If you change a radius, change this one too.
 - `gloss/focus` is a bit simpler in Figma: only the glow around the ring.
 - The shadows are effect styles in Figma, `shadow/raised` and `shadow/floating`, because a variable cannot hold a shadow.
-- The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`.
+- The image of `ana-card` is a slot in code. In Figma, change the fill of the layer `image`. The slot `media-end`, for a drawing at the bottom, is only in code for now.
 - `type` on `ana-avatar` exists only in Figma, with the options `initials`, `photo` and `empty`. In code this depends on `src` and `label`, and the initials come from `label`.
 - `label` on `ana-button-group` exists only in code, for screen readers.
 - On a phone, the buttons in `ana-button-group` and in the actions of a modal or drawer fill the line. That is only in code for now.

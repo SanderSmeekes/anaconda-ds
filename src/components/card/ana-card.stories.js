@@ -60,6 +60,18 @@ export const WithImage = {
   `,
 };
 
+/** A drawing at the bottom gets all the space that is left, so it also works in a card that is higher than its text, like in an `ana-bento`. */
+export const WithDrawing = {
+  name: 'With a drawing at the bottom',
+  render: ({ variant }) => html`
+    <ana-card variant=${variant} style="max-width: 400px; min-height: 480px">
+      <h2 slot="heading">Drawn with scissors</h2>
+      <p>Six shapes of paper, and no pencil.</p>
+      <img slot="media-end" src=${image} alt="" />
+    </ana-card>
+  `,
+};
+
 /** One badge next to the title. */
 export const WithBadge = {
   name: 'With a badge',

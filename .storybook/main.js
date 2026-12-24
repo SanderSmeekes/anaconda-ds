@@ -25,7 +25,7 @@ export default {
           'Data',
           ['Facts', 'Filter', 'List', 'Meter', 'Table', 'Timeline'],
           'Content',
-          ['Accordion', 'Avatar', 'Badge', 'Card', 'Carousel', 'Chip', 'Embed', 'Icon', 'Media', 'Prose'],
+          ['Accordion', 'Avatar', 'Badge', 'Bento', 'Card', 'Carousel', 'Chip', 'Embed', 'Icon', 'Media', 'Prose'],
           'Feedback',
           ['Banner', 'Skeleton', 'Spinner', 'Toast'],
           'Overlays',

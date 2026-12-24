@@ -7,6 +7,7 @@ import { LitElement, css, html } from 'lit';
  * @element ana-card
  * @slot - The content of the card.
  * @slot media - An image at the top, from edge to edge. It is always 16:9, so cards next to each other line up.
+ * @slot media-end - A drawing or an image at the bottom, up to the edges. It is at least 16:9, and it gets higher if the card has more space, like in an `ana-bento`.
  * @slot heading - The title. Use a real heading element, like h2.
  * @slot end - One badge or one small button next to the title, at the end of the row.
  * @slot actions - Buttons at the bottom of the card.
@@ -14,9 +15,11 @@ import { LitElement, css, html } from 'lit';
  * @rule It MUST be `raised` on the soft background of a page. `plain` MAY only be used on a white surface, for a row of things to look through.
  * @rule On one page, cards MUST all be `raised` or all be `plain`.
  * @rule An image in `media` MUST have an `alt`. If it adds nothing to the text, use `alt=""`.
- * @rule The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary.
+ * @rule A drawing in `media-end` MUST still make sense if a part of it is cut off, because its shape changes with the card. It MUST NOT hold something that people press.
+ * @rule The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary. In an `ana-bento`, it MAY be the icon `next` on a card that is a link.
  * @rule A card MUST NOT get a red border or background for a dangerous action. Use a `critical` button, that asks first in a modal.
  * @rule A card fills the space it gets, so its place on the page MUST have a width.
+ * @never `media` and `media-end` in one card - One picture is enough, so choose the top or the bottom.
  * @never An `ana-card` inside an `ana-card` - Use `ana-list` or `ana-divider` to separate the parts.
  * @keyboard none - A card is not a control, so the keyboard skips it. It only stops at the controls inside. A link over the whole card is one stop.
  */
@@ -74,6 +77,25 @@ export class AnaCard extends LitElement {
       aspect-ratio: 16 / 9;
       object-fit: cover;
     }
+    /* Takes all the space that is left, also in a card that is higher than its text. */
+    .media-end {
+      position: relative;
+      flex: 1 0 auto;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      margin: 0 calc(-1 * var(--space)) calc(-1 * var(--space));
+      border-radius: 0 0 calc(var(--ana-radius-lg) - var(--ana-border-width-default))
+        calc(var(--ana-radius-lg) - var(--ana-border-width-default));
+    }
+    ::slotted([slot='media-end']) {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      object-fit: cover;
+    }
     /* No frame. The image and the space around it keep it together. */
     :host([variant='plain']) {
       border-color: transparent;
@@ -88,6 +110,10 @@ export class AnaCard extends LitElement {
     }
     :host([variant='plain']) .media {
       margin-block-end: var(--ana-space-2);
+      border-radius: var(--ana-radius-lg);
+    }
+    :host([variant='plain']) .media-end {
+      margin-block-start: var(--ana-space-2);
       border-radius: var(--ana-radius-lg);
     }
     .header {
@@ -165,6 +191,9 @@ export class AnaCard extends LitElement {
         </div>
         <slot></slot>
         <slot name="actions" hidden @slotchange=${this.handleSlot}></slot>
+        <div class="media-end" hidden>
+          <slot name="media-end" @slotchange=${({ target }) => (target.parentElement.hidden = !target.assignedElements().length)}></slot>
+        </div>
       </div>
     `;
   }

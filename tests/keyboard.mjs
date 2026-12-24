@@ -795,6 +795,68 @@ const tests = {
     await show('<ana-text-area label="Why" disabled></ana-text-area>');
     await isSkipped();
   },
+  'ana-prompt': async () => {
+    await show('<form id="form"><ana-prompt id="x" label="Ask" name="q"></ana-prompt></form>');
+    await page.evaluate(() => document.getElementById('x').addEventListener('cancel', () => window.events.push('cancel')));
+    const inside = () => page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.localName);
+    const ring = (selector) => page.evaluate((s) => getComputedStyle(document.getElementById('x').shadowRoot.querySelector(s)).outlineStyle !== 'none', selector);
+    const set = async (values) => {
+      await page.evaluate((all) => Object.assign(document.getElementById('x'), all), values);
+      await page.waitForTimeout(50);
+    };
+    const sent = () => count('submit form');
+    await press('Tab');
+    expect('Tab moves to the text', (await inside()) === 'textarea');
+    expect('it shows a focus ring', await ring('.box'));
+    await press('Enter');
+    expect('Enter without text sends nothing', (await sent()) === 0);
+    await page.keyboard.type('One');
+    await press('Shift+Enter');
+    await page.keyboard.type('Two');
+    expect('Shift + Enter starts a new line', (await get('x', 'value')) === 'One\nTwo' && (await sent()) === 0);
+    expect('the form has the text', await page.evaluate(() => new FormData(document.getElementById('form')).get('q')?.replace('\r', '') === 'One\nTwo'));
+    await press('Escape');
+    expect('Escape does nothing if nothing is running', (await count('cancel')) === 0);
+    await press('Enter');
+    expect('Enter sends the form', (await sent()) === 1);
+    expect('the text stays until the page takes it away', (await get('x', 'value')) === 'One\nTwo');
+    await press('Tab');
+    expect('Tab goes to the button', (await inside()) === 'ana-button');
+    expect('only the button shows a focus ring', !(await ring('.box')));
+    await press('Enter');
+    await press('Space');
+    expect('Enter and Space on the button send the form', (await sent()) === 3);
+
+    await set({ loading: true });
+    expect('the focus stays on the button', (await inside()) === 'ana-button');
+    await press('Enter');
+    expect('Enter on the button stops it', (await count('cancel')) === 1);
+    await press('Shift+Tab');
+    await press('Enter');
+    expect('Enter in the text sends nothing while it is busy', (await sent()) === 3 && (await get('x', 'value')) === 'One\nTwo');
+    await press('Escape');
+    expect('Escape stops it', (await count('cancel')) === 2 && (await inside()) === 'textarea');
+
+    await set({ loading: false });
+    await page.evaluate(() => document.getElementById('form').addEventListener('submit', () => (document.getElementById('x').loading = true), { once: true }));
+    await page.locator('#x ana-button').dblclick();
+    expect('a double click sends and does not stop', (await sent()) === 4 && (await count('cancel')) === 2);
+    expect('the focus stays in the text after a click', (await inside()) === 'textarea');
+    await press('Tab');
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
+
+    await show('<ana-modal id="modal" heading="Ask"><form><ana-prompt id="x" label="Ask" loading></ana-prompt></form></ana-modal>');
+    await page.evaluate(() => (document.getElementById('modal').open = true));
+    await page.waitForTimeout(50);
+    await page.evaluate(() => document.getElementById('x').focus());
+    await press('Escape');
+    await page.waitForTimeout(50);
+    expect('Escape leaves the modal around it open while it is busy', await get('modal', 'open'));
+
+    await show('<form><ana-prompt label="Ask" disabled></ana-prompt></form>');
+    await isSkipped();
+  },
   'ana-accordion': async () => {
     await show(`<ana-accordion><ana-accordion-item id="x"><h3 slot="heading">One</h3><a href="#" id="link">Read</a></ana-accordion-item>
       <ana-accordion-item id="y"><h3 slot="heading">Two</h3><p>Text</p></ana-accordion-item></ana-accordion>`);
@@ -929,7 +991,7 @@ tests.fieldset = async () => {
     <ana-text-area label="Text"></ana-text-area><ana-checkbox label="Yes"></ana-checkbox><ana-switch label="On"></ana-switch>
     <ana-radio-group label="One"><ana-radio label="A" value="a"></ana-radio></ana-radio-group><ana-select label="Land">${options}</ana-select>
     <ana-slider label="Size"></ana-slider><ana-quantity label="Many" value="2"></ana-quantity><ana-file-upload label="File"></ana-file-upload>
-    <ana-filter label="Kind"><ana-filter-option label="A" value="a"></ana-filter-option></ana-filter><ana-search label="Find"></ana-search>
+    <ana-filter label="Kind"><ana-filter-option label="A" value="a"></ana-filter-option></ana-filter><ana-search label="Find"></ana-search><ana-prompt label="Ask"></ana-prompt>
   </fieldset></form>`);
   // Every control inside, also in a component inside a component.
   const states = () =>

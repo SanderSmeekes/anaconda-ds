@@ -12,6 +12,7 @@ const pages = {
   'components-button--critical': ['ana-button .text'],
   'components-card--default': ['ana-card h2', 'ana-card p'],
   'components-search--default': ['ana-search input'],
+  'components-prompt--long-text': ['ana-prompt textarea'],
   'templates-account--account-settings': ['h1', 'ana-app-header .context', 'ana-card h2', '.muted', 'ana-switch .help', 'ana-text-field label', 'ana-text-field p', 'ana-button .text'],
   'templates-content--article-overview': ['h1', '.muted', 'ana-card p'],
   'templates-content--search-results': ['h1', 'h2', '.muted'],

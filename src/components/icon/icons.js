@@ -1,6 +1,7 @@
 // The icons we use, from Lucide. The name says what it means here, and not how it looks.
 // If you add one, also add it to the list in ana-icon.js.
 import {
+  ArrowUp,
   Bell,
   Check,
   ChevronDown,
@@ -25,6 +26,7 @@ import {
   Settings,
   ShieldCheck,
   ShoppingBag,
+  Square,
   Ticket,
   TrainFront,
   Trash2,
@@ -60,9 +62,11 @@ export const icons = {
   open: ChevronDown,
   search: Search,
   security: ShieldCheck,
+  send: ArrowUp,
   settings: Settings,
   show: Eye,
   sort: ChevronsUpDown,
+  stop: Square,
   travel: TrainFront,
   user: User,
   warning: TriangleAlert,

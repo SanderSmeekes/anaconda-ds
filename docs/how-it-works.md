@@ -26,7 +26,7 @@ Ask the questions from top to bottom, and stop at the first yes.
 | Folder | The question | Components |
 | --- | --- | --- |
 | Actions | Do you press it to do something or to go somewhere? | Button, button group, link, menu |
-| Forms | Do you fill it in, and does it get saved or sent? | Checkbox, checkbox group, file upload, quantity, radio group, select, slider, switch, text area, text field |
+| Forms | Do you fill it in, and does it get saved or sent? | Checkbox, checkbox group, file upload, prompt, quantity, radio group, select, slider, switch, text area, text field |
 | Navigation | Does it help you find your way on the site? | App header, breadcrumb, search, stepper, tabs |
 | Data | Does it show or change a set of things or numbers? | Facts, filter, list, meter, table, timeline |
 | Content | Is it a part of what you read or look at? | Accordion, avatar, badge, card, carousel, chip, embed, icon, media, prose |

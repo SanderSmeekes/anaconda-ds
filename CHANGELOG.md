@@ -6,6 +6,15 @@
 
 - **New rule:** something only goes in Anaconda if a completely different site would need it too. If only one project needs it, it stays in that project or is left out. The rule is in `CLAUDE.md`.
 
+## 0.91.0
+
+*24 December 2026, 12:58*
+
+- **Sidebar** is a new component, `ana-sidebar`, for a site with more pages than fit in the header. It stays next to the page, and its links can be in groups. On a small screen it is a bar with a menu (decision 103). The parts are `ana-sidebar-group` and `ana-sidebar-item`.
+- **Portfolio** is a new site in the templates: Sam Bakker, an illustrator who shows their work. It has a page with all work, a page for each project, and a page about Sam. A button with a moon or a sun in the sidebar changes between light and dark.
+- **Icons:** `dark`, `light` and `menu`.
+- **Fixed:** a project that installs Anaconda could not build, because `morphicons`, which `ana-icon` uses, was only installed for working on Anaconda itself.
+
 ## 0.90.0
 
 *24 December 2026, 11:56*

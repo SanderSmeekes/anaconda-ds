@@ -1,0 +1,15 @@
+/* The site of an illustrator: only what the frame in commonroom.css does not have. */
+.portfolio:not(.cards) {
+  background-color: var(--ana-color-surface-default);
+}
+.portfolio p {
+  margin: 0;
+}
+/* The drawing is wide, and the text below it is not wider than you can read. */
+.portfolio :is(.title, .reading) {
+  max-width: var(--ana-size-page-text);
+}
+.portfolio .reading {
+  display: grid;
+  gap: var(--ana-space-8);
+}

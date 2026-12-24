@@ -91,6 +91,7 @@ The number of options can change, like the free times on a day. Choose the look 
 | See what happened, and when | `ana-timeline` |
 | See what they still have to do outside the site, and the site knows how far it is | A vertical `ana-stepper` in a card |
 | See what they still have to do, and the site cannot know what is done | A list with numbers in `ana-prose` |
+| Go to one of more than five pages, or pages in groups, like all projects in a portfolio | `ana-sidebar`, and no `ana-app-header` |
 | Go to one of the main parts of the site | `ana-nav-item`, in the slot `links` of `ana-app-header` |
 | Go to their cart or new messages, and see how many there are | `ana-nav-icon`, in the slot `actions` of `ana-app-header` |
 | Go to another page | Links |

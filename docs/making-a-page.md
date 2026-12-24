@@ -64,6 +64,7 @@ These are in `src/templates/commonroom.css`. A page MUST use them before it make
 | --- | --- |
 | `commonroom` | Around every page, also of another site. It has the background and the space at the sides |
 | `task` | One column that is easy to read, for a form or one step |
+| `with-sidebar` | Next to `commonroom`, on a page with an `ana-sidebar`. From 960 pixels, the sidebar and `main` are next to each other |
 | `title` | The title with the line below it |
 | `project` | Two columns on a large screen, a wide one and a small one. Put a `part` in each |
 | `part` | One column with cards below each other. Without it, a card gets as high as the column next to it |
@@ -83,5 +84,5 @@ Keep two versions: what is saved, and what someone changes now. In `appointments
 
 - Use names and photos from `src/blocks/images/people.js`. You MUST NOT use a real person, a real address or a real brand.
 - An email address ends in `example.com`.
-- Time stands still, so every date is right. On Commonroom it is 23 December 2026, in Money 22 December 2026, at The Good Cut 14 January 2027, and at Noor Mends 11 January 2027. A new site picks one day, and says so at the top of its data.
+- Time stands still, so every date is right. On Commonroom it is 23 December 2026, in Money 22 December 2026, at The Good Cut 14 January 2027, at Noor Mends 11 January 2027, and in the portfolio of Sam Bakker 11 January 2027. A new site picks one day, and says so at the top of its data.
 - An amount is in cents. `money()` writes it as €24.00.

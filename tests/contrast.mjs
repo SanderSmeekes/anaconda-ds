@@ -37,6 +37,7 @@ const pages = {
   'templates-parcels--overview': ['h1', '.muted', 'ana-card p', 'ana-switch .help'],
   'templates-appointments--day-and-time': ['h1', '.muted', 'ana-radio-group legend', 'ana-radio-group .text', 'ana-radio-group .message'],
   'templates-repairs--details': ['h1', '.muted', 'ana-card h2', 'ana-card p', 'ana-text-field label', 'ana-text-field p', 'ana-facts dt', 'ana-fact'],
+  'templates-portfolio--project': ['h1', '.muted', 'ana-sidebar .name', 'ana-sidebar .help', 'ana-sidebar-group .label', 'ana-sidebar-item .text', 'ana-sidebar-item .end', 'ana-facts dt'],
   'components-facts--total': ['ana-facts dt', 'ana-fact'],
   'prototype-commonroom--prototype': ['ana-card h1', 'ana-text-field label'],
   'templates-log-in--log-in': ['ana-card h1', 'ana-text-field label'],

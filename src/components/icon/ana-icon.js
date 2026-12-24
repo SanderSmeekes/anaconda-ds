@@ -64,7 +64,7 @@ export class AnaIcon extends LitElement {
     this.svg = draw('svg', { viewBox: '0 0 24 24' });
     /**
      * Which icon. Choose it by what it means, not by how it looks.
-     * @type {'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'}
+     * @type {'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'dark' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'light' | 'menu' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'}
      */
     this.icon = '';
     /**

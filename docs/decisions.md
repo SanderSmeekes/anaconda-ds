@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 100. A site in two languages has the words next to each other
+
+Noor Mends is in English and Dutch. Every text has both, on the same line in the code, like `t('Prices', 'Prijzen')`. A list of names in another file is normal for a big site, but here you would have to look in two places to read one page, and it is easy to forget one.
+
+You choose the language in an `ana-menu` in the header. A select is for a value that you save or send, and here the page changes right away. The button shows the language of now, like EN.
+
+The words inside our components are still only in English, like "Optional", "Choose files" and "Step 2 of 4". So a page in Dutch has a few English words. That is something for the components, and not for a page.
+
 ## 99. Prototypes are experiments
 
 A prototype is there to find something out, and not to copy. So in the menu it is in the folder Prototypes, inside Experiments. Its code and its address stay the same.

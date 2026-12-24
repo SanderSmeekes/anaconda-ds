@@ -387,7 +387,7 @@ export class AnaFileUpload extends FormControl {
   }
 
   /** @private */
-  async remove(file) {
+  async takeOut(file) {
     const index = this.files.indexOf(file);
     const row = this.renderRoot.querySelectorAll('li')[index];
     if (!lessMotion.matches) {
@@ -499,7 +499,7 @@ export class AnaFileUpload extends FormControl {
                       <p class="name">${file.name}</p>
                       <p>${sizeText(file.size)}</p>
                     </div>
-                    <ana-button variant="ghost" size="sm" icon="close" icon-only ?disabled=${this.isDisabled} @click=${() => this.remove(file)}>Take out ${file.name}</ana-button>
+                    <ana-button variant="ghost" size="sm" icon="close" icon-only ?disabled=${this.isDisabled} @click=${() => this.takeOut(file)}>Take out ${file.name}</ana-button>
                   </li>
                 `,
               )}

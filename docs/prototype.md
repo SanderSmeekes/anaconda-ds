@@ -12,7 +12,7 @@ All templates as one site, to try with people. Every page is made with the same 
 - To start on another page, put its name at the end of the address: `#stories`, `#projects`, `#website`, `#shop`, `#cart`, `#people`, `#notifications`, `#settings` or `#sign-up`.
 - To see another theme, add `&globals=theme:fern` or `&globals=mode:dark` to the address, before the `#`.
 
-## Two other sites
+## Three other sites
 
 They are not part of Commonroom, so they have their own address. You can test them in the same way.
 
@@ -20,6 +20,7 @@ They are not part of Commonroom, so they have their own address. You can test th
 | --- | --- |
 | The Good Cut, where you book a hairdresser | [Start with the treatment](https://sandersmeekes.github.io/anaconda-ds/iframe.html?viewMode=story&id=templates-appointments--treatment) |
 | Doormat, for all your parcels | [Open the overview](https://sandersmeekes.github.io/anaconda-ds/iframe.html?viewMode=story&id=templates-parcels--overview) |
+| Noor Mends, where you book a repair for a sweater or socks | [Open the start page](https://sandersmeekes.github.io/anaconda-ds/iframe.html?viewMode=story&id=templates-repairs--home) |
 
 ## Tasks you can give someone
 

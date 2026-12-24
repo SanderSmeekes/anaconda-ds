@@ -35,6 +35,7 @@ const pages = {
   'templates-money--cards': ['h1', '.digits', 'ana-switch .help', 'ana-slider label', 'ana-slider output'],
   'templates-parcels--overview': ['h1', '.muted', 'ana-card p', 'ana-switch .help'],
   'templates-appointments--day-and-time': ['h1', '.muted', 'ana-radio-group legend', 'ana-radio-group .text', 'ana-radio-group .message'],
+  'templates-repairs--details': ['h1', '.muted', 'ana-card h2', 'ana-card p', 'ana-text-field label', 'ana-text-field p', 'ana-facts dt', 'ana-fact'],
   'components-facts--total': ['ana-facts dt', 'ana-fact'],
   'prototype-commonroom--prototype': ['ana-card h1', 'ana-text-field label'],
   'templates-log-in--log-in': ['ana-card h1', 'ana-text-field label'],

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.88.0
+
+*24 December 2026, 11:23*
+
+- **Noor Mends** is a new site in the templates: someone who repairs sweaters, socks and other knitted things. You see the prices, book a repair in four steps, and get a report. It is in English and Dutch.
+- **Fixed:** a page can take away an `ana-file-upload` again. It had its own `remove`, in the place of the one from the browser, so the page stopped with an error.
+- The words inside the components are only in English. You see that now on a page in Dutch (decision 100).
+
 ## 0.87.0
 
 *24 December 2026, 11:04*

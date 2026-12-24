@@ -2,7 +2,7 @@
 
 <img src="public/snake.webp" alt="The logo of Anaconda: a snake with a green eye and its mouth wide open, in front of a pink circle" width="360" height="303" />
 
-A small web components library to practise with design systems, AI and Figma. It has 42 components, a few example pages, and 4 themes that each work in light and dark.
+A small web components library to practise with design systems, AI and Figma. It has 43 components, a few example pages, and 4 themes that each work in light and dark.
 
 This is a practice project, so things will change and break.
 

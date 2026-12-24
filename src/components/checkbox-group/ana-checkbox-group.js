@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { FormControl } from '../form-control.js';
 import { RequiredController } from '../required.js';
 import '../checkbox/ana-checkbox.js';
+import { Language } from '../words.js';
 
 /**
  * Asks one question where people can choose more than one answer. Every answer is an `ana-checkbox`.
@@ -67,11 +68,13 @@ export class AnaCheckboxGroup extends FormControl {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.internals = this.attachInternals();
     /** @ignore */
     this.check = new RequiredController(this, {
       missing: () => !this.boxes.some(({ checked }) => checked),
-      message: 'Choose at least one.',
+      message: () => this.language.words.chooseSome,
       anchor: () => this.boxes[0],
     });
     /** The question. Always needed. */

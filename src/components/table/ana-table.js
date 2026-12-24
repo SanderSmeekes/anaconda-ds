@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit';
 import './ana-table-sort.js';
+import { Language } from '../words.js';
 
 const roles = { TABLE: 'table', THEAD: 'rowgroup', TBODY: 'rowgroup', TR: 'row', TD: 'cell' };
 
@@ -54,6 +55,8 @@ export class AnaTable extends LitElement {
 
   constructor() {
     super();
+    /** @ignore */
+    this.language = new Language(this);
     /** What is in the table, like "People in this team". Always needed, because screen readers read it. */
     this.label = '';
     /**
@@ -82,6 +85,13 @@ export class AnaTable extends LitElement {
 
   updated(changed) {
     if (changed.has('label')) this.querySelector('table')?.setAttribute('aria-label', this.label);
+    this.nameSort();
+  }
+
+  /** On a phone, this is above the buttons that sort.
+   * @private */
+  nameSort() {
+    this.querySelector('thead tr')?.setAttribute('data-label', this.language.words.sortBy);
   }
 
   /** @private */
@@ -100,7 +110,7 @@ export class AnaTable extends LitElement {
     table.setAttribute('aria-label', this.label);
     const titles = [...table.querySelectorAll('thead th')];
     for (const title of titles) title.setAttribute('role', 'columnheader');
-    table.querySelector('thead tr')?.setAttribute('data-label', 'Sort by');
+    this.nameSort();
     const names = titles.map((title) => title.querySelector('ana-table-sort')?.label || title.textContent.trim());
     for (const row of table.querySelectorAll('tbody tr')) {
       [...row.children].forEach((cell, index) => {

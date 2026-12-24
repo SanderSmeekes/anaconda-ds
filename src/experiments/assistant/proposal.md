@@ -1,6 +1,6 @@
 # A talk with an agent: the proposal
 
-More and more products have an assistant, and Anaconda has nothing for it. This page says what I would build, and why. Nothing is in the system yet. Try it first: [the assistant of Doormat](?path=/story/experiments-assistant--try-it).
+More and more products have an assistant, and Anaconda has nothing for it. This page says what I would build, and why. The first part, `ana-prompt`, is in the system now ([look at it](?path=/docs/components-prompt--docs)). The rest is not. Try it first: [the assistant of Doormat](?path=/story/experiments-assistant--try-it).
 
 ## The idea
 
@@ -95,7 +95,7 @@ Still open: **when does it have to ask?** This is a good new round for Hiss or K
 
 ## What to do, in this order
 
-1. Build `ana-prompt`, because it is the smallest and useful in more places, like for comments.
+1. Build `ana-prompt`, because it is the smallest and useful in more places, like for comments. **Done.**
 2. Build `ana-activity` and `ana-message`.
 3. Put the assistant in Doormat, as a real template, and write the pattern.
 4. Ask three people to find their rain jacket.

@@ -1,6 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
 import '../button/ana-button.js';
 import { focusRing } from '../focus-styles.js';
+import { Language } from '../words.js';
 
 const PITCH = 16; // From the middle of a dot to the middle of the next one.
 const DOT = 8;
@@ -183,6 +184,8 @@ export class AnaCarousel extends LitElement {
 
   constructor() {
     super();
+    /** @ignore */
+    this.language = new Language(this);
     /** What the row is, like "The week in four drawings". Only screen readers say it. Always needed. */
     this.label = '';
     /**
@@ -288,14 +291,14 @@ export class AnaCarousel extends LitElement {
     const last = this.stops.length - 1;
     const at = this.goal ?? this.now;
     return html`
-      <section role="group" aria-roledescription="carousel" aria-label=${this.label || nothing}>
+      <section role="group" aria-roledescription=${this.language.words.carousel} aria-label=${this.label || nothing}>
         <div class="row" tabindex="-1" @scroll=${this.follow}><slot @slotchange=${() => this.watch()}></slot></div>
         ${last > 0 && this.variant === 'gallery'
           ? html`
               <div class="small">
                 ${this.stops.map(
                   (_, index) => html`
-                    <button type="button" aria-label=${`Picture ${index + 1} of ${last + 1}`} aria-current=${at === index ? 'true' : 'false'} @click=${() => this.show(index)}>
+                    <button type="button" aria-label=${this.language.words.picture(index + 1, last + 1)} aria-current=${at === index ? 'true' : 'false'} @click=${() => this.show(index)}>
                       <slot name=${`small-${index + 1}`}></slot>
                     </button>
                   `,
@@ -307,9 +310,9 @@ export class AnaCarousel extends LitElement {
           ? html`
               <div class="bar">
                 <div class="dots" aria-hidden="true">${this.stops.map(() => html`<span></span>`)}<span class="worm"></span></div>
-                <span class="count" role="status">${at + 1} of ${last + 1}</span>
-                <ana-button class="back" variant="secondary" size="sm" icon="back" icon-only ?disabled=${at === 0} @click=${() => this.go(-1)}>Previous</ana-button>
-                <ana-button class="next" variant="secondary" size="sm" icon="next" icon-only ?disabled=${at === last} @click=${() => this.go(1)}>Next</ana-button>
+                <span class="count" role="status">${this.language.words.place(at + 1, last + 1)}</span>
+                <ana-button class="back" variant="secondary" size="sm" icon="back" icon-only ?disabled=${at === 0} @click=${() => this.go(-1)}>${this.language.words.previous}</ana-button>
+                <ana-button class="next" variant="secondary" size="sm" icon="next" icon-only ?disabled=${at === last} @click=${() => this.go(1)}>${this.language.words.next}</ana-button>
               </div>
             `
           : nothing}

@@ -1,12 +1,12 @@
 // Reads an amount of money that someone typed, and what a currency looks like.
 
-/** The sign, the name and the number of decimals of a currency, like "EUR". */
-export function currencyParts(currency) {
+/** The sign, the name in the language of the page, and the number of decimals of a currency, like "EUR". */
+export function currencyParts(currency, locale = 'en-GB') {
   try {
-    const format = new Intl.NumberFormat('en', { style: 'currency', currency, currencyDisplay: 'narrowSymbol' });
+    const format = new Intl.NumberFormat(locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol' });
     return {
       sign: format.formatToParts(0).find(({ type }) => type === 'currency').value,
-      name: new Intl.DisplayNames('en', { type: 'currency' }).of(currency),
+      name: new Intl.DisplayNames(locale, { type: 'currency' }).of(currency),
       decimals: format.resolvedOptions().maximumFractionDigits,
     };
   } catch {

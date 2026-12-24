@@ -2,6 +2,7 @@ import { RequiredController } from '../required.js';
 import { LitElement, css, html, nothing } from 'lit';
 import { FormControl } from '../form-control.js';
 import { fieldStyles, labelText } from '../field-styles.js';
+import { Language } from '../words.js';
 
 /**
  * Lets someone type a few lines of text, like a reason or a description. It starts with three lines and grows with the text.
@@ -14,6 +15,7 @@ import { fieldStyles, labelText } from '../field-styles.js';
  * @rule It MUST NOT get a placeholder. Use `help`.
  * @rule In a form, a field that people can skip MUST have `optional`. A field that they must fill in MUST NOT get a star or another mark.
  * @instead ana-text-field - The answer is one line.
+ * @instead ana-prompt - Someone sends the text right away, like a comment or a question for an assistant.
  * @never `required` and `optional` - A field is one or the other.
  * @keyboard Tab - Moves to the field, and out of it again. A disabled field is skipped.
  * @keyboard Enter - Starts a new line. It does not send the form.
@@ -53,11 +55,13 @@ export class AnaTextArea extends FormControl {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.internals = this.attachInternals();
     /** @ignore */
     this.check = new RequiredController(this, {
       missing: () => !this.value.trim(),
-      message: 'Fill in this field.',
+      message: () => this.language.words.fillIn,
       anchor: () => this.renderRoot.querySelector('textarea'),
     });
     /** Name of the field. Always needed. */

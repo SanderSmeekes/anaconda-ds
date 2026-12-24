@@ -17,10 +17,12 @@
 // 16. Every component has a rule, and components that look like each other name each other.
 // 17. The page All components has all of them.
 // 15. The page Component API lists the right components for every property that is shared.
+// 18. A component has no words of its own in its code. They are in src/components/words.js, in every language.
 import { globSync, readFileSync } from 'node:fs';
 import { rules as gameRules, settled } from '../src/experiments/hiss-or-kiss/settled.js';
 import { pairs as cards, rounds } from '../src/experiments/hiss-or-kiss/pairs.js';
 import { situations, topics } from '../src/experiments/hiss-or-kiss/situations.js';
+import { languages } from '../src/components/words.js';
 import { checkTokenFormat } from './token-format.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
@@ -279,6 +281,21 @@ for (const [combination, tokens] of combinations) {
     const ratio = (hi + 0.05) / (lo + 0.05);
     if (ratio < min) errors.push(`${combination}: ${fg} on ${bg} is ${ratio.toFixed(2)}, needs ${min}`);
   }
+}
+
+for (const file of globSync('src/components/**/*.js').filter((name) => !/stories|icons\.js|words\.js/.test(name))) {
+  // Without the styles, the comments and what is between ${ }.
+  let code = read(file).replace(/css`[\s\S]*?`;?/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+  for (let before; before !== code; ) [before, code] = [code, code.replace(/\$\{[^{}`]*\}/g, '')];
+  const found = [
+    ...code.matchAll(/(?<!=)>([^<>`;={}()]*[A-Za-z]{2}[^<>`;={}()]*)<\/?[a-z]/g),
+    ...code.matchAll(/(?:aria-label|aria-roledescription|title|placeholder|alt)="([^"$]*[A-Za-z]{2}[^"]*)"/g),
+    ...code.matchAll(/['`]([A-Z][a-z]+ [^'`\n]*)['`]/g),
+  ];
+  for (const [, text] of found) errors.push(`${file}: "${text.trim()}" is a fixed word, put it in src/components/words.js`);
+}
+for (const [name, words] of Object.entries(languages)) {
+  for (const word of Object.keys(languages.en)) if (typeof words[word] !== typeof languages.en[word]) errors.push(`src/components/words.js: ${name} has no "${word}"`);
 }
 
 if (errors.length) {

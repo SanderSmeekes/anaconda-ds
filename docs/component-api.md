@@ -29,7 +29,7 @@ Some of these choices have a longer story. Those have a number, and you find the
 | The error text and the error state are one property, `error` | If `error` has text, the field is in the error state. A red field without a reason cannot happen |
 | An icon is chosen by what it means, like `delete` | The drawing can change later without changing the pages (decision 17) |
 | `placement` on a drawer only counts on a larger screen | On a phone it always comes from the bottom, so nobody has to set that by hand |
-| No placeholder on a field | It disappears when you type, and it looks like the field is already filled in. Use `help`. The search is the exception: it has no text above it, so it shows its `label` in the bar (decision 38) |
+| No placeholder on a field | It disappears when you type, and it looks like the field is already filled in. Use `help`. The search and the prompt are the exceptions: they have no text above them, so they show their `label` in the field (decisions 38 and 102) |
 
 ## Names we use again
 
@@ -37,17 +37,17 @@ Look here before you add a property. These names are in two or more components.
 
 | Property | What it means | Components |
 | --- | --- | --- |
-| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-carousel`, `ana-checkbox`, `ana-checkbox-group`, `ana-chip`, `ana-embed`, `ana-fact`, `ana-file-upload`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-skeleton`, `ana-slider`, `ana-spinner`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
+| `label` | The name of the part. You see it, or screen readers say it if there is no text to see | `ana-avatar`, `ana-breadcrumb`, `ana-breadcrumb-item`, `ana-button-group`, `ana-carousel`, `ana-checkbox`, `ana-checkbox-group`, `ana-chip`, `ana-embed`, `ana-fact`, `ana-file-upload`, `ana-filter`, `ana-filter-option`, `ana-icon`, `ana-menu`, `ana-menu-item`, `ana-meter`, `ana-nav-icon`, `ana-nav-item`, `ana-prompt`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-search-result`, `ana-select`, `ana-skeleton`, `ana-slider`, `ana-spinner`, `ana-step`, `ana-stepper`, `ana-switch`, `ana-tab`, `ana-table`, `ana-table-sort`, `ana-tabs`, `ana-text-area`, `ana-text-field`, `ana-timeline`, `ana-toggletip` |
 | `help` | Extra help under the control or the title. It disappears when it is empty | `ana-accordion-item`, `ana-checkbox`, `ana-checkbox-group`, `ana-file-upload`, `ana-menu`, `ana-meter`, `ana-radio`, `ana-radio-group`, `ana-search-result`, `ana-select`, `ana-slider`, `ana-step`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `error` | What went wrong and how to fix it. Replaces the help | `ana-checkbox`, `ana-checkbox-group`, `ana-file-upload`, `ana-radio-group`, `ana-select`, `ana-text-area`, `ana-text-field` |
 | `end` | A short text at the end of the row, like a price | `ana-checkbox`, `ana-meter`, `ana-radio`, `ana-slider` |
-| `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-filter-option`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-text-area`, `ana-text-field` |
+| `value` | What someone typed or chose, or what the form sends | `ana-checkbox`, `ana-filter-option`, `ana-prompt`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-text-area`, `ana-text-field` |
 | `checked` | Whether it is on | `ana-checkbox`, `ana-switch` |
-| `disabled` | Blocks it | `ana-button`, `ana-checkbox`, `ana-file-upload`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-slider`, `ana-switch`, `ana-text-area`, `ana-text-field` |
-| `name` | The key when the form is sent, and nothing else | `ana-checkbox`, `ana-file-upload`, `ana-filter`, `ana-quantity`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `disabled` | Blocks it | `ana-button`, `ana-checkbox`, `ana-file-upload`, `ana-prompt`, `ana-quantity`, `ana-radio`, `ana-radio-group`, `ana-select`, `ana-slider`, `ana-switch`, `ana-text-area`, `ana-text-field` |
+| `name` | The key when the form is sent, and nothing else | `ana-checkbox`, `ana-file-upload`, `ana-filter`, `ana-prompt`, `ana-quantity`, `ana-radio-group`, `ana-search`, `ana-select`, `ana-slider`, `ana-switch`, `ana-text-area`, `ana-text-field` |
 | `min` | The lowest number, or the first date | `ana-quantity`, `ana-slider`, `ana-text-field` |
 | `max` | The highest number, or the last date | `ana-quantity`, `ana-slider`, `ana-text-field` |
-| `loading` | It is busy, so wait for the answer | `ana-button`, `ana-search` |
+| `loading` | It is busy, so wait for the answer | `ana-button`, `ana-prompt`, `ana-search` |
 | `src` | Address of an image | `ana-avatar`, `ana-embed`, `ana-search-result` |
 | `href` | Where it goes | `ana-app-header`, `ana-breadcrumb-item`, `ana-menu-item`, `ana-nav-icon`, `ana-nav-item`, `ana-search-result`, `ana-timeline-item` |
 | `type` | The same as `type` in HTML: what a button does in a form, or what kind of text a field takes. The text field also has `amount`, and its `date` is the one of the browser | `ana-button`, `ana-text-field` |
@@ -78,7 +78,8 @@ Look here before you add a property. These names are in two or more components.
 
 | We decided | Why |
 | --- | --- |
-| We use names from the browser: `change`, `input`, `close` and `toggle` | People and AI already know them |
+| We use names from the browser: `change`, `input`, `close`, `toggle` and `cancel` | People and AI already know them |
+| `cancel` means that someone wants to stop what is running. The component does not stop it, because only the page knows how | The browser has the same name, for a dialog and for choosing a file (decision 102) |
 | An event carries no data. Read it from the component, like `checked` or `value` | There is only one place that knows the answer |
 | A button has no event of its own. Listen to `click` | The browser already has it |
 
@@ -98,6 +99,7 @@ Look here before you add a property. These names are in two or more components.
 | Modal and drawer are two components | They share their code, but you choose them for another reason |
 | Tooltip and toggletip are two components | One opens on hover, the other when you press it. Only the second works on a phone |
 | Text field and text area are two components | Enter does something else, one grows and the other does not, and a `type` like `password` only fits one line (decision 21) |
+| Text area and prompt are two components | Enter does something else, and a prompt has its own button to send and to stop (decision 102) |
 | An amount of money is a `type` of the text field | It is one line with the same label, help and error, like a password. Only the sign and the way it reads the number are extra (decision 72) |
 | Switch and checkbox are two components | A switch works right away, a checkbox waits until you save |
 | A button with only an icon is the same component as a button | It does the same thing, so it only needs `icon-only`. In Figma it is separate, so you see fewer variants in one place |
@@ -106,6 +108,23 @@ Look here before you add a property. These names are in two or more components.
 ## Figma
 
 Properties have the same name in Figma and in code. Some exist on only one side, like `state` and `show help` in Figma, or `type` in code. The full list is in [Working in Figma](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/figma.md).
+
+## Language
+
+| We decided | Why |
+| --- | --- |
+| A component takes the language from the nearest `lang`, like `<html lang="nl">`. There is no property for it | A page needs `lang` anyway, for screen readers, so you cannot forget it on one component (decision 101) |
+| The words that a component says by itself are in `src/components/words.js`, in every language | You can read a language in one place |
+| Without a `lang`, or with a language that we do not have, it is English | Something that you can read is better than nothing |
+| `addLanguage` adds a language, or changes the words of one | A product can have a language that we do not have |
+
+```js
+import { addLanguage } from 'anaconda-ds';
+
+addLanguage('de', { locale: 'de-DE', optional: 'Optional', close: 'Schließen' });
+```
+
+A word that you leave out stays in English. `locale` is for dates, amounts and lists.
 
 ## Still open
 

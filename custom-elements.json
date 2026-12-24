@@ -705,6 +705,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -1030,6 +1100,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -1335,6 +1475,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -1680,6 +1890,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -2001,6 +2281,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -2358,8 +2708,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "What a screen reader calls it. Only change it for another language.",
-              "default": "'Breadcrumb'",
+              "description": "What a screen reader calls it. Without it, that is \"Breadcrumb\" in the language of the page.",
+              "default": "''",
               "attribute": "label"
             }
           ],
@@ -2369,8 +2719,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "What a screen reader calls it. Only change it for another language.",
-              "default": "'Breadcrumb'",
+              "description": "What a screen reader calls it. Without it, that is \"Breadcrumb\" in the language of the page.",
+              "default": "''",
               "fieldName": "label"
             }
           ],
@@ -3077,6 +3427,10 @@
             },
             {
               "kind": "Component",
+              "name": "ana-prompt"
+            },
+            {
+              "kind": "Component",
               "name": "ana-quantity"
             },
             {
@@ -3338,6 +3692,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -4906,6 +5330,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -4983,8 +5477,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "The text on the button.",
-              "default": "'Show it'",
+              "description": "The text on the button. Without it, the button says \"Show it\" in the language of the page.",
+              "default": "''",
               "attribute": "action"
             },
             {
@@ -5042,8 +5536,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "The text on the button.",
-              "default": "'Show it'",
+              "description": "The text on the button. Without it, the button says \"Show it\" in the language of the page.",
+              "default": "''",
               "fieldName": "action"
             },
             {
@@ -5548,7 +6042,7 @@
             },
             {
               "kind": "method",
-              "name": "remove",
+              "name": "takeOut",
               "parameters": [
                 {
                   "name": "file"
@@ -6129,8 +6623,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "The first option, that shows everything. It is on as long as nothing else is.",
-              "default": "'All'",
+              "description": "The first option, that shows everything. Without it, the filter says \"All\" in the language of the page. It is on as long as nothing else is.",
+              "default": "''",
               "attribute": "all"
             },
             {
@@ -6170,8 +6664,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "The first option, that shows everything. It is on as long as nothing else is.",
-              "default": "'All'",
+              "description": "The first option, that shows everything. Without it, the filter says \"All\" in the language of the page. It is on as long as nothing else is.",
+              "default": "''",
               "fieldName": "all"
             },
             {
@@ -6297,7 +6791,7 @@
               "name": "icon",
               "privacy": "public",
               "type": {
-                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'settings' | 'show' | 'sort' | 'travel' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -6332,7 +6826,7 @@
             {
               "name": "icon",
               "type": {
-                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'settings' | 'show' | 'sort' | 'travel' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -7278,6 +7772,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -7689,6 +8253,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -8050,6 +8684,249 @@
           "declaration": {
             "name": "AnaModal",
             "module": "src/components/modal/ana-modal.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/prompt/ana-prompt.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Where someone types a message and sends it right away, like a question for an assistant or a comment. It starts with one line and grows with the text, up to eight lines.\nPut it in a `<form>` and listen to `submit` on that form. While `loading` is on, the button to send is a button to stop, in the same place.",
+          "name": "AnaPrompt",
+          "members": [
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "handleTouch",
+              "description": "A tablet can get a real keyboard, and lose it again.",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleInput",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleKey",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "handleClick",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "send",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "stop",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone can type here, like \"Ask about your parcels\". You see it as long as there is no text.",
+              "default": "''",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text that someone typed. Make it empty when the page has it.",
+              "default": "''",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "attribute": "name",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Something is running that someone can stop. The button is Stop, and people can type their next message but not send it yet.",
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing and sending.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            }
+          ],
+          "events": [
+            {
+              "name": "cancel",
+              "type": {
+                "text": "Event"
+              },
+              "description": "When someone wants to stop what is running, with the button or with Escape. Only while `loading` is on."
+            },
+            {
+              "description": "On every change of the text. Read `value`.",
+              "name": "input"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "What someone can type here, like \"Ask about your parcels\". You see it as long as there is no text.",
+              "default": "''",
+              "fieldName": "label"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text that someone typed. Make it empty when the page has it.",
+              "default": "''",
+              "fieldName": "value"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "Key used when the form is sent.",
+              "default": "''",
+              "fieldName": "name"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Something is running that someone can stop. The button is Stop, and people can type their next message but not send it yet.",
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Blocks typing and sending.",
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "FormControl",
+            "module": "/src/components/form-control.js"
+          },
+          "tagName": "ana-prompt",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "Tab",
+              "description": "Moves to the text, and then to the button. If it is disabled, both are skipped."
+            },
+            {
+              "key": "Enter",
+              "description": "Sends the text. While it is busy, nothing happens and the text stays. On a phone or a tablet, it starts a new line."
+            },
+            {
+              "key": "Shift + Enter",
+              "description": "Starts a new line."
+            },
+            {
+              "key": "Escape",
+              "description": "Stops what is running, and the focus stays where it is."
+            },
+            {
+              "key": "Enter or Space on the button",
+              "description": "Sends the text, or stops what is running."
+            }
+          ],
+          "rules": [
+            "It MUST be in a `<form>`, because sending is the `submit` of that form. Without text, nothing is sent.",
+            "The page MUST make `value` empty when it has the text. If sending goes wrong, the text MUST stay or come back.",
+            "Use `loading` only if someone can stop it. On `cancel`, the page MUST stop at once and turn `loading` off.",
+            "The page MUST tell a screen reader that it is busy, and when the answer is there. This part only knows what someone types.",
+            "The `label` MUST say what someone can type here, like \"Ask about your parcels\".",
+            "It MUST NOT be a field between other fields. Use `ana-text-area` for that."
+          ],
+          "instead": [
+            {
+              "use": "ana-text-area",
+              "when": "It is one of the fields in a form, with its own button to save."
+            }
+          ],
+          "usedIn": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaPrompt",
+          "declaration": {
+            "name": "AnaPrompt",
+            "module": "src/components/prompt/ana-prompt.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-prompt",
+          "declaration": {
+            "name": "AnaPrompt",
+            "module": "src/components/prompt/ana-prompt.js"
           }
         }
       ]
@@ -9297,6 +10174,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -9714,6 +10661,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -11419,6 +12436,12 @@
           "members": [
             {
               "kind": "method",
+              "name": "nameSort",
+              "description": "On a phone, this is above the buttons that sort.",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
               "name": "measure",
               "privacy": "private"
             },
@@ -12142,6 +13165,10 @@
             {
               "use": "ana-text-field",
               "when": "The answer is one line."
+            },
+            {
+              "use": "ana-prompt",
+              "when": "Someone sends the text right away, like a comment or a question for an assistant."
             }
           ],
           "never": [
@@ -13056,6 +14083,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -13320,6 +14417,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }
@@ -13871,6 +15038,10 @@
           ],
           "usedIn": [
             {
+              "kind": "Component",
+              "name": "ana-prompt"
+            },
+            {
               "kind": "Template",
               "name": "Notifications",
               "story": "templates-account--notifications"
@@ -14034,6 +15205,76 @@
               "kind": "Template",
               "name": "Project",
               "story": "templates-projects--project-detail"
+            },
+            {
+              "kind": "Template",
+              "name": "Home",
+              "story": "templates-repairs--home"
+            },
+            {
+              "kind": "Template",
+              "name": "Prices",
+              "story": "templates-repairs--prices"
+            },
+            {
+              "kind": "Template",
+              "name": "How it works",
+              "story": "templates-repairs--how-it-works"
+            },
+            {
+              "kind": "Template",
+              "name": "About Noor",
+              "story": "templates-repairs--about"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your knit",
+              "story": "templates-repairs--knit"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the damage",
+              "story": "templates-repairs--damage"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: the week",
+              "story": "templates-repairs--week"
+            },
+            {
+              "kind": "Template",
+              "name": "Book: your details",
+              "story": "templates-repairs--details"
+            },
+            {
+              "kind": "Template",
+              "name": "Your repair",
+              "story": "templates-repairs--booked"
+            },
+            {
+              "kind": "Template",
+              "name": "Report",
+              "story": "templates-repairs--report"
+            },
+            {
+              "kind": "Template",
+              "name": "My repairs",
+              "story": "templates-repairs--my-repairs"
+            },
+            {
+              "kind": "Template",
+              "name": "Contact",
+              "story": "templates-repairs--contact"
+            },
+            {
+              "kind": "Template",
+              "name": "Log in",
+              "story": "templates-repairs--log-in"
+            },
+            {
+              "kind": "Template",
+              "name": "Make an account",
+              "story": "templates-repairs--sign-up"
             }
           ]
         }

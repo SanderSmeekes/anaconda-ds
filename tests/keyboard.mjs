@@ -11,6 +11,8 @@ const server = await preview({ build: { outDir: 'storybook-static' }, preview: {
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const page = await browser.newPage();
 const press = (key) => page.keyboard.press(key);
+// Playwright only catches the window to choose a file while something listens. Listening from the start means that the first key is not too early.
+page.on('filechooser', () => {});
 
 const problems = [];
 const expect = (what, ok) => ok || problems.push(what);
@@ -793,6 +795,68 @@ const tests = {
     await show('<ana-text-area label="Why" disabled></ana-text-area>');
     await isSkipped();
   },
+  'ana-prompt': async () => {
+    await show('<form id="form"><ana-prompt id="x" label="Ask" name="q"></ana-prompt></form>');
+    await page.evaluate(() => document.getElementById('x').addEventListener('cancel', () => window.events.push('cancel')));
+    const inside = () => page.evaluate(() => document.getElementById('x').shadowRoot.activeElement?.localName);
+    const ring = (selector) => page.evaluate((s) => getComputedStyle(document.getElementById('x').shadowRoot.querySelector(s)).outlineStyle !== 'none', selector);
+    const set = async (values) => {
+      await page.evaluate((all) => Object.assign(document.getElementById('x'), all), values);
+      await page.waitForTimeout(50);
+    };
+    const sent = () => count('submit form');
+    await press('Tab');
+    expect('Tab moves to the text', (await inside()) === 'textarea');
+    expect('it shows a focus ring', await ring('.box'));
+    await press('Enter');
+    expect('Enter without text sends nothing', (await sent()) === 0);
+    await page.keyboard.type('One');
+    await press('Shift+Enter');
+    await page.keyboard.type('Two');
+    expect('Shift + Enter starts a new line', (await get('x', 'value')) === 'One\nTwo' && (await sent()) === 0);
+    expect('the form has the text', await page.evaluate(() => new FormData(document.getElementById('form')).get('q')?.replace('\r', '') === 'One\nTwo'));
+    await press('Escape');
+    expect('Escape does nothing if nothing is running', (await count('cancel')) === 0);
+    await press('Enter');
+    expect('Enter sends the form', (await sent()) === 1);
+    expect('the text stays until the page takes it away', (await get('x', 'value')) === 'One\nTwo');
+    await press('Tab');
+    expect('Tab goes to the button', (await inside()) === 'ana-button');
+    expect('only the button shows a focus ring', !(await ring('.box')));
+    await press('Enter');
+    await press('Space');
+    expect('Enter and Space on the button send the form', (await sent()) === 3);
+
+    await set({ loading: true });
+    expect('the focus stays on the button', (await inside()) === 'ana-button');
+    await press('Enter');
+    expect('Enter on the button stops it', (await count('cancel')) === 1);
+    await press('Shift+Tab');
+    await press('Enter');
+    expect('Enter in the text sends nothing while it is busy', (await sent()) === 3 && (await get('x', 'value')) === 'One\nTwo');
+    await press('Escape');
+    expect('Escape stops it', (await count('cancel')) === 2 && (await inside()) === 'textarea');
+
+    await set({ loading: false });
+    await page.evaluate(() => document.getElementById('form').addEventListener('submit', () => (document.getElementById('x').loading = true), { once: true }));
+    await page.locator('#x ana-button').dblclick();
+    expect('a double click sends and does not stop', (await sent()) === 4 && (await count('cancel')) === 2);
+    expect('the focus stays in the text after a click', (await inside()) === 'textarea');
+    await press('Tab');
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
+
+    await show('<ana-modal id="modal" heading="Ask"><form><ana-prompt id="x" label="Ask" loading></ana-prompt></form></ana-modal>');
+    await page.evaluate(() => (document.getElementById('modal').open = true));
+    await page.waitForTimeout(50);
+    await page.evaluate(() => document.getElementById('x').focus());
+    await press('Escape');
+    await page.waitForTimeout(50);
+    expect('Escape leaves the modal around it open while it is busy', await get('modal', 'open'));
+
+    await show('<form><ana-prompt label="Ask" disabled></ana-prompt></form>');
+    await isSkipped();
+  },
   'ana-accordion': async () => {
     await show(`<ana-accordion><ana-accordion-item id="x"><h3 slot="heading">One</h3><a href="#" id="link">Read</a></ana-accordion-item>
       <ana-accordion-item id="y"><h3 slot="heading">Two</h3><p>Text</p></ana-accordion-item></ana-accordion>`);
@@ -927,7 +991,7 @@ tests.fieldset = async () => {
     <ana-text-area label="Text"></ana-text-area><ana-checkbox label="Yes"></ana-checkbox><ana-switch label="On"></ana-switch>
     <ana-radio-group label="One"><ana-radio label="A" value="a"></ana-radio></ana-radio-group><ana-select label="Land">${options}</ana-select>
     <ana-slider label="Size"></ana-slider><ana-quantity label="Many" value="2"></ana-quantity><ana-file-upload label="File"></ana-file-upload>
-    <ana-filter label="Kind"><ana-filter-option label="A" value="a"></ana-filter-option></ana-filter><ana-search label="Find"></ana-search>
+    <ana-filter label="Kind"><ana-filter-option label="A" value="a"></ana-filter-option></ana-filter><ana-search label="Find"></ana-search><ana-prompt label="Ask"></ana-prompt>
   </fieldset></form>`);
   // Every control inside, also in a component inside a component.
   const states = () =>
@@ -943,6 +1007,27 @@ tests.fieldset = async () => {
   await page.evaluate(() => (document.querySelector('ana-checkbox').disabled = true));
   await page.waitForTimeout(100);
   expect('its own disabled still works', (await states()).find(([name]) => name === 'ana-checkbox')[1][0]);
+};
+// The words of a component follow the nearest `lang`, also while the page is open.
+tests.language = async () => {
+  await show(`<div id="part" lang="nl-BE"><form>
+    <ana-text-field id="name" label="Naam" required></ana-text-field><ana-text-field id="day" label="Dag" type="date" min="2027-01-12" value="2027-01-01"></ana-text-field>
+    <ana-text-field id="price" label="Prijs" type="amount" value="veel"></ana-text-field><ana-select id="skip" label="Land" optional></ana-select>
+    <ana-file-upload id="file" label="Foto"></ana-file-upload>
+  </form><ana-modal id="modal" heading="Titel"></ana-modal><ana-filter id="filter" label="Soort"></ana-filter></div><ana-filter id="outside" label="Kind"></ana-filter>`);
+  await page.evaluate(() => document.querySelector('form').requestSubmit());
+  const says = async (what, ids) => {
+    await page.waitForTimeout(100);
+    for (const [id, text] of Object.entries(ids)) {
+      const found = await page.evaluate((i) => document.getElementById(i).shadowRoot.textContent, id);
+      expect(`${what}: ${id} says "${text}"`, found.includes(text));
+    }
+  };
+  await says('nl-BE', { name: 'Vul dit veld in.', day: 'Kies 12 januari 2027 of later.', price: 'zoals 1250,50', skip: 'Optioneel', file: 'Kies een bestand', modal: 'Sluiten', filter: 'Alles', outside: 'All' });
+  await page.evaluate(() => (document.getElementById('part').lang = 'en'));
+  await says('en', { name: 'Fill in this field.', day: 'Choose 12 January 2027 or later.', price: 'like 1250.50', skip: 'Optional', file: 'Choose a file', modal: 'Close', filter: 'All' });
+  await page.evaluate(() => (document.getElementById('part').lang = 'fr'));
+  await says('a language that we do not have', { filter: 'All' });
 };
 const notControls = {
   'ana-list': '<ana-list><ana-list-item>Row</ana-list-item></ana-list>',
@@ -980,7 +1065,7 @@ await page.evaluate(() => {
 
 let failed = false;
 // Tests for what more components share, after the tests of each component.
-const shared = ['gallery', 'required', 'fieldset', 'ana-link-card'];
+const shared = ['gallery', 'required', 'fieldset', 'language', 'ana-link-card'];
 for (const { tagName } of [...components, ...shared.map((tagName) => ({ tagName }))]) {
   problems.length = 0;
   if (tests[tagName]) await tests[tagName]();

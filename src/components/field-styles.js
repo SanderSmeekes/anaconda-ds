@@ -61,4 +61,4 @@ export const fieldStyles = css`
 `;
 
 /** The text above a field. A field that people can skip says so at the end of the line. */
-export const labelText = ({ label, optional }) => html`<span>${label}</span>${optional ? html` <span class="optional">Optional</span>` : nothing}`;
+export const labelText = ({ label, optional, language }) => html`<span>${label}</span>${optional ? html` <span class="optional">${language.words.optional}</span>` : nothing}`;

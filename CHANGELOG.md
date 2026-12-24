@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.90.0
+
+*24 December 2026, 11:56*
+
+- **Prompt** is a new component, `ana-prompt`: where someone types a message and sends it right away, like a question for an assistant or a comment. It grows with the text, sends with Enter, and its button is Stop while something is running (decision 102). It is the first part of [#70](https://github.com/SanderSmeekes/anaconda-ds/issues/70) in the system.
+- **Icons:** `send` and `stop`.
+
+## 0.89.0
+
+*24 December 2026, 11:35*
+
+- **The words inside the components are in English and Dutch.** They follow the `lang` of the page, also when it changes while the page is open. Dates, amounts and lists do the same (decision 101).
+- **You can add a language** with `addLanguage`.
+- **Storybook** has the language in the toolbar.
+- `npm run check` finds a fixed word in a component.
+- **Fixed:** the keyboard test of the file upload failed about half of the time, because the test listened too late. The component was fine.
+- **Changed:** `label` of `ana-breadcrumb`, `all` of `ana-filter` and `action` of `ana-embed` are empty by default. You see the same words as before.
+- Noor Mends is all in Dutch now, if you choose Dutch.
+
+## 0.88.0
+
+*24 December 2026, 11:23*
+
+- **Noor Mends** is a new site in the templates: someone who repairs sweaters, socks and other knitted things. You see the prices, book a repair in four steps, and get a report. It is in English and Dutch.
+- **Fixed:** a page can take away an `ana-file-upload` again. It had its own `remove`, in the place of the one from the browser, so the page stopped with an error.
+- The words inside the components are only in English. You see that now on a page in Dutch (decision 100).
+
 ## 0.87.0
 
 *24 December 2026, 11:04*

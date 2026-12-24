@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { well } from '../gloss-styles.js';
 import '../button/ana-button.js';
 import '../spinner/ana-spinner.js';
+import { Language } from '../words.js';
 
 /**
  * Something from another site, like a map, a video or a post. It only loads after someone presses the button, so the other site does not see everyone who reads the page.
@@ -92,14 +93,16 @@ export class AnaEmbed extends LitElement {
 
   constructor() {
     super();
+    /** @ignore */
+    this.language = new Language(this);
     /** What it is, like "Map of the harbour". A screen reader also says it for the part that loads. Always needed. */
     this.label = '';
     /** The name of the other site, like "OpenStreetMap". Always needed. */
     this.site = '';
     /** Address of the part of the other site. */
     this.src = '';
-    /** The text on the button. */
-    this.action = 'Show it';
+    /** The text on the button. Without it, the button says "Show it" in the language of the page. */
+    this.action = '';
     /** Whether it is there. The other site only loads if this is on. */
     this.open = false;
     /** @ignore */
@@ -124,7 +127,7 @@ export class AnaEmbed extends LitElement {
       <div class="frame">
         ${this.open
           ? html`
-              ${this.ready ? nothing : html`<ana-spinner label=${`Loading ${this.label}`} size="lg"></ana-spinner>`}
+              ${this.ready ? nothing : html`<ana-spinner label=${this.language.words.loading(this.label)} size="lg"></ana-spinner>`}
               <iframe
                 class=${this.ready ? 'ready' : ''}
                 src=${this.src}
@@ -137,8 +140,8 @@ export class AnaEmbed extends LitElement {
           : html`
               <div class="ask">
                 <p class="name">${this.label}</p>
-                <p class="why">This comes from ${this.site}. If you show it, they can see that you were here.</p>
-                <ana-button variant="secondary" @click=${this.show}>${this.action}</ana-button>
+                <p class="why">${this.language.words.fromSite(this.site)}</p>
+                <ana-button variant="secondary" @click=${this.show}>${this.action || this.language.words.show}</ana-button>
               </div>
             `}
       </div>

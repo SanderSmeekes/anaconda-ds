@@ -3,6 +3,7 @@ import { FormControl } from '../form-control.js';
 import { live } from 'lit/directives/live.js';
 import { focusRing } from '../focus-styles.js';
 import './ana-filter-option.js';
+import { Language } from '../words.js';
 
 /**
  * A row of words that you turn on and off, to see fewer things in a list. More than one can be on. The first one shows everything.
@@ -162,11 +163,13 @@ export class AnaFilter extends FormControl {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.internals = this.attachInternals();
     /** What the options are about, like "Topics". Always needed. Only screen readers say it. */
     this.label = '';
-    /** The first option, that shows everything. It is on as long as nothing else is. */
-    this.all = 'All';
+    /** The first option, that shows everything. Without it, the filter says "All" in the language of the page. It is on as long as nothing else is. */
+    this.all = '';
     /** Key used when the form is sent. It is sent once for every option that is on. */
     this.name = '';
     /** @ignore */
@@ -232,7 +235,7 @@ export class AnaFilter extends FormControl {
     return html`
       <div role="group" aria-label=${this.label || nothing} @scroll=${this.follow}>
         <label>
-          <span>${this.all}</span>
+          <span>${this.all || this.language.words.all}</span>
           <input type="checkbox" value="" .checked=${live(!this.value.length)} ?disabled=${this.isDisabled} @change=${this.showAll} />
         </label>
         ${options.map(

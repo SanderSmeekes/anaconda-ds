@@ -1,6 +1,7 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { focusRing } from '../focus-styles.js';
 import '../icon/ana-icon.js';
+import { Language } from '../words.js';
 
 /**
  * Something that someone chose, like a person, with a cross to take it out again. The page takes it out, after `close`.
@@ -103,6 +104,8 @@ export class AnaChip extends LitElement {
 
   constructor() {
     super();
+    /** @ignore */
+    this.language = new Language(this);
     /** What someone chose, like the name of a person. Always needed. */
     this.label = '';
   }
@@ -119,7 +122,7 @@ export class AnaChip extends LitElement {
       <span class="chip">
         <slot name="start" hidden @slotchange=${this.handleSlot}></slot>
         <span class="label" title=${this.label || nothing}>${this.label}</span>
-        <button type="button" aria-label=${`Take out ${this.label}`} @click=${() => this.dispatchEvent(new Event('close'))}>
+        <button type="button" aria-label=${this.language.words.takeOut(this.label)} @click=${() => this.dispatchEvent(new Event('close'))}>
           <ana-icon icon="close" size="sm"></ana-icon>
         </button>
       </span>

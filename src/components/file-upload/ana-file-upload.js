@@ -8,6 +8,7 @@ import { RequiredController } from '../required.js';
 import '../button/ana-button.js';
 import '../icon/ana-icon.js';
 import { fits, kindsIn, sizeText } from './files.js';
+import { Language } from '../words.js';
 
 const hasFiles = (event) => event.dataTransfer?.types.includes('Files');
 
@@ -216,11 +217,13 @@ export class AnaFileUpload extends FormControl {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.internals = this.attachInternals();
     /** @ignore */
     this.check = new RequiredController(this, {
       missing: () => !this.files.length,
-      message: 'Choose a file.',
+      message: () => this.language.words.needFile,
       anchor: () => this.renderRoot.querySelector('.choose'),
     });
     /** Name of the field. In the variant `button`, this is the text on the button. Always needed. */
@@ -355,11 +358,12 @@ export class AnaFileUpload extends FormControl {
   async add(files, from) {
     const wrong = [];
     const problems = [];
+    const { words } = this.language;
     const right = files.filter((file) => {
       const problem = !fits(file, this.accept)
-        ? `We cannot use “${file.name}”. Choose ${kindsIn(this.accept)}.`
+        ? words.wrongKind(file.name, kindsIn(this.accept, words))
         : this.maxSize && file.size > this.maxSize * 1024 * 1024
-          ? `“${file.name}” is ${sizeText(file.size)}. Choose a file up to ${this.maxSize} MB.`
+          ? words.tooBig(file.name, sizeText(file.size, words), this.maxSize)
           : '';
       if (problem) {
         wrong.push(file);
@@ -368,7 +372,7 @@ export class AnaFileUpload extends FormControl {
       return !problem;
     });
     if (!this.multiple && right.length > 1) {
-      problems.push(`You can add one file. We took “${right[0].name}”.`);
+      problems.push(words.oneFile(right[0].name));
       right.length = 1;
     }
     // An error that the page set itself is about the old file, so it goes away too.
@@ -378,7 +382,7 @@ export class AnaFileUpload extends FormControl {
       const isNew = (file) => !this.files.some(({ name, size, lastModified }) => name === file.name && size === file.size && lastModified === file.lastModified);
       const added = this.multiple ? right.filter(isNew) : right;
       this.files = this.multiple ? [...this.files, ...added] : added;
-      this.said = `Added: ${right.map(({ name }) => name).join(', ')}`;
+      this.said = words.added(right.map(({ name }) => name).join(', '));
       this.dispatchEvent(new Event('change', { bubbles: true }));
       await this.updateComplete;
       this.swallow(added, from);
@@ -387,7 +391,7 @@ export class AnaFileUpload extends FormControl {
   }
 
   /** @private */
-  async remove(file) {
+  async takeOut(file) {
     const index = this.files.indexOf(file);
     const row = this.renderRoot.querySelectorAll('li')[index];
     if (!lessMotion.matches) {
@@ -397,7 +401,7 @@ export class AnaFileUpload extends FormControl {
     }
     this.files = this.files.filter((other) => other !== file);
     this.error = '';
-    this.said = `Taken out: ${file.name}`;
+    this.said = this.language.words.takenOut(file.name);
     this.dispatchEvent(new Event('change', { bubbles: true }));
     await this.updateComplete;
     // The button is gone, so the focus goes to the next one, or back to the start.
@@ -460,10 +464,11 @@ export class AnaFileUpload extends FormControl {
   render() {
     const message = this.error || this.help;
     const button = this.variant === 'button';
-    const words = button ? this.label : this.multiple ? 'Choose files' : this.files.length ? 'Choose another file' : 'Choose a file';
+    const { words } = this.language;
+    const action = button ? this.label : this.multiple ? words.chooseFiles : this.files.length ? words.chooseAnother : words.chooseFile;
     const choose = html`
       <ana-button class="choose" variant="secondary" size=${button ? 'sm' : 'md'} ?disabled=${this.isDisabled} description=${message || nothing} @click=${(event) => (event.stopPropagation(), this.choose())}
-        >${words}</ana-button
+        >${action}</ana-button
       >
     `;
     return html`
@@ -481,14 +486,14 @@ export class AnaFileUpload extends FormControl {
               @drop=${this.handleDrop}
             >
               <div class="edge"></div>
-              <span class="drop">${this.multiple ? 'Drop files here, or' : 'Drop a file here, or'}</span>
+              <span class="drop">${this.multiple ? words.dropFiles : words.dropFile}</span>
               ${choose}
             </div>
           `}
       ${message ? html`<p id="message" class=${this.error ? 'error' : 'help'}>${message}</p>` : nothing}
       ${!button && this.files.length
         ? html`
-            <ul aria-label="Files">
+            <ul aria-label=${words.files}>
               ${repeat(
                 this.files,
                 (file) => file,
@@ -497,9 +502,9 @@ export class AnaFileUpload extends FormControl {
                     <span class="small">${this.pictureOf(file) ? html`<img src=${this.pictureOf(file)} alt="" />` : html`<ana-icon icon="file"></ana-icon>`}</span>
                     <div class="what">
                       <p class="name">${file.name}</p>
-                      <p>${sizeText(file.size)}</p>
+                      <p>${sizeText(file.size, words)}</p>
                     </div>
-                    <ana-button variant="ghost" size="sm" icon="close" icon-only ?disabled=${this.isDisabled} @click=${() => this.remove(file)}>Take out ${file.name}</ana-button>
+                    <ana-button variant="ghost" size="sm" icon="close" icon-only ?disabled=${this.isDisabled} @click=${() => this.takeOut(file)}>${words.takeOut(file.name)}</ana-button>
                   </li>
                 `,
               )}

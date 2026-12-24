@@ -1,0 +1,43 @@
+/* Noor Mends: only what the frame in commonroom.css does not have. */
+/* Not in long text, because there the space between the parts helps you read. */
+.repairs p:not(.ana-prose p) {
+  margin: 0;
+}
+.repairs :is(.hero, .hero-text, .section) {
+  display: grid;
+  align-content: start;
+  gap: var(--ana-space-6);
+}
+/* The parts of a long page are further apart than the cards in them. */
+.repairs .long {
+  display: grid;
+  gap: var(--ana-space-12);
+}
+.repairs .section {
+  gap: var(--ana-space-4);
+}
+.repairs .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ana-space-4) var(--ana-space-6);
+}
+.repairs .text {
+  max-width: var(--ana-size-page-text);
+}
+/* A postcode is short, and a city is not. */
+.repairs .names.short-long {
+  grid-template-columns: 1fr 2fr;
+}
+@media (max-width: 599px) {
+  .repairs .names:not(.short-long) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 960px) {
+  .repairs .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: var(--ana-space-12);
+  }
+}

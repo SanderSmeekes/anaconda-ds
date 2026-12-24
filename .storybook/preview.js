@@ -54,13 +54,24 @@ export default {
         dynamicTitle: true,
       },
     },
+    language: {
+      description: 'Language of the words inside the components',
+      toolbar: {
+        icon: 'globe',
+        items: [
+          { value: 'en', title: 'English' },
+          { value: 'nl', title: 'Dutch' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: 'glossy', mode: 'light', direction: 'ltr' },
+  initialGlobals: { theme: 'glossy', mode: 'light', direction: 'ltr', language: 'en' },
   decorators: [
     (story, { globals, viewMode }) => {
       setLook(globals);
       // Only for a story by itself, because the text of the docs pages is always English.
-      if (viewMode === 'story') document.documentElement.dir = globals.direction ?? 'ltr';
+      if (viewMode === 'story') Object.assign(document.documentElement, { dir: globals.direction ?? 'ltr', lang: globals.language ?? 'en' });
       return story();
     },
   ],

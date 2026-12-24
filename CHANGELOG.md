@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.96.0
+
+*24 December 2026, 13:58*
+
+- **Noor Mends:** the two questions of the first step are in one card, so you see where the column starts and ends.
+
 ## 0.95.0
 
 *24 December 2026, 13:54*

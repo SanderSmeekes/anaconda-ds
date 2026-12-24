@@ -517,16 +517,18 @@ const knitPage = (state) => {
     t('What do you want to repair?', 'Wat wil je laten repareren?'),
     html`
       <form @submit=${goOn(state, 'damage')}>
-        <ana-radio-group variant="tile" label=${t('What is it?', 'Wat is het?')} name="item" .value=${item} required @change=${choose(state)}>${options(items)}</ana-radio-group>
-        <ana-radio-group
-          variant="tile"
-          label=${t('What is it made of?', 'Waar is het van gemaakt?')}
-          name="material"
-          help=${helps[material] ?? (materials[material]?.fine ? helps.fine : t('It is on the label. If it is a mix, choose the first one.', 'Dat staat op het label. Is het een mix, kies dan de eerste.'))}
-          .value=${material}
-          required
-          @change=${choose(state)}
-        >${options(materials)}</ana-radio-group>
+        <ana-card>
+          <ana-radio-group variant="tile" label=${t('What is it?', 'Wat is het?')} name="item" .value=${item} required @change=${choose(state)}>${options(items)}</ana-radio-group>
+          <ana-radio-group
+            variant="tile"
+            label=${t('What is it made of?', 'Waar is het van gemaakt?')}
+            name="material"
+            help=${helps[material] ?? (materials[material]?.fine ? helps.fine : t('It is on the label. If it is a mix, choose the first one.', 'Dat staat op het label. Is het een mix, kies dan de eerste.'))}
+            .value=${material}
+            required
+            @change=${choose(state)}
+          >${options(materials)}</ana-radio-group>
+        </ana-card>
         ${buttons(state, t('Choose the damage', 'Kies de schade'), t('Back to the start', 'Terug naar het begin'), 'home')}
       </form>
     `,

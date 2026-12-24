@@ -72,6 +72,11 @@
   /* As wide as the messages, also if the scrollbar takes space. */
   padding-inline-end: var(--bar, 0px);
 }
+.assistant .who {
+  display: flex;
+  align-items: center;
+  gap: var(--ana-space-2);
+}
 .talk {
   overflow-y: auto;
   overscroll-behavior: contain;

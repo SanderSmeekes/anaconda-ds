@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.87.0
+
+*24 December 2026, 11:04*
+
+- **Meet Blep,** the snake in the experiment with an agent. A snake smells with its tongue, so when Blep looks for something, its tongue goes in and out.
+- The assistant is a panel next to the page, and every few words fade in. The proposal says so now.
+
 ## 0.86.0
 
 *24 December 2026, 10:51*

@@ -62,6 +62,19 @@ If someone asks for less movement, a paragraph is there at once. [Look at the th
 - If something fails, it MUST say what it does not know now. It MUST NOT guess.
 - If it can show a real control, like a list or a choice, it SHOULD do that and not write it out.
 
+## Blep
+
+The agent is a snake, and its name is **Blep**. A blep is when an animal forgets that its tongue is out. Nobody thinks that a snake is a person, so it is honest too.
+
+- A snake smells with its tongue. So when Blep looks for something, its tongue goes in and out: bloop, bloop, bloop. That takes the place of the spinner.
+- When it has nothing to do, it blinks, and flicks its tongue twice every 6 seconds.
+- For people who ask for less movement, its tongue is just out.
+- Blep is funny, but its text is not. If a parcel is lost, nobody wants a joke.
+- The words next to it always say what it does, because a tongue does not explain anything.
+- It is its own drawing, and not our logo. Another product can give the agent another animal, so the components do not know Blep.
+
+[Look at Blep](?path=/story/experiments-assistant--blep)
+
 ## What I leave out for now
 
 | Part | Why |
@@ -72,20 +85,20 @@ If someone asks for less movement, a paragraph is there at once. [Look at the th
 | Talking with your voice | It needs its own test, with real people |
 | Old talks in a list | That is `ana-list` on another page |
 
-## Questions for you
+## What we decided
 
-1. **Is it a page, or a panel next to a page?** Both work with the same parts. You can switch it in the controls. I would start with the panel, because then people keep seeing what they talk about.
-2. **How does text come in?** I like every few words that fade in.
-3. **Does the agent have a face or a name?** Now it only has the name of the site. I would keep it like that, so nobody thinks that it is a person.
-4. **When does it have to ask?** This is a good new round for Hiss or Kiss.
+1. **It is a panel next to the page,** so people keep seeing what they talk about. The same parts also work as a page.
+2. **Every few words fade in.**
+3. **It has a name and a face:** Blep, the snake.
+
+Still open: **when does it have to ask?** This is a good new round for Hiss or Kiss.
 
 ## What to do, in this order
 
-1. You try it, and say what feels wrong.
-2. Build `ana-prompt`, because it is the smallest and useful in more places, like for comments.
-3. Build `ana-activity` and `ana-message`.
-4. Put the assistant in Doormat, as a real template, and write the pattern.
-5. Ask three people to find their rain jacket.
+1. Build `ana-prompt`, because it is the smallest and useful in more places, like for comments.
+2. Build `ana-activity` and `ana-message`.
+3. Put the assistant in Doormat, as a real template, and write the pattern.
+4. Ask three people to find their rain jacket.
 
 ## What I looked at
 

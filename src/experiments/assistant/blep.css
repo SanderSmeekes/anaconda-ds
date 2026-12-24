@@ -1,0 +1,194 @@
+/* Blep. It takes our colours, so it fits in every theme and in the dark. */
+.blep {
+  --skin: var(--ana-palette-green-300);
+  --spot: var(--ana-palette-green-700);
+  --ink: var(--ana-palette-green-900);
+  --tongue: var(--ana-palette-pink-400);
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  width: 35px;
+  height: 30px;
+}
+.blep.is-lg i {
+  --big: 16px;
+}
+.blep.is-lg {
+  width: 112px;
+  height: 96px;
+}
+.blep svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.blep :is(.skin, .stripes) {
+  fill: none;
+  stroke: var(--skin);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.blep .stripes {
+  stroke: var(--spot);
+  stroke-linecap: butt;
+  stroke-dasharray: 4 9;
+  stroke-dashoffset: -4;
+}
+.blep .face {
+  fill: var(--skin);
+}
+.blep .eye {
+  fill: var(--ink);
+}
+.blep .shine {
+  fill: white;
+}
+.blep .tongue path {
+  fill: none;
+  stroke: var(--tongue);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Without movement, the tongue is just out. That is a real blep. */
+.blep .tongue,
+.blep .eye {
+  transform-box: fill-box;
+}
+.blep .tongue {
+  transform-origin: 0 50%;
+}
+.blep .eye {
+  transform-origin: 50% 50%;
+}
+/* Little rings of smell, bloop bloop bloop, only while it looks for something. */
+.blep i {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Calm: two quick flicks, and then a long time nothing. */
+  .blep .tongue {
+    animation: flick 6s linear infinite;
+  }
+  .blep .eye {
+    animation: blink 5s linear infinite;
+  }
+  .blep.is-busy .tongue {
+    animation: sniff 1.4s linear infinite;
+  }
+  .blep.is-busy .head {
+    transform-box: fill-box;
+    transform-origin: 0 100%;
+    animation: look 2.8s ease-in-out infinite;
+  }
+  .blep.is-busy i {
+    position: absolute;
+    display: block;
+    top: 14%;
+    left: 92%;
+    width: var(--big, 6px);
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    border: 1.5px solid var(--tongue);
+    border-radius: 50%;
+    opacity: 0;
+    animation: bloop 1.4s var(--ana-motion-easing-out) infinite;
+  }
+  .blep.is-busy i:nth-of-type(2) {
+    --to: 70%;
+    animation-delay: 0.12s;
+  }
+  .blep.is-busy i:nth-of-type(3) {
+    --to: -110%;
+    animation-delay: 0.24s;
+  }
+  .blep.is-happy .head {
+    transform-box: fill-box;
+    transform-origin: 0 100%;
+    animation: nod var(--ana-motion-duration-spring) var(--ana-motion-easing-spring);
+  }
+}
+@keyframes flick {
+  0%,
+  78%,
+  84%,
+  90%,
+  100% {
+    scale: 0 1;
+  }
+  80%,
+  82%,
+  86%,
+  88% {
+    scale: 1 1;
+  }
+}
+@keyframes sniff {
+  0%,
+  14%,
+  28%,
+  42%,
+  100% {
+    scale: 0 1;
+  }
+  5%,
+  9%,
+  19%,
+  23%,
+  33%,
+  37% {
+    scale: 1 1;
+  }
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    scale: 1 1;
+  }
+  97% {
+    scale: 1 0.1;
+  }
+}
+@keyframes look {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 6deg;
+  }
+}
+@keyframes bloop {
+  0% {
+    opacity: 0;
+    translate: -50% 0;
+    scale: 0.4;
+  }
+  25% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    translate: calc(-50% + var(--to, -20%)) -220%;
+    scale: 1.2;
+  }
+}
+@keyframes nod {
+  from {
+    scale: 1.06 0.9;
+  }
+}
+@media (forced-colors: active) {
+  .blep :is(.skin, .stripes, .tongue path) {
+    stroke: CanvasText;
+  }
+  .blep :is(.face, .eye) {
+    fill: CanvasText;
+  }
+  .blep .eye {
+    fill: Canvas;
+  }
+}

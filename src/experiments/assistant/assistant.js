@@ -3,6 +3,7 @@ import { keyed } from 'lit/directives/keyed.js';
 import '../../index.js';
 import { lessMotion } from '../../components/motion.js';
 import { again, afterChoice, afterNo, afterYes, answerTo, starters } from './scripts.js';
+import { blep } from './blep.js';
 import './assistant.css';
 
 /* The parts of an answer. Each one is a function that only draws, so every part can also stand on its own. */
@@ -29,7 +30,7 @@ const textPart = ({ paragraphs, shown = Infinity }, { way }) => {
 
 const workPart = ({ done, steps, at = steps.length }) =>
   at < steps.length
-    ? html`<div class="work"><p style="display: flex; align-items: center; gap: var(--ana-space-2)"><ana-spinner size="sm" aria-hidden="true"></ana-spinner><span class="now">${keyed(at, html`<span>${steps[at].now}</span>`)}</span></p></div>`
+    ? html`<div class="work"><p style="display: flex; align-items: center; gap: var(--ana-space-2)">${blep({ mood: 'busy' })}<span class="now">${keyed(at, html`<span>${steps[at].now}</span>`)}</span></p></div>`
     : html`
         <details class="work">
           <summary><span class="arrow"><ana-icon icon="next" size="sm"></ana-icon></span>${done}</summary>
@@ -107,7 +108,7 @@ export const turnView = (turn, tools) => html`
   <div class="turn ${tools.isNewest ? 'is-newest is-new' : ''}">
     ${turn.asked ? html`<article class="said"><h2 class="hidden">You said</h2>${turn.asked}</article>` : nothing}
     <article class="answer" aria-busy=${turn.isBusy ? 'true' : 'false'}>
-      <h2 class="hidden" tabindex="-1">Doormat said</h2>
+      <h2 class="hidden" tabindex="-1">Blep said</h2>
       ${turn.parts.map((one) => part(one, tools))}
       ${!turn.isBusy && !waits(turn) && turn.parts.some(({ kind }) => kind === 'text')
         ? html`<ana-button size="sm" variant="ghost" style="margin-inline-start: calc(-2px - var(--ana-space-6))" done-label="Copied" @click=${(event) => copy(event, turn)}>Copy</ana-button>`
@@ -161,7 +162,7 @@ const spoken = (turn, from = 0) =>
     .filter(Boolean)
     .join(' ');
 
-export const startAssistant = ({ way = 'fade', speed = 1, place = 'page' } = {}) => {
+export const startAssistant = ({ way = 'fade', speed = 1, place = 'panel' } = {}) => {
   const root = document.createElement('div');
   const turns = [];
   let status = '';
@@ -182,10 +183,10 @@ export const startAssistant = ({ way = 'fade', speed = 1, place = 'page' } = {})
 
   const draw = () => {
     const chat = html`
-      <section class="assistant" aria-label="Doormat assistant" @keydown=${({ key }) => key === 'Escape' && isBusy() && stop()}>
+      <section class="assistant" aria-label="Blep, the assistant" @keydown=${({ key }) => key === 'Escape' && isBusy() && stop()}>
         <header class="top">
           <div class="column">
-            <h1 class="ana-text-md-semibold" style="margin: 0">Ask Doormat</h1>
+            <div class="who">${blep({ mood: turns.length && !isBusy() ? 'happy' : 'calm' })}<h1 class="ana-text-md-semibold" style="margin: 0">Blep</h1><p class="ana-text-sm-regular muted">Helps you with Doormat</p></div>
             ${turns.length ? html`<ana-button size="sm" variant="ghost" @click=${restart}>New question</ana-button>` : nothing}
           </div>
         </header>
@@ -193,7 +194,7 @@ export const startAssistant = ({ way = 'fade', speed = 1, place = 'page' } = {})
           <div class="column">
             ${turns.length
               ? turns.map((turn, index) => keyed(turn.id, turnView(turn, { way: lessMotion.matches ? 'whole' : way, ask, isNewest: index === turns.length - 1, answer: index === turns.length - 1 ? answer : null })))
-              : html`<div class="hello"><h2 class="ana-text-2xl-semibold">What do you want to know about your parcels?</h2>${part({ kind: 'starters' }, { ask })}</div>`}
+              : html`<div class="hello">${blep({ size: 'lg' })}<h2 class="ana-text-2xl-semibold">Hi, I am Blep. What do you want to know about your parcels?</h2>${part({ kind: 'starters' }, { ask })}</div>`}
           </div>
         </div>
         <div class="bottom"><div class="prompt-area column">
@@ -233,7 +234,7 @@ export const startAssistant = ({ way = 'fade', speed = 1, place = 'page' } = {})
     const turn = turns.at(-1);
     const from = turn.parts.length;
     turn.isBusy = true;
-    status = 'Doormat is busy.';
+    status = 'Blep is busy.';
     draw();
     try {
       for (const one of parts) {

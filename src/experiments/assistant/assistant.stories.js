@@ -1,5 +1,6 @@
 import { html } from 'lit';
 import { ref } from 'lit/directives/ref.js';
+import { blep } from './blep.js';
 import { part, promptView, showText, startAssistant, turnView } from './assistant.js';
 
 export default { title: 'Experiments/Assistant/Examples', id: 'experiments-assistant', tags: ['!autodocs', 'experiment'] };
@@ -8,18 +9,18 @@ export default { title: 'Experiments/Assistant/Examples', id: 'experiments-assis
 export const TryIt = {
   name: 'Try it',
   parameters: { layout: 'fullscreen' },
-  args: { way: 'fade', speed: 1, place: 'page' },
+  args: { way: 'fade', speed: 1, place: 'panel' },
   argTypes: {
     way: { name: 'How text comes in', control: 'inline-radio', options: ['fade', 'plain', 'whole'] },
     speed: { name: 'Speed', control: { type: 'range', min: 0.5, max: 4, step: 0.5 } },
-    place: { name: 'Where it is', control: 'inline-radio', options: ['page', 'panel'] },
+    place: { name: 'Where it is', control: 'inline-radio', options: ['panel', 'page'] },
   },
   render: startAssistant,
 };
 
 const example = ['Your rain jacket is on its way back to the shop. It was at Corner Books from 6 January, and you did not pick it up in time.', 'I can ask the shop to send it again, or ask for your €89.00 back.'];
 const ways = {
-  fade: ['Every few words fade in', 'Calm, and you see that it is busy. My choice.'],
+  fade: ['Every few words fade in', 'Calm, and you see that it is busy. This is the one we chose.'],
   plain: ['Words are just there', 'The fastest, but it blinks a bit.'],
   whole: ['One paragraph at a time', 'The quietest. Everyone who asks for less movement gets this one.'],
 };
@@ -27,7 +28,7 @@ const play = (root) => {
   for (const box of root.querySelectorAll('[data-way]')) showText(box, box.dataset.way, example);
 };
 
-/** The same answer, three times. Which one do you like? */
+/** The same answer, three times. We chose the first one. */
 export const HowTextComesIn = {
   name: 'How text comes in',
   parameters: { layout: 'padded' },
@@ -70,6 +71,27 @@ export const TheParts = {
       ${show('Where it comes from', part({ kind: 'sources', list: [{ label: 'Blue Van, tracking', href: '#tracking' }, { label: 'Your parcels', href: '#parcels' }] }))}
       ${show('Something went wrong', part({ kind: 'error', text: 'Postbird does not answer. So I do not know if someone else can pick it up.' }))}
       ${show('You stopped it', part({ kind: 'stopped' }))}
+    </div>
+  `,
+};
+
+/** Blep has three moods. A blep is when an animal forgets that its tongue is out. */
+export const Blep = {
+  parameters: { layout: 'padded' },
+  render: () => html`
+    <div class="sheet has-three">
+      ${[
+        ['calm', 'Calm', 'It blinks, and flicks its tongue twice every 6 seconds.'],
+        ['busy', 'Busy', 'A snake smells with its tongue. So when Blep looks for something: bloop, bloop, bloop.'],
+        ['happy', 'Done', 'When the answer is there, it nods once.'],
+      ].map(([mood, name, why]) => html`
+        <section>
+          ${blep({ mood, size: 'lg' })}
+          ${blep({ mood })}
+          <h2 class="ana-text-lg-semibold">${name}</h2>
+          <p class="ana-text-sm-regular" style="color: var(--ana-color-text-muted)">${why}</p>
+        </section>
+      `)}
     </div>
   `,
 };

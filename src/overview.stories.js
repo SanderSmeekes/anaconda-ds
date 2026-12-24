@@ -45,6 +45,7 @@ const all = {
     'App header': html`<ana-app-header brand="Commonroom" account="Robin de Vries" photo=${photoOf('Robin de Vries')}>${logo}</ana-app-header>`,
     Breadcrumb: html`<ana-breadcrumb><ana-breadcrumb-item label="Projects" href="#projects"></ana-breadcrumb-item><ana-breadcrumb-item label="New website"></ana-breadcrumb-item></ana-breadcrumb>`,
     Search: html`<ana-search label="Search stories and people"></ana-search>`,
+    Sidebar: html`<ana-sidebar brand="Sam Bakker" help="Illustrator" style="position: static; height: auto"><ana-sidebar-item label="All work" href="#work" here></ana-sidebar-item><ana-sidebar-group label="Drawings"><ana-sidebar-item label="The museum" href="#museum" end="2026"></ana-sidebar-item><ana-sidebar-item label="Six blocks" href="#blocks" end="2025"></ana-sidebar-item></ana-sidebar-group></ana-sidebar>`,
     Stepper: html`<ana-stepper label="Your order" current="2"><ana-step label="Address"></ana-step><ana-step label="Delivery"></ana-step><ana-step label="Payment"></ana-step></ana-stepper>`,
     Tabs: html`<ana-tabs label="Spending"><ana-tab label="Week" open><p>€260.74</p></ana-tab><ana-tab label="Month"><p>€1,204.10</p></ana-tab></ana-tabs>`,
   },

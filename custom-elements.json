@@ -4089,6 +4089,11 @@
             },
             {
               "kind": "Template",
+              "name": "Book: day and time",
+              "story": "templates-appointments--day-and-time"
+            },
+            {
+              "kind": "Template",
               "name": "Book: your details",
               "story": "templates-appointments--details"
             },

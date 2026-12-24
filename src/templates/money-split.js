@@ -6,7 +6,7 @@ import { send } from './commonroom.js';
 import { amountOf, cents, contact, contacts, divide, me, money, readPercent, wait } from './money-data.js';
 import './checkout.css';
 
-// Splitting a bill, in three steps. It has the same layout as Checkout: the task on the left, and the bill next to it.
+// Splitting a bill, in three steps. It uses the fields of Checkout, but the bill is short, so it is one line below the title and not a card.
 
 export const newSplit = () => ({ amount: '', title: '', receipt: false, people: [], asked: '', mode: 'equal', typed: { percent: {}, exact: {} }, errors: {}, last: '' });
 
@@ -23,35 +23,24 @@ const stepper = (current, state) => html`
   </ana-stepper>
 `;
 
-/** One step, with what you filled in so far next to it. */
-const step = (state, page, number, title, content) => {
-  const { split } = state;
-  return shell(
+/** What someone filled in until now, in one line below the title. */
+const chosen = ({ title, amount, people }) => `${title}. You paid ${money(cents(amount))}${people.length ? `, for ${people.length + 1} people` : ''}.`;
+
+const step = (state, page, number, title, content) =>
+  shell(
     state,
     page,
     html`
-      <div class=${number > 1 ? 'checkout with-order' : 'checkout task'}>
-        <div class="wide">${stepper(number, state)}</div>
-        <h1 class="wide ana-text-3xl-semibold" tabindex="-1">${title}</h1>
+      <div class="checkout task">
+        ${stepper(number, state)}
+        <div class="title">
+          <h1 class="ana-text-3xl-semibold" tabindex="-1">${title}</h1>
+          ${number > 1 ? html`<p class="ana-text-md-regular muted">${chosen(state.split)}</p>` : nothing}
+        </div>
         <div class="steps">${content}</div>
-        ${number > 1
-          ? html`
-              <div class="aside">
-                <ana-card>
-                  <h2 slot="heading">${split.title}</h2>
-                  <ana-facts>
-                    <ana-fact label="You paid">${money(cents(split.amount))}</ana-fact>
-                    <ana-fact label="People, with you">${split.people.length + 1}</ana-fact>
-                    ${split.receipt ? html`<ana-fact label="Receipt">Added</ana-fact>` : nothing}
-                  </ana-facts>
-                </ana-card>
-              </div>
-            `
-          : nothing}
       </div>
     `,
   );
-};
 
 const go = (state, page) => ({ currentTarget }) => open(currentTarget, state, page);
 

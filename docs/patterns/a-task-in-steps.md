@@ -6,10 +6,10 @@
 
 | Part | What it is | Rule |
 | --- | --- | --- |
-| Where you are | `ana-stepper` above the title, with `can-go-back` | It starts on the same line as the title. It is never in the middle |
+| Where you are | `ana-stepper` above the title, with `can-go-back` | It starts on the same line as the title, and is not centred above it |
 | The question | One `h1`, like "When do you want to come?" | A step has one question. The title gets the focus when the step opens |
 | What you chose before | One line of text below the title | More than one line goes in a card next to the form. On a phone that card is one line that opens |
-| The answer | One column of fields, not wider than `--ana-size-page-text` | The look for a choice is in [Which component?](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/which-component.md) |
+| The answer | One column of fields in the middle of the page, not wider than `--ana-size-page-text` | The look for a choice is in [Which component?](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/which-component.md) |
 | Go on | A primary `ana-button` with `type="submit"` in an `ana-button-group` | It says what comes next, like "Choose delivery", and not "Next" |
 | Go back | A `ghost` button next to it | It says where to, like "Back to address" |
 

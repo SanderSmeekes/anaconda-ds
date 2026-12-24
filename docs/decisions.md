@@ -2,6 +2,14 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 106. A task is in the middle of the page
+
+A form or a step is 640 pixels wide, and it started at the left side of a page of 1120. So if you went from a normal page to the first step, everything seemed to move to the left, with nothing next to it. Now the whole column is in the middle, also the stepper and the title. The text in it still starts on one line (decision 88).
+
+- **It is one rule in `commonroom.css`,** for every page with the class `task`. So a new page gets it too.
+- **The checkout stays the same.** What you pay is next to the step, so the two columns already fill the page.
+- **Splitting a bill has no card next to it anymore.** Its first step had no card and the others did, so the page would jump. What was in the card is short, so it is one line below the title, the same as when you book.
+
 ## 105. One size for a big number
 
 A tile with one number needs a number that you see first. The largest size was 36, the title of a page, so both example sites with a bento made up their own size of 72. Now that is `4xl`. It is twice the title of a page, with nothing in between, so there is no doubt about which one to use. It is only for a number of a few characters, and never for a title. This adds one size to decision 13.

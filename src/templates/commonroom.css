@@ -132,7 +132,11 @@ html:has(.commonroom, .stories) {
   object-fit: cover;
 }
 
-/* One task on its own page, like cancelling. The lines are not longer than you can read. */
+/* One task on its own page, like cancelling. The lines are not longer than you can read.
+   The whole column is in the middle of the page, also the stepper and the title above it. */
+.commonroom main:has(> .task) {
+  max-width: calc(var(--ana-size-page-text) + 2 * var(--side));
+}
 .commonroom .task,
 .commonroom .task form {
   display: grid;

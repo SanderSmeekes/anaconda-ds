@@ -5871,16 +5871,6 @@
             },
             {
               "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
-            },
-            {
-              "kind": "Template",
               "name": "Cards",
               "story": "templates-money--cards"
             },
@@ -6047,16 +6037,6 @@
               "kind": "Template",
               "name": "Split: the bill",
               "story": "templates-money--split-the-bill"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the people",
-              "story": "templates-money--split-people"
-            },
-            {
-              "kind": "Template",
-              "name": "Split: the parts",
-              "story": "templates-money--split-parts"
             },
             {
               "kind": "Template",

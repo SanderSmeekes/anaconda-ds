@@ -63,7 +63,7 @@ These are in `src/templates/commonroom.css`. A page MUST use them before it make
 | Class | What it does |
 | --- | --- |
 | `commonroom` | Around every page, also of another site. It has the background and the space at the sides |
-| `task` | One column that is easy to read, for a form or one step |
+| `task` | One column that is easy to read, for a form or one step. Put it straight in `main`, and then everything in `main` is in the middle of the page |
 | `with-sidebar` | Next to `commonroom`, on a page with an `ana-sidebar`. From 960 pixels, the sidebar and `main` are next to each other |
 | `title` | The title with the line below it |
 | `project` | Two columns on a large screen, a wide one and a small one. Put a `part` in each |

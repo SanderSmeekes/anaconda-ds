@@ -14,7 +14,7 @@ export default {
 // The links go nowhere, because there is only one page.
 const stay = (event) => event.target.closest('a') && event.preventDefault();
 
-const page = ({ brand, links, title, text, tiles }) => html`
+const page = ({ brand, links, title, text, layout, tiles }) => html`
   <div class="commonroom" @click=${stay}>
     <ana-app-header brand=${brand} href="#home">${links.map((link) => html`<ana-nav-item slot="links" label=${link} href="#${link}"></ana-nav-item>`)}</ana-app-header>
     <main>
@@ -22,7 +22,7 @@ const page = ({ brand, links, title, text, tiles }) => html`
         <h1 class="ana-text-3xl-semibold">${title}</h1>
         <p class="ana-text-lg-regular muted">${text}</p>
       </div>
-      <div class="bento">${tiles}</div>
+      <ana-bento class="bento" layout=${layout}>${tiles}</ana-bento>
     </main>
   </div>
 `;
@@ -43,18 +43,19 @@ export const AContentSite = {
       links: ['Stories', 'Tides', 'Finds'],
       title: 'One beach, walked every day',
       text: 'What the sea leaves behind in Marram Bay, twice a day.',
+      layout: 'start',
       tiles: html`
-        <ana-card class="large">
+        <ana-card>
           <h2 slot="heading"><a class="ana-link ana-link-card" href="#today">Low water is at 14:20 today</a></h2>
           ${goes}
           <p>You can walk to the wreck from 12:50 to 15:50. Take boots, because the last part stays wet.</p>
           ${tide({ now: 10.75 })}
         </ana-card>
         <ana-card>
-          <p class="big">6.4 <small>m</small></p>
+          <p class="ana-text-4xl-semibold">6.4 <span class="ana-text-3xl-semibold">m</span></p>
           <p class="muted at-the-end">between high and low water today. That is a house with two floors.</p>
         </ana-card>
-        <ana-card class="tall">
+        <ana-card>
           <h2 slot="heading"><a class="ana-link ana-link-card" href="#cockle">Count the winters on a cockle</a></h2>
           ${goes}
           <p>It stops growing in the cold, and that leaves a dark ring. This one had three.</p>
@@ -66,13 +67,13 @@ export const AContentSite = {
           <p class="muted">Two days after the full moon.</p>
           <div class="at-the-end">${moons([0.72, 0.82, 0.91, 0.97, 1])}</div>
         </ana-card>
-        <ana-card class="wide">
+        <ana-card>
           <figure>
             <blockquote>“The sea gives the beach back twice a day. I only have to be on time.”</blockquote>
             <figcaption class="ana-text-sm-regular muted">Ida Marsh, walks here since 1988</figcaption>
           </figure>
         </ana-card>
-        <ana-card class="wide">
+        <ana-card>
           <h2 slot="heading">New this week</h2>
           <ana-list>
             <ana-list-item><p><a class="ana-link" href="#bottle">A bottle from 1931, with the cork still in</a></p><span slot="end" class="ana-text-sm-regular muted">Wednesday</span></ana-list-item>
@@ -87,7 +88,7 @@ export const AContentSite = {
 /**
  * The same grid on a site with another job. Noor repairs knitted things, so the tiles are about trust, price and waiting.
  *
- * This is the question for the system: does a completely different site need it too?
+ * This was the question for the system: does a completely different site need it too? It does, so now there is an `ana-bento`, and both sites use it. The drawings are only here.
  */
 export const ASiteForAService = {
   name: 'A site for a service',
@@ -97,34 +98,35 @@ export const ASiteForAService = {
       links: ['Prices', 'How it works', 'About Noor'],
       title: 'A hole in your favourite sweater? I knit it closed.',
       text: 'Send it with the post, or bring it to my kitchen table in Utrecht.',
+      layout: 'end',
       tiles: html`
         <ana-card>
-          <p class="big">212</p>
+          <p class="ana-text-4xl-semibold">212</p>
           <p class="muted at-the-end">holes closed last year. Most of them were elbows.</p>
         </ana-card>
         <ana-card>
-          <p class="big">1 <small>week</small></p>
+          <p class="ana-text-4xl-semibold">1 <span class="ana-text-3xl-semibold">week</span></p>
           <p class="muted at-the-end">for a small repair, from the day that I get it.</p>
         </ana-card>
-        <ana-card class="large">
+        <ana-card>
           <h2 slot="heading"><a class="ana-link ana-link-card" href="#colour">A repair that you may see</a></h2>
           ${goes}
           <p>I can match the wool, or choose a colour that shows where the hole was.</p>
           ${knit()}
         </ana-card>
-        <ana-card class="wide">
+        <ana-card>
           <figure>
             <blockquote>“My grandmother made it in 1974. Now it has her stitches and Noor’s.”</blockquote>
             <figcaption class="ana-text-sm-regular muted">Tess, green cardigan</figcaption>
           </figure>
         </ana-card>
-        <ana-card class="wide">
+        <ana-card>
           <h2 slot="heading">What it costs</h2>
           <ana-list>
             ${Object.values(sizes).map(({ name, price: cents }) => html`<ana-list-item><p>${name.en}</p><span slot="end">${money(cents, 'en')}</span></ana-list-item>`)}
           </ana-list>
         </ana-card>
-        <ana-card class="wide">
+        <ana-card>
           <h2 slot="heading">Is there room this week?</h2>
           <p>Yes, for two more. After that, your repair starts on Monday 18 January.</p>
           <ana-meter class="at-the-end" label="Repairs this week" end="4 of 6" percent="67"></ana-meter>

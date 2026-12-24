@@ -326,6 +326,7 @@ The font comes from the theme. Glossy uses [Figtree](https://fonts.google.com/sp
 | `--ana-font-size-xl` | 20px | The heading of a card. |
 | `--ana-font-size-2xl` | 22px | The title of a part of a page, or a heading in a long text. |
 | `--ana-font-size-3xl` | 36px | The title of a page. |
+| `--ana-font-size-4xl` | 72px | One big number, like in a tile of a bento. Never for a title or a sentence. |
 | `--ana-font-line-height-xs` | 16px |  |
 | `--ana-font-line-height-sm` | 20px |  |
 | `--ana-font-line-height-md` | 24px |  |
@@ -333,6 +334,7 @@ The font comes from the theme. Glossy uses [Figtree](https://fonts.google.com/sp
 | `--ana-font-line-height-xl` | 28px |  |
 | `--ana-font-line-height-2xl` | 30px |  |
 | `--ana-font-line-height-3xl` | 40px |  |
+| `--ana-font-line-height-4xl` | 72px |  |
 | `--ana-font-letter-spacing-xs` | 0.1px |  |
 | `--ana-font-letter-spacing-sm` | 0px |  |
 | `--ana-font-letter-spacing-md` | 0px |  |
@@ -340,6 +342,7 @@ The font comes from the theme. Glossy uses [Figtree](https://fonts.google.com/sp
 | `--ana-font-letter-spacing-xl` | -0.3px |  |
 | `--ana-font-letter-spacing-2xl` | -0.5px |  |
 | `--ana-font-letter-spacing-3xl` | -1.1px |  |
+| `--ana-font-letter-spacing-4xl` | -2.8px |  |
 
 <!-- end -->
 

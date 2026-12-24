@@ -936,6 +936,16 @@ const tests = {
     await press('Space');
     expect('Space closes the item', (await get('x', 'open')) === false);
   },
+  'ana-bento': async () => {
+    const tile = (id) => `<ana-card><h2 slot="heading"><a class="ana-link ana-link-card" id="${id}" href="#${id}">Title</a></h2></ana-card>`;
+    await show(`<ana-bento layout="end">${['x', 'y', 'z', 'w'].map(tile).join('')}</ana-bento>`);
+    for (const id of ['x', 'y', 'z', 'w']) {
+      await press('Tab');
+      expect(`Tab goes through the tiles in the order of the page, now to ${id}`, (await focused()) === id);
+    }
+    await press('Tab');
+    expect('Tab leaves it', (await focused()) === 'after');
+  },
   'ana-timeline': async () => {
     await show('<ana-timeline><ana-timeline-item id="x" time="10:42" heading="News" href="#x"></ana-timeline-item><ana-timeline-item time="09:15" heading="No link"></ana-timeline-item><ana-timeline-item id="y" time="Monday" heading="More" href="#y"></ana-timeline-item></ana-timeline>');
     await press('Tab');

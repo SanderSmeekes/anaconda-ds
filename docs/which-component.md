@@ -156,6 +156,14 @@ The number of options can change, like the free times on a day. Choose the look 
 | Is one of a row to look through, like stories or products | `ana-card`, with `ana-link-card` on the link in the title |
 | Is one of a row like that, on a white surface | The same, with `variant="plain"` |
 
+### Bento, cards or a list?
+
+| The things | Use |
+| --- | --- |
+| Are a first look at a site or a subject, and each one shows something else, like a number, a quote or a drawing | `ana-bento` with an `ana-card` for each. Three to eight of them |
+| Are of the same kind, and people look through them, like stories or products | An `ana-card` for each, all the same size |
+| Are of the same kind, and people look for one of them | `ana-list` |
+
 ### List, accordion or toggletip?
 
 | People | Use |

@@ -182,37 +182,39 @@ export const whenPage = (visit) => {
         ? html`<ana-banner tone="info"><p>With ${name}, your appointment takes ${howLong(minutes)}. That does not fit on ${when(visit.booked)}, so choose a new time.</p></ana-banner>`
         : nothing}
       <form @submit=${next}>
-        <ana-radio-group variant="tile" label="Day" name="day" .value=${other ? 'other' : day} required @change=${chooseDay}>
-          ${days.map((option) => html`<ana-radio value=${option} label=${dayName(option)} help=${date(option)}></ana-radio>`)}
-          <ana-radio value="other" label="Another" help="day"></ana-radio>
-        </ana-radio-group>
-        ${other
-          ? html`
-              <ana-text-field
-                class="short"
-                type="date"
-                label="Which day?"
-                name="date"
-                help="From Tuesday to Saturday, until 14 April."
-                min=${firstDay}
-                max=${lastDay}
-                .value=${day}
-                .error=${problemWith(visit)}
-                required
-                @change=${chooseDate}
-              ></ana-text-field>
-            `
-          : nothing}
-        ${times.length
-          ? html`
-              <ana-radio-group variant="tile" label="Time" name="time" .value=${time} required @change=${chooseTime}>
-                ${times.map((option) => html`<ana-radio value=${option} label=${option}></ana-radio>`)}
-              </ana-radio-group>
-            `
-          : nothing}
-        <p class="ana-text-sm-regular muted" role="status">
-          ${times.length ? `${times.length} ${times.length === 1 ? 'time' : 'times'} free on ${inWords(day)}.` : 'Choose a day, and you see the times that are free.'}
-        </p>
+        <ana-card>
+          <ana-radio-group variant="tile" label="Day" name="day" .value=${other ? 'other' : day} required @change=${chooseDay}>
+            ${days.map((option) => html`<ana-radio value=${option} label=${dayName(option)} help=${date(option)}></ana-radio>`)}
+            <ana-radio value="other" label="Another" help="day"></ana-radio>
+          </ana-radio-group>
+          ${other
+            ? html`
+                <ana-text-field
+                  class="short"
+                  type="date"
+                  label="Which day?"
+                  name="date"
+                  help="From Tuesday to Saturday, until 14 April."
+                  min=${firstDay}
+                  max=${lastDay}
+                  .value=${day}
+                  .error=${problemWith(visit)}
+                  required
+                  @change=${chooseDate}
+                ></ana-text-field>
+              `
+            : nothing}
+          ${times.length
+            ? html`
+                <ana-radio-group variant="tile" label="Time" name="time" .value=${time} required @change=${chooseTime}>
+                  ${times.map((option) => html`<ana-radio value=${option} label=${option}></ana-radio>`)}
+                </ana-radio-group>
+              `
+            : nothing}
+          <p class="ana-text-sm-regular muted" role="status">
+            ${times.length ? `${times.length} ${times.length === 1 ? 'time' : 'times'} free on ${inWords(day)}.` : 'Choose a day, and you see the times that are free.'}
+          </p>
+        </ana-card>
         ${buttons(visit, 'Fill in your details', 'Back to treatments', treatmentPage)}
       </form>
     `,

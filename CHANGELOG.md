@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.97.0
+
+*24 December 2026, 14:37*
+
+- **The Good Cut:** the day and the time are in one card, the same as the first step at Noor Mends.
+
 ## 0.96.0
 
 *24 December 2026, 13:58*

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.89.0
+
+*24 December 2026, 11:35*
+
+- **The words inside the components are in English and Dutch.** They follow the `lang` of the page, also when it changes while the page is open. Dates, amounts and lists do the same (decision 101).
+- **You can add a language** with `addLanguage`.
+- **Storybook** has the language in the toolbar.
+- `npm run check` finds a fixed word in a component.
+- **Fixed:** the keyboard test of the file upload failed about half of the time, because the test listened too late. The component was fine.
+- **Changed:** `label` of `ana-breadcrumb`, `all` of `ana-filter` and `action` of `ana-embed` are empty by default. You see the same words as before.
+- Noor Mends is all in Dutch now, if you choose Dutch.
+
 ## 0.88.0
 
 *24 December 2026, 11:23*

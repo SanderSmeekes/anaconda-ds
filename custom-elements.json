@@ -2708,8 +2708,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "What a screen reader calls it. Only change it for another language.",
-              "default": "'Breadcrumb'",
+              "description": "What a screen reader calls it. Without it, that is \"Breadcrumb\" in the language of the page.",
+              "default": "''",
               "attribute": "label"
             }
           ],
@@ -2719,8 +2719,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "What a screen reader calls it. Only change it for another language.",
-              "default": "'Breadcrumb'",
+              "description": "What a screen reader calls it. Without it, that is \"Breadcrumb\" in the language of the page.",
+              "default": "''",
               "fieldName": "label"
             }
           ],
@@ -5473,8 +5473,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "The text on the button.",
-              "default": "'Show it'",
+              "description": "The text on the button. Without it, the button says \"Show it\" in the language of the page.",
+              "default": "''",
               "attribute": "action"
             },
             {
@@ -5532,8 +5532,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "The text on the button.",
-              "default": "'Show it'",
+              "description": "The text on the button. Without it, the button says \"Show it\" in the language of the page.",
+              "default": "''",
               "fieldName": "action"
             },
             {
@@ -6619,8 +6619,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "The first option, that shows everything. It is on as long as nothing else is.",
-              "default": "'All'",
+              "description": "The first option, that shows everything. Without it, the filter says \"All\" in the language of the page. It is on as long as nothing else is.",
+              "default": "''",
               "attribute": "all"
             },
             {
@@ -6660,8 +6660,8 @@
               "type": {
                 "text": "string"
               },
-              "description": "The first option, that shows everything. It is on as long as nothing else is.",
-              "default": "'All'",
+              "description": "The first option, that shows everything. Without it, the filter says \"All\" in the language of the page. It is on as long as nothing else is.",
+              "default": "''",
               "fieldName": "all"
             },
             {
@@ -12187,6 +12187,12 @@
             }
           ],
           "members": [
+            {
+              "kind": "method",
+              "name": "nameSort",
+              "description": "On a phone, this is above the buttons that sort.",
+              "privacy": "private"
+            },
             {
               "kind": "method",
               "name": "measure",

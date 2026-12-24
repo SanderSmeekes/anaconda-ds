@@ -9,7 +9,7 @@ export default {
   component: 'ana-breadcrumb',
   subcomponents: { 'ana-breadcrumb-item': 'ana-breadcrumb-item' },
   tags: ['draft'],
-  args: { label: 'Breadcrumb' },
+  args: { label: '' },
   render: ({ label }) => html`
     <ana-breadcrumb label=${label} style="width: 560px; max-width: 100%" @click=${stay}>
       <ana-breadcrumb-item label="Shop" href="#shop"></ana-breadcrumb-item>

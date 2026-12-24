@@ -4,6 +4,7 @@ import { live } from 'lit/directives/live.js';
 import { choiceCard, choiceStyles } from '../choice-styles.js';
 import { RequiredController } from '../required.js';
 import './ana-radio.js';
+import { Language } from '../words.js';
 
 /**
  * Chooses one option from a short list, where people see all options at once.
@@ -112,11 +113,13 @@ export class AnaRadioGroup extends FormControl {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.internals = this.attachInternals();
     /** @ignore */
     this.check = new RequiredController(this, {
       missing: () => !this.value,
-      message: 'Choose one option.',
+      message: () => this.language.words.chooseOne,
       anchor: () => this.renderRoot.querySelector('input'),
     });
     /** The question. Always needed. */

@@ -4,6 +4,7 @@ import { live } from 'lit/directives/live.js';
 import { fieldStyles, labelText } from '../field-styles.js';
 import '../icon/ana-icon.js';
 import { RequiredController } from '../required.js';
+import { Language } from '../words.js';
 
 /**
  * Chooses one option from a long list, like a language or a time zone. It is the select of the browser, so it works well on a phone.
@@ -73,11 +74,13 @@ export class AnaSelect extends FormControl {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.internals = this.attachInternals();
     /** @ignore */
     this.check = new RequiredController(this, {
       missing: () => !this.value,
-      message: 'Choose one option.',
+      message: () => this.language.words.chooseOne,
       anchor: () => this.renderRoot.querySelector('select'),
     });
     /** Name of the select. Always needed. */

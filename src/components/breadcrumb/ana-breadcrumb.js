@@ -1,5 +1,6 @@
 import { LitElement, css, html } from 'lit';
 import './ana-breadcrumb-item.js';
+import { Language } from '../words.js';
 
 /**
  * Shows where a page is in the site, and the way back up. The last item is the page you are on.
@@ -38,8 +39,10 @@ export class AnaBreadcrumb extends LitElement {
 
   constructor() {
     super();
-    /** What a screen reader calls it. Only change it for another language. */
-    this.label = 'Breadcrumb';
+    /** @ignore */
+    this.language = new Language(this);
+    /** What a screen reader calls it. Without it, that is "Breadcrumb" in the language of the page. */
+    this.label = '';
   }
 
   /** @private */
@@ -51,7 +54,7 @@ export class AnaBreadcrumb extends LitElement {
   }
 
   render() {
-    return html`<nav aria-label=${this.label}><div role="list"><slot @slotchange=${this.place}></slot></div></nav>`;
+    return html`<nav aria-label=${this.label || this.language.words.breadcrumb}><div role="list"><slot @slotchange=${this.place}></slot></div></nav>`;
   }
 }
 

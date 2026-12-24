@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { focusRing } from '../focus-styles.js';
 import '../icon/ana-icon.js';
 import './ana-step.js';
+import { Language } from '../words.js';
 
 /**
  * Shows where someone is in a task with a few steps, what is done and what is still to come.
@@ -264,6 +265,8 @@ export class AnaStepper extends LitElement {
 
   constructor() {
     super();
+    /** @ignore */
+    this.language = new Language(this);
     /** What the steps are for, like "Your order". Only screen readers say it. */
     this.label = '';
     /** The number of the step someone is in now. The steps before it are done. With one more than the number of steps, all of them are done. */
@@ -297,7 +300,7 @@ export class AnaStepper extends LitElement {
     const content = html`
       <span class="mark" aria-hidden="true">${state === 'done' ? html`<ana-icon icon="check" size="sm"></ana-icon>` : index + 1}</span>
       <span class="text">
-        <span class="name"><span>${label}</span>${state === 'done' ? html`<span class="hidden">, done</span>` : nothing}</span>
+        <span class="name"><span>${label}</span>${state === 'done' ? html`<span class="hidden">, ${this.language.words.done.toLowerCase()}</span>` : nothing}</span>
         ${help ? html`<span class="help">${help}</span>` : nothing}
       </span>
     `;
@@ -318,7 +321,7 @@ export class AnaStepper extends LitElement {
     const shown = Math.min(current, steps.length);
     return html`
       <div class="short" aria-hidden="true">
-        <p class="count">${current > steps.length ? 'Done' : `Step ${shown} of ${steps.length}`}</p>
+        <p class="count">${current > steps.length ? this.language.words.done : this.language.words.step(shown, steps.length)}</p>
         <p class="now"><span class="name">${steps[shown - 1]?.label}</span></p>
         <div class="parts">${steps.map((_, index) => html`<span class=${state(index)}></span>`)}</div>
       </div>

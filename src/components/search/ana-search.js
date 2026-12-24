@@ -4,6 +4,7 @@ import { FormControl } from '../form-control.js';
 import { focusRing } from '../focus-styles.js';
 import '../icon/ana-icon.js';
 import './ana-search-result.js';
+import { Language } from '../words.js';
 
 const GAP = 8;
 // The least width of the results, if it fits.
@@ -363,6 +364,8 @@ export class AnaSearch extends FormControl {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.internals = this.attachInternals();
     /** What someone can find, like "Search stories". You see it as long as the bar is empty. */
     this.label = '';
@@ -564,7 +567,8 @@ export class AnaSearch extends FormControl {
       groups.at(-1).items.push([result, index]);
     });
     const typed = value.trim();
-    const said = !visible ? '' : this.loading ? 'Searching' : results.length === 1 ? '1 result' : `${results.length} results`;
+    const { words } = this.language;
+    const said = !visible ? '' : this.loading ? words.searching : words.results(results.length);
     return html`
       ${small
         ? html`<button class="opener" type="button" aria-label=${this.label} aria-expanded=${opened} ?inert=${opened} ?disabled=${this.isDisabled} @click=${this.open}>
@@ -594,7 +598,7 @@ export class AnaSearch extends FormControl {
           @keydown=${this.handleKey}
         />
         ${value || small
-          ? html`<button class="clear" type="button" aria-label=${value ? 'Clear' : 'Close'} ?disabled=${this.isDisabled} @click=${this.clear}>
+          ? html`<button class="clear" type="button" aria-label=${value ? words.clear : words.close} ?disabled=${this.isDisabled} @click=${this.clear}>
               <ana-icon icon="close" size="sm"></ana-icon>
             </button>`
           : nothing}
@@ -637,9 +641,9 @@ export class AnaSearch extends FormControl {
             ? nothing
             : html`<div class="nothing">
                 ${this.loading
-                  ? html`<p class="help">Searching…</p>`
-                  : html`<p>Nothing found for “${typed}”</p>
-                      <p class="help">Try another word, or fewer letters.</p>`}
+                  ? html`<p class="help">${words.searching}…</p>`
+                  : html`<p>${words.nothingFound(typed)}</p>
+                      <p class="help">${words.tryAnother}</p>`}
               </div>`}
         </div>
       </div>

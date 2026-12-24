@@ -3,6 +3,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { FormControl } from '../form-control.js';
 import { live } from 'lit/directives/live.js';
 import { choiceCard, choiceStyles } from '../choice-styles.js';
+import { Language } from '../words.js';
 
 /**
  * Says yes or no to one thing, or chooses a few things from a list. It only counts when someone saves the form.
@@ -98,11 +99,13 @@ export class AnaCheckbox extends FormControl {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.internals = this.attachInternals();
     /** @ignore */
     this.check = new RequiredController(this, {
       missing: () => !this.checked,
-      message: 'Check this box to go on.',
+      message: () => this.language.words.check,
       anchor: () => this.renderRoot.querySelector('input'),
     });
     /** What someone says yes to. Always needed. */

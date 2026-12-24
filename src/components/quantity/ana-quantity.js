@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { FormControl } from '../form-control.js';
 import '../button/ana-button.js';
 import { lessMotion, movement } from '../motion.js';
+import { Language } from '../words.js';
 
 /**
  * Chooses how many of something, one at a time, like two notebooks. For a number that is not exact, like a limit, use ana-slider.
@@ -66,6 +67,8 @@ export class AnaQuantity extends FormControl {
 
   constructor() {
     super();
+    /** @ignore */
+    this.language = new Language(this);
     /** @ignore */
     this.internals = this.attachInternals();
     /** What the number is about, like "How many: Notebook". Only screen readers say it. Always needed. */
@@ -143,11 +146,11 @@ export class AnaQuantity extends FormControl {
           icon-only
           ?disabled=${this.isDisabled || (last && !this.removable)}
           @click=${() => (bin ? this.dispatchEvent(new Event('remove', { bubbles: true })) : this.change(-1))}
-          >${bin ? 'Take it out' : 'One less'}</ana-button
+          >${bin ? this.language.words.takeItOut : this.language.words.less}</ana-button
         >
         <div class="number" role="status"><span>${this.value}</span></div>
         <ana-button class="more" variant="secondary" size=${this.size} icon="add" icon-only ?disabled=${this.isDisabled || this.value >= this.max} @click=${() => this.change(1)}
-          >One more</ana-button
+          >${this.language.words.add}</ana-button
         >
       </div>
     `;

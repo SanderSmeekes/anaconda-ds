@@ -11,6 +11,8 @@ const server = await preview({ build: { outDir: 'storybook-static' }, preview: {
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const page = await browser.newPage();
 const press = (key) => page.keyboard.press(key);
+// Playwright only catches the window to choose a file while something listens. Listening from the start means that the first key is not too early.
+page.on('filechooser', () => {});
 
 const problems = [];
 const expect = (what, ok) => ok || problems.push(what);
@@ -944,6 +946,27 @@ tests.fieldset = async () => {
   await page.waitForTimeout(100);
   expect('its own disabled still works', (await states()).find(([name]) => name === 'ana-checkbox')[1][0]);
 };
+// The words of a component follow the nearest `lang`, also while the page is open.
+tests.language = async () => {
+  await show(`<div id="part" lang="nl-BE"><form>
+    <ana-text-field id="name" label="Naam" required></ana-text-field><ana-text-field id="day" label="Dag" type="date" min="2027-01-12" value="2027-01-01"></ana-text-field>
+    <ana-text-field id="price" label="Prijs" type="amount" value="veel"></ana-text-field><ana-select id="skip" label="Land" optional></ana-select>
+    <ana-file-upload id="file" label="Foto"></ana-file-upload>
+  </form><ana-modal id="modal" heading="Titel"></ana-modal><ana-filter id="filter" label="Soort"></ana-filter></div><ana-filter id="outside" label="Kind"></ana-filter>`);
+  await page.evaluate(() => document.querySelector('form').requestSubmit());
+  const says = async (what, ids) => {
+    await page.waitForTimeout(100);
+    for (const [id, text] of Object.entries(ids)) {
+      const found = await page.evaluate((i) => document.getElementById(i).shadowRoot.textContent, id);
+      expect(`${what}: ${id} says "${text}"`, found.includes(text));
+    }
+  };
+  await says('nl-BE', { name: 'Vul dit veld in.', day: 'Kies 12 januari 2027 of later.', price: 'zoals 1250,50', skip: 'Optioneel', file: 'Kies een bestand', modal: 'Sluiten', filter: 'Alles', outside: 'All' });
+  await page.evaluate(() => (document.getElementById('part').lang = 'en'));
+  await says('en', { name: 'Fill in this field.', day: 'Choose 12 January 2027 or later.', price: 'like 1250.50', skip: 'Optional', file: 'Choose a file', modal: 'Close', filter: 'All' });
+  await page.evaluate(() => (document.getElementById('part').lang = 'fr'));
+  await says('a language that we do not have', { filter: 'All' });
+};
 const notControls = {
   'ana-list': '<ana-list><ana-list-item>Row</ana-list-item></ana-list>',
   'ana-list-item': '<ana-list-item>Row</ana-list-item>',
@@ -980,7 +1003,7 @@ await page.evaluate(() => {
 
 let failed = false;
 // Tests for what more components share, after the tests of each component.
-const shared = ['gallery', 'required', 'fieldset', 'ana-link-card'];
+const shared = ['gallery', 'required', 'fieldset', 'language', 'ana-link-card'];
 for (const { tagName } of [...components, ...shared.map((tagName) => ({ tagName }))]) {
   problems.length = 0;
   if (tests[tagName]) await tests[tagName]();

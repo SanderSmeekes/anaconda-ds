@@ -2,13 +2,21 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 101. The words of a component follow the language of the page
+
+A component says a few things by itself, like "Optional", "Choose a file" and "Step 2 of 4". Now it takes the language from the nearest `lang` in the HTML. A page needs that anyway, because a screen reader uses it to choose the right voice. So there is no property for it, and nothing to forget on each component. If the language changes while the page is open, the words change too. A date, an amount and a list follow the same language.
+
+All words are in one file, `src/components/words.js`, in English and Dutch. So you can read a whole language at once, and see if it is one voice. This is different from a page, where both languages are on the same line (decision 100). A page is made once, but a component can get a third language later. You add one with `addLanguage`. Without a `lang`, or with a language that we do not have, it is English.
+
+The texts that a page gives, like a `label`, stay the job of the page. Three of them had a default in English: `label` of the breadcrumb, `all` of the filter and `action` of the embed. They are empty now, and then the component uses its own word. This replaces the last part of decision 100.
+
 ## 100. A site in two languages has the words next to each other
 
 Noor Mends is in English and Dutch. Every text has both, on the same line in the code, like `t('Prices', 'Prijzen')`. A list of names in another file is normal for a big site, but here you would have to look in two places to read one page, and it is easy to forget one.
 
 You choose the language in an `ana-menu` in the header. A select is for a value that you save or send, and here the page changes right away. The button shows the language of now, like EN.
 
-The words inside our components are still only in English, like "Optional", "Choose files" and "Step 2 of 4". So a page in Dutch has a few English words. That is something for the components, and not for a page.
+The words inside our components are still only in English, like "Optional", "Choose files" and "Step 2 of 4". So a page in Dutch has a few English words. That is something for the components, and not for a page. (Decision 101 changes this.)
 
 ## 99. Prototypes are experiments
 

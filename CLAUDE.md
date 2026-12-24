@@ -56,8 +56,9 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 - What someone already chose in a step before SHOULD be one line of text below the title. Only if it is more than one line, it gets a card in the second column. On a phone, that card becomes one line that opens, like in the checkout.
 - If someone saves something and goes to another page, the title of that page SHOULD say what happened. If it does not, an `ana-toast` MUST say it.
 - A page MUST be in an element with the class `commonroom`, also if it is another site, because `goTo` and the frame of the page need it. Its own class comes after it, like `class="commonroom parcels"`.
+- A page that is not in English MUST have its language in `lang`, on `<html>` or on its own element. The words in the components follow it.
 - A page is what has its own `h1`.
-- A page MUST have one story. You MUST NOT make extra stories for a screen size, a theme or a mode, because the toolbar in Storybook switches those.
+- A page MUST have one story. You MUST NOT make extra stories for a screen size, a theme, a mode or a language of the components, because the toolbar in Storybook switches those.
 - A field that someone must fill in MUST have `required`, and a field that they can skip MUST have `optional`. Do not check it with your own script, because the component already stops the form and shows the error. The same counts for an email address (`type="email"`) and the length of a password (`min-length`). A check that only the page can do, like "this person is already in the team", goes in `error`.
 - An error MUST be below the field that is wrong. A banner at the top MAY come with it, but it MUST NOT be the only message.
 - If someone chooses more than one thing from a list, everything MUST stay in its place. The control in the row shows that it is chosen, with a check. You MUST NOT move it to the top or to another list.
@@ -82,6 +83,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 - You SHOULD only make a component for something that is on three pages or more. On one or two, leave it on the page.
 - A rule for only one component goes in its comment, like `@rule It MUST NOT open by itself when a page loads.` This becomes the Rules list in Storybook. You MUST NOT put it in this file.
 - Every public property, slot and event MUST have a short comment.
+- A word that a component says by itself, like "Close", MUST be in `src/components/words.js`, in every language there. Read it with `this.language.words`.
 - Every option of a property MUST have a story.
 - Use `variant` for emphasis and `tone` for meaning. The other names are in `docs/component-api.md`.
 - Centre short text on its capitals with `text-box: trim-both cap alphabetic`.

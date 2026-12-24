@@ -19,7 +19,7 @@ npm install
 npm run storybook
 ```
 
-Storybook opens at http://localhost:6006. Change the theme and the mode in the toolbar.
+Storybook opens at http://localhost:6006. Change the theme, the mode and the language in the toolbar.
 
 ## Commands
 

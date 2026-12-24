@@ -7,7 +7,7 @@ export default {
   component: 'ana-filter',
   subcomponents: { 'ana-filter-option': 'ana-filter-option' },
   tags: ['draft'],
-  args: { label: 'Topics', all: 'All', name: 'topic' },
+  args: { label: 'Topics', all: '', name: 'topic' },
   render: ({ label, all, name }) => html`
     <ana-filter label=${label} all=${all} name=${name}>
       <ana-filter-option label="Design" value="design"></ana-filter-option>

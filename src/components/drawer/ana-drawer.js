@@ -1,6 +1,7 @@
 import { LitElement, css, html } from 'lit';
 import '../button/ana-button.js';
 import { DialogController, dialogStyles } from '../dialog.js';
+import { Language } from '../words.js';
 
 /**
  * Opens on the side of the page, for details or a task that belongs to the page behind it, like filters.
@@ -97,6 +98,8 @@ export class AnaDrawer extends LitElement {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.dialog = new DialogController(this);
     /** The title. Always needed. */
     this.heading = '';
@@ -120,7 +123,7 @@ export class AnaDrawer extends LitElement {
       >
         <div class="header">
           <h2 id="heading">${this.heading}</h2>
-          <ana-button variant="ghost" icon="close" icon-only @click=${dialog.close}>Close</ana-button>
+          <ana-button variant="ghost" icon="close" icon-only @click=${dialog.close}>${this.language.words.close}</ana-button>
         </div>
         <div class="content"><slot></slot></div>
         <slot name="actions" hidden @slotchange=${dialog.handleActions}></slot>

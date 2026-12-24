@@ -2,6 +2,7 @@ import { RequiredController } from '../required.js';
 import { LitElement, css, html, nothing } from 'lit';
 import { FormControl } from '../form-control.js';
 import { fieldStyles, labelText } from '../field-styles.js';
+import { Language } from '../words.js';
 
 /**
  * Lets someone type a few lines of text, like a reason or a description. It starts with three lines and grows with the text.
@@ -53,11 +54,13 @@ export class AnaTextArea extends FormControl {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.internals = this.attachInternals();
     /** @ignore */
     this.check = new RequiredController(this, {
       missing: () => !this.value.trim(),
-      message: 'Fill in this field.',
+      message: () => this.language.words.fillIn,
       anchor: () => this.renderRoot.querySelector('textarea'),
     });
     /** Name of the field. Always needed. */

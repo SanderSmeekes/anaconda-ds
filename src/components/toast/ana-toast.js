@@ -2,6 +2,7 @@ import { LitElement, css, html } from 'lit';
 import { focusRing } from '../focus-styles.js';
 import { darkGlass } from '../gloss-styles.js';
 import '../icon/ana-icon.js';
+import { Language } from '../words.js';
 
 // Long enough to read two lines. With a button, someone also needs time to get there.
 const SHORT = 6000;
@@ -135,6 +136,8 @@ export class AnaToast extends LitElement {
 
   constructor() {
     super();
+    /** @ignore */
+    this.language = new Language(this);
     /** Whether you see it. It goes back to false by itself after a few seconds. */
     this.open = false;
     // A new message while the old one is still there gets the full time too.
@@ -203,7 +206,7 @@ export class AnaToast extends LitElement {
         <div class="text"><slot></slot></div>
         <div class="actions">
           <slot name="actions"></slot>
-          <button type="button" aria-label="Close" @click=${() => (this.open = false)}><ana-icon icon="close" size="sm"></ana-icon></button>
+          <button type="button" aria-label=${this.language.words.close} @click=${() => (this.open = false)}><ana-icon icon="close" size="sm"></ana-icon></button>
         </div>
       </div>
       <div class="hidden" role="status"></div>

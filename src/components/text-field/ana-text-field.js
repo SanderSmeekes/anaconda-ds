@@ -4,6 +4,7 @@ import { FormControl } from '../form-control.js';
 import { fieldStyles, labelText } from '../field-styles.js';
 import '../icon/ana-icon.js';
 import { currencyParts, readAmount } from './amount.js';
+import { Language } from '../words.js';
 
 /**
  * Lets someone type one line of text, a password or an amount of money. For more lines, use ana-text-area.
@@ -118,21 +119,24 @@ export class AnaTextField extends FormControl {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.internals = this.attachInternals();
     /** @ignore */
     this.check = new RequiredController(this, {
       missing: () => !(this.isAmount ? this.typed : this.value).trim(),
-      message: 'Fill in this field.',
+      message: () => this.language.words.fillIn,
       wrong: () => {
-        if (this.isAmount) return this.amount === undefined ? `Write only the amount, like ${this.parts.decimals ? '1250.50' : '1250'}.` : '';
+        const { words } = this.language;
+        if (this.isAmount) return this.amount === undefined ? words.amount((1250.5).toLocaleString(words.locale, { useGrouping: false, minimumFractionDigits: this.parts.decimals, maximumFractionDigits: this.parts.decimals, roundingMode: 'trunc' })) : '';
         if (!this.value) return '';
-        if (this.type === 'email' && !/^\S+@\S+\.\S+$/.test(this.value.trim())) return 'Enter a full email address, like robin@example.com.';
+        if (this.type === 'email' && !/^\S+@\S+\.\S+$/.test(this.value.trim())) return words.email;
         if (this.type === 'date') {
-          const day = (date) => new Date(`${date}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-          if (this.min && this.value < this.min) return `Choose ${day(this.min)} or later.`;
-          return this.max && this.value > this.max ? `Choose ${day(this.max)} or earlier.` : '';
+          const day = (date) => new Date(`${date}T12:00`).toLocaleDateString(words.locale, { day: 'numeric', month: 'long', year: 'numeric' });
+          if (this.min && this.value < this.min) return words.later(day(this.min));
+          return this.max && this.value > this.max ? words.earlier(day(this.max)) : '';
         }
-        return this.value.length < this.minLength ? `Use at least ${this.minLength} characters.` : '';
+        return this.value.length < this.minLength ? words.atLeast(this.minLength) : '';
       },
       anchor: () => this.renderRoot.querySelector('input'),
     });
@@ -180,7 +184,7 @@ export class AnaTextField extends FormControl {
 
   /** @private */
   get parts() {
-    return currencyParts(this.currency);
+    return currencyParts(this.currency, this.language.words.locale);
   }
 
   /** What is in the field as an amount, or undefined if it is not an amount.
@@ -257,7 +261,7 @@ export class AnaTextField extends FormControl {
         ${password
           ? html`<button
               type="button"
-              aria-label=${this.shown ? 'Hide password' : 'Show password'}
+              aria-label=${this.shown ? this.language.words.hidePassword : this.language.words.showPassword}
               ?disabled=${this.isDisabled}
               @click=${() => (this.shown = !this.shown)}
             >

@@ -107,6 +107,23 @@ Look here before you add a property. These names are in two or more components.
 
 Properties have the same name in Figma and in code. Some exist on only one side, like `state` and `show help` in Figma, or `type` in code. The full list is in [Working in Figma](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/figma.md).
 
+## Language
+
+| We decided | Why |
+| --- | --- |
+| A component takes the language from the nearest `lang`, like `<html lang="nl">`. There is no property for it | A page needs `lang` anyway, for screen readers, so you cannot forget it on one component (decision 101) |
+| The words that a component says by itself are in `src/components/words.js`, in every language | You can read a language in one place |
+| Without a `lang`, or with a language that we do not have, it is English | Something that you can read is better than nothing |
+| `addLanguage` adds a language, or changes the words of one | A product can have a language that we do not have |
+
+```js
+import { addLanguage } from 'anaconda-ds';
+
+addLanguage('de', { locale: 'de-DE', optional: 'Optional', close: 'Schließen' });
+```
+
+A word that you leave out stays in English. `locale` is for dates, amounts and lists.
+
 ## Still open
 
 Nothing right now. If something does not follow the choices above, write it here and make an issue.

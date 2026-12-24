@@ -2,6 +2,7 @@ import { solidGlass } from '../gloss-styles.js';
 import { LitElement, css, html } from 'lit';
 import '../button/ana-button.js';
 import { DialogController, dialogStyles } from '../dialog.js';
+import { Language } from '../words.js';
 
 /**
  * Asks for one answer or one short task before someone goes on. The rest of the page waits.
@@ -54,6 +55,8 @@ export class AnaModal extends LitElement {
   constructor() {
     super();
     /** @ignore */
+    this.language = new Language(this);
+    /** @ignore */
     this.dialog = new DialogController(this);
     /** The title. Always needed. */
     this.heading = '';
@@ -72,7 +75,7 @@ export class AnaModal extends LitElement {
       >
         <div class="header">
           <h2 id="heading">${this.heading}</h2>
-          <ana-button variant="ghost" icon="close" icon-only @click=${dialog.close}>Close</ana-button>
+          <ana-button variant="ghost" icon="close" icon-only @click=${dialog.close}>${this.language.words.close}</ana-button>
         </div>
         <div class="content"><slot></slot></div>
         <slot name="actions" hidden @slotchange=${dialog.handleActions}></slot>

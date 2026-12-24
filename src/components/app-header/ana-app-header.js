@@ -3,6 +3,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import '../avatar/ana-avatar.js';
 import './ana-nav-icon.js';
 import './ana-nav-item.js';
+import { Language } from '../words.js';
 
 /**
  * The bar at the top of every page. It shows the name of the app, where you are, and who is logged in.
@@ -192,6 +193,8 @@ export class AnaAppHeader extends LitElement {
 
   constructor() {
     super();
+    /** @ignore */
+    this.language = new Language(this);
     /** Name of the app. */
     this.brand = '';
     /** Where the logo and the name go, like the start page. Without it, they are only text. */
@@ -217,7 +220,7 @@ export class AnaAppHeader extends LitElement {
               ? html`<span class="context"><span class="slash" aria-hidden="true">/</span>${this.context}</span>`
               : nothing}
           </div>
-          <nav aria-label="Main" ?hidden=${!this.hasLinks}>
+          <nav aria-label=${this.language.words.main} ?hidden=${!this.hasLinks}>
             <div role="list">
               <slot name="links" @slotchange=${({ target }) => (this.hasLinks = target.assignedElements().length > 0)}></slot>
             </div>

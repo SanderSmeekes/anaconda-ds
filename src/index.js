@@ -53,3 +53,4 @@ export * from './components/timeline/ana-timeline-item.js';
 export * from './components/toast/ana-toast.js';
 export * from './components/toggletip/ana-toggletip.js';
 export * from './components/tooltip/ana-tooltip.js';
+export { addLanguage } from './components/words.js';

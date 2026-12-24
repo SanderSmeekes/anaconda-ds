@@ -27,11 +27,18 @@ html:has(.commonroom, .stories) {
 @media (min-width: 960px) {
   .commonroom.with-sidebar {
     display: grid;
+    /* More space than on other pages, so the links and the page do not look like one thing. */
+    --side: var(--ana-space-12);
     grid-template-columns: auto minmax(0, 1fr);
   }
   .commonroom.with-sidebar main {
     align-content: start;
     width: 100%;
+  }
+}
+@media (min-width: 1120px) {
+  .commonroom.with-sidebar {
+    --side: var(--ana-space-16);
   }
 }
 .commonroom .muted {

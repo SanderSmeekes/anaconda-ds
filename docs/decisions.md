@@ -11,6 +11,8 @@ The header has room for two to five parts. A site with more pages, like a portfo
 - **The page that you are on is bold with a dot,** the same as in the header. It also has a background, because in a long list a small dot is easy to miss.
 - **`ana-sidebar-item` is not `ana-nav-item`.** It can have an icon and a short text at the end, and its name can be a few words.
 - **The groups do not close.** If you can see everything, you do not have to remember where something was. If a list gets too long for that, a page can show the deeper links.
+- **Light and dark is a button with an icon,** and not an `ana-switch`. A switch with a word looks like a setting, and this is one small thing at the bottom. The icon and the name say what you get, like the eye in a password field: a moon while it is light, and a sun while it is dark. It is a ghost `ana-button` in an `ana-tooltip`, so it is not a new component.
+- **The page has more space at the sides,** 48 pixels, and 64 on a large screen. With the 24 or 32 of the other pages, the links and the page look like one thing.
 - **It does not fold to only icons.** No page needs it, and an icon without a word is hard to understand.
 
 It is on one site now, and not on three. We make it anyway, because the menu, the focus and the scrolling have to be right every time.

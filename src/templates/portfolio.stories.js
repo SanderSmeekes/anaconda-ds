@@ -12,5 +12,5 @@ export const Work = { name: 'All work', render: () => workPage() };
 /** The sidebar shows which project you see, so you can go to another one right away. */
 export const Project = { name: 'One project', render: () => projectPage() };
 
-/** Try it: turn on Dark, below the links. */
+/** Try it: press the moon below the links. */
 export const About = { render: () => aboutPage() };

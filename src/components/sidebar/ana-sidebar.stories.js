@@ -2,6 +2,19 @@ import { html } from 'lit';
 import '../../index.js';
 import { logo } from '../../blocks/images/commonroom.js';
 
+// The icon is what you get when you press it, the same as the eye in a password field.
+const change = ({ currentTarget: button }) => {
+  const { dataset } = document.documentElement;
+  dataset.mode = dataset.mode === 'dark' ? 'light' : 'dark';
+  const next = dataset.mode === 'dark' ? 'light' : 'dark';
+  button.icon = next;
+  button.textContent = button.parentElement.text = `Use ${next} mode`;
+};
+const modeButton = () => {
+  const next = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark';
+  return html`<ana-tooltip slot="end" .text=${`Use ${next} mode`}><ana-button variant="ghost" .icon=${next} icon-only @click=${change} .textContent=${`Use ${next} mode`}></ana-button></ana-tooltip>`;
+};
+
 export default {
   title: 'Components/Navigation/Sidebar',
   id: 'components-sidebar',
@@ -47,17 +60,17 @@ export const WithIcons = {
 
 /** Something small at the bottom. It stays in view while the links scroll. */
 export const WithEnd = {
-  name: 'With a switch at the end',
+  name: 'With a button at the end',
   render: ({ brand, href, help }) => html`
     <ana-sidebar brand=${brand} href=${href} help=${help}>
       <ana-sidebar-item label="All work" href="#work"></ana-sidebar-item>
       <ana-sidebar-item label="About" href="#about" here></ana-sidebar-item>
-      <ana-switch slot="end" label="Dark" placement="end"></ana-switch>
+      ${modeButton()}
     </ana-sidebar>
   `,
 };
 
-/** The links scroll, and the name and the switch stay. */
+/** The links scroll, and the name and the button stay. */
 export const Long = {
   name: 'More links than fit',
   render: ({ brand, href, help }) => html`
@@ -69,7 +82,7 @@ export const Long = {
           </ana-sidebar-group>
         `,
       )}
-      <ana-switch slot="end" label="Dark" placement="end"></ana-switch>
+      ${modeButton()}
     </ana-sidebar>
   `,
 };

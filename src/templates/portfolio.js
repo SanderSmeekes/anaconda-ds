@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { html, render } from 'lit';
 import '../index.js';
 import blocks from '../blocks/images/blocks.svg';
 import boat from '../blocks/images/boat.svg';
@@ -94,7 +94,19 @@ const follow = async (event) => {
 
 // The mode is on the whole page, so the area behind it changes too.
 const { dataset } = document.documentElement;
-const changeMode = ({ currentTarget }) => (dataset.mode = currentTarget.checked ? 'dark' : 'light');
+const changeMode = (here) => ({ currentTarget }) => {
+  dataset.mode = dataset.mode === 'dark' ? 'light' : 'dark';
+  render(pageFor(here)(), currentTarget.closest('.portfolio').parentElement);
+};
+// The icon is what you get when you press it, the same as the eye in a password field.
+const modeButton = (here) => {
+  const next = dataset.mode === 'dark' ? 'light' : 'dark';
+  return html`
+    <ana-tooltip slot="end" text=${`Use ${next} mode`}>
+      <ana-button variant="ghost" icon=${next} icon-only @click=${changeMode(here)}>${`Use ${next} mode`}</ana-button>
+    </ana-tooltip>
+  `;
+};
 
 /** `here` is the link in the sidebar that is on. `kind` is `cards` for a page with cards. */
 const page = (here, content, kind = '') => {
@@ -110,7 +122,7 @@ const page = (here, content, kind = '') => {
             </ana-sidebar-group>
           `,
         )}
-        <ana-switch slot="end" label="Dark" placement="end" .checked=${dataset.mode === 'dark'} @change=${changeMode}></ana-switch>
+        ${modeButton(here)}
       </ana-sidebar>
       <main>${content}</main>
     </div>

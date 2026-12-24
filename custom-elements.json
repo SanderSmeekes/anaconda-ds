@@ -3700,6 +3700,21 @@
             },
             {
               "kind": "Template",
+              "name": "All work",
+              "story": "templates-portfolio--work"
+            },
+            {
+              "kind": "Template",
+              "name": "One project",
+              "story": "templates-portfolio--project"
+            },
+            {
+              "kind": "Template",
+              "name": "About",
+              "story": "templates-portfolio--about"
+            },
+            {
+              "kind": "Template",
               "name": "All projects",
               "story": "templates-projects--project-overview"
             },
@@ -6825,7 +6840,7 @@
               "name": "icon",
               "privacy": "public",
               "type": {
-                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'menu' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'dark' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'light' | 'menu' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -6860,7 +6875,7 @@
             {
               "name": "icon",
               "type": {
-                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'menu' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'"
+                "text": "'add' | 'back' | 'bank' | 'bills' | 'card' | 'cart' | 'check' | 'close' | 'collapse' | 'dark' | 'delete' | 'edit' | 'entertainment' | 'external' | 'file' | 'food' | 'hide' | 'info' | 'leave' | 'less' | 'light' | 'menu' | 'more' | 'next' | 'notifications' | 'open' | 'search' | 'security' | 'send' | 'settings' | 'show' | 'sort' | 'stop' | 'travel' | 'user' | 'warning'"
               },
               "description": "Which icon. Choose it by what it means, not by how it looks.",
               "default": "''",
@@ -11391,7 +11406,7 @@
               "name": "logo"
             },
             {
-              "description": "One small thing below the links, like a switch for light and dark or a link to write to you. It stays in view while the links scroll.",
+              "description": "One small thing below the links, like an icon button for light and dark or a link to write to you. It stays in view while the links scroll.",
               "name": "end"
             }
           ],
@@ -12768,21 +12783,6 @@
               "kind": "Template",
               "name": "All parcels",
               "story": "templates-parcels--overview"
-            },
-            {
-              "kind": "Template",
-              "name": "All work",
-              "story": "templates-portfolio--work"
-            },
-            {
-              "kind": "Template",
-              "name": "One project",
-              "story": "templates-portfolio--project"
-            },
-            {
-              "kind": "Template",
-              "name": "About",
-              "story": "templates-portfolio--about"
             }
           ]
         }
@@ -15696,6 +15696,21 @@
               "kind": "Template",
               "name": "People and roles",
               "story": "templates-people--people-and-roles"
+            },
+            {
+              "kind": "Template",
+              "name": "All work",
+              "story": "templates-portfolio--work"
+            },
+            {
+              "kind": "Template",
+              "name": "One project",
+              "story": "templates-portfolio--project"
+            },
+            {
+              "kind": "Template",
+              "name": "About",
+              "story": "templates-portfolio--about"
             },
             {
               "kind": "Template",

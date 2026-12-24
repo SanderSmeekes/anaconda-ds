@@ -106,7 +106,7 @@ These differences between Figma and code are on purpose:
 - The text below the heading of `ana-timeline-item` is only in code for now. In code, the last item has no line by itself.
 - In code, you put a normal HTML `table` in `ana-table`. Figma has no table, so there it is made of `ana-table row` and `ana-table cell`, and on a phone of `ana-table block` and `ana-table fact`.
 - `ana-toast` has one button in Figma, `show action`. In code that is the slot `actions`.
-- The slots `start` and `end` on `ana-accordion-item` are only in code for now, and so are the icons `bank`, `bills`, `card`, `entertainment`, `food`, `menu`, `security`, `send`, `stop` and `travel`.
+- The slots `start` and `end` on `ana-accordion-item` are only in code for now, and so are the icons `bank`, `bills`, `card`, `dark`, `entertainment`, `food`, `light`, `menu`, `security`, `send`, `stop` and `travel`.
 - The templates Project detail, Shop, Product, Money, Parcels, Appointments, Repairs and Portfolio, and the slot `links` of `ana-app-header`, are only in code for now. The header, Article overview and Project overview look different in code (issue 40). The cart is white in Figma, and has the same background as the other steps in code.
 - `ana-filter` looks different in code: a first option "All", no icons, and a dark option if it is on. `show all` in Figma was the button that this replaces.
 - A checkbox with `variant="card"` is only in code for now.

@@ -15,7 +15,7 @@ const large = matchMedia('(min-width: 960px)');
  * @element ana-sidebar
  * @slot - The links: `ana-sidebar-item` elements, and `ana-sidebar-group` elements with more of them.
  * @slot logo - A small logo before the name: an `svg`, or an `img` with `alt=""`. An `svg` with `fill="currentColor"` follows light and dark by itself.
- * @slot end - One small thing below the links, like a switch for light and dark or a link to write to you. It stays in view while the links scroll.
+ * @slot end - One small thing below the links, like an icon button for light and dark or a link to write to you. It stays in view while the links scroll.
  * @rule There MUST be only one on a page. It MUST be the first thing on it, straight before `main`.
  * @rule It MUST NOT be on a page with an `ana-app-header`, because both show the name and the parts of the site.
  * @rule Links without a group SHOULD come before the groups.
@@ -114,6 +114,10 @@ export class AnaSidebar extends LitElement {
     .end {
       padding-block-start: var(--ana-space-4);
       border-block-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
+    }
+    /* A ghost button has no edge, so its icon lines up with the words above it. */
+    ::slotted(:is(ana-button[variant='ghost'], ana-tooltip)) {
+      margin-inline-start: calc(-1 * var(--ana-space-2));
     }
     .end[hidden] {
       display: none;

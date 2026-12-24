@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.94.0
+
+*24 December 2026, 13:28*
+
+- **Bento** is a new component, `ana-bento`: a grid of cards in different sizes, for the first look at a site. You choose where the large card is with `layout`, and add three to eight cards. The grid gives each one its size, so there is never a hole (decision 104).
+- **Card** has the slot `media-end`, for a drawing at the bottom that fills the space that is left.
+- **Text** has a new size, `4xl` of 72, for one big number. Its classes are `ana-text-4xl-semibold` and `ana-text-4xl-regular` (decision 105).
+- **The two sites in the experiment** use the component now. The drawings stay in the experiment.
+- **Fixed:** in Glossy, a card that is one link had a glow around its title when it had the focus. Now the glow is around the card.
+- `npm run check` also looks for holes in every layout of the bento.
+
 ## 0.93.0
 
 *24 December 2026, 13:14*

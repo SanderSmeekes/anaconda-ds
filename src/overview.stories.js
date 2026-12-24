@@ -61,6 +61,7 @@ const all = {
     Accordion: html`<ana-accordion><ana-accordion-item><h4 slot="heading">Can I stop at any time?</h4><p>Yes. You keep Pro until the end of the month.</p></ana-accordion-item><ana-accordion-item><h4 slot="heading">What happens to my projects?</h4><p>They stay.</p></ana-accordion-item></ana-accordion>`,
     Avatar: html`<ana-avatar label="Robin de Vries" src=${photoOf('Robin de Vries')}></ana-avatar> <ana-avatar label="Mia Chen"></ana-avatar>`,
     Badge: html`<ana-badge>Draft</ana-badge> <ana-badge tone="info">In review</ana-badge> <ana-badge tone="positive">Online</ana-badge> <ana-badge tone="warning">Last day</ana-badge> <ana-badge tone="critical">Failed</ana-badge>`,
+    Bento: html`<ana-bento><ana-card><h4 slot="heading">Low water is at 14:20</h4><p>You can walk to the wreck.</p></ana-card><ana-card><p class="ana-text-3xl-semibold">6.4 m</p></ana-card><ana-card><h4 slot="heading">Full moon</h4></ana-card></ana-bento>`,
     Card: html`<ana-card><h4 slot="heading">Your plan</h4><p>Pro, €8 a month.</p><ana-button slot="actions" variant="secondary">Change plan</ana-button></ana-card>`,
     Carousel: html`<ana-carousel label="Three drawings"><ana-media><img src=${museum} alt="A museum" /></ana-media><ana-media><img src=${boat} alt="A boat" /></ana-media><ana-media><img src=${plant} alt="A plant" /></ana-media></ana-carousel>`,
     Chip: html`<ana-chip label="Amsterdam"></ana-chip>`,

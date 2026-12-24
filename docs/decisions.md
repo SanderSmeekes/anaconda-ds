@@ -2,6 +2,22 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 105. One size for a big number
+
+A tile with one number needs a number that you see first. The largest size was 36, the title of a page, so both example sites with a bento made up their own size of 72. Now that is `4xl`. It is twice the title of a page, with nothing in between, so there is no doubt about which one to use. It is only for a number of a few characters, and never for a title. This adds one size to decision 13.
+
+## 104. A bento gives the cards their size
+
+The experiment had a grid where every tile said its own size, like wide or tall. It looked good, but you had to do the sums yourself, and with one tile more there was a hole. So `ana-bento` has layouts. You choose where the large tile is, you add the cards, and the grid does the rest.
+
+- **There is no `ana-bento-card`.** A tile is a normal `ana-card`. It already has the title, the link over the whole card, the focus and the look of every theme. A second card would have to follow every change of the first one.
+- **The card has a slot for a drawing at the bottom.** That is what a tile missed. It is `media-end`, because `start` and `end` are the words for before and after the text.
+- **The order decides which tile is large.** So the keyboard, a screen reader and a phone all have the order that you see. You cannot make one tile larger without moving it, and that is the price for never having a hole.
+- **It looks at its own width.** Next to an `ana-sidebar` there is less space than the screen says.
+- **`layout` is a new name.** `placement` is the side where something is itself, and this is about what is in it.
+
+It is on two example sites and not on three. We make it anyway, because the layouts have to fit with every number of tiles, and nobody should have to do that again.
+
 ## 103. A sidebar for more pages than fit in the header
 
 The header has room for two to five parts. A site with more pages, like a portfolio with all its projects, needs them below each other and in groups. `ana-sidebar` does that. It has the name of the site too, so a page has a sidebar or a header, and never both.

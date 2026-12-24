@@ -29,7 +29,7 @@ Ask the questions from top to bottom, and stop at the first yes.
 | Forms | Do you fill it in, and does it get saved or sent? | Checkbox, checkbox group, file upload, prompt, quantity, radio group, select, slider, switch, text area, text field |
 | Navigation | Does it help you find your way on the site? | App header, breadcrumb, search, sidebar, stepper, tabs |
 | Data | Does it show or change a set of things or numbers? | Facts, filter, list, meter, table, timeline |
-| Content | Is it a part of what you read or look at? | Accordion, avatar, badge, card, carousel, chip, embed, icon, media, prose |
+| Content | Is it a part of what you read or look at? | Accordion, avatar, badge, bento, card, carousel, chip, embed, icon, media, prose |
 | Feedback | Does the site tell you how it is going? | Banner, skeleton, spinner, toast |
 | Overlays | Does it open on top of the page? | Drawer, modal, toggletip, tooltip |
 

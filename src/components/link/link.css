@@ -23,18 +23,22 @@
 }
 .ana-link-card::after {
   position: absolute;
+  /* Above a picture at the bottom of the card, so you can press that too. */
+  z-index: 1;
   inset: 0;
   border-radius: var(--ana-radius-lg);
   content: '';
 }
 .ana-link-card:focus-visible {
   outline: none;
+  box-shadow: none;
 }
 .ana-link-card:focus-visible::after {
   outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
   outline-offset: 4px;
+  box-shadow: var(--glass-halo, none);
 }
-ana-card:has(.ana-link-card:hover) > [slot='media'] {
+ana-card:has(.ana-link-card:hover) > :is([slot='media'], [slot='media-end']) {
   filter: brightness(0.94);
 }
 ana-card:not([variant='plain']):has(.ana-link-card:hover) {
@@ -46,10 +50,10 @@ ana-card:not([variant='plain']):has(.ana-link-card:hover) {
   .ana-link {
     transition: text-decoration-color var(--ana-motion-duration-move) var(--ana-motion-easing-out);
   }
-  ana-card:has(.ana-link-card:hover) > [slot='media'] {
+  ana-card:has(.ana-link-card:hover) > :is([slot='media'], [slot='media-end']) {
     scale: 1.03;
   }
-  ana-card:has(.ana-link-card) > [slot='media'] {
+  ana-card:has(.ana-link-card) > :is([slot='media'], [slot='media-end']) {
     transition-property: scale, filter;
     transition-duration: var(--ana-motion-duration-spring);
     transition-timing-function: var(--ana-motion-easing-out);

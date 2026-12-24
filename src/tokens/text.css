@@ -70,3 +70,13 @@
   font: var(--ana-font-weight-semibold) var(--ana-font-size-3xl) / var(--ana-font-line-height-3xl) var(--ana-font-family-body);
   letter-spacing: var(--ana-font-letter-spacing-3xl);
 }
+.ana-text-4xl-regular {
+  margin: 0;
+  font: var(--ana-font-weight-regular) var(--ana-font-size-4xl) / var(--ana-font-line-height-4xl) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-4xl);
+}
+.ana-text-4xl-semibold {
+  margin: 0;
+  font: var(--ana-font-weight-semibold) var(--ana-font-size-4xl) / var(--ana-font-line-height-4xl) var(--ana-font-family-body);
+  letter-spacing: var(--ana-font-letter-spacing-4xl);
+}

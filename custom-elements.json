@@ -2556,6 +2556,101 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/bento/ana-bento.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A grid of cards in different sizes, for the first look at a site or a subject. You choose where the large card is, and the grid gives every card its size.\nIt looks at the space that it has and not at the screen, so it also works next to a sidebar.",
+          "name": "AnaBento",
+          "slots": [
+            {
+              "description": "The tiles. Each one is an `ana-card`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "layout",
+              "privacy": "public",
+              "type": {
+                "text": "'start' | 'middle' | 'end'"
+              },
+              "description": "Where the large tile is. The other tiles go around it, in the order of the page.",
+              "default": "'start'",
+              "attribute": "layout",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "layout",
+              "type": {
+                "text": "'start' | 'middle' | 'end'"
+              },
+              "description": "Where the large tile is. The other tiles go around it, in the order of the page.",
+              "default": "'start'",
+              "fieldName": "layout"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "ana-bento",
+          "customElement": true,
+          "keyboard": [
+            {
+              "key": "none",
+              "description": "It is not a control. The keyboard goes through the tiles in the order that you see."
+            }
+          ],
+          "rules": [
+            "It SHOULD have three to eight tiles. More tiles go below the layout, in lines that are full.",
+            "Every tile MUST show its own subject, like one number, a quote, a short list or a drawing that is made for it. If all tiles are a picture with a title, use cards of the same size.",
+            "The most important tile SHOULD be the large one. In `start` that is the first tile. In `middle` it is the second, and in `end` the third, or the second if there are three tiles.",
+            "If only some of the tiles go somewhere, those MUST have `<ana-icon slot=\"end\" icon=\"next\">`, because all tiles look the same.",
+            "A tile MUST NOT get its own width, height or place in the grid. To give a tile another size, change the order or the `layout`.",
+            "A big number in a tile SHOULD have the class `ana-text-4xl-semibold`, and MUST NOT be longer than five characters, or it does not fit in a small tile. A word after it, like \"week\", SHOULD have `ana-text-3xl-semibold`.",
+            "A drawing in a tile SHOULD go in the slot `media-end` of the card, because that fills the tile in every size.",
+            "It MUST NOT be for things that people compare or look for, like products or search results. Those need the same size."
+          ],
+          "instead": [
+            {
+              "use": "ana-list",
+              "when": "The things are of the same kind, and people look for one of them."
+            }
+          ],
+          "never": [
+            {
+              "what": "An `ana-bento` in an `ana-card`",
+              "why": "The tiles are cards already."
+            }
+          ],
+          "usedIn": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "AnaBento",
+          "declaration": {
+            "name": "AnaBento",
+            "module": "src/components/bento/ana-bento.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ana-bento",
+          "declaration": {
+            "name": "AnaBento",
+            "module": "src/components/bento/ana-bento.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/breadcrumb/ana-breadcrumb-item.js",
       "declarations": [
         {
@@ -3833,6 +3928,10 @@
               "name": "media"
             },
             {
+              "description": "A drawing or an image at the bottom, up to the edges. It is at least 16:9, and it gets higher if the card has more space, like in an `ana-bento`.",
+              "name": "media-end"
+            },
+            {
               "description": "The title. Use a real heading element, like h2.",
               "name": "heading"
             },
@@ -3897,11 +3996,16 @@
             "It MUST be `raised` on the soft background of a page. `plain` MAY only be used on a white surface, for a row of things to look through.",
             "On one page, cards MUST all be `raised` or all be `plain`.",
             "An image in `media` MUST have an `alt`. If it adds nothing to the text, use `alt=\"\"`.",
-            "The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary.",
+            "A drawing in `media-end` MUST still make sense if a part of it is cut off, because its shape changes with the card. It MUST NOT hold something that people press.",
+            "The slot `end` MUST have at most one thing. A button in it MUST have the size `sm`, and MUST NOT be primary. In an `ana-bento`, it MAY be the icon `next` on a card that is a link.",
             "A card MUST NOT get a red border or background for a dangerous action. Use a `critical` button, that asks first in a modal.",
             "A card fills the space it gets, so its place on the page MUST have a width."
           ],
           "never": [
+            {
+              "what": "`media` and `media-end` in one card",
+              "why": "One picture is enough, so choose the top or the bottom."
+            },
             {
               "what": "An `ana-card` inside an `ana-card`",
               "why": "Use `ana-list` or `ana-divider` to separate the parts."
@@ -7281,6 +7385,10 @@
             {
               "use": "ana-table",
               "when": "People compare the rows, or each row has three or more facts."
+            },
+            {
+              "use": "ana-bento",
+              "when": "It is the first look at a site, and every part shows something else."
             },
             {
               "use": "ana-facts",

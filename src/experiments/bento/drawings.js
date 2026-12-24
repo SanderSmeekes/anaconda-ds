@@ -16,7 +16,7 @@ export const tide = ({ now }) => {
     return `${(across(time) * 1000).toFixed(1)} ${(down(time) * 1000).toFixed(1)}`;
   });
   return html`
-    <div class="art tide" aria-hidden="true">
+    <div slot="media-end" class="tide" aria-hidden="true">
       <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
         <defs>
           <linearGradient id="tide-light" x1="0" x2="0" y1="0" y2="1">
@@ -49,15 +49,15 @@ export const cockle = () => {
     return path;
   };
   return html`
-    <div class="art cockle" aria-hidden="true">
+    <div slot="media-end" class="cockle" aria-hidden="true">
       <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMin slice">
         <path class="shell" d=${`${ring(440)}L200 470Z`} />
         ${Array.from({ length: ribs }, (_, rib) => {
           const start = -1.25 + rib * slice;
           return svg`<path class="rib" d=${`M200 470L${point(440, start + slice * 0.55)}L${point(440, start + slice)}Z`} />`;
         })}
-        ${[130, 165, 200, 262, 290, 345, 366, 412].map((radius) => svg`<path class="ring" d=${ring(radius)} />`)}
-        ${[230, 318, 388].map((radius) => svg`<path class="ring winter" d=${ring(radius)} />`)}
+        ${[130, 165, 200, 235, 262, 315, 372, 418].map((radius) => svg`<path class="ring" d=${ring(radius)} />`)}
+        ${[288, 344, 396].map((radius) => svg`<path class="ring winter" d=${ring(radius)} />`)}
         <path class="ring edge" d=${ring(440)} />
       </svg>
     </div>
@@ -87,7 +87,7 @@ export const knit = () => {
   const rows = 14;
   const columns = 26;
   return html`
-    <div class="art knit" aria-hidden="true">
+    <div slot="media-end" class="knit" aria-hidden="true">
       <svg viewBox="0 0 520 210" preserveAspectRatio="xMidYMid slice">
         ${Array.from({ length: rows * columns }, (_, index) => {
           const row = Math.floor(index / columns);

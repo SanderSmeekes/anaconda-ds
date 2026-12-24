@@ -1,46 +1,6 @@
-/* The grid. This is the part that could go into the system one day.
-   The tiles stay in the order of the code, so the keyboard and a screen reader go the same way as your eyes. Never use `dense`. */
-.bento {
-  display: grid;
-  gap: var(--ana-space-4);
-}
-/* A tile grows with its text, so nothing gets cut off when the text is larger. */
-.bento > * {
-  min-width: 0;
-}
-@media (min-width: 600px) {
-  .bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: minmax(208px, auto);
-    gap: var(--ana-space-6);
-  }
-  .bento > :is(.wide, .large) {
-    grid-column: span 2;
-  }
-  .bento > :is(.tall, .large) {
-    grid-row: span 2;
-  }
-}
-@media (min-width: 1000px) {
-  .bento {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 /* What goes in a tile */
 .bento .muted {
   color: var(--ana-color-text-muted);
-}
-/* The system stops at 36 pixels, and one number in a tile needs more. */
-.bento .big {
-  font: var(--ana-font-weight-semibold) calc(2 * var(--ana-font-size-3xl)) / 1 var(--ana-font-family-body);
-  letter-spacing: -0.04em;
-  /* A large number has more space on its left side than the small text below it. */
-  margin-inline-start: -0.04em;
-}
-.bento .big small {
-  font-size: 0.5em;
-  letter-spacing: -0.02em;
 }
 .bento .at-the-end {
   margin-block-start: auto;
@@ -63,27 +23,11 @@
   color: var(--ana-color-text-muted);
 }
 
-/* A drawing goes up to the edge at the sides and the bottom. ana-card has no place for that, so it gives back the space of the card itself. */
-.bento .art {
-  --edge: var(--ana-space-6);
-  position: relative;
-  flex: 1;
-  overflow: hidden;
-  min-height: 220px;
-  margin: 0 calc(-1 * var(--edge)) calc(-1 * var(--edge));
-  border-radius: 0 0 calc(var(--ana-radius-lg) - var(--ana-border-width-default)) calc(var(--ana-radius-lg) - var(--ana-border-width-default));
-}
-.bento .art svg {
+.bento [slot='media-end'] svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-@media (max-width: 599px) {
-  .bento .art {
-    --edge: var(--ana-space-4);
-    min-height: 260px;
-  }
 }
 
 /* The tide */
@@ -175,15 +119,4 @@
 }
 .knit .new .right {
   fill: color-mix(in oklab, var(--ana-color-selected-default) 82%, var(--ana-color-surface-raised));
-}
-
-/* The drawing comes a bit closer, like the picture of a card does. */
-@media (prefers-reduced-motion: no-preference) {
-  .bento .cockle svg {
-    transform-origin: 50% 100%;
-    transition: scale var(--ana-motion-duration-spring) var(--ana-motion-easing-out);
-  }
-  .bento ana-card:has(.ana-link-card:hover) .cockle svg {
-    scale: 1.03;
-  }
 }

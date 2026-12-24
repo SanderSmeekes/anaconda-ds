@@ -20,7 +20,11 @@ const table = (names, rows) => `| ${names.join(' | ')} |\n|${' --- |'.repeat(nam
 const guides = [
   ['start', 'Start here', 'README.md', 'What it is, and how to install and use it'],
   ['which-component', 'Which component?', 'docs/which-component.md', 'What to use when two components both look right'],
-  ['patterns', 'Patterns', 'docs/patterns.md', 'How components work together in a task, a change, and after you save'],
+  ['patterns', 'Patterns', 'docs/patterns.md', 'All patterns, and when something is a pattern and not a component'],
+  ['pattern-a-task-in-steps', 'Pattern: a task in steps', 'docs/patterns/a-task-in-steps.md', 'Someone has to answer three to six groups of questions in one order, like paying or booking'],
+  ['pattern-change-a-choice', 'Pattern: choose something, and change it later', 'docs/patterns/change-a-choice.md', 'Someone made a choice and can come back to it, like an appointment or a plan'],
+  ['pattern-choose-a-few-things', 'Pattern: choose a few things, and say something about each', 'docs/patterns/choose-a-few-things.md', 'Someone chooses one or more things, and you need to know something about each one'],
+  ['pattern-after-you-save', 'Pattern: what happens after you save', 'docs/patterns/after-you-save.md', 'Someone changed, sent or deleted something'],
   ['making-a-page', 'Making a page', 'docs/making-a-page.md', 'How the example pages work, and what they share'],
   ['tokens', 'Tokens', 'docs/tokens.md', 'Every token with its name, its value and when to use it'],
   ['themes', 'Themes', 'docs/themes.md', 'The four looks, each in light and dark'],

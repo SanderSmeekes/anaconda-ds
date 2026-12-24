@@ -1,0 +1,25 @@
+/* Only the layout of the examples. */
+.pattern {
+  display: grid;
+  gap: var(--ana-space-6);
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+.pattern form {
+  display: grid;
+  gap: var(--ana-space-6);
+}
+.pattern :is(.title, .fields) {
+  display: grid;
+  gap: var(--ana-space-2);
+}
+.pattern .fields {
+  gap: var(--ana-space-4);
+}
+.pattern .muted {
+  color: var(--ana-color-text-muted);
+}
+.pattern h3 {
+  outline: none;
+}

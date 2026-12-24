@@ -25,7 +25,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 | `custom-elements.json` | The API and the rules of every component, made from the code comments | You use a component |
 | `docs/how-it-works.md` | Where something belongs, and what the statuses mean | You add something |
 | `docs/which-component.md` | Which component to choose | You choose between two components |
-| `docs/patterns.md` | How components work together: a task in steps, changing a choice, and what happens after you save | You make a page where someone does something |
+| `docs/patterns.md` | How components work together: a task in steps, changing a choice, choosing a few things, and what happens after you save. Every pattern is a file in `docs/patterns/` | You make a page where someone does something |
 | `docs/making-a-page.md` | What the example pages share, like `goTo`, `send` and the layout classes, and which day it is in them | You make or change a template |
 | `docs/component-api.md` | The choices about properties, slots and events. `npm run check` compares its table of shared names with the code | You add a component or a property |
 | `docs/tokens.md` | All tokens with their value and use | You need a token |
@@ -37,6 +37,7 @@ MUST and MUST NOT have no exceptions, unless the rule itself names one. If you t
 - `src/tokens/`: CSS made from `tokens/`.
 - `src/components/<name>/`: one component and its stories.
 - `src/blocks/`: components filled in for one job, like pricing. One file is one folder in Storybook, and `docs/how-it-works.md` says which one. Look here before you make something new. Storybook is the source. The same blocks are in Figma, so change a block in both places.
+- `src/patterns/`: a small example that works for each pattern. The text is in `docs/patterns/`. If a story needs other components to make sense, it is a pattern and MUST NOT be on the page of a component.
 - `src/templates/`: whole pages built from the components, in the same folders as the blocks.
 - `src/experiments/`: tests without rules.
 - `public/`: the logo. `snake.webp` and `snake-small.png` have no background, so they work in light and dark. `snake-icon.png` is a close-up of the head on pink, for the browser tab. `logo-square.jpg` is the blue version, for places that need a large square. You MUST NOT redraw, recolour or crop the logo. If you replace a picture, give the file a new name, because browsers keep the old one for a while.

@@ -2,6 +2,16 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 99. Prototypes are experiments
+
+A prototype is there to find something out, and not to copy. So in the menu it is in the folder Prototypes, inside Experiments. Its code and its address stay the same.
+
+## 98. A pattern has its own page, with an example
+
+The question below each thing that you choose was an example of the checkbox group. But the checkbox group does not know that question: it needs a few selects too. Take the other components away. If it is still the same thing, it is a component. If nothing is left, it is a pattern.
+
+So the patterns have their own place in the menu now, between the components and the blocks. Each one has a small example that works, because nobody understands a pattern from only a table.
+
 ## 97. A step is called by what it is about
 
 The rule said that the name of a step is what someone does, but all our own pages say "Address" and "Payment". Those are shorter, and the title of the step already asks the question. So the rule changes, and not the pages.

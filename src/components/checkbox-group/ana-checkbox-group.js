@@ -14,7 +14,7 @@ import '../checkbox/ana-checkbox.js';
  * @rule The checkboxes in it MUST NOT have `required`. The group has it, and then one is enough.
  * @rule It SHOULD have at most 10 checkboxes.
  * @rule The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card.
- * @rule A question about one of the answers MUST be below the group, and name that answer, like "Why do you send back the print?". You MUST NOT put it between the checkboxes.
+ * @rule A question about one of the answers MUST be below the group, and name that answer, like "Why do you send back the print?". You MUST NOT put it between the checkboxes. See the pattern "Choose a few things".
  * @instead ana-radio-group - People can only choose one.
  * @instead ana-filter - It makes a list shorter right away, and nothing is saved.
  * @never `variant="card"` inside an `ana-card` - That is a card in a card.

@@ -1,6 +1,6 @@
 # Making a page
 
-How the example pages in `src/templates` work, so you can make a new one without reading all the others first. The rules for what is on a page are in [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md), and [Patterns](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/patterns.md) says what happens on it.
+How the example pages in `src/templates` work, so you can make a new one without reading all the others first. The rules for what is on a page are in [CLAUDE.md](https://github.com/SanderSmeekes/anaconda-ds/blob/main/CLAUDE.md), and [Patterns](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/patterns.md) says how it works.
 
 ## The short version
 

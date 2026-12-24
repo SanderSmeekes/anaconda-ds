@@ -7,8 +7,10 @@ This is a sandbox for one person. It has just enough structure to learn from, an
 | It is | When | Where | Rules |
 | --- | --- | --- | --- |
 | A component | One part with one job, useful in many places | `src/components` | All of them |
+| A pattern | How a few components work together, so someone can finish something | A story in `src/patterns`, with its text in `docs/patterns` | Only uses components and text classes, and only sets the layout |
 | A block | Components filled in for one job, like comparing plans | A story in `src/blocks` | Only uses components and text classes, and only sets the layout |
 | A template | A whole page, built from components and blocks | A story in `src/templates`, in one of the same folders as the blocks | Only uses components and text classes, and only sets the layout |
+| A prototype | You want to try pages with people | A story in `src/prototype`. In the menu it is in Experiments, in the folder Prototypes | The same as a template, because it uses the templates |
 | An experiment | You want to find something out | A story in `src/experiments` | None. It may be ugly and it may break rules |
 
 Start with an experiment if you are not sure. Blocks and templates are examples to look at and copy, so they are never components that you import. The blocks are also on the page Blocks in the Figma file, to copy. They are not components there either. If a block or a template needs something that does not exist, add it to a component first.

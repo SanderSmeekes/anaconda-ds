@@ -4069,7 +4069,7 @@
             "The checkboxes in it MUST NOT have `required`. The group has it, and then one is enough.",
             "It SHOULD have at most 10 checkboxes.",
             "The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card.",
-            "A question about one of the answers MUST be below the group, and name that answer, like \"Why do you send back the print?\". You MUST NOT put it between the checkboxes."
+            "A question about one of the answers MUST be below the group, and name that answer, like \"Why do you send back the print?\". You MUST NOT put it between the checkboxes. See the pattern \"Choose a few things\"."
           ],
           "instead": [
             {

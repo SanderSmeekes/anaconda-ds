@@ -1,5 +1,4 @@
-import { html, render } from 'lit';
-import { ref } from 'lit/directives/ref.js';
+import { html } from 'lit';
 import '../../index.js';
 import museum from '../../blocks/images/museum.svg';
 import boat from '../../blocks/images/boat.svg';
@@ -62,42 +61,10 @@ const things = (chosen) =>
     `,
   );
 
-/** For things with a picture or a price. You can press the whole card. */
+/** For things with a picture or a price. You can press the whole card. Do you need to know something about each one? Look at the pattern [Choose a few things](?path=/docs/patterns-choose-a-few-things--docs). */
 export const Card = {
   args: { label: 'What do you want to send back?', variant: 'card' },
   render: ({ label, help, error, required, variant }) => html`
     <ana-checkbox-group style="width: min(480px, 100%)" variant=${variant} label=${label} help=${help} error=${error} ?required=${required}>${things(['print'])}</ana-checkbox-group>
-  `,
-};
-
-const questions = (chosen) =>
-  bought
-    .filter(({ id }) => chosen.includes(id))
-    .map(
-      ({ id, what }) => html`
-        <ana-select label=${`Why do you send back ${what}?`} name=${`why-${id}`} required>
-          <option value="">Choose a reason</option>
-          <option value="mind">I changed my mind</option>
-          <option value="different">It looks different from the picture</option>
-          <option value="broken">It is damaged</option>
-          <option value="wrong">It is not what I ordered</option>
-        </ana-select>
-      `,
-    );
-const ask = ({ currentTarget }) => {
-  const chosen = [...currentTarget.querySelectorAll('ana-checkbox')].filter(({ checked }) => checked).map(({ value }) => value);
-  render(questions(chosen), currentTarget.nextElementSibling);
-};
-
-/** The questions are below the group and name the thing, so the list never moves. Try it: choose the notebook too. */
-export const WithAQuestionForEach = {
-  name: 'With a question for each',
-  args: { label: 'What do you want to send back?', variant: 'card', required: true },
-  render: ({ label, help, error, required, variant }) => html`
-    <form style="display: grid; gap: var(--ana-space-6); width: min(480px, 100%)" @submit=${(event) => event.preventDefault()}>
-      <ana-checkbox-group variant=${variant} label=${label} help=${help} error=${error} ?required=${required} @change=${ask}>${things(['print', 'cards'])}</ana-checkbox-group>
-      <div style="display: grid; gap: var(--ana-space-4)" ${ref((part) => part && !part.hasChildNodes() && render(questions(['print', 'cards']), part))}></div>
-      <ana-button-group label="Send back"><ana-button type="submit">Choose how to send it</ana-button></ana-button-group>
-    </form>
   `,
 };

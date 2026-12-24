@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.86.0
+
+*24 December 2026, 10:51*
+
+- **Patterns** have their own place in the menu, with an example that works for each one. The question for each thing that you choose is a pattern now, and not an example of the checkbox group.
+- **Prototypes** are a folder in Experiments. Their address stays the same.
+- **An experiment: a talk with an agent.** You can try it, look at every part on its own, and read the proposal. Nothing of it is in the system yet ([#70](https://github.com/SanderSmeekes/anaconda-ds/issues/70)).
+
 ## 0.85.0
 
 *24 December 2026, 00:23*

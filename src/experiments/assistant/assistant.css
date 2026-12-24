@@ -1,0 +1,382 @@
+/* An experiment: what a talk with an agent could look like, made with our tokens. */
+.assistant {
+  --gap: var(--ana-space-6);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  box-sizing: border-box;
+  height: 100dvh;
+  background: var(--ana-color-surface-default);
+  color: var(--ana-color-text-default);
+  font: var(--ana-font-weight-regular) var(--ana-font-size-md) / var(--ana-font-line-height-md) var(--ana-font-family-body);
+}
+.assistant p {
+  margin: 0;
+}
+.assistant .muted {
+  color: var(--ana-color-text-muted);
+}
+.assistant .hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* Next to a page, like a panel. The same parts, only less wide. */
+.beside {
+  display: grid;
+  height: 100dvh;
+  background: var(--ana-color-surface-subtle);
+}
+.beside .assistant {
+  height: auto;
+  min-height: 0;
+  border-inline-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
+}
+.beside .page {
+  display: none;
+  align-content: start;
+  gap: var(--ana-space-6);
+  padding: var(--ana-space-8);
+}
+@media (min-width: 900px) {
+  .beside {
+    grid-template-columns: minmax(0, 1fr) 400px;
+  }
+  .beside .page {
+    display: grid;
+  }
+}
+
+.assistant .column {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--ana-size-page-text) + 2 * var(--ana-space-4));
+  margin-inline: auto;
+  padding-inline: var(--ana-space-4);
+}
+.assistant .top {
+  padding-block: var(--ana-space-3);
+  border-block-end: var(--ana-border-width-default) solid var(--ana-color-border-default);
+}
+.assistant .top .column {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--ana-size-control-md);
+}
+
+/* The talk */
+.assistant :is(.top, .bottom) {
+  /* As wide as the messages, also if the scrollbar takes space. */
+  padding-inline-end: var(--bar, 0px);
+}
+.talk {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  scrollbar-gutter: stable;
+}
+.talk .column {
+  display: grid;
+  gap: var(--ana-space-8);
+  padding-block: var(--gap);
+}
+/* The newest question goes to the top, and the answer grows in the empty space below it. So nothing moves while you read. */
+.turn {
+  display: grid;
+  align-content: start;
+  gap: var(--gap);
+}
+.turn.is-newest {
+  min-height: calc(var(--talk-height, 0px) - 2 * var(--gap));
+}
+.said {
+  justify-self: end;
+  max-width: min(85%, 480px);
+  padding: var(--ana-space-2) var(--ana-space-4);
+  border-radius: var(--ana-radius-tall);
+  background: var(--ana-color-surface-muted);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.answer {
+  display: grid;
+  justify-items: start;
+  gap: var(--ana-space-4);
+  min-width: 0;
+}
+.answer > * {
+  max-width: 100%;
+}
+.answer > ana-card,
+.answer > .wide {
+  width: min(480px, 100%);
+}
+.assistant .text {
+  display: grid;
+  gap: var(--ana-space-3);
+}
+
+/* What it does. While it is busy you see one line, and after that you can open it. */
+.work {
+  color: var(--ana-color-text-muted);
+}
+.work summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ana-space-2);
+  width: fit-content;
+  padding-block: var(--ana-space-1);
+  border-radius: var(--ana-radius-sm);
+  list-style: none;
+  cursor: pointer;
+}
+.work summary::-webkit-details-marker {
+  display: none;
+}
+.work summary:focus-visible {
+  outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+  outline-offset: 2px;
+}
+.work .arrow {
+  display: grid;
+}
+.work[open] .arrow {
+  rotate: 90deg;
+}
+.work .now {
+  display: inline-grid;
+}
+.work ol {
+  display: grid;
+  gap: var(--ana-space-2);
+  margin: var(--ana-space-2) 0 0;
+  padding: 0;
+  padding-inline-start: var(--ana-space-4);
+  border-inline-start: var(--ana-border-width-default) solid var(--ana-color-border-default);
+  list-style: none;
+}
+.work li p:first-child {
+  color: var(--ana-color-text-default);
+}
+
+/* Where it comes from */
+.from {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ana-space-1) var(--ana-space-4);
+}
+.answer sup {
+  line-height: 0;
+}
+
+.starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ana-space-2);
+}
+.hello {
+  display: grid;
+  align-content: end;
+  gap: var(--ana-space-6);
+  min-height: calc(var(--talk-height, 0px) - 2 * var(--gap));
+}
+.hello h2 {
+  margin: 0;
+}
+
+/* Where you type */
+.prompt-area {
+  position: relative;
+  padding-block: var(--ana-space-2) var(--ana-space-4);
+}
+.prompt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--ana-space-2);
+  padding: var(--ana-space-2);
+  border: var(--ana-border-width-default) solid var(--ana-color-border-strong);
+  border-radius: var(--ana-radius-tall);
+  background: var(--ana-color-surface-raised);
+  cursor: text;
+}
+.prompt:focus-within {
+  outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+  outline-offset: 2px;
+}
+.prompt:has(button:focus-visible) {
+  outline: none;
+}
+.prompt textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: calc(8 * var(--ana-font-line-height-md));
+  margin: 0;
+  padding: 6px var(--ana-space-2);
+  border: 0;
+  background: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+}
+.prompt textarea::placeholder {
+  color: var(--ana-color-text-muted);
+  opacity: 1;
+}
+/* Send and Stop are the same button, so it is always in the same place. */
+.send {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ana-size-control-md);
+  height: var(--ana-size-control-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ana-radius-full);
+  background: var(--ana-color-action-primary-default);
+  color: var(--ana-color-action-primary-text);
+  cursor: pointer;
+}
+.send:hover {
+  background: var(--ana-color-action-primary-hover);
+}
+.send:focus-visible {
+  outline: var(--ana-border-width-focus) solid var(--ana-color-border-focus);
+  outline-offset: 2px;
+}
+.send svg {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+}
+.send svg:not(.is-on) {
+  opacity: 0;
+}
+.newest {
+  position: absolute;
+  inset-block-end: calc(100% + var(--ana-space-2));
+  inset-inline: 0;
+  width: fit-content;
+  margin-inline: auto;
+  /* It lies over text, so you must not see through it. */
+  border-radius: var(--ana-radius-md);
+  background: var(--ana-color-surface-default);
+}
+.newest[hidden] {
+  display: none;
+}
+
+/* The parts and the three ways, next to each other */
+.sheet {
+  display: grid;
+  gap: var(--ana-space-12);
+  max-width: 1080px;
+  margin-inline: auto;
+}
+.sheet .assistant {
+  display: block;
+  height: auto;
+  background: none;
+}
+.sheet section {
+  display: grid;
+  align-content: start;
+  gap: var(--ana-space-4);
+  min-width: 0;
+}
+.sheet :is(h2, h3, p) {
+  margin: 0;
+}
+@media (min-width: 800px) {
+  .sheet.has-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sheet.has-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.sheet .box {
+  min-height: 264px;
+}
+
+@media (forced-colors: active) {
+  .said {
+    border: var(--ana-border-width-default) solid;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .talk {
+    scroll-behavior: smooth;
+  }
+  /* Your own words come up from where you typed them. */
+  .is-new .said {
+    animation: rise var(--ana-motion-duration-spring) var(--ana-motion-easing-out) backwards;
+  }
+  /* Everything that the agent adds only fades in. It has its place already. */
+  .answer > * {
+    animation: fade var(--ana-motion-duration-move) var(--ana-motion-easing-out) backwards;
+  }
+  .answer > ana-card {
+    animation-name: grow;
+    transform-origin: 0 0;
+  }
+  .word {
+    animation: fade var(--ana-motion-duration-spring) var(--ana-motion-easing-out) backwards;
+  }
+  .paragraph.is-whole {
+    animation: fade var(--ana-motion-duration-spring) var(--ana-motion-easing-out) backwards;
+  }
+  /* One step takes the place of the one before it. */
+  .work .now > span {
+    animation: swap var(--ana-motion-duration-move) var(--ana-motion-easing-out) backwards;
+  }
+  .work .arrow {
+    transition: rotate var(--ana-motion-duration-move) var(--ana-motion-easing-out);
+  }
+  .starters > * {
+    animation: fade var(--ana-motion-duration-move) var(--ana-motion-easing-out) backwards;
+    animation-delay: calc(var(--order, 0) * 40ms);
+  }
+  .send svg {
+    transition-property: opacity, scale, filter;
+    transition-duration: var(--ana-motion-duration-move);
+    transition-timing-function: var(--ana-motion-easing-out);
+  }
+  .send svg:not(.is-on) {
+    scale: 0.6;
+    filter: blur(var(--ana-motion-blur-swap));
+  }
+  .newest {
+    animation: fade var(--ana-motion-duration-enter) var(--ana-motion-easing-out);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes grow {
+  from {
+    opacity: 0;
+    scale: var(--ana-motion-scale-enter);
+  }
+}
+@keyframes swap {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+    filter: blur(var(--ana-motion-blur-swap));
+  }
+}

@@ -22,7 +22,7 @@ export default {
 
 export const Default = {};
 
-/** Every option is a card, with a short text at the end. You can press the whole card. */
+/** Every option is a card, with a short text at the end. You can press the whole card. Does every option end with another amount, like after a fee? Look at the pattern [What you really get](?path=/docs/patterns-what-you-really-get--docs). */
 export const Card = {
   name: 'As cards',
   args: { variant: 'card', label: 'How do you want to get it?', value: 'standard' },

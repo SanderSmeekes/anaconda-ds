@@ -2,6 +2,15 @@
 
 Choices that are easy to forget, with the reason. Newest first. If you change your mind, add a new one and say which one it replaces.
 
+## 108. An option shows what is left, and says why
+
+Sometimes every option ends with another amount, like €19.50 on your card or €24.00 as shop credit. The return example only said how much you paid, and nothing said where a fee belongs. Now it is a pattern, What you really get.
+
+- **The amount is what you get in the end.** The sum is in the help of the same option. So people compare what they get, and they never find a fee on the next page.
+- **It is a pattern and not a property.** `ana-radio` has `end` and `help` already, and that is enough.
+- **No "Recommended" on an option.** It is easy to use it for what is best for the shop. If a page really needs it, we try it as an experiment first.
+- **Nothing is chosen for you.** This is only for options with different amounts because of a fee or a discount. The delivery in the checkout still starts with the normal one.
+
 ## 107. A template is to copy, a prototype is to walk through
 
 Templates had 58 pages, and 28 of them were from four sites with their own story: Money, Doormat, The Good Cut and Noor Mends. The rule was that every new site got a folder in Templates. So someone who looked for a page to copy found a hairdresser and a parcel. This replaces decision 99, and the part of decision 85 about the folder.

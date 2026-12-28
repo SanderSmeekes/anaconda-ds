@@ -17,6 +17,7 @@ import { Language } from '../words.js';
  * @rule The variant `card` MUST NOT be inside an `ana-card`, so there is never a card in a card.
  * @rule The variant `tile` MUST only have a `label` of one or two words, and a `help` that is just as short. It MAY have up to 20 options, and it MAY be inside an `ana-card`.
  * @rule With `tile`, an option that is full or sold out SHOULD stay, with `disabled`, so people see that it exists.
+ * @rule If something is added or taken off, like a fee, `end` MUST be the amount after that, and `help` MUST say why. See the pattern "What you really get".
  * @instead ana-select - There are 7 or more options, and people know which one they want.
  * @instead ana-checkbox-group - People can choose more than one.
  * @instead ana-checkbox - The only answers are yes and no.

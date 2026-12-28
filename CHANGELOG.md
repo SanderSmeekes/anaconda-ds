@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.99.0
+
+*28 December 2026, 17:46*
+
+- **What you really get** is a new pattern, for options that each end with another amount, like money back or shop credit. The option shows what is left after a fee, and says why (decision 108).
+- **Radio group** has a rule about it: `end` is the amount after everything that is added or taken off, and `help` says why.
+
 ## 0.98.0
 
 *24 December 2026, 16:28*

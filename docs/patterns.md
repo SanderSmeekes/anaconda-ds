@@ -9,6 +9,7 @@ Every pattern has an example that works, says when to use it, what happens step 
 | [A task in steps](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/patterns/a-task-in-steps.md) | Someone has to answer three to six groups of questions in one order, like paying or booking |
 | [Choose something, and change it later](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/patterns/change-a-choice.md) | Someone made a choice and can come back to it, like an appointment or a plan |
 | [Choose a few things, and say something about each](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/patterns/choose-a-few-things.md) | Someone chooses one or more things, and you need to know something about each one |
+| [What you really get](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/patterns/what-you-really-get.md) | Someone chooses between a few options, and each one ends with another amount, like money back or shop credit |
 | [What happens after you save](https://github.com/SanderSmeekes/anaconda-ds/blob/main/docs/patterns/after-you-save.md) | Someone changed, sent or deleted something |
 
 ## Is it a component or a pattern?

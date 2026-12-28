@@ -32,7 +32,7 @@ export default {
           ['Drawer', 'Modal', 'Toggletip', 'Tooltip'],
         ],
         'Patterns',
-        ['Overview', 'A task in steps', 'Change a choice', 'Choose a few things', 'After you save'],
+        ['Overview', 'A task in steps', 'Change a choice', 'Choose a few things', 'What you really get', 'After you save'],
         'Blocks',
         folders,
         'Templates',
